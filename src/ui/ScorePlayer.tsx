@@ -9,14 +9,18 @@
  *     stutters.
  *   - silence is a cue. Where the score declares it — 22 August — the music
  *     fades out and stays out, and the control says so.
+ *   - a narrating voice comes first: the score drops 10 dB while one speaks.
  *   - nothing is signalled by audio alone: the control names the cue in text.
  */
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { useClockSelector, useViewState } from '../engine/ClockContext.js';
 import { sameFields } from '../engine/equality.js';
+import { createMixer, dbToGain, type Mixer } from '../engine/mixer.js';
+import { useNarrationSpeaking } from '../engine/narration-context.js';
 import { bedFor, cueFor, type ScoreState } from '../engine/score.js';
-import { cueById, sourcesFor, type AudioIndexEntry } from '../packs/audio-index.js';
+import { cueById } from '../packs/audio-index.js';
 import type { ScoreEntry } from '../packs/schema/index.js';
+import { play, playableSrc } from './audio-element.js';
 import './score.css';
 
 /** Long enough to be inaudible as a change, short enough to keep up. */
@@ -25,8 +29,11 @@ const FADE_MS = 3500;
 const SILENCE_FADE_MS = 6000;
 /** A stage change has to hold this long before the score follows it. */
 const SETTLE_MS = 600;
-const STEP_MS = 50;
-/** The cues are all normalised to −20 LUFS, so one volume serves. */
+/** How far the score drops under a narrating voice, and how fast it goes and returns. */
+const DUCK_GAIN = dbToGain(-10);
+const DUCK_MS = 400;
+const UNDUCK_MS = 1200;
+/** Every score cue is normalised to −20 LUFS, so one volume serves. */
 const VOLUME = 1;
 
 const KEY = 'sandtable:score';
@@ -44,44 +51,6 @@ function remember(on: boolean) {
     window.localStorage.setItem(KEY, on ? '1' : '0');
   } catch {
     /* storage unavailable — the choice just does not survive a reload */
-  }
-}
-
-/** Ramp an element's volume, then run `done`. Returns a cancel function. */
-function fade(el: HTMLAudioElement, to: number, ms: number, done?: () => void): () => void {
-  const from = el.volume;
-  const steps = Math.max(1, Math.round(ms / STEP_MS));
-  let i = 0;
-  const id = window.setInterval(() => {
-    i += 1;
-    const v = from + ((to - from) * i) / steps;
-    el.volume = Math.min(1, Math.max(0, v));
-    if (i >= steps) {
-      window.clearInterval(id);
-      done?.();
-    }
-  }, STEP_MS);
-  return () => window.clearInterval(id);
-}
-
-/**
- * The first source this browser says it can decode; they are listed best first.
- * When it will not vouch for any of them the first is still tried, because
- * `canPlayType` answers "maybe" at best and a wrong "no" should not mean silence.
- */
-function playableSrc(el: HTMLAudioElement, entry: AudioIndexEntry): string {
-  const srcs = sourcesFor(entry);
-  return (srcs.find((s) => el.canPlayType(s.type) !== '') ?? srcs[0])?.src ?? '';
-}
-
-function play(el: HTMLAudioElement) {
-  // Rejections are normal — an autoplay block, or a source not yet ready.
-  // Nothing here is worth breaking the page over.
-  try {
-    const p: unknown = el.play();
-    if (p && typeof (p as Promise<void>).catch === 'function') (p as Promise<void>).catch(() => {});
-  } catch {
-    /* jsdom, and browsers that refuse: leave it silent */
   }
 }
 
@@ -109,6 +78,7 @@ function useRemembered(): [boolean, () => void] {
  * silences the bed along with the cue; what the bed plays is `useBed`'s.
  */
 function useCue(
+  mixer: Mixer,
   enabled: boolean,
   wanted: string | undefined,
   silent: boolean,
@@ -131,7 +101,7 @@ function useCue(
       stopFades();
       for (const ref of [a, b, bed]) {
         const el = ref.current;
-        if (el && !el.paused) cancels.current.push(fade(el, 0, FADE_MS, () => el.pause()));
+        if (el && !el.paused) cancels.current.push(mixer.fade(el, 0, FADE_MS, () => el.pause()));
       }
       setPlaying(undefined);
       return;
@@ -145,7 +115,7 @@ function useCue(
         if (current && !current.paused) {
           stopFades();
           cancels.current.push(
-            fade(current, 0, silent ? SILENCE_FADE_MS : FADE_MS, () => current.pause()),
+            mixer.fade(current, 0, silent ? SILENCE_FADE_MS : FADE_MS, () => current.pause()),
           );
         }
         setPlaying(undefined);
@@ -162,20 +132,20 @@ function useCue(
       stopFades();
       idle.dataset['cue'] = wanted;
       idle.loop = entry.loop;
-      idle.volume = 0;
+      mixer.set(idle, 0);
       const src = playableSrc(idle, entry);
       if (idle.getAttribute('src') !== src) idle.setAttribute('src', src);
       play(idle);
-      cancels.current.push(fade(idle, VOLUME, FADE_MS));
+      cancels.current.push(mixer.fade(idle, VOLUME, FADE_MS));
       if (current && !current.paused) {
-        cancels.current.push(fade(current, 0, FADE_MS, () => current.pause()));
+        cancels.current.push(mixer.fade(current, 0, FADE_MS, () => current.pause()));
       }
       active.current = active.current === 'a' ? 'b' : 'a';
       setPlaying(wanted);
     }, SETTLE_MS);
 
     return () => window.clearTimeout(timer);
-  }, [enabled, wanted, silent, stopFades, bed]);
+  }, [mixer, enabled, wanted, silent, stopFades, bed]);
 
   useEffect(() => () => stopFades(), [stopFades]);
 
@@ -187,6 +157,7 @@ function useCue(
  * whether a vignette is on screen.
  */
 function useBed(
+  mixer: Mixer,
   enabled: boolean,
   wantedBed: string | undefined,
   el: RefObject<HTMLAudioElement | null>,
@@ -200,7 +171,7 @@ function useBed(
     fades.current = [];
 
     if (!enabled || !wantedBed) {
-      if (!bed.paused) fades.current.push(fade(bed, 0, FADE_MS, () => bed.pause()));
+      if (!bed.paused) fades.current.push(mixer.fade(bed, 0, FADE_MS, () => bed.pause()));
       return;
     }
     const entry = cueById(wantedBed);
@@ -209,16 +180,16 @@ function useBed(
     const src = playableSrc(bed, entry);
     if (bed.getAttribute('src') !== src) {
       bed.setAttribute('src', src);
-      bed.volume = 0;
+      mixer.set(bed, 0);
     }
     if (bed.paused) {
-      bed.volume = 0;
+      mixer.set(bed, 0);
       play(bed);
     }
     // The -9 dB trim is baked in at encode time, so the element plays at full.
-    fades.current.push(fade(bed, VOLUME, FADE_MS));
+    fades.current.push(mixer.fade(bed, VOLUME, FADE_MS));
     return;
-  }, [enabled, wantedBed, el]);
+  }, [mixer, enabled, wantedBed, el]);
 
   useEffect(
     () => () => {
@@ -239,6 +210,14 @@ export interface ScorePlayerProps {
 export function ScorePlayer({ score, opening, vignette }: ScorePlayerProps) {
   const { focus, branch } = useViewState();
   const [enabled, toggle] = useRemembered();
+  const [mixer] = useState(createMixer);
+
+  // The music steps back while a voice is reading and returns when it stops.
+  const speaking = useNarrationSpeaking();
+  useEffect(
+    () => (speaking ? mixer.duck(DUCK_GAIN, DUCK_MS) : mixer.duck(1, UNDUCK_MS)),
+    [mixer, speaking],
+  );
 
   const at = (t: number): ScoreState => ({ t, focus, branch, opening, vignette });
   const verdict = useClockSelector((s) => cueFor(score, at(s.now)), sameFields);
@@ -249,8 +228,26 @@ export function ScorePlayer({ score, opening, vignette }: ScorePlayerProps) {
   // and it is declared here because both hooks reach for it: the bed follows
   // the vignette, and turning the score off silences cue and bed together.
   const bed = useRef<HTMLAudioElement | null>(null);
-  const { a, b, playing } = useCue(enabled, wanted, verdict.silent, bed);
-  useBed(enabled, wantedBed, bed);
+  const { a, b, playing } = useCue(mixer, enabled, wanted, verdict.silent, bed);
+  useBed(mixer, enabled, wantedBed, bed);
+
+  // Where `volume` is ignored the mixer needs a gesture before it can fade or
+  // duck. Turning the score on is one; for a remembered choice, or after a phone
+  // call has suspended the audio, it is the reader's next click or key.
+  const activate = useCallback(
+    () => mixer.activate([a.current, b.current, bed.current]),
+    [mixer, a, b],
+  );
+  useEffect(() => mixer.open(), [mixer]);
+  useEffect(() => {
+    if (!enabled) return;
+    document.addEventListener('click', activate, true);
+    document.addEventListener('keydown', activate, true);
+    return () => {
+      document.removeEventListener('click', activate, true);
+      document.removeEventListener('keydown', activate, true);
+    };
+  }, [enabled, activate]);
 
   const nowPlaying = playing ? cueById(playing) : undefined;
   const label = !enabled
@@ -271,7 +268,10 @@ export function ScorePlayer({ score, opening, vignette }: ScorePlayerProps) {
         // would leave a screen reader user with a button that renames itself.
         aria-label="Background score"
         aria-pressed={enabled}
-        onClick={toggle}
+        onClick={() => {
+          if (!enabled) activate();
+          toggle();
+        }}
         title={
           enabled ? 'Turn the background score off' : 'Play the background score (off by default)'
         }

@@ -11,6 +11,7 @@ import { Dossier } from '../../ui/Dossier.js';
 import { MeanwhileFilter } from '../../ui/MeanwhileFilter.js';
 import { useMeanwhileContext } from '../timeline/meanwhile.js';
 import { EntityScope } from '../highlight/EntityScope.js';
+import { BeatNarration } from '../narration/BeatNarration.js';
 import { useTour } from '../tour/tour-context.js';
 import { useCard } from '../view/useCard.js';
 import { useLabeller } from '../view/useLabeller.js';
@@ -63,6 +64,7 @@ export function DossierSurface() {
         castLabel={`${CAST_MEMBERS.length} in the cast`}
         cast={<DossierCast card={card} />}
         card={cardView}
+        narration={<BeatNarration />}
         stepper={<DossierStepper hidden={card !== undefined} />}
       />
       <MeanwhileFilter

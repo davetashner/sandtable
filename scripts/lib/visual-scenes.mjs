@@ -621,6 +621,86 @@ async function walkMatrix(browser, scenes, unordered, opts) {
   return out;
 }
 
+/**
+ * The sizes at which the narrated dossier has least room: each side of the
+ * 700px and 1100px breakpoints, and a desktop window that is short.
+ */
+const NARRATED_VIEWPORTS = [
+  ['tablet-narrow', { width: 700, height: 900 }],
+  ['tablet', { width: 768, height: 1024 }],
+  ['tablet-landscape', { width: 1024, height: 768 }],
+  ['desktop-short', { width: 1100, height: 600 }],
+];
+
+/** Runs in the page. The dossier's rows that run past the box they are laid out in. */
+const DOSSIER_OVERRUN = () => {
+  const dossier = document.querySelector('.surface--dossier .dossier');
+  if (!dossier) throw new Error('no dossier on the page');
+  const limit = dossier.getBoundingClientRect().bottom;
+  return [...dossier.children].flatMap((el) => {
+    const over = Math.round(el.getBoundingClientRect().bottom - limit);
+    return over > 1
+      ? [{ kind: 'overlap', el: `.${el.classList[0]}`, detail: `${over}px past the dossier` }]
+      : [];
+  });
+};
+
+/**
+ * The dossier with a narration player in it, at the widths between the two the
+ * scenes are walked at (sand-vys.15). A scene is a URL, and no URL gives a beat
+ * a recording while no pack has one, so this lends every beat the pack's first
+ * cue on its way to the page. Each size is measured at rest and again with the
+ * player's error message showing, which is the player at its tallest.
+ */
+export async function walkNarrated(browser, { base, stub, leaks, fontHealth, shots }) {
+  const out = {};
+  const [, first] = NARRATED_VIEWPORTS[0];
+  const { ctx, page, errs } = await newContext(
+    browser,
+    first,
+    'light',
+    stub,
+    base,
+    leaks,
+    fontHealth,
+  );
+  await ctx.route('**/pack/*.json', async (route) => {
+    const response = await route.fetch();
+    const json = await response.json();
+    const cue = json.shared?.audio.entries.find((e) => e.sources.length > 0)?.id;
+    for (const beat of json.beats ?? [])
+      beat.text = beat.text.replace(/^---\n/, `---\nnarration: ${cue}\n`);
+    await route.fulfill({ response, json });
+  });
+  try {
+    await open(page, base, 'narrated', `?t=${T0}`);
+    // No player means nothing below measures anything, so it is a dead scene.
+    await page.locator('.narration').waitFor({ timeout: 20000 });
+    for (const state of ['rest', 'error']) {
+      if (state === 'error') {
+        // The stubbed bucket has no recording to give.
+        await page.locator('.narration__button--play').click();
+        await page.locator('.narration__status:not(:empty)').waitFor({ timeout: 10000 });
+      }
+      for (const [vpName, viewport] of NARRATED_VIEWPORTS) {
+        await page.setViewportSize(viewport);
+        await settleResize(page);
+        const key = `narrated-${state}__${vpName}__light`;
+        const problems = [
+          ...(await page.evaluate(AUDIT)),
+          ...(await page.evaluate(DOSSIER_OVERRUN)),
+        ];
+        if (shots) await page.screenshot({ path: `${shots}/${key}.png` });
+        out[key] = record(errs, problems, stub, await page.evaluate(PROBE));
+      }
+    }
+  } catch (e) {
+    out['narrated__tablet__light'] = { error: String(e).slice(0, 300) };
+  }
+  await ctx.close();
+  return out;
+}
+
 /** Time one phase into the accumulator, or just run it. */
 async function time(timings, phase, fn) {
   if (!timings) return fn();

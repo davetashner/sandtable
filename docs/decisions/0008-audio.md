@@ -1,6 +1,6 @@
 # 0008 — Background score: generated audio, provenance and playback
 
-Status: accepted · 2026-08-23 · supersedes nothing · relates to
+Status: accepted · 2026-08-23 · amended 2026-12-27 · supersedes nothing · relates to
 [0004 hosting](0004-hosting.md), [0007 imagery](0007-imagery.md)
 
 ## Context
@@ -78,3 +78,33 @@ The licence is only as durable as the plan it was generated under. The first
 seven cues were made on a Suno Pro plan (model v5.5), which grants commercial
 use for songs made while subscribed; that is recorded per cue rather than
 assumed, because the terms attach to the moment of generation.
+
+## Amendment — 2026-12-27: narration (`sand-vys.15`)
+
+A cue may now be a voice. `role: "narration"` is a recording of a beat or of a
+tour step, named by `narration` in the beat's front matter or `narrationCue` on
+the step. (`TourStep.narration` was already the step's prose.) Every rule above
+holds for it, and it adds these.
+
+- **−16 LUFS, not −20.** The score is there to be read over; the voice is what
+  the reader has chosen to listen to. `cue` and `bed` stay at −20.
+- **The score ducks.** It drops 10 dB while a voice can be heard and returns when
+  the voice pauses, ends, fails or stops to buffer. The duck is a gain over the score's own fades
+  rather than another fade, so a crossfade in mid-sentence still lands. iOS does
+  not let a page set the volume of an audio element, so where a probe finds the
+  volume fixed, the score's elements are routed through Web Audio gain nodes
+  that carry the same fades and the same duck. The audio context is made inside
+  the press that turns the score on, or for a remembered choice the reader's next
+  click or key, and making it plays nothing. Elsewhere the score never touches Web Audio.
+- **Never autoplay includes the next one.** "Auto-advance beat" is off by
+  default and moves the story on when a reading finishes. The next reading waits
+  for a press.
+- **The page is the transcript.** A recording reads the prose on screen and adds
+  nothing to it, which is how "nothing is signalled by audio alone" is kept.
+- **Starting a reading pauses the campaign clock,** which would otherwise carry
+  the story off the beat. In a tour the clock keeps running, because the map
+  moving is the point; the tour waits at the end of the step until the voice
+  has finished, buffering included.
+- **Provenance names the voice.** `provenance.voice` says whose it is, whether
+  it was read or cloned, and on whose consent. The validator refuses narration
+  without it, or with a blank or a placeholder in its place.

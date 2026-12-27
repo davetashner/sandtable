@@ -10,8 +10,9 @@
  * is the root, so a component in this file that reads `now` re-renders the
  * whole app on every animation frame (sand-vys.3).
  */
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ClockProvider } from './engine/ClockContext.js';
+import { NarrationContext, createNarrationChannel } from './engine/narration-context.js';
 import { labelSpan } from './engine/ticks.js';
 import { DecisionPauser } from './features/decisions/DecisionPauser.js';
 import { DossierSurface } from './features/dossier/DossierSurface.js';
@@ -121,23 +122,26 @@ function AppShell() {
 const isBattle = (id: string) => packIndex.battles.has(id);
 
 export function App() {
+  const [narration] = useState(createNarrationChannel);
   return (
     <ClockProvider range={RANGE} pack={seed.id}>
-      <TourProvider>
-        <MeanwhileProvider>
-          <CommandersProvider>
-            <FramingProvider>
-              <HighlightProvider>
-                <OpeningProvider>
-                  <IsBattleContext.Provider value={isBattle}>
-                    <AppShell />
-                  </IsBattleContext.Provider>
-                </OpeningProvider>
-              </HighlightProvider>
-            </FramingProvider>
-          </CommandersProvider>
-        </MeanwhileProvider>
-      </TourProvider>
+      <NarrationContext.Provider value={narration}>
+        <TourProvider>
+          <MeanwhileProvider>
+            <CommandersProvider>
+              <FramingProvider>
+                <HighlightProvider>
+                  <OpeningProvider>
+                    <IsBattleContext.Provider value={isBattle}>
+                      <AppShell />
+                    </IsBattleContext.Provider>
+                  </OpeningProvider>
+                </HighlightProvider>
+              </FramingProvider>
+            </CommandersProvider>
+          </MeanwhileProvider>
+        </TourProvider>
+      </NarrationContext.Provider>
     </ClockProvider>
   );
 }

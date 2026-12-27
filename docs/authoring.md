@@ -819,6 +819,10 @@ campaign map, the pack's default branch, no card). That is what makes
   not a wait, slow enough to read while the tokens move. Times must fall
   inside the pack's range — or inside the battle's, once a step names a
   `focus`.
+- `narrationCue` names a recording of the step's `narration` (a cue with
+  `role: "narration"`, `content/shared/audio/README.md`). A beat's field for
+  the same thing is `narration`, a name the tour step had already given to its
+  prose. Record the text as it is printed: the page is the transcript.
 - **The tour stops at every break in the narrative** so the reader can catch
   up: the card a step reveals, each decision point it crosses, and the end of
   the step. Leaving a break is

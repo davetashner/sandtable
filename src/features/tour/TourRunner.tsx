@@ -1,3 +1,4 @@
+import { useNarrationReading } from '../../engine/narration-context.js';
 import {
   useDivergenceWatch,
   useDwellTimer,
@@ -20,9 +21,10 @@ export interface TourRunnerProps {
  * it the whole app beneath — does not (sand-vys.3).
  */
 export function TourRunner({ machine, actions, autoAdvance }: TourRunnerProps) {
+  const reading = useNarrationReading();
   useStepView(machine);
   useStopPlayback(machine);
-  useDwellTimer(machine, autoAdvance, actions.advance);
+  useDwellTimer(machine, autoAdvance, reading, actions.advance);
   useDivergenceWatch(machine);
   useTourKeys(machine, actions);
   return null;

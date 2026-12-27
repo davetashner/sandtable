@@ -3,8 +3,9 @@
  * written by `npm run audio` (scripts/audio-pipeline.ts). It arrives in the
  * same fetched bundle as the pack (ADR 0018), exactly as media-index.ts does.
  *
- * Every entry is already normalised to the same loudness, so the player sets
- * one volume and never has to ride the level between cues.
+ * Every entry is already normalised to its role's loudness — music to one
+ * level, narration 4 dB above it — so a player sets one volume and never has
+ * to ride the level between cues.
  */
 import { contentBundle } from './pack-loader.js';
 
@@ -20,7 +21,7 @@ export interface AudioIndexEntry {
   dir: string;
   title: string;
   letter?: string;
-  role: 'cue' | 'bed';
+  role: 'cue' | 'bed' | 'narration';
   duration: number;
   loop: boolean;
   mixDb: number;

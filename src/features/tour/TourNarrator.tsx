@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { seed } from '../../packs/seed.js';
 import { TourPanel } from '../../ui/TourPanel.js';
+import { TourNarration } from '../narration/TourNarration.js';
 import { useTour } from './tour-context.js';
 
 export interface TourNarratorProps {
@@ -17,6 +18,7 @@ export function TourNarrator({ compact, card, cardId }: TourNarratorProps) {
   return (
     <TourPanel
       compact={compact}
+      player={<TourNarration />}
       card={card}
       cardId={cardId}
       tour={pos.tour}

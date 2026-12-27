@@ -36,6 +36,8 @@ export interface DossierProps {
   packTitle?: string;
   /** A card to show instead of the beat (ADR 0006); rendered by the caller. */
   card?: ReactNode;
+  /** The beat read aloud (sand-vys.15), in the header so an open card does not stop it. */
+  narration?: ReactNode;
   /** Previous / next beat, under whatever the panel is showing (sand-vys.4). */
   stepper?: ReactNode;
   /**
@@ -76,6 +78,7 @@ export function Dossier({
   focus,
   packTitle,
   card,
+  narration,
   stepper,
   cast,
   castLabel,
@@ -159,6 +162,7 @@ export function Dossier({
             </div>
           </details>
         )}
+        {narration}
       </header>
 
       {card ? (

@@ -20,6 +20,8 @@ the clock and the URL, and hands a component its props.
 - `tour/` — the guided tour: `tour-state.ts` is the reducer, `tour-rules.ts` the
   rules, `TourRunner.tsx` the leaf that runs them. It narrates in the dossier's
   place (`dossier/TourStage.tsx`).
+- `narration/` — a beat or tour step read aloud, where there is a recording.
+  `src/engine/narration-context.ts` tells the score to duck and the tour to wait.
 - `opening/`, `focus/`, `decisions/`, `score/` — the premise on a cold arrival,
   zoom-ins, the pause at a decision point, the background score.
 
