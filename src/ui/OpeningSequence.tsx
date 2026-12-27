@@ -6,24 +6,24 @@
  * that produced the war. The heavy map surface loads underneath while this is
  * on screen, so the pause costs nothing.
  *
- * Three rules it must not break:
- *   1. It is skippable at any moment, by pointer, by Escape, or by tabbing to
+ * Four rules it must not break:
+ *   1. It never makes the reader wait. Every control works from the first frame
+ *      and the keyboard starts on the way in; the headline settles in under half
+ *      a second, in CSS, and nothing is held back until it has (sand-vys.5).
+ *   2. It is skippable at any moment, by pointer, by Escape, or by tabbing to
  *      the skip control. A cinematic that cannot be left is a trap.
- *   2. `prefers-reduced-motion` gets no staged reveal — the whole premise is
- *      on screen at once, with the same choices.
- *   3. It knows nothing about 1914: every word comes from `pack.opening`.
+ *   3. There is always one brass button that starts the campaign: the guided
+ *      tour where the pack has one, its first chapter where it does not.
+ *   4. It knows nothing about 1914: every word comes from `pack.opening`.
  *
  * Presentational; the controller in features/opening owns when it shows and what the
  * choices do.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Citation, Opening, Source } from '../packs/schema/index.js';
 import './opening.css';
-
-/** ms between headline lines when motion is allowed. */
-const LINE_MS = 900;
 
 /**
  * The premise cites its sources, but not the way a beat does: a numbered
@@ -53,10 +53,10 @@ function shortCite(citations: Citation[] | undefined, sources: Source[]): string
 export interface OpeningSequenceProps {
   opening: Opening;
   sources: Source[];
-  /** No staged reveal, no fades — everything at once. */
-  reduced?: boolean;
   /** Start the guided tour. Absent when the pack has no tour. */
   onPlay?: (() => void) | undefined;
+  /** Go to the first chapter: the way in for a pack with no tour. */
+  onBegin: () => void;
   /** Dismiss and leave the viewer on the map. */
   onExplore: () => void;
   /** Open the causal chain the war came out of. Absent when the pack has none. */
@@ -74,8 +74,8 @@ export interface OpeningSequenceProps {
 export function OpeningSequence({
   opening,
   sources,
-  reduced = false,
   onPlay,
+  onBegin,
   onExplore,
   onChain,
   chainLabel = 'How did it start?',
@@ -83,21 +83,10 @@ export function OpeningSequence({
   onClaim,
   tourMinutes,
 }: OpeningSequenceProps) {
-  const total = opening.headline.length;
-  // Reduced motion shows the whole premise immediately; so does any viewer who
-  // skips ahead by pressing on before the reveal has finished.
-  const [shown, setShown] = useState(() => (reduced ? total : 1));
-  const done = shown >= total;
-  const skipRef = useRef<HTMLButtonElement | null>(null);
+  const primaryRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    if (reduced || done) return;
-    const id = window.setTimeout(() => setShown((n) => n + 1), LINE_MS);
-    return () => window.clearTimeout(id);
-  }, [shown, done, reduced]);
-
-  // Escape leaves at any point — before the premise has finished reading, too.
+  // Escape leaves at any point.
   // Tab stays inside: this is a modal, and a keyboard viewer who tabs off the
   // end of it would land in an inert app with no way back.
   useEffect(() => {
@@ -133,10 +122,11 @@ export function OpeningSequence({
     return () => window.removeEventListener('keydown', onKey);
   }, [onExplore]);
 
-  // Focus starts on Skip: the first Tab lands on a way out, and a screen
-  // reader hears the dialog's premise from its label.
+  // Focus starts on the way in: Enter begins, and a screen reader hears the
+  // dialog's premise from its label first. Without the scroll, which on a short
+  // screen would take the headline off the top.
   useEffect(() => {
-    skipRef.current?.focus();
+    primaryRef.current?.focus({ preventScroll: true });
   }, []);
 
   const lede = useMemo(() => stripFootnotes(opening.lede), [opening.lede]);
@@ -145,7 +135,7 @@ export function OpeningSequence({
   return (
     <div className="opening" role="dialog" aria-modal="true" aria-labelledby="opening-headline">
       <div className="opening__panel" ref={panelRef}>
-        <button ref={skipRef} type="button" className="opening__skip" onClick={onExplore}>
+        <button type="button" className="opening__skip" onClick={onExplore}>
           Skip
           <span className="opening__skip-key" aria-hidden="true">
             Esc
@@ -155,42 +145,45 @@ export function OpeningSequence({
         {opening.eyebrow && <p className="eyebrow opening__eyebrow">{opening.eyebrow}</p>}
 
         {/*
-          The premise is in the DOM in full from the first frame — the staged
-          reveal is opacity only. A screen reader gets the whole thing at once
-          through the dialog's label rather than a line at a time.
+          The premise is in the DOM in full from the first frame: the reveal is
+          a CSS animation, a line behind a line. A screen reader gets the whole
+          thing at once through the dialog's label.
         */}
         <h2 className="opening__headline" id="opening-headline">
           {opening.headline.map((line, i) => (
-            <span key={line} className="opening__line" data-shown={i < shown || undefined}>
+            <span key={line} className="opening__line" style={{ '--line': i } as CSSProperties}>
               {line}
             </span>
           ))}
         </h2>
 
-        <div className="opening__lede" data-shown={done || undefined}>
+        <div className="opening__lede">
           <Markdown remarkPlugins={[remarkGfm]}>{lede}</Markdown>
           {cite && <p className="opening__cite">{cite}</p>}
         </div>
 
         {onClaim && opening.claim && (
-          <p className="opening__claim" data-shown={done || undefined}>
+          <p className="opening__claim">
             <button type="button" className="opening__claim-link" onClick={onClaim}>
               {opening.claim.label}
             </button>
           </p>
         )}
 
-        <div className="opening__actions" data-shown={done || undefined}>
-          {onPlay && (
-            <button
-              type="button"
-              className="opening__action opening__action--primary"
-              onClick={onPlay}
-            >
-              Play the campaign
-              {tourMinutes ? <span className="opening__hint">about {tourMinutes} min</span> : null}
-            </button>
-          )}
+        <div className="opening__actions">
+          <button
+            ref={primaryRef}
+            type="button"
+            className="opening__action opening__action--primary"
+            onClick={onPlay ?? onBegin}
+          >
+            {onPlay ? 'Play guided tour' : 'Begin the campaign'}
+            {!onPlay ? (
+              <span className="opening__hint">start at the first chapter</span>
+            ) : tourMinutes ? (
+              <span className="opening__hint">about {tourMinutes} min</span>
+            ) : null}
+          </button>
           <button type="button" className="opening__action" onClick={onExplore}>
             Explore the map
             <span className="opening__hint">go at your own pace</span>

@@ -1424,6 +1424,13 @@ function checkBeat(ctx: Ctx, s: PackState, b: NarrativeBeat, asides: Map<string,
     const f = ctx.ref(path, b.id, b.focus, ['battle'], 'focus');
     if (f && f.pack !== s.dir) ctx.error(path, `focus ${b.focus} belongs to another pack`, b.id);
   }
+  const theatre = s.battles.find((x) => x.id === b.focus)?.region ?? s.pack.region;
+  if (b.camera && !boxContains(theatre, b.camera.center))
+    ctx.warn(
+      path,
+      `camera.center is outside the ${b.focus ? `region of ${b.focus}` : 'pack region'}`,
+      b.id,
+    );
   if (b.media) ctx.ref(path, b.id, b.media, ['media'], 'media');
   if (b.diagram) checkDiagram(ctx, s, path, b.id, b.diagram);
   checkLinks(ctx, path, b.id, b.links);

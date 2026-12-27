@@ -26,6 +26,7 @@ export function useRelatedChips(beat: NarrativeBeat | undefined): CardChipLike[]
     const out: CardChipLike[] = [];
     for (const [kind, ids] of [
       ['person', links.people],
+      ['formation', links.formations],
       ['tech', links.tech],
       ['science', links.science],
       ['document', links.documents],

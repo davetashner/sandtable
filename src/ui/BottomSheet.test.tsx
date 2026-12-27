@@ -89,6 +89,17 @@ describe('<BottomSheet> raiseFor', () => {
   });
 });
 
+describe('<BottomSheet> peek', () => {
+  it('stands taller at rest when it is asked to', () => {
+    const { rerender } = render(<BottomSheet>body</BottomSheet>);
+    const sheet = document.querySelector('.sheet')!;
+    expect(sheet).toHaveAttribute('data-peek', 'title');
+    rerender(<BottomSheet peek="tall">body</BottomSheet>);
+    expect(sheet).toHaveAttribute('data-peek', 'tall');
+    expect(sheet).toHaveAttribute('data-detent', 'peek');
+  });
+});
+
 describe('useMediaQuery', () => {
   it('reads matchMedia and follows changes', () => {
     const listeners = new Set<() => void>();

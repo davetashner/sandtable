@@ -76,6 +76,7 @@ export function CastStrip({
                   name={m.name}
                   role={m.role}
                   base={base}
+                  entity={m.person}
                   pressed={m.person === selected}
                   onSelect={() => onSelect(m.person)}
                 />

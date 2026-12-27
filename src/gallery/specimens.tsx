@@ -43,6 +43,7 @@ import { BeatStepper } from '../ui/BeatStepper.js';
 import { CardBack } from '../ui/CardBack.js';
 import { PreviousCardContext } from '../ui/card-trail-context.js';
 import { Dossier } from '../ui/Dossier.js';
+import { FollowToggle } from '../ui/FollowToggle.js';
 import { FormationCardView } from '../ui/FormationCardView.js';
 import { HumanCostLine } from '../ui/HumanCostLine.js';
 import { MediaCredit } from '../ui/MediaCredit.js';
@@ -316,6 +317,11 @@ function CommanderToggleSpecimen() {
   return <CommanderToggle on={on} onToggle={() => setOn((x) => !x)} available />;
 }
 
+function FollowToggleSpecimen() {
+  const [on, setOn] = useState(true);
+  return <FollowToggle on={on} onToggle={() => setOn((x) => !x)} />;
+}
+
 function MeanwhileFilterSpecimen() {
   const available = SCIENCE_FIELDS.filter((f) => seed.science.some((c) => c.field === f));
   const [active, setActive] = useState<ReadonlySet<ScienceField>>(new Set(available));
@@ -415,7 +421,7 @@ function TourPanelSpecimen({ waiting }: { waiting: boolean }) {
       running={running}
       waiting={waiting}
       {...(waiting
-        ? { stop: { at: Date.parse(tourStep.at), kind: 'beat' as const, text: tourStep.title } }
+        ? { stop: { at: Date.parse(tourStep.at), kind: 'card' as const, text: tourStep.title } }
         : {})}
       autoAdvance={!waiting}
       sources={sources}
@@ -448,8 +454,8 @@ function OpeningSpecimen() {
     <OpeningSequence
       opening={opening}
       sources={sources}
-      reduced
       onPlay={() => {}}
+      onBegin={() => {}}
       onExplore={() => {}}
       onChain={() => {}}
       chainLabel={opening.chain?.label}
@@ -556,6 +562,13 @@ export const SECTIONS: GallerySection[] = [
         note: 'Pressed and unpressed; the glyph is the only thing that moves.',
         covers: ['CommanderToggle'],
         render: () => <CommanderToggleSpecimen />,
+      },
+      {
+        id: 'follow-toggle',
+        title: 'Follow toggle',
+        note: 'On the map beside the key: pressed while the map moves to each chapter, unpressed once the reader has moved it.',
+        covers: ['FollowToggle'],
+        render: () => <FollowToggleSpecimen />,
       },
       {
         id: 'copy-link',
@@ -1278,7 +1291,7 @@ export const SECTIONS: GallerySection[] = [
       {
         id: 'tour-waiting',
         title: 'Tour panel — stopped at a break',
-        note: 'Held at a beat, waiting to be let on (sand-1l0.28).',
+        note: 'Held at a break, waiting to be let on (sand-1l0.28).',
         covers: ['TourPanel'],
         column: true,
         render: () => <TourPanelSpecimen waiting />,

@@ -261,6 +261,11 @@ Namur was supposed to hold for weeks. It held for four days.[^herwig-2009]
   the historical branch for history after it; name a counterfactual branch for
   its own beats and say **Hypothetical** in `dateLabel` and in the prose.
 - `focus: 1914:marne` makes a beat belong to a zoom-in.
+- Stepping to a beat moves the map to it. The frame is drawn round the places,
+  events and battles in `links`, so usually there is nothing to write. Give the
+  beat a `camera: { center: [30.31, 59.94], zoom: 10 }` when that box is wrong:
+  the story is in one city and the links reach across a country. A centre
+  outside the pack's region, or the battle's, is a warning.
 - Write contested points as historiography: "Zuber argues …; Mombauer
   replies …", each with a footnote.
 
@@ -815,16 +820,18 @@ campaign map, the pack's default branch, no card). That is what makes
   inside the pack's range — or inside the battle's, once a step names a
   `focus`.
 - **The tour stops at every break in the narrative** so the reader can catch
-  up: the card a step reveals, each beat that begins inside the window, each
-  decision point it crosses, and the end of the step. Leaving a break is
+  up: the card a step reveals, each decision point it crosses, and the end of
+  the step. Leaving a break is
   either automatic — after a dwell scaled to how much text is in front of the
   reader — or on a click, whichever the viewer has chosen; either way Space,
   → and the Continue button move it on. Set `hold` (seconds) only to override
   the dwell on a still step; leave it out and the narration's own length
   decides.
 - Because every break is a pause, **write each step to be read at a stop**:
-  a window that crosses three beats will stop three times, which is a feature
-  — but do not write a step whose narration only makes sense in motion.
+  a window that crosses two decisions will stop at both, so do not write a step
+  whose narration only makes sense in motion.
+- The narration takes the dossier's place while a tour runs, so the beat for the
+  same days is **not on screen**. A step has to stand without it.
 - `focus` enters a zoom-in, `branch` shows a counterfactual (label it as one
   in the narration), `card` opens a dossier card, `camera` frames something
   closer than the region fit.
@@ -839,7 +846,8 @@ campaign map, the pack's default branch, no card). That is what makes
 ## 8b. Write the opening sequence
 
 `pack.opening` is the premise a first-time viewer reads before the map is
-interactive. It is optional; a pack without one simply opens on the map.
+interactive. The schema leaves it optional and a pack without one simply opens
+on the map, but every merged era has one and a new one should.
 
 ```json
 "opening": {
@@ -870,8 +878,9 @@ interactive. It is optional; a pack without one simply opens on the map.
 - The `lede` footnotes to `opening.sources`, as beats footnote to their own.
 - `camera` frames what the premise is _about_ — the map settles there while it
   is read, then hands back to the ordinary region fit.
-- Do not write the ways on: the engine offers the tour when the pack has one,
-  the causal chain when it has links, and always plain exploration.
+- Do not write the ways on: the engine leads with **Play guided tour** when the
+  pack has a tour and **Begin the campaign** (its first beat) when it has not,
+  then offers plain exploration, and the causal chain when it has links.
 - **Name your backstory in `chain`.** Without it the engine guesses at the
   first causal link, which is wherever `links.json` happens to start — in this
   pack that was the wheel to the Marne, the _end_ of the story. `card` names

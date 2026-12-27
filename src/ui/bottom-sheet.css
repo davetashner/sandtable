@@ -17,6 +17,15 @@
   overflow: hidden;
 }
 
+/* Room for a step title that runs to three lines beside its button. */
+.sheet[data-peek='tall'] {
+  height: 148px;
+}
+
+.app:has(.sheet[data-peek='tall']) {
+  padding-bottom: 160px;
+}
+
 .sheet[data-detent='half'] {
   height: 50dvh;
 }

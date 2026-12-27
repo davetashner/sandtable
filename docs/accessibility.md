@@ -98,23 +98,23 @@ at full size whatever its length.
 
 ### Keys
 
-| Key                 | Does                                                                   | Where                                    |
-| ------------------- | ---------------------------------------------------------------------- | ---------------------------------------- |
-| `Space` / `k`       | play or pause the clock                                                | anywhere the focus does not own its keys |
-| `←` `→`             | step the clock                                                         | ”                                        |
-| `Shift`+`←` `→`     | step it further                                                        | ”                                        |
-| `Home` / `End`      | jump to the start or the end of the range                              | ”                                        |
-| `,` / `.`           | slower / faster                                                        | ”                                        |
-| `[` / `]`           | the previous / next beat, closing an open card                         | anywhere but a text field or a list      |
-| `←` `→` `↑` `↓`     | pan the map                                                            | with the map focused                     |
-| `+` / `-`           | zoom the map                                                           | ”                                        |
-| `Escape`            | close the chapter index, the full-size view, the premise; leave a tour | in each                                  |
-| `Space` / `→` / `←` | let a tour on, forward, back                                           | while a tour is running                  |
-| `↑` / `↓`           | raise or lower the dossier sheet                                       | on the sheet's handle, on a phone        |
-| `←` `→`             | move between events, or chapters                                       | in the timeline's markers or band row    |
-| `↑` `↓` `←` `→`     | move between the things on the map                                     | in the map's roster                      |
-| `Home` / `End`      | the first and the last of any of those rows                            | ”                                        |
-| `Enter`             | open the roster; open what the keyboard is on                          | ”                                        |
+| Key                 | Does                                                                   | Where                                       |
+| ------------------- | ---------------------------------------------------------------------- | ------------------------------------------- |
+| `Space` / `k`       | play or pause the clock                                                | anywhere the focus does not own its keys    |
+| `←` `→`             | step the clock                                                         | ”                                           |
+| `Shift`+`←` `→`     | step it further                                                        | ”                                           |
+| `Home` / `End`      | jump to the start or the end of the range                              | ”                                           |
+| `,` / `.`           | slower / faster                                                        | ”                                           |
+| `[` / `]`           | the previous / next beat, closing an open card                         | anywhere but a text field, a list or a tour |
+| `←` `→` `↑` `↓`     | pan the map                                                            | with the map focused                        |
+| `+` / `-`           | zoom the map                                                           | ”                                           |
+| `Escape`            | close the chapter index, the full-size view, the premise; leave a tour | in each                                     |
+| `Space` / `→` / `←` | let a tour on, forward, back                                           | while a tour is running                     |
+| `↑` / `↓`           | raise or lower the dossier sheet                                       | on the sheet's handle, on a phone           |
+| `←` `→`             | move between events, or chapters                                       | in the timeline's markers or band row       |
+| `↑` `↓` `←` `→`     | move between the things on the map                                     | in the map's roster                         |
+| `Home` / `End`      | the first and the last of any of those rows                            | ”                                           |
+| `Enter`             | open the roster; open what the keyboard is on                          | ”                                           |
 
 **"Anywhere the focus does not own its keys"** is `src/engine/shortcuts.ts`, and
 it is the fix that made the map reachable at all. The transport and the tour
@@ -137,7 +137,9 @@ says which keys drive it, because MapLibre gives it `tabindex` and nothing else.
   the trap, `Escape`, the inert background and the return to the trigger are the
   platform's rather than ours.
 - **The premise** (the opening sequence) is a modal over an `inert` app, with a
-  hand-rolled trap, `Escape` to leave, and focus starting on Skip.
+  hand-rolled trap, `Escape` to leave, and focus starting on the way in — the
+  guided tour, or the first chapter where a pack has none (`sand-vys.5`). Skip
+  is one `Shift`+`Tab` away, and nothing is disabled while the headline settles.
 - **The map's roster** opens with the keyboard on the first object; `Escape`
   closes it and returns the keyboard to the control that opened it, the way
   the chapter index does. Tabbing off the end closes it too and does _not_
@@ -379,6 +381,12 @@ motion in the app. `MapView`'s handle now checks the preference itself and jumps
 instead of flying — on a zoom-in, on the way back out, and on every camera a
 tour asks for. The check reads the query at call time rather than at mount, so
 changing the system setting takes effect on the next move.
+
+The same handle carries the move a beat asks for when the reader steps to it,
+and that one can be switched off outright: "Follow the story", beside the map's
+key, is a toggle button with `aria-pressed`. The ring round a highlighted entity
+pulses twice and then holds still; under reduced motion it only holds still.
+Pointing at a name by keyboard focus rings it exactly as hovering does.
 
 Elsewhere: the opening sequence shows the whole premise at once rather than
 staging it, the tour's and the vignette's effects live inside

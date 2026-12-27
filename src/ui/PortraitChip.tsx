@@ -33,7 +33,7 @@ export interface PortraitChipProps {
   /** Pressing the chip selects it (the cast strip); with `pressed` for state. */
   onSelect?: (() => void) | undefined;
   pressed?: boolean | undefined;
-  /** Or the chip is a link to an entity's card (a vignette's voice). */
+  /** Whose face it is. Without `onSelect` the chip is a link to their card. */
   entity?: string | undefined;
   base?: string;
   className?: string;
@@ -102,6 +102,7 @@ export function PortraitChip({
           type="button"
           className="portrait-chip__face"
           aria-pressed={pressed ?? false}
+          data-entity={entity}
           aria-label={label}
           onClick={onSelect}
         >

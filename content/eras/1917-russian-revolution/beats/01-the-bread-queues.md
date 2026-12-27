@@ -5,6 +5,7 @@ dateLabel: '22–26 February (O.S.) / 7–11 March (N.S.) 1917'
 from: 1917-03-07T00:00:00Z
 to: 1917-03-12T00:00:00Z
 branch: 1917-russian-revolution:historical
+camera: { center: [30.32, 59.94], zoom: 9.5 }
 links:
   events:
     [

@@ -40,29 +40,24 @@
 
 .opening__line {
   display: block;
-  opacity: 0;
-  transform: translateY(6px);
-  transition:
-    opacity var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-out);
 }
 
-.opening__line[data-shown] {
-  opacity: 1;
-  transform: none;
+/* The reveal: each line a moment behind the one above it, all four settled in
+   under half a second. Only the headline moves. The lede and the ways on are
+   there from the first frame, because a control that cannot be seen is one the
+   reader is being made to wait for (sand-vys.5). */
+@media (prefers-reduced-motion: no-preference) {
+  .opening__line {
+    animation: opening-line var(--dur-base) var(--ease-out) backwards;
+    animation-delay: calc(var(--line, 0) * 70ms);
+  }
 }
 
-.opening__lede,
-.opening__claim,
-.opening__actions {
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-out);
-}
-
-.opening__lede[data-shown],
-.opening__claim[data-shown],
-.opening__actions[data-shown] {
-  opacity: 1;
+@keyframes opening-line {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 .opening__lede {
@@ -184,15 +179,6 @@
 @media (prefers-reduced-motion: reduce) {
   .opening {
     backdrop-filter: none;
-  }
-
-  .opening__line,
-  .opening__lede,
-  .opening__claim,
-  .opening__actions {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
 

@@ -1,0 +1,29 @@
+/* The map's follow switch, the same material as the key beside it (sand-vys.5).
+   Tokens only. */
+
+.follow-toggle {
+  appearance: none;
+  min-height: calc(var(--target-min) + 2px);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.follow-toggle:hover {
+  color: var(--ink);
+  border-color: var(--brass-dim);
+}
+
+.follow-toggle[aria-pressed='true'] {
+  color: var(--brass);
+}

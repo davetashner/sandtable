@@ -5,6 +5,7 @@ dateLabel: '7–24 October (O.S.) / 20 October – 6 November (N.S.) 1917'
 from: 1917-10-20T00:00:00Z
 to: 1917-11-06T00:00:00Z
 branch: 1917-russian-revolution:historical
+camera: { center: [30.32, 59.94], zoom: 9.5 }
 links:
   events:
     [

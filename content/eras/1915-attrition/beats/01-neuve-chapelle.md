@@ -5,6 +5,7 @@ dateLabel: '10–13 March 1915'
 from: 1915-03-10T07:30:00Z
 to: 1915-03-13T00:00:00Z
 branch: 1915:historical
+camera: { center: [2.78, 50.59], zoom: 9 }
 sources:
   - source: source:stevenson-2004
     note: the attack, its opening success and the reasons it stopped

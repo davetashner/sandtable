@@ -28,6 +28,13 @@
   ],
   "defaultBranch": "1915:historical",
   "status": "seed",
+  "opening": {
+    "eyebrow": "The Western Front, one year in",
+    "headline": ["1915.", "There is no open flank left to turn."],
+    "lede": "By November 1914 the trenches ran unbroken for seven hundred kilometres. Through 1915 the armies attacked along that line at Neuve-Chapelle, Ypres, Artois, Loos and Champagne, and in December it stood within a few kilometres of where the year had found it.[^stevenson-2004]",
+    "camera": { "center": [3.4, 50.2], "zoom": 6.6 },
+    "sources": [{ "source": "source:stevenson-2004", "note": "the year in the round" }]
+  },
   "sources": [
     { "source": "source:stevenson-2004", "note": "the year in the round" },
     { "source": "source:doughty-2005", "note": "the French offensives in Artois and Champagne" },

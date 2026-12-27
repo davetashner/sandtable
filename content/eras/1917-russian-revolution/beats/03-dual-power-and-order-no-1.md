@@ -5,6 +5,7 @@ dateLabel: '1 March (O.S.) / 14 March (N.S.) 1917'
 from: 1917-03-14T00:00:00Z
 to: 1917-03-15T00:00:00Z
 branch: 1917-russian-revolution:historical
+camera: { center: [30.32, 59.94], zoom: 9.5 }
 links:
   events: ['1917-russian-revolution:event-order-no-1']
   places: ['place:tauride-palace']

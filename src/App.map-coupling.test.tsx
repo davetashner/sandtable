@@ -1,0 +1,160 @@
+/**
+ * The dossier and the map as one thing (sand-vys.5): what is pointed at or open
+ * in one is ringed on the other, a step through the story moves the camera, and
+ * a tour has the dossier to itself.
+ */
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { MapSurfaceProps } from './ui/MapSurface.js';
+
+let map: MapSurfaceProps;
+vi.mock('./ui/MapSurface.js', () => ({
+  default: (props: MapSurfaceProps) => {
+    map = props;
+    return <div data-testid="map" />;
+  },
+}));
+
+const { App } = await import('./App.tsx');
+const { seed } = await import('./packs/seed.js');
+
+const open = async (search: string) => {
+  window.history.replaceState(null, '', search);
+  const view = render(<App />);
+  await screen.findByTestId('map', {}, { timeout: 8000 });
+  return view;
+};
+const search = () => window.location.search;
+const dossier = () => screen.getByRole('complementary', { name: 'Dossier' });
+const inDossier = (id: string) => dossier().querySelector<HTMLElement>(`[data-entity="${id}"]`)!;
+const TOUR = '/?tour=1914:tour-the-campaign&step=';
+
+beforeEach(() => window.sessionStorage.clear());
+
+describe('the highlight', () => {
+  const KLUCK = 'person:kluck-alexander-von';
+
+  it('follows the pointer and the keyboard over a name in the dossier', async () => {
+    await open('/?t=1914-08-24T12:00:00Z');
+    expect(map.highlightedEntityId).toBeUndefined();
+    const face = inDossier(KLUCK);
+    fireEvent.pointerOver(face.firstElementChild ?? face);
+    expect(map.highlightedEntityId).toBe(KLUCK);
+    fireEvent.pointerOver(dossier().querySelector('.dossier__title')!);
+    expect(map.highlightedEntityId).toBeUndefined();
+
+    fireEvent.focus(face);
+    expect(map.highlightedEntityId).toBe(KLUCK);
+    fireEvent.blur(face);
+    expect(map.highlightedEntityId).toBeUndefined();
+  });
+
+  it('stays on the open card, and comes back to it after a look elsewhere', async () => {
+    await open('/?t=1914-08-24T12:00:00Z&card=1914:army-de-1');
+    expect(map.highlightedEntityId).toBe('1914:army-de-1');
+    const other = dossier().querySelector<HTMLElement>('[data-entity^="person:"]')!;
+    fireEvent.pointerOver(other);
+    expect(map.highlightedEntityId).toBe(other.dataset['entity']);
+    // A work in the sources is nowhere on the map, so it takes nothing away.
+    fireEvent.pointerOver(dossier().querySelector('[data-entity^="source:"]')!);
+    expect(map.highlightedEntityId).toBe('1914:army-de-1');
+  });
+
+  it('is the same highlight when it is a token on the map that is clicked', async () => {
+    await open('/?t=1914-08-24T12:00:00Z');
+    act(() => map.onSelectFormation!('1914:army-de-1'));
+    expect(search()).toContain('card=1914:army-de-1');
+    expect(map.highlightedEntityId).toBe('1914:army-de-1');
+    fireEvent.click(screen.getByRole('button', { name: '← Back to the narrative' }));
+    expect(map.highlightedEntityId).toBeUndefined();
+  });
+
+  it('knows where a battle is, which has no token of its own', async () => {
+    await open('/?t=1914-08-24T12:00:00Z');
+    const chip = dossier().querySelector<HTMLElement>('.card__chip[data-kind="battle"]')!;
+    fireEvent.pointerOver(chip);
+    expect(map.highlightedEntityId).toBe(chip.dataset['entity']);
+    expect(map.highlightedAt).toHaveLength(2);
+  });
+});
+
+describe('framing the story', () => {
+  const RUN = seed.beats.filter((b) => !b.focus && (!b.branch || b.branch === '1914:historical'));
+
+  it('moves the map for a step and for a chapter band, and not for a scrub', async () => {
+    await open('/?t=1914-08-10T00:00:00Z');
+    fireEvent.change(screen.getByRole('slider', { name: /^Time — / }), {
+      target: { value: String(Date.UTC(1914, 8, 6)) },
+    });
+    expect(map.frame).toBeUndefined();
+
+    fireEvent.click(screen.getByRole('button', { name: /^Previous: / }));
+    const stepped = map.frame!;
+    expect(stepped).toHaveProperty('region');
+
+    const bands = within(screen.getByRole('group', { name: /^Chapters/ })).getAllByRole('button');
+    fireEvent.click(bands[1]!);
+    expect(map.frame!.key).not.toBe(stepped.key);
+    expect(map.frame!.key).toContain(RUN[1]!.id);
+  });
+
+  it('leaves the map alone once the reader has moved it, until it is given back', async () => {
+    await open('/?t=1914-08-10T00:00:00Z');
+    const follow = screen.getByRole('button', { name: 'Follow the story' });
+    expect(follow).toHaveAttribute('aria-pressed', 'true');
+    act(() => map.onUserMove!());
+    expect(follow).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(screen.getByRole('button', { name: /^Next: / }));
+    expect(map.frame).toBeUndefined();
+
+    fireEvent.click(follow);
+    expect(follow).toHaveAttribute('aria-pressed', 'true');
+    expect(map.frame).toBeDefined();
+  });
+});
+
+describe('a tour in the dossier', () => {
+  it('is the only narrator, with the step’s card in its own column', async () => {
+    await open(`${TOUR}two-corps-east`);
+    expect(screen.getAllByRole('region', { name: /^Guided tour/ })).toHaveLength(1);
+    const tour = within(dossier()).getByRole('region', { name: /^Guided tour/ });
+    expect(
+      within(tour).getByRole('heading', { name: /Two corps for East Prussia\?/ }),
+    ).toBeVisible();
+    expect(document.querySelector('.surface--map .tour')).toBeNull();
+    expect(document.querySelector('.dossier__beat')).toBeNull();
+    expect(screen.queryByRole('navigation', { name: 'Beats' })).toBeNull();
+    // The tour has the camera, so there is nothing to follow.
+    expect(screen.queryByRole('button', { name: 'Follow the story' })).toBeNull();
+  });
+
+  it('hands the dossier back when it is left, or when a chapter is chosen instead', async () => {
+    await open(`${TOUR}the-other-story`);
+    expect(document.querySelector('.dossier__beat')).toBeNull();
+    const bands = within(screen.getByRole('group', { name: /^Chapters/ })).getAllByRole('button');
+    fireEvent.click(bands[0]!);
+    await waitFor(() => expect(search()).not.toContain('tour='));
+    expect(document.querySelector('.dossier__beat')).not.toBeNull();
+    expect(screen.queryByRole('region', { name: /^Guided tour/ })).toBeNull();
+  });
+
+  it('puts the step title and Continue in the lowered sheet on a phone', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      media: q,
+      matches: q.includes('max-width'),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    try {
+      await open(`${TOUR}a-bet-about-time`);
+      const sheet = screen.getByRole('region', { name: 'Dossier sheet' });
+      expect(sheet).toHaveAttribute('data-detent', 'peek');
+      expect(sheet).toHaveAttribute('data-peek', 'tall');
+      const head = sheet.querySelector('.tour__head')!;
+      expect(head).toHaveTextContent('A plan is a bet about time');
+      expect(head).toContainElement(screen.getByRole('button', { name: /^Continue/ }));
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});

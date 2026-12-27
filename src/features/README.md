@@ -12,8 +12,14 @@ the clock and the URL, and hands a component its props.
 - `dossier/` — the panel, its card for whatever family is open and the way back
   through linked ones, the chips, the cast, and stepping from beat to beat.
 - `timeline/` — the strip, its gauges, and the "Meanwhile" science layer.
+- `highlight/` — what the map rings: the entity pointed at in the dossier, else
+  the open card. Anything that names an entity carries `data-entity`, and one
+  `EntityScope` round the dossier listens for all of them.
+- `framing/` — where the map goes when the reader steps to a beat or a chapter,
+  and the switch that turns it off. A pan or zoom by hand turns it off too.
 - `tour/` — the guided tour: `tour-state.ts` is the reducer, `tour-rules.ts` the
-  rules, `TourRunner.tsx` the leaf that runs them.
+  rules, `TourRunner.tsx` the leaf that runs them. It narrates in the dossier's
+  place (`dossier/TourStage.tsx`).
 - `opening/`, `focus/`, `decisions/`, `score/` — the premise on a cold arrival,
   zoom-ins, the pause at a decision point, the background score.
 

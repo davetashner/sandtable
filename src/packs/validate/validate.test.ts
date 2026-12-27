@@ -277,6 +277,35 @@ describe('validateContent', () => {
     );
   });
 
+  it('warns about a beat camera that looks outside the pack region (sand-vys.5)', () => {
+    const raw = fixture();
+    const beat = raw.packs[0]!.beats[0]!;
+    const withCamera = (center: string) =>
+      validateContent({
+        ...raw,
+        packs: [
+          {
+            ...raw.packs[0]!,
+            beats: [
+              {
+                ...beat,
+                data: String(beat.data).replace(
+                  '---\n',
+                  `---\ncamera: { center: ${center}, zoom: 8 }\n`,
+                ),
+              },
+              ...raw.packs[0]!.beats.slice(1),
+            ],
+          },
+        ],
+      });
+    const about = (r: ReturnType<typeof withCamera>) =>
+      r.warnings.filter((w) => /camera\.center is outside the pack region/.test(w.message));
+    expect(about(withCamera('[4, 50]'))).toEqual([]);
+    expect(withCamera('[4, 50]').errors).toEqual([]);
+    expect(about(withCamera('[40, 60]'))).toHaveLength(1);
+  });
+
   // sand-lry.22: `[west, south, east, north]` with west > east is how a box
   // says it crosses the antimeridian. The check that used to enforce
   // `west < east` made every Pacific zoom-in unwritable.

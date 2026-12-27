@@ -367,8 +367,8 @@ casualties`), each a point `value` or a `low`–`high` range with its own
 - **Opening** (`pack.opening`, optional) — the first thirty seconds
   (`sand-1l0.26`): a `headline` read one line at a time, a footnoted `lede`,
   an optional `eyebrow`, an optional `camera` the map settles on while the
-  premise is read, and the ways on — the guided tour, free exploration, and
-  the pack's causal chain. A premise that asserts a number must show its
+  premise is read, and the ways on — the guided tour (or, in a pack without
+  one, the first chapter), free exploration, and the pack's causal chain. A premise that asserts a number must show its
   working: `claim` points at the card the number rests on (typically a clock),
   and `sources` carries the citations the lede footnotes. It plays on a cold
   arrival only — never in front of a deep link — and is skippable at any
@@ -381,12 +381,14 @@ casualties`), each a point `value` or a `low`–`high` range with its own
   (`?tour=…&step=…`) rebuilds the whole view; the engine applies the step, the
   panel narrates it, and any interaction the tour did not initiate stops the
   autoplay (`sand-1l0.14`). Playback runs at one hour per second and **stops
-  at every break in the narrative** — the card a step reveals, each beat
-  beginning inside its window, each decision crossed, and the step's own end —
+  at every break in the narrative** — the card a step reveals, each
+  decision crossed inside its window, and the step's own end —
   leaving each on a dwell scaled to the text or on the viewer's click, from
   the pointer or the keyboard (`sand-1l0.28`). Required sources.
 - **NarrativeBeat** — a Markdown file; front matter carries `id`, `title`,
-  `dateLabel`, `from`/`to`, `branch`, `focus` (a Battle), pull quote, hero
+  `dateLabel`, `from`/`to`, `branch`, `focus` (a Battle), an optional `camera`
+  for where the map goes when a reader steps to it (absent: a frame round the
+  places, events and battles it links), pull quote, hero
   `media`, links and required `sources`. The body is Markdown; footnote
   references `[^herwig-2009]` must name one of the beat's sources by slug.
 - **Person / Place / Source / Media** — shared registries. Places carry

@@ -17,6 +17,8 @@ import { DecisionPauser } from './features/decisions/DecisionPauser.js';
 import { DossierSurface } from './features/dossier/DossierSurface.js';
 import { FocusBar } from './features/focus/FocusBar.js';
 import { FocusController } from './features/focus/FocusController.js';
+import { FramingProvider } from './features/framing/FramingProvider.js';
+import { HighlightProvider } from './features/highlight/HighlightProvider.js';
 import { CommandersProvider } from './features/map/CommandersProvider.js';
 import { CommanderSwitch } from './features/map/CommanderSwitch.js';
 import { MapSection } from './features/map/MapSection.js';
@@ -124,11 +126,15 @@ export function App() {
       <TourProvider>
         <MeanwhileProvider>
           <CommandersProvider>
-            <OpeningProvider>
-              <IsBattleContext.Provider value={isBattle}>
-                <AppShell />
-              </IsBattleContext.Provider>
-            </OpeningProvider>
+            <FramingProvider>
+              <HighlightProvider>
+                <OpeningProvider>
+                  <IsBattleContext.Provider value={isBattle}>
+                    <AppShell />
+                  </IsBattleContext.Provider>
+                </OpeningProvider>
+              </HighlightProvider>
+            </FramingProvider>
           </CommandersProvider>
         </MeanwhileProvider>
       </TourProvider>

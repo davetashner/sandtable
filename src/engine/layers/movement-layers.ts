@@ -41,7 +41,7 @@ export interface MovementLayerOptions {
   /** Epoch ms; timestamps are seconds from here (keeps float precision). */
   rangeStart: number;
   sides: Side[];
-  /** Highlight one formation (hover/selection). */
+  /** Highlight one formation (hover, or its card open). */
   highlight?: string;
   /** Called when a token is clicked. */
   onSelect?: (formationId: string) => void;

@@ -1,12 +1,14 @@
 /**
  * The guided tour's own voice in the dossier (sand-1l0.14): where the tour has
- * got to, what it wants you to notice, and the controls to take over. The
+ * got to, what it wants you to notice, and the controls to take over. While a
+ * tour runs this is the whole of the dossier: the narration, then the card the
+ * step reveals, in one scroll between a head and controls that stay put. The
  * controls are always visible — a tour that cannot be stopped is a trap — and
  * the step title is announced politely so a screen reader hears each advance.
  *
  * Presentational: the controller in features/tour owns the state.
  */
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { withFootnotes } from '../engine/beats.js';
 import type { Citation, Source, Tour, TourStep } from '../packs/schema/index.js';
 import type { TourStop } from '../engine/tour.js';
@@ -16,7 +18,6 @@ import { Prose } from './Prose.js';
 /** What each kind of break is giving the reader time for. */
 const STOP_LABEL: Record<TourStop['kind'], string> = {
   card: 'A card to read',
-  beat: 'A new chapter',
   decision: 'A decision point',
   'step-end': 'End of the step',
 };
@@ -34,12 +35,14 @@ function citedBy(narration: string, sources: Citation[]): Citation[] {
 
 export interface TourPanelProps {
   /**
-   * Where the panel is mounted (sand-neh.26). `lower-third` is the map's
-   * corner — sized to its content, so the narration is no longer squeezed
-   * into a 55vh slot it shared with the beat. `stacked` is the phone's sheet,
-   * above the beat, which is the shape it has always had.
+   * In the phone's sheet (sand-vys.5): Continue sits beside the step title, so
+   * that both are on screen when the sheet is down.
    */
-  variant?: 'lower-third' | 'stacked';
+  compact?: boolean;
+  /** The open card, rendered by the caller. */
+  card?: ReactNode;
+  /** Its id, which says whether the step opened it or the reader did. */
+  cardId?: string | undefined;
   tour: Tour;
   step: TourStep;
   /** 0-based position of `step` within the tour. */
@@ -63,7 +66,9 @@ export interface TourPanelProps {
 }
 
 export function TourPanel({
-  variant = 'stacked',
+  compact = false,
+  card,
+  cardId,
   tour,
   step,
   index,
@@ -88,28 +93,87 @@ export function TourPanel({
       ),
     [step.narration, tour.sources, sources],
   );
+
+  // A new step starts at its title. A card the step brought waits under the
+  // narration that introduces it; one the reader asked for is what they want to
+  // see, and it would otherwise open below the fold.
+  const scroll = useRef<HTMLDivElement>(null);
+  const cardSlot = useRef<HTMLDivElement>(null);
+  const head = useRef<HTMLElement>(null);
+  const asked = cardId !== undefined && cardId !== step.card;
+  useEffect(() => {
+    const sheet = scroll.current?.closest('.sheet__body');
+    const scroller = sheet ?? scroll.current;
+    if (!scroller) return;
+    if (!asked || !cardSlot.current) {
+      scroller.scrollTop = 0;
+      return;
+    }
+    // In the sheet the head is stuck to the top edge, over what scrolls.
+    const covered = sheet ? (head.current?.offsetHeight ?? 0) : 0;
+    scroller.scrollTop +=
+      cardSlot.current.getBoundingClientRect().top - scroller.getBoundingClientRect().top - covered;
+  }, [step.id, asked, cardId]);
+
+  const primary =
+    waiting && onContinue ? (
+      <button
+        type="button"
+        className="tour__button tour__button--primary"
+        onClick={onContinue}
+        aria-label={`Continue${stop ? ` past ${STOP_LABEL[stop.kind].toLowerCase()}` : ''}`}
+      >
+        ▶ Continue
+      </button>
+    ) : (
+      <button
+        type="button"
+        className="tour__button tour__button--primary"
+        onClick={onToggleRunning}
+        aria-label={running ? 'Pause the tour' : 'Resume the tour'}
+      >
+        {running ? '❙❙ Pause' : '▶ Resume'}
+      </button>
+    );
+
   return (
-    <section className="tour" data-variant={variant} aria-label={`Guided tour — ${tour.title}`}>
-      <p className="tour__eyebrow">
-        <span>Guided tour</span>
-        <span className="tour__count">
-          Step {index + 1} of {total}
-        </span>
-      </p>
-      <ol className="tour__progress" aria-hidden="true">
-        {tour.steps.map((s, i) => (
-          <li
-            key={s.id}
-            className="tour__pip"
-            data-state={i < index ? 'done' : i === index ? 'here' : 'ahead'}
-          />
-        ))}
-      </ol>
-      <div aria-live="polite">
-        <h2 className="tour__title">{step.title}</h2>
-      </div>
-      <div className="tour__narration">
-        <Prose>{narration}</Prose>
+    <section
+      className="tour"
+      data-compact={compact || undefined}
+      aria-label={`Guided tour — ${tour.title}`}
+    >
+      <header className="tour__head" ref={head}>
+        <p className="tour__eyebrow">
+          <span>Guided tour</span>
+          <span className="tour__count">
+            Step {index + 1} of {total}
+          </span>
+        </p>
+        <ol className="tour__progress" aria-hidden="true">
+          {tour.steps.map((s, i) => (
+            <li
+              key={s.id}
+              className="tour__pip"
+              data-state={i < index ? 'done' : i === index ? 'here' : 'ahead'}
+            />
+          ))}
+        </ol>
+        <div className="tour__lead">
+          <div aria-live="polite">
+            <h2 className="tour__title">{step.title}</h2>
+          </div>
+          {compact && primary}
+        </div>
+      </header>
+      <div className="tour__scroll" ref={scroll}>
+        <div className="tour__narration">
+          <Prose>{narration}</Prose>
+        </div>
+        {card && (
+          <div className="tour__card" ref={cardSlot}>
+            {card}
+          </div>
+        )}
       </div>
       <div className="tour__controls">
         <button
@@ -121,25 +185,7 @@ export function TourPanel({
         >
           ‹ Back
         </button>
-        {waiting && onContinue ? (
-          <button
-            type="button"
-            className="tour__button tour__button--primary"
-            onClick={onContinue}
-            aria-label={`Continue${stop ? ` past ${STOP_LABEL[stop.kind].toLowerCase()}` : ''}`}
-          >
-            ▶ Continue
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="tour__button tour__button--primary"
-            onClick={onToggleRunning}
-            aria-label={running ? 'Pause the tour' : 'Resume the tour'}
-          >
-            {running ? '❙❙ Pause' : '▶ Resume'}
-          </button>
-        )}
+        {!compact && primary}
         <button
           type="button"
           className="tour__button"

@@ -90,8 +90,8 @@ function bridgeTransformForDeck(map: MapLibreMap) {
 export interface CameraTarget {
   center?: [number, number];
   zoom?: number;
-  bearing?: number;
-  pitch?: number;
+  bearing?: number | undefined;
+  pitch?: number | undefined;
   /** ms; 0 jumps. */
   duration?: number;
 }
@@ -104,28 +104,9 @@ export interface MapHandle {
   setDeckLayers(layers: DeckLayer[]): void;
 }
 
-/**
- * How much of the map is covered by something laid over it, per edge, in CSS
- * pixels (`sand-neh.29`). The camera treats what is left as the whole map, so
- * the action a step is about lands where the reader can actually see it —
- * with the tour's lower third bottom-left, that is up and to the right.
- */
-export interface MapInset {
-  top?: number;
-  right?: number;
-  bottom?: number;
-  left?: number;
-}
-
 export interface MapViewProps {
   /** Opening camera. */
   camera: Camera;
-  /**
-   * Edges the camera should keep clear because an overlay sits there. Applied
-   * to every camera move — the opening fit, a zoom-in, and a tour's own
-   * `flyTo` — so the framing does not change character when a panel appears.
-   */
-  inset?: MapInset | undefined;
   /** Which content/shared/geo/borders/<year>.geojson to draw; omit for none. */
   borderYear?: number;
   /**
@@ -156,6 +137,12 @@ export interface MapViewProps {
   deckLayers?: DeckLayer[];
   /** Called once the style has loaded. */
   onReady?: (handle: MapHandle) => void;
+  /**
+   * Called when the reader starts to pan or zoom the map themselves, by
+   * pointer, wheel, keyboard or the zoom buttons (sand-vys.5). Never for a
+   * camera move the app made.
+   */
+  onUserMove?: (() => void) | undefined;
   /** Imperative handle for tours and zoom-ins. */
   ref?: Ref<MapHandle>;
   /** Accessible label for the region. */
@@ -173,7 +160,6 @@ export interface MapViewProps {
 
 export function MapView({
   camera,
-  inset,
   borderYear,
   focusSpanDeg,
   frontSeries,
@@ -182,6 +168,7 @@ export function MapView({
   tilesUrl,
   deckLayers,
   onReady,
+  onUserMove,
   ref,
   label = 'Map',
   styleFor,
@@ -204,29 +191,14 @@ export function MapView({
   const [basemapMissing, setBasemapMissing] = useState(false);
   const activeTheme = theme ?? systemTheme;
 
-  // The handle outlives any one render — `onReady` gives it away once, at
-  // mount — so it reads the inset from here at call time. A layout effect, so
-  // that it is current before any effect of the parent's moves the camera.
-  const insetRef = useRef(inset);
+  // The map is mounted once and outlives any one render, so its listener reads
+  // the callback of the moment from here.
+  const userMoveRef = useRef(onUserMove);
   useLayoutEffect(() => {
-    insetRef.current = inset;
-  }, [inset]);
+    userMoveRef.current = onUserMove;
+  }, [onUserMove]);
 
   const handle = useMemo<MapHandle>(() => {
-    /**
-     * The inset as MapLibre's `padding`, with a floor on every edge so a fit is
-     * never flush to the frame. MapLibre applies `padding` to the *camera*, not
-     * to the canvas: it shrinks the box the target has to land inside, which is
-     * exactly what is wanted — the geography moves away from the covered corner
-     * instead of the panel being drawn over whatever happened to be there.
-     */
-    const cameraPadding = (base: number) => ({
-      top: base + (insetRef.current?.top ?? 0),
-      right: base + (insetRef.current?.right ?? 0),
-      bottom: base + (insetRef.current?.bottom ?? 0),
-      left: base + (insetRef.current?.left ?? 0),
-    });
-
     return {
       flyTo(t) {
         const map = mapRef.current;
@@ -236,7 +208,6 @@ export function MapView({
           ...(t.zoom !== undefined ? { zoom: t.zoom } : {}),
           ...(t.bearing !== undefined ? { bearing: t.bearing } : {}),
           ...(t.pitch !== undefined ? { pitch: t.pitch } : {}),
-          padding: cameraPadding(0),
           essential: true,
         };
         if (t.duration === 0 || reducedMotion()) map.jumpTo(opts);
@@ -258,7 +229,7 @@ export function MapView({
           [unwrapEast(region), region[3]],
         ];
         map.fitBounds(bounds, {
-          padding: cameraPadding(o.padding ?? 40),
+          padding: o.padding ?? 40,
           duration: reducedMotion() ? 0 : (o.duration ?? 1400),
           maxZoom: o.maxZoom ?? 12,
           essential: true,
@@ -305,6 +276,11 @@ export function MapView({
     map.addControl(overlay);
     mapRef.current = map;
     overlayRef.current = overlay;
+    // MapLibre puts the event that caused a move on `movestart`, and a move the
+    // app asked for has none.
+    map.on('movestart', (e) => {
+      if ((e as { originalEvent?: unknown }).originalEvent) userMoveRef.current?.();
+    });
     // `load` waits for the first tiles as well as the style. When the basemap
     // source cannot be read — offline, a blocked tile host, a bad range
     // request — it never fires, and with it the screen-space label layout
