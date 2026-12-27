@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-gheluvelt
-title: 'Gheluvelt, and the end of the old army'
+title: 'Gheluvelt and the end of the old army'
 dateLabel: 31 October – 12 November 1914
 from: 1914-10-31T00:00:00Z
 to: 1914-11-12T00:00:00Z
@@ -19,8 +19,8 @@ sources:
   - source: source:hastings-2013
 ---
 
-On the morning of 31 October the line on the Menin road breaks. Gheluvelt is lost, the divisional headquarters behind it are being shelled, and for some hours there is no formed body of British infantry between the German attack and Ypres. What is within reach is one battalion in reserve, about three hundred and fifty men, who cross a thousand yards of open ground and go into the village with the bayonet. The line closes. It was not a plan; it was what happened to be there.[^edmonds-1925]
+On the morning of 31 October the British line broke on the road from Menin to Ypres. The village of Gheluvelt was lost, the divisional headquarters behind it was shelled, and for some hours no formed body of British infantry stood between the German attack and Ypres. One battalion was within reach, with about three hundred and fifty men. It crossed a thousand yards of open ground, went into the village with the bayonet and closed the line.[^edmonds-1925]
 
-The battle runs on for three more weeks — the Prussian Guard astride the Menin road on 11 November, stopped by cooks, orderlies and engineers fed into a gap — and then [Falkenhayn](person:falkenhayn-erich) closes it down.[^1914-1918-online-ypres]
+The battle lasted three more weeks. On 11 November the Prussian Guard attacked astride the Menin road and broke in, and cooks, orderlies and engineers were sent forward to help fill the gap. The attack was stopped, and [Falkenhayn](person:falkenhayn-erich) began to close the battle down.[^1914-1918-online-ypres]
 
-What is left of the army that landed in August is arithmetic. Some 58,000 British casualties at Ypres; about 86,000 to 90,000 since the landing, out of roughly 160,000 men, and most of them from the infantry of seven divisions.[^edmonds-1925] [^hastings-2013]
+Ypres had been held, but the professional army that Britain had sent to France in August was nearly gone. The British lost some 58,000 men there, and between 86,000 and 90,000 since landing, out of roughly 160,000. Most of them came from the infantry of seven divisions.[^edmonds-1925] [^hastings-2013]

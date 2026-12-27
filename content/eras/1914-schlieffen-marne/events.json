@@ -209,7 +209,8 @@
         "source": "source:herwig-2009"
       },
       {
-        "source": "source:reichsarchiv-weltkrieg-1"
+        "source": "source:reichsarchiv-weltkrieg-3",
+        "pages": "139–141"
       }
     ]
   },
@@ -795,7 +796,7 @@
       },
       {
         "source": "source:doughty-2005",
-        "note": "the scale of Joffre's removals, as `1914:event-ruffey-relieved` already carries it. No pages: the work cannot be opened from this environment."
+        "note": "the scale of Joffre's removals. No pages: the work could not be opened."
       }
     ]
   },

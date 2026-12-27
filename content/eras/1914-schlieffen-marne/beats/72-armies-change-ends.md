@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-armies-change-ends
-title: 'The armies change ends'
+title: 'The move to Flanders'
 dateLabel: 10–16 October 1914
 from: 1914-10-10T00:00:00Z
 to: 1914-10-16T00:00:00Z
@@ -17,10 +17,10 @@ sources:
   - source: source:strachan-2001
 ---
 
-The whole northern end of the war moves at once, and mostly by train.
+In the first half of October the weight of the war shifted from the Aisne to Flanders, mostly by train.
 
-At [Sir John French](person:french-john)'s request the BEF is taken out of the Aisne by night, corps by corps, marched to railheads and carried north to the ports that supply it — a fortnight's work, concealed for a time from an enemy doing the same thing a hundred kilometres away.[^edmonds-1922] [^edmonds-1925] It is put down on the last unclosed ground in Europe, in front of a Flemish cloth town called Ypres.
+At [Sir John French](person:french-john)'s request the British Expeditionary Force was taken out of the Aisne trenches by night, one corps after another, and carried north to be nearer the ports that supplied it. The move took a fortnight, and for part of that time it was hidden from an enemy who was making the same journey a hundred kilometres away.[^edmonds-1922] [^edmonds-1925] The British came back into the line in front of a Flemish cloth town called Ypres.
 
-The Belgian field army, out of Antwerp and marching along its own coast, reaches the Yser on 16 October: six worn divisions with the sea behind them, holding the last twenty kilometres of unoccupied Belgium. Lille, France's fifth city, falls to the German Sixth Army on the 12th and stays lost for four years.[^edmonds-1925] [^strachan-2001]
+The Belgian field army had marched along its own coast from Antwerp. It reached the river Yser in the middle of the month with six worn divisions, and took up a line across the last corner of Belgium that was still free. The Germans had also been moving. Their 6th Army captured Lille, one of the largest cities in France, on 12 October, and held it for four years.[^edmonds-1925] [^strachan-2001]
 
-By mid-October the two sides have swapped their weight from the Aisne to Flanders. Between the North Sea and the Lys there is one gap left in Europe, and four armies are converging on it.
+One gap now remained in the front, between the river Lys and the North Sea. Four armies were converging on it.

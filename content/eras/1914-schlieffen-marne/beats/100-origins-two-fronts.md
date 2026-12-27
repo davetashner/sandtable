@@ -17,13 +17,11 @@ sources:
   - source: source:ritter-1958
 ---
 
-Germany's problem was not France. It was France and Russia at the same time, and it was made in Berlin.
+Germany's generals had long expected that a war with France would also be a war with Russia. For twenty years after 1871 Bismarck worked to keep the two powers apart. He built the League of the Three Emperors and an alliance with Austria-Hungary, and in 1887 the Reinsurance Treaty kept a line open to St Petersburg. Wilhelm II dismissed him in March 1890 and let the treaty lapse. Within four years France and Russia were allies.[^strachan-2001]
 
-For twenty years after 1871 Bismarck's whole diplomatic effort went into keeping the two apart: the League of the Three Emperors, the alliance with Austria-Hungary, and in 1887 the Reinsurance Treaty that kept a line open to St Petersburg. Wilhelm II dismissed him in March 1890 and let the treaty lapse. Within four years the thing the system existed to prevent had happened, and France and Russia were allies.[^strachan-2001]
+The elder Moltke, the soldier who had won the wars of German unification, did not think a two-front war could be won quickly. From 1879 his deployments were defensive in the west and only cautiously offensive in the east, and he expected a long struggle that would end in negotiation. In 1890 he told the Reichstag that a war among the great powers might last seven years, or thirty.[^zuber-2002] [^ritter-1958]
 
-The soldier who had won the wars of unification did not think this called for a bolder plan. From 1879 the elder Moltke's deployments were defensive in the west and offensive only in a limited way in the east; he expected a long war ended by negotiation, and in 1890 he told the Reichstag that a war among the great powers might last seven years, or thirty.[^zuber-2002] [^ritter-1958]
-
-His successors reached the opposite conclusion from the same map. If Germany could not fight both at once, it would have to fight them one after the other — and fast.
+His successors came to a different answer. If Germany could not fight both enemies at once, they reasoned, it would have to beat one before the other was ready. Russia was vast and slow to mobilize, so France would have to come first.
 
 [^strachan-2001]: On the lapse of the Reinsurance Treaty and the Franco-Russian alliance of 1892–94.
 

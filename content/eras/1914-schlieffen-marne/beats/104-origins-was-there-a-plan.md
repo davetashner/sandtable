@@ -20,13 +20,13 @@ sources:
   - source: source:ritter-1958
 ---
 
-This chapter has been calling it 'the Schlieffen Plan'. Whether there was such a thing is the oldest live argument in this campaign's history, and the pack does not settle it.
+Whether there ever was a 'Schlieffen Plan' is one of the longest-running arguments in the history of the war.
 
-Gerhard Ritter published the memorandum in 1956 and called the plan a myth of a different kind — brilliant, rigid, and beyond Germany's means.[^ritter-1958] Terence Zuber went much further from 1999: the memorandum was a staff study written to argue for more divisions, never an operational plan; the German army's actual deployment plans were more flexible; and 'the Schlieffen Plan' was assembled after the war by former staff officers who needed a masterpiece that Moltke had ruined.[^zuber-2002]
+Gerhard Ritter published the memorandum in 1956. He judged it brilliant, rigid and beyond Germany's means, and called the faith placed in it a myth.[^ritter-1958] From 1999 Terence Zuber went much further. He argued that the memorandum was a staff study written to win more divisions for the army and was never an operational plan. Germany's real deployment plans, on his reading, were more flexible, and 'the Schlieffen Plan' was assembled after the war by former staff officers who needed a masterpiece that Moltke could be accused of ruining.[^zuber-2002]
 
-The replies came quickly and have not stopped. Terence Holmes argued that the memorandum describes a real operational intention and that Zuber's reading depends on discarding inconvenient evidence.[^holmes-2001] Robert Foley's edition of Schlieffen's own writings shows the same envelopment worked through year after year in staff rides.[^foley-2003] Annika Mombauer's study of Moltke finds him inheriting and modifying a genuine concept, not inventing one afterwards.[^mombauer-2001]
+Other historians soon replied. Terence Holmes answered that the memorandum describes a real operational intention, and that Zuber had set aside evidence that did not suit him.[^holmes-2001] Robert Foley's edition of Schlieffen's writings showed the same envelopment being worked through in staff rides year after year.[^foley-2003] Annika Mombauer, in her study of Moltke, concluded that he had inherited a genuine concept and modified it.[^mombauer-2001]
 
-Nobody disputes what the armies did in August 1914. What is disputed is whether they were executing a plan, or improvising on an idea.
+The movements of the armies in August 1914 are not in dispute. The disagreement is over how far their commanders were following a plan, and how far they were improvising on an idea.
 
 [^ritter-1958]: Ritter's publication of the text and his critique.
 

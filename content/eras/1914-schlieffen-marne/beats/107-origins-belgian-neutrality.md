@@ -22,13 +22,11 @@ sources:
   - source: source:herwig-2009
 ---
 
-Belgium's neutrality was not a Belgian idea. It was written for her by the powers, and Prussia was one of them.
+The great powers had made Belgium neutral. By the Treaty of London of 1839, Britain, France, Austria, Russia and Prussia recognised it as an independent and perpetually neutral state and stood as guarantors of that neutrality.[^strachan-2001] The Belgians kept a small army and tried to offend nobody. At Liège and Namur they also built rings of forts, designed by the engineer Henri Brialmont, to make the crossings of the Meuse costly for an invader from any direction.
 
-The Treaty of London of 1839 made Belgium an independent and perpetually neutral state and put the great powers — Britain, France, Austria, Russia and Prussia — behind that neutrality as guarantors.[^strachan-2001] Belgium took it seriously in her own way: a small army, a policy of offending nobody, and a fortress programme at Liège and Namur designed by Brialmont to make the Meuse crossings expensive for whoever came, from whichever direction.
+In Berlin the treaty was treated as a risk to be weighed. The memorandum of 1905 had already assumed that Belgium would be invaded. Moltke's staff considered the chance that this would bring Britain into the war, and discounted it.[^herwig-2009]
 
-For Berlin the treaty was an obstacle to be priced. The memorandum of 1905 had already written the violation into the plan; what the General Staff weighed was not the promise but the chance that breaking it would bring Britain in — and Moltke's staff discounted that.[^herwig-2009] The Chancellor's reported remark to the British ambassador on 4 August, that Britain would go to war 'just for a scrap of paper', is the whole calculation in one phrase.[^hastings-2013]
-
-The note demanding free passage, and Belgium's refusal, are in this chapter as documents. They were written seventy-five years after the guarantee, and twelve hours apart.
+On 4 August 1914, with German troops already across the frontier, the British ambassador called on the German Chancellor, Bethmann Hollweg. By the ambassador's account, the Chancellor complained that Britain was going to war 'just for a scrap of paper'.[^hastings-2013]
 
 [^strachan-2001]: On the 1839 treaty, the guarantors and Belgian defence policy.
 

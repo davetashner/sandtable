@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-marne
-title: The gap, and the Battle of the Marne
+title: 'The Battle of the Marne'
 dateLabel: 3–9 September 1914
 from: 1914-09-02T00:00:00Z
 to: 1914-09-10T00:00:00Z
@@ -33,6 +33,8 @@ sources:
   - source: source:afgg-1-1
 ---
 
-[French](person:french-john) and British reconnaissance — cavalry, and the new aeroplanes — see Kluck's columns crossing the Marne and moving south-east across the front of Paris.[^herwig-2009] [Gallieni](person:gallieni-joseph), the city's governor, presses Joffre to strike; on 4 September Joffre orders the counter-offensive for the 6th. [Maunoury](person:maunoury-michel-joseph)'s 6th Army attacks Kluck's flank along the Ourcq on 5 September; Kluck swings corps after corps back north-west to meet it, and a gap of thirty kilometres opens between his army and Bülow's.[^afgg-1-1]
+In the first days of September French and British cavalry and airmen saw Kluck's columns crossing the Marne and moving south-east across the front of Paris.[^herwig-2009] [Gallieni](person:gallieni-joseph), the military governor of the city, pressed Joffre to strike at the exposed flank, and on 4 September Joffre ordered a general counter-offensive for the 6th. The fighting began a day early, when [Maunoury](person:maunoury-michel-joseph)'s 6th Army ran into Kluck's flank guard near the river Ourcq on the 5th. Kluck pulled corps after corps back to the north-west to meet it, and a gap of thirty kilometres opened between his army and Bülow's.[^afgg-1-1]
 
-Into that gap, slowly, move the BEF and Franchet d'Espèrey's 5th Army; at the marshes of Saint-Gond, [Foch](person:foch-ferdinand)'s 9th Army holds Hausen and Bülow's left.[^edmonds-1922] On 8–9 September Moltke's emissary, [Hentsch](person:hentsch-richard), visits the right-wing headquarters; Bülow, his flank open, orders a retreat, and Kluck must follow. Six weeks into the campaign, the exhausted German right wing turns back.[^herwig-2009]
+The British and the 5th Army, now under [Franchet d'Espèrey](person:franchet-desperey-louis), moved slowly into the gap. Farther east, in the marshes of Saint-Gond, [Foch](person:foch-ferdinand)'s new 9th Army was pushed back but held against Hausen and Bülow's left.[^edmonds-1922]
+
+Moltke was in Luxembourg, out of touch with his right wing. On 8 September he sent a staff officer, [Lieutenant-Colonel Hentsch](person:hentsch-richard), to visit its headquarters in turn. On the 9th, with the British crossing the Marne, Bülow ordered his army back. Hentsch told Kluck's staff that the 1st Army must go too, and that afternoon the German right wing began to retreat.[^herwig-2009]

@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-origins-fortress-line
-title: 'The fortress line, and the way round it'
+title: 'The fortress line from Verdun to Belfort'
 dateLabel: 'The French frontier after 1871 (chapter)'
 from: 1914-08-02T10:00:00Z
 to: 1914-08-02T16:00:00Z
@@ -30,17 +30,15 @@ sources:
   - source: source:herwig-2009
 ---
 
-Look at the map: the direct road from Germany into France was closed, and the French had spent forty years closing it.
+The direct road from Germany into France was closed. France had lost Alsace and much of Lorraine in 1871, and in the years that followed it fortified the new frontier.
 
-After losing Alsace and much of Lorraine in 1871, France built the Séré de Rivières system along the new frontier — the fortified ridge from **Verdun** to **Toul**, and a second from **Épinal** to **Belfort**, with the gap between Toul and Épinal at Charmes left deliberately open as a trap into which an attacker could be channelled and then struck in the flank.[^doughty-2005] Behind them the Meuse and Moselle heights; in front, on the German side, Metz and Strasbourg, fortified in their turn.
+The work took its name from the engineer who directed it, Séré de Rivières. One chain of forts ran along the ridge from **Verdun** to **Toul** and a second from **Épinal** to **Belfort**. Between Toul and Épinal the French deliberately left a gap, at Charmes, where an attacker could be drawn in and struck from the side.[^doughty-2005] Behind the forts rose the heights of the Meuse and the Moselle. Across the border the Germans had fortified Metz and Strasbourg.
 
-Schlieffen's December 1905 memorandum states the conclusion in one line: a frontal attack on the Belfort–Verdun position offers little prospect of success.[^ritter-1958] Any German plan for a quick decision therefore had to go round — and there was only one way round. North of the Ardennes the country is open, the rivers run the wrong way for a defender, and the frontier belonged to Belgium.[^strachan-2001] [^herwig-2009]
-
-The fortress line is the reason the war in the West began in a country that had no quarrel with anyone.
+In his memorandum of December 1905 Schlieffen concluded that a frontal attack on the line from Belfort to Verdun offered little prospect of success.[^ritter-1958] A German army that wanted a quick decision would have to go round it. To the south lay Switzerland and its mountains. To the north, beyond the wooded hills of the Ardennes, the country was open and well supplied with roads and railways, and it belonged to Belgium, which had no quarrel with Germany.[^strachan-2001] [^herwig-2009]
 
 [^doughty-2005]: On the French fortified frontier and the Charmes gap.
 
-[^ritter-1958]: The memorandum's own words on a frontal attack; the full text is the document card in this chapter.
+[^ritter-1958]: The memorandum's own words on a frontal attack; the full text accompanies this chapter.
 
 [^strachan-2001]: On the geography of the northern route and its political price.
 

@@ -19,6 +19,8 @@ sources:
   - source: source:mombauer-2001
 ---
 
-**This branch is hypothetical.** It draws the sweep as the 1905 memorandum imagined it: from 25 August the 1st Army, at full strength, keeps swinging west and south through Amiens, to pass _outside_ Paris rather than turning short of it — the fortified capital as a pivot, not a target.[^herwig-2009]
+**This branch is hypothetical.** It draws the sweep as Schlieffen's memorandum of 1905 imagined it. Here the 1st Army kept its full strength after 25 August and went on swinging west and south through Amiens, so that it would pass _outside_ Paris. The fortified capital became the pivot of the movement.[^herwig-2009]
 
-What it does not draw is the rest of the war: the French armies stay where history put them, nothing is said about supply or march rates, and no outcome is claimed. The branch renders a geometry. Whether that geometry was ever a plan is argued — Zuber holds the memorandum was a staff study and 'the [Schlieffen](person:schlieffen-alfred-von) Plan' a post-war construction;[^zuber-2002] Mombauer and others reply that Moltke inherited and modified a real operational concept.[^mombauer-2001] The branch 'What success required' asks the next question: what would have had to be true for the geometry to become an event.
+Only the three armies of the German right wing depart from history. The French are left where they really were, supply and marching rates are ignored, and no outcome is claimed.
+
+Historians disagree about whether this was ever a plan. Terence Zuber holds that the memorandum was a staff study, and that 'the [Schlieffen](person:schlieffen-alfred-von) Plan' was constructed after the war.[^zuber-2002] Annika Mombauer and others reply that Moltke inherited a real operational concept and modified it.[^mombauer-2001] A second branch, 'What success required', asks what would have had to be true for the wheel to win the war.

@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-concept-an-idea
-title: 'An idea, not an event'
+title: 'The wheel complete'
 dateLabel: 'Hypothetical — mid-September 1914'
 from: 1914-09-07T00:00:00Z
 to: 1914-09-16T00:00:00Z
@@ -14,6 +14,6 @@ sources:
   - source: source:mombauer-2001
 ---
 
-**Hypothetical.** The wheel is complete on the map and the branch stops there: it shows where the memorandum wanted the right wing to be, and the distance between that line and the Aisne, where the real right wing stood on these dates.[^herwig-2009]
+**Hypothetical.** By the middle of September the wheel had come full circle, with the three armies of the right wing south-east of Paris and facing east. On the same dates the real right wing was digging in on the heights of the Aisne, some hundred and thirty kilometres to the north.[^herwig-2009]
 
-It cannot show whether the march was possible, because that depends on things a drawing leaves out — corps that were sent elsewhere, railways that were blown, an enemy who redeployed by train. Those are scored, one by one, in the branch 'What success required'; the question of whether there was ever a plan to fail is the first entry in this pack's historiography.[^zuber-2002] [^mombauer-2001]
+The distance between those two positions does not show that the march was possible. A drawing leaves out the corps that had been sent elsewhere, the railways the Belgians had blown up, and an enemy able to move whole armies by train. Those obstacles are weighed one by one in the branch 'What success required'. Whether there was ever a plan to fail is a separate argument, and historians have been having it since the memorandum was published in 1956.[^zuber-2002] [^mombauer-2001]

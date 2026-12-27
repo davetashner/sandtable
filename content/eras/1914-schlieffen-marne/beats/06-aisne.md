@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-aisne
-title: The plan fails; the trenches begin
+title: 'Retreat to the Aisne'
 dateLabel: 9–16 September 1914
 from: 1914-09-10T00:00:00Z
 to: 1914-09-16T00:00:00Z
@@ -14,6 +14,8 @@ sources:
   - source: source:strachan-2001
 ---
 
-The German 1st and 2nd Armies fall back some sixty to eighty kilometres to the heights north of the Aisne and dig in; the Allied pursuit, cautious and tired, reaches the river on 13 September and cannot cross in strength.[^herwig-2009] Moltke is replaced by Falkenhayn on 14 September.
+The German 1st and 2nd Armies fell back sixty to eighty kilometres to the heights north of the river Aisne. The Allies followed cautiously, as tired as the men they were chasing, and reached the river on 13 September. They got troops across but could not drive the Germans off the high ground beyond.[^herwig-2009]
 
-Both sides then reach north for each other's open flank — the "race to the sea" — until the line runs from the Swiss border to the Channel. The mobile war that Schlieffen's timetable had been designed to win quickly ends instead in the stalemate it was meant to prevent.[^strachan-2001]
+The next day [Moltke](person:moltke-helmuth-von-younger) was replaced by Erich von Falkenhayn, the Prussian Minister of War. France had not been beaten in six weeks, and the armies that were to have gone east were still needed in the west.[^strachan-2001]
+
+Neither side yet believed the campaign was over. The front was solid only as far as the Oise. Beyond that river, all the way to the Channel, lay open country with no continuous line across it, and either army might still march around the other's end. First, though, both would spend a fortnight finding out what happened when they attacked straight ahead.

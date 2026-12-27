@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-origins-the-heir
-title: 'The heir, and what he changed'
+title: 'What the younger Moltke changed'
 dateLabel: '1906–1914 (chapter)'
 from: 1914-08-03T02:00:00Z
 to: 1914-08-03T08:00:00Z
@@ -18,13 +18,11 @@ sources:
   - source: source:strachan-2001
 ---
 
-Schlieffen's successor was the nephew of the field marshal, and he spent eight years adjusting what he had been left.
+Schlieffen was succeeded in 1906 by Helmuth von Moltke, a nephew of the field marshal who had beaten France in 1870. Over the next eight years the younger Moltke altered what he had been left in three important ways.
 
-Three changes matter. He spared the Netherlands: the sweep would go through Belgium alone, leaving Dutch neutrality intact as a 'windpipe' for German trade — which meant the whole right wing had to squeeze through the Liège gap, and Liège had to be taken at once.[^mombauer-2001] He strengthened the left in Lorraine rather than stripping it to the bone as the memorandum's arithmetic implied, because a French offensive there had to be met by something.[^herwig-2009] And he kept a reserve for East Prussia instead of accepting that the east must be abandoned for six weeks.[^strachan-2001]
+He decided to respect the neutrality of the Netherlands, which he wanted as a 'windpipe' for German trade in wartime. The whole right wing would therefore have to squeeze through Belgium by way of Liège, and Liège would have to be taken at once.[^mombauer-2001] He strengthened the left wing in Lorraine, where he expected a French attack.[^herwig-2009] And he kept an army in East Prussia, unwilling to abandon the province to the Russians for six weeks.[^strachan-2001]
 
-The post-war General Staff turned that list into an indictment: a great plan, watered down. Since Zuber the charge has looked less certain — the ratios he is accused of ruining were never a fixed prescription, and the extra corps the memorandum wanted did not exist to be moved.[^zuber-2002]
-
-What is not in doubt is that the man who took the army to war in 1914 had already decided the plan needed changing.
+After the war former General Staff officers turned these changes into an indictment, saying that Moltke had watered down a great plan and lost the war by it. That charge now looks less certain. The balance between the two wings had never been a fixed prescription, and the extra corps that the memorandum called for did not exist.[^zuber-2002]
 
 [^mombauer-2001]: On the Dutch decision, the Liège problem and Moltke's revisions.
 

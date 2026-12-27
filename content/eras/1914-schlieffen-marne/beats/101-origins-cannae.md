@@ -21,13 +21,13 @@ sources:
   - source: source:zuber-2002
 ---
 
-Alfred von Schlieffen ran the German General Staff from 1891 to 1906, and he spent it looking for one thing: a battle that would end a war in an afternoon.
+Alfred von Schlieffen was chief of the German General Staff from 1891 to 1906, and he spent those years searching for a way to win a war in a single great battle.
 
-His model was more than two thousand years old. At Cannae in 216 BC Hannibal let his centre give way, closed both wings on a Roman army twice his size, and destroyed it. Schlieffen worked the problem again and again in staff rides and war games — how to fix an enemy in front while the decisive weight came round a flank — and after his retirement wrote the studies that made _Cannae_ a word in the German army.[^foley-2003]
+His model was more than two thousand years old. At Cannae in 216 BC Hannibal let his centre give way, closed both wings around a Roman army much larger than his own, and destroyed it. In staff rides and war games Schlieffen returned again and again to the same problem: how to hold an enemy in front while the decisive weight came round his flank. After he retired he wrote a series of studies that made _Cannae_ a byword in the German army.[^foley-2003]
 
-The attraction was not aesthetic. A battle of annihilation was the only kind of victory that solved Germany's arithmetic: an enemy merely beaten falls back and fights on, and Germany could not afford a war that went on while Russia arrived.[^ritter-1958] [^herwig-2009]
+The idea appealed to him because of Germany's position. An enemy who was merely beaten could fall back and fight on, and Germany could not afford a long war in the west while Russia gathered strength in the east.[^ritter-1958] [^herwig-2009]
 
-What Cannae did not supply was a way to make a modern army of millions perform it — or the extra corps such a manoeuvre would need. Both problems were left to his successor.[^zuber-2002]
+Hannibal's example did not explain how an army of more than a million men could carry out such a manoeuvre, or where the extra corps for it would come from. Schlieffen left both problems to his successor.[^zuber-2002]
 
 [^foley-2003]: Schlieffen's own writings on envelopment, the staff rides and the Cannae essays.
 

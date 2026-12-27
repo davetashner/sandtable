@@ -18,10 +18,10 @@ sources:
   - source: source:edmonds-1925
 ---
 
-By the end of November the trenches run from Nieuwpoort on the North Sea to the Swiss frontier at Pfetterhouse: some seven hundred kilometres, and not one open flank at either end.[^strachan-2001] [^keegan-1998]
+By the end of November the trenches ran from Nieuwpoort on the North Sea to the Swiss frontier at Pfetterhouse. The front was some seven hundred kilometres long and had no open flank at either end.[^strachan-2001] [^keegan-1998]
 
-The plan had asked for a decision in the West in about six weeks, so that the army could turn east. Sixteen weeks after the first troops crossed into Belgium there is no decision, no turning east, and no way round. Everything the timetable had been built to avoid — a long war, a war on two fronts, a war of matériel against an enemy with more of it — is now the war that will be fought.
+The German plan had asked for a decision in the west in about six weeks. Sixteen weeks after the first troops crossed into Belgium, France was still fighting, Britain and Belgium were still in the field beside it, and Germany faced the long war on two fronts that the plan had been designed to avoid.
 
-Nothing about the line was decided in November. It was decided by every day the plan ran late: eleven days at Liège, corps left at Antwerp and Maubeuge, two corps entrained for East Prussia, railheads that never caught up with the boots. The map at the end is the sum of that arithmetic, and it will not move more than fifteen kilometres in either direction for three and a half years.[^edmonds-1925]
+The causes had built up week by week. Liège had held for eleven days. Corps had been left at Antwerp and Maubeuge and two more sent to East Prussia, the railheads had never caught up with the marching armies, and Joffre had moved whole corps by train faster than the Germans could walk. For more than three years after November 1914, no offensive moved the line by more than about fifteen kilometres.[^edmonds-1925]
 
-Four more years of it are coming, and so is something else, which has a chapter of its own rather than a paragraph here. The campaign clock stops on this date; the ✦ Meanwhile layer does not. **Meanwhile, 1915–1919** is below, and it is the only level in this pack that keeps a window of its own — five years instead of forty days, because that is how long the rest of it takes. It is not about the fighting, and that is the point of it.
+While the armies settled into their trenches, work that had nothing to do with the front went on in Berlin, Göttingen and Manchester, and sometimes in uniform. **Meanwhile, 1915–1919** follows some of the scientists who did it.

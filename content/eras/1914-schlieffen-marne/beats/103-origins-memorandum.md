@@ -24,13 +24,11 @@ sources:
   - source: source:zuber-2002
 ---
 
-In December 1905, in his last weeks in office, Schlieffen wrote out the problem and his answer to it. The document survives as a copy; the original was lost with the Prussian army archives in 1945.[^bsb-1000dokumente-schlieffen-1905]
+In December 1905, in his last weeks in office, Schlieffen set out the problem and his answer to it. The document survives as a copy. The original was lost with the Prussian army archives in 1945.[^bsb-1000dokumente-schlieffen-1905]
 
-Its argument is the one the map forces. A frontal attack fails; the promising line is from the north-west, against the flank and rear of the French position — and to get there the neutrality of Luxembourg, Belgium and the Netherlands must be violated. Everything then depends on the speed of the right wing.[^ritter-1958]
+He argued that a frontal attack on the French fortresses would fail, and that the promising line of advance was from the north-west, against the flank and rear of the French position. Reaching it meant violating the neutrality of Luxembourg, Belgium and the Netherlands. After that, everything would depend on the speed of the right wing.[^ritter-1958]
 
-Two things about it surprise people who know only the legend. First, it names no dates: there is no forty-day schedule in it, and the timetable the 1914 campaign is measured against was staff work of later years.[^zuber-2002] Second, it says plainly that the forces required do not exist — that a war of attack consumes armies while the defender's grow, and that Germany would find itself too weak to continue in this direction.[^ehlert-epkenhans-gross-2006]
-
-Schlieffen wrote the difficulty into his own answer. The document is one click away; read it before deciding what it was.
+Two features of the memorandum are often forgotten. It contains no forty-day schedule; the timetable against which the campaign of 1914 is usually measured was the work of the staff in later years.[^zuber-2002] It also says plainly that Germany lacked the forces to carry it out. A war of attack, Schlieffen wrote, used up the attacker's armies while the defender's grew, and Germany would find itself too weak to continue in this direction.[^ehlert-epkenhans-gross-2006]
 
 [^bsb-1000dokumente-schlieffen-1905]: On the surviving copy in the Nachlass Boetticher and the loss of the original.
 

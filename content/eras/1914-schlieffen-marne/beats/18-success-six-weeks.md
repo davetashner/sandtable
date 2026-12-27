@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-success-six-weeks
-title: 'Decision within six weeks'
+title: 'A decision within six weeks'
 dateLabel: 'Hypothetical — mid-September 1914'
 from: 1914-09-07T00:00:00Z
 to: 1914-09-16T00:00:00Z
@@ -14,6 +14,6 @@ sources:
   - source: source:herwig-2009
 ---
 
-**Hypothetical.** On paper the campaign ends here: the 5th, 9th and 4th Armies caught between Troyes and the fortress line, the BEF gone behind the Seine, a decisive envelopment before Russia's mobilization is complete, and the armies entrain for the East.[^strachan-2001] That was the war Germany believed it could not otherwise win on two fronts.
+**Hypothetical.** On paper the campaign would have ended in mid-September. The French 5th, 9th and 4th Armies would have been caught between Troyes and the fortress line, with the British gone behind the Seine, before Russian mobilization was complete. The German armies would then have boarded their trains for the east.[^strachan-2001] Germany's leaders believed they could win a war on two fronts in no other way.
 
-Compare it with the historical branch on the same date: the same armies, the same six weeks, and the right wing on the Aisne. The distance between the two maps is the argument of this pack — a timetable the world fell behind — and the checklist is its evidence: seven things had to be true, and none of them was.[^herwig-2009] [^strachan-2001]
+On the same dates the real right wing was digging in on the Aisne with an unbeaten French army in front of it. Seven conditions separated the one position from the other, among them corps that stayed with the right wing, railways captured intact, and a French army that stood still long enough to be surrounded. None of the seven was met.[^herwig-2009] [^strachan-2001]
