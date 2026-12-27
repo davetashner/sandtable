@@ -6,6 +6,7 @@ import { usePhone } from '../../engine/useMediaQuery.js';
 import { mediaById, portraitFor } from '../../packs/media-index.js';
 import { packIndex, seed } from '../../packs/seed.js';
 import { BottomSheet } from '../../ui/BottomSheet.js';
+import { PreviousCardContext } from '../../ui/card-trail-context.js';
 import { Dossier } from '../../ui/Dossier.js';
 import { MeanwhileFilter } from '../../ui/MeanwhileFilter.js';
 import { useMeanwhileContext } from '../timeline/meanwhile.js';
@@ -16,12 +17,15 @@ import { useBranch, useFocus } from '../view/view.js';
 import { CAST_MEMBERS } from './cast-members.js';
 import { DossierCard } from './DossierCard.js';
 import { DossierCast } from './DossierCast.js';
+import { DossierStepper } from './DossierStepper.js';
+import { useCardTrail } from './useCardTrail.js';
 import { useRelatedChips } from './useRelatedChips.js';
 
 export function DossierSurface() {
   const branch = useBranch();
   const focus = useFocus();
   const card = useCard();
+  const previousCard = useCardTrail(card);
   const meanwhile = useMeanwhileContext();
   const labeller = useLabeller();
   const beat = useActiveBeat(seed.beats, branch.id, focus?.id, packIndex.spans.beats);
@@ -52,7 +56,14 @@ export function DossierSurface() {
         resolveDiagram={(file) => seed.diagrams[file]}
         castLabel={`${CAST_MEMBERS.length} in the cast`}
         cast={<DossierCast card={card} />}
-        card={card && <DossierCard card={card} />}
+        card={
+          card && (
+            <PreviousCardContext.Provider value={previousCard}>
+              <DossierCard card={card} />
+            </PreviousCardContext.Provider>
+          )
+        }
+        stepper={<DossierStepper hidden={card !== undefined} />}
       />
       <MeanwhileFilter
         available={meanwhile.available}
@@ -67,7 +78,7 @@ export function DossierSurface() {
   // to 112px, and the surface is allowed more height while a card is open.
   const cardKey = card ? `${card.kind}:${card.card.id}` : undefined;
   return phone ? (
-    <BottomSheet initial="peek" raiseFor={cardKey}>
+    <BottomSheet initial="peek" raiseFor={cardKey} contentKey={cardKey ?? beat?.id}>
       {dossier}
     </BottomSheet>
   ) : (

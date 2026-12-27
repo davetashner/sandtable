@@ -25,6 +25,46 @@ export function selectBeat(
   });
 }
 
+/** Where a reader is in the run of beats for one branch and focus (sand-vys.4). */
+export interface BeatPosition {
+  /** The beat that is on; undefined in a gap between beats. */
+  beat: NarrativeBeat | undefined;
+  /** Its place in the run, from 1; 0 in a gap. */
+  number: number;
+  /** How many beats the run has. */
+  total: number;
+  previous: NarrativeBeat | undefined;
+  next: NarrativeBeat | undefined;
+}
+
+/**
+ * The beat on at `now`, its number, and its neighbours in reading order. In a
+ * gap the neighbours are the last beat begun and the first still to come, so
+ * stepping works from anywhere on the clock.
+ */
+export function beatPosition(
+  beats: NarrativeBeat[],
+  now: number,
+  branchId: string,
+  focus?: string,
+  rangeEnd?: number,
+  spans?: Spans,
+): BeatPosition {
+  const from = (b: NarrativeBeat) => spanOf(spans, b.id, b.from).from;
+  const run = beats
+    .filter((b) => (!b.branch || b.branch === branchId) && (b.focus ?? undefined) === focus)
+    .sort((a, b) => from(a) - from(b));
+  const beat = selectBeat(run, now, branchId, focus, rangeEnd, spans);
+  const at = beat ? run.indexOf(beat) : -1;
+  return {
+    beat,
+    number: at + 1,
+    total: run.length,
+    previous: beat ? run[at - 1] : run.filter((b) => from(b) <= now).at(-1),
+    next: beat ? run[at + 1] : run.find((b) => from(b) > now),
+  };
+}
+
 /**
  * A page locator, as a printed citation writes it: `p. 45` for one page,
  * `pp. 105–120` for a range or a list. The registry's locators are all

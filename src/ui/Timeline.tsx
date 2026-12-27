@@ -7,10 +7,11 @@
  * input is focused): Space play/pause · ←/→ step · Shift+←/→ big step ·
  * Home/End jump · , and . slower/faster.
  *
- * The markers row is the one exception, and it declares it (sand-pmz.12): it
- * is one button per event, about fifty of them, so it is a roving `tabindex` —
- * one tab stop, the arrows to move within it — and taking the arrows means
- * taking them off the transport for as long as focus is in the row.
+ * The markers row and the chapter bands are the exceptions, and they declare it
+ * (sand-pmz.12, sand-vys.4): each is one button per item, about fifty of them in
+ * the markers' case, so each is a roving `tabindex` — one tab stop, the arrows to
+ * move within it — and taking the arrows means taking them off the transport for
+ * as long as focus is in the row.
  *
  * The parts below are each one row of the strip and one rule — the phase
  * bands, the date axis, the transport, the markers row — plus the two hooks
@@ -26,6 +27,7 @@ import {
   useId,
   useMemo,
   useRef,
+  type CSSProperties,
   type KeyboardEvent,
   type RefObject,
 } from 'react';
@@ -57,6 +59,8 @@ export interface TimelinePhase {
   /** Epoch ms. */
   from: number;
   to: number;
+  /** The dates in words, for the band's tooltip and name. */
+  dateLabel?: string;
   hypothetical?: boolean;
 }
 
@@ -98,6 +102,8 @@ export interface TimelineProps {
   globalShortcuts?: boolean;
   /** Called when a marker is clicked (after the clock seeks to it). */
   onSelectMarker?: (marker: TimelineMarker) => void;
+  /** Called when a chapter band is clicked (after the clock seeks to its start). */
+  onSelectPhase?: (phase: TimelinePhase) => void;
 }
 
 export function Timeline({
@@ -106,6 +112,7 @@ export function Timeline({
   title,
   globalShortcuts = true,
   onSelectMarker,
+  onSelectPhase,
 }: TimelineProps) {
   const range = useClockRange();
   const playing = useClockPlaying();
@@ -128,7 +135,7 @@ export function Timeline({
       </div>
 
       <div className="timeline__track">
-        <PhaseBands phases={phases} pct={pct} />
+        <PhaseBands phases={phases} range={range} onSelect={onSelectPhase} />
         <TickRow range={range} pct={pct} />
         <Progress pct={pct} />
         {/* Before the markers, not after them: the rows no longer overlap, so
@@ -261,21 +268,106 @@ function Transport({ steps, speeds }: { steps: Steps; speeds: SpeedLadder }) {
   );
 }
 
-/** The narrative beats as bands under the strip; decoration, so `aria-hidden`. */
-function PhaseBands({ phases, pct }: { phases: TimelinePhase[]; pct: Position }) {
+/** Under this share of the strip a band is a few pixels wide on a phone. */
+const BRIEF_PERCENT = 2;
+/** The width such a band is drawn at when its own is less. */
+const BRIEF_PX = 6;
+
+/**
+ * Where each band is drawn, as CSS lengths measured against the row (`cqw`).
+ *
+ * To scale, with one exception. Pearl Harbor's morning, Washington's afternoon
+ * and the days either side are three bands inside five pixels of a phone, so a
+ * brief band has a least width and starts no nearer than that to the brief band
+ * before it. On a desktop strip the real positions are already further apart
+ * and nothing moves.
+ */
+function layBands(phases: TimelinePhase[], range: ClockRange) {
+  const percent = (t: number) =>
+    ((Math.min(range.end, Math.max(range.start, t)) - range.start) / (range.end - range.start)) *
+    100;
+  /** The starts of the unbroken run of brief bands before this one. */
+  let run: number[] = [];
+  return phases.map((p) => {
+    const from = percent(p.from);
+    const width = percent(p.to) - from;
+    const brief = width < BRIEF_PERCENT;
+    const starts = [
+      `${from}cqw`,
+      ...run.map((start, i) => `${start}cqw + ${(run.length - i) * BRIEF_PX}px`),
+    ];
+    run = brief ? [...run, from] : [];
+    return brief
+      ? {
+          brief,
+          at: `min(max(${starts.join(', ')}), 100cqw - ${BRIEF_PX}px)`,
+          width: `max(${BRIEF_PX}px, ${width}cqw)`,
+        }
+      : { brief, at: `${from}cqw`, width: `${width}cqw` };
+  });
+}
+
+/**
+ * The narrative beats as bands along the top of the strip, each a button that
+ * goes to the start of its beat (sand-vys.4).
+ *
+ * A band is as wide as its beat is long, and a day in a five-month campaign is a
+ * few pixels. So the button and the band are two boxes: the button keeps the
+ * 24px target floor whatever the beat's length, and the band inside it is drawn
+ * to scale. Neighbouring buttons may overlap; `timeline.css` puts every band
+ * above every button, so a click on a band always means that band.
+ */
+function PhaseBands({
+  phases,
+  range,
+  onSelect,
+}: {
+  phases: TimelinePhase[];
+  range: ClockRange;
+  onSelect: ((phase: TimelinePhase) => void) | undefined;
+}) {
+  const clock = useClockControls();
   const active = useActivePhase(phases);
+  const roving = useRoving<HTMLDivElement>(phases.length, {
+    orientation: 'horizontal',
+    entry: active ? phases.indexOf(active) : 0,
+  });
+  const bands = useMemo(() => layBands(phases, range), [phases, range]);
+  if (phases.length === 0) return null;
   return (
-    <div className="timeline__phases" aria-hidden="true">
-      {phases.map((p) => (
-        <div
-          key={p.id}
-          className="timeline__band"
-          data-active={p === active || undefined}
-          data-hypothetical={p.hypothetical || undefined}
-          style={{ left: pct(p.from), width: `calc(${pct(p.to)} - ${pct(p.from)})` }}
-          title={p.title}
-        />
-      ))}
+    <div
+      className="timeline__phases"
+      role="group"
+      aria-label="Chapters — walk them with the arrow keys"
+      ref={roving.ref}
+      onKeyDown={roving.onKeyDown}
+      {...{ [OWNS_KEYS]: '' }}
+    >
+      {phases.map((p, i) => {
+        const name = `${p.hypothetical ? 'Hypothetical · ' : ''}${p.title}`;
+        const dated = p.dateLabel ? `${name} — ${p.dateLabel}` : name;
+        return (
+          <button
+            type="button"
+            key={p.id}
+            {...roving.itemProps(i)}
+            className="timeline__band"
+            data-active={p === active || undefined}
+            data-hypothetical={p.hypothetical || undefined}
+            data-brief={bands[i]!.brief || undefined}
+            aria-current={p === active ? 'step' : undefined}
+            style={{ '--at': bands[i]!.at, '--width': bands[i]!.width } as CSSProperties}
+            onClick={() => {
+              clock.seek(p.from);
+              onSelect?.(p);
+            }}
+            title={dated}
+            aria-label={`Go to ${dated}`}
+          >
+            <span className="timeline__band-fill" />
+          </button>
+        );
+      })}
     </div>
   );
 }

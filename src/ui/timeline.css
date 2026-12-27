@@ -104,46 +104,81 @@
 
 /* ---- track ---- */
 
-/* The track is four stacked rows, and after sand-pmz.4 they no longer share
-   pixels: a marker's 24px target and the scrubber's 24px target cannot both
-   live in the same band, because whichever is later in the DOM takes the
-   overlap. Phases 0–22 · markers 24–48 · scrubber 50–74 (its 4px rail at 60,
-   where the progress fill sits) · ticks from 68. Eight pixels taller than it
-   was; that is what a 24px floor costs on a strip this dense. */
+/* The track is four stacked rows, and after sand-pmz.4 they do not share
+   pixels: two 24px targets cannot live in the same band, because whichever is
+   later in the DOM takes the overlap. Chapters 0–26, which is a row of buttons
+   as of sand-vys.4 · markers 28–52 · scrubber 54–78 (its 4px rail at 64, where
+   the progress fill sits) · ticks from 72. */
 .timeline__track {
   position: relative;
-  height: 96px;
+  height: 100px;
   margin-top: 4px;
 }
 
 .timeline__phases {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 22px;
+  height: var(--target-min);
+  /* `cqw` below is a hundredth of this row, so a button and the band inside it
+     can both be measured against the strip. */
+  container-type: inline-size;
+  isolation: isolate;
 }
 
-/* A band is a chapter's span on the clock, and nothing else (sand-neh.28). It
-   carried its title until the measurements said what that cost: width here is
-   proportional to a chapter's *duration*, and duration has nothing to do with
-   the length of its name, so 14 of 16 labels ellipsed away — one of them to
-   11px of space for 156px of text, which reads as a rendering fault rather
-   than as a name. The full title of the chapter the clock is in is printed
-   two rows above, in `.timeline__phase`, and has been all along; the whole
-   list is the chapter index (ADR 0013). `title` stays for the incidental
-   hover, and nothing depends on it. */
+/* A band is a chapter's span on the clock (sand-neh.28). It carried its title
+   until the measurements said what that cost: width here is proportional to a
+   chapter's *duration*, and duration has nothing to do with the length of its
+   name, so 14 of 16 labels ellipsed away. The full title of the chapter the
+   clock is in is printed two rows above, in `.timeline__phase`; the whole list
+   is the chapter index (ADR 0013); and `title` names the band on hover.
+
+   The button is the target and the fill is the band (sand-vys.4). The button is
+   never narrower than the floor: it is centred on a band too short to fill it,
+   and held inside the strip at either end. `--at` and `--width` are the band's
+   own, set by `layBands` in Timeline.tsx. */
 .timeline__band {
+  --left: clamp(
+    0px,
+    min(var(--at), var(--at) + (var(--width) - var(--target-min)) / 2),
+    100cqw - var(--target-min)
+  );
   position: absolute;
   top: 0;
-  height: 22px;
+  left: var(--left);
+  width: max(var(--target-min), var(--width));
+  height: var(--target-min);
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* Above every button in the row, not only its own: where two buttons overlap,
+   what is clicked is the band under the pointer. */
+.timeline__band-fill {
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  bottom: 2px;
+  left: calc(var(--at) - var(--left));
+  width: var(--width);
   border-left: 1px solid var(--line);
   background: color-mix(in srgb, var(--brass) 10%, transparent);
 }
 
-.timeline__band[data-active] {
+/* Drawn wider than its time when it has to be (`layBands`), so it goes over the
+   start of the long band after it. */
+.timeline__band[data-brief] .timeline__band-fill {
+  z-index: 2;
+}
+
+.timeline__band[data-active] .timeline__band-fill {
   background: color-mix(in srgb, var(--brass) 28%, transparent);
 }
 
-.timeline__band[data-hypothetical] {
+.timeline__band[data-hypothetical] .timeline__band-fill {
   background: repeating-linear-gradient(
     135deg,
     color-mix(in srgb, var(--brass) 14%, transparent) 0 6px,
@@ -151,11 +186,20 @@
   );
 }
 
+.timeline__band:hover .timeline__band-fill {
+  background: color-mix(in srgb, var(--brass) 40%, transparent);
+}
+
+/* The ring clears the neighbouring bands while the keyboard is here. */
+.timeline__band:focus-visible {
+  z-index: 3;
+}
+
 .timeline__ticks {
   position: absolute;
   left: 0;
   right: 0;
-  top: 68px;
+  top: 72px;
   height: 24px;
   pointer-events: none;
 }
@@ -199,7 +243,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 24px;
+  top: 28px;
   height: 24px;
 }
 
@@ -259,7 +303,7 @@
 .timeline__progress {
   position: absolute;
   left: 0;
-  top: 60px;
+  top: 64px;
   height: 4px;
   background: var(--brass);
   border-radius: 2px;
@@ -270,7 +314,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 50px;
+  top: 54px;
   width: 100%;
   /* 24px, not 20: the scrubber is the control the whole strip is for, and it
      was the one under the target floor (sand-pmz.4). The rail stays 4px. */
@@ -362,35 +406,35 @@
     font-size: var(--fs-xs);
   }
 
-  /* A narrower stripe on a phone, where the vertical budget is tightest and
-     the markers need their 24px (sand-pmz.4). Rows: phases 0–12 · markers
-     16–40 · scrubber 42–70, rail at 54 · ticks from 58. */
-  .timeline__phases,
-  .timeline__band {
-    height: 12px;
+  /* The stripe is drawn narrower on a phone, inside a row that keeps the
+     target floor. Rows: chapters 0–26, drawn 7–19 · markers 27–51 · scrubber
+     53–81, rail at 65 · ticks from 69. */
+  .timeline__band-fill {
+    top: 7px;
+    bottom: 7px;
   }
 
   .timeline__track {
-    height: 78px;
+    height: 89px;
     touch-action: pan-y;
   }
 
   .timeline__markers {
-    top: 16px;
+    top: 27px;
   }
 
   .timeline__scrubber {
     touch-action: none;
     height: 28px;
-    top: 42px;
+    top: 53px;
   }
 
   .timeline__progress {
-    top: 54px;
+    top: 65px;
   }
 
   .timeline__ticks {
-    top: 58px;
+    top: 69px;
   }
 
   .timeline__marker-label {

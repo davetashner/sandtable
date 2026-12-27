@@ -32,13 +32,31 @@ export function declaresOwnKeys(target: EventTarget | null): boolean {
   return target instanceof Element && target.closest(`[${OWNS_KEYS}]`) !== null;
 }
 
+/** An `<input>` you operate rather than type into. */
+const NOT_TYPED = /^(range|checkbox|radio|button|submit|reset|color|file)$/;
+
+/**
+ * True when a printable key pressed here is text, or type-ahead in a list. The
+ * test for a shortcut no control claims, such as `[` and `]` for the beats
+ * (sand-vys.4): it still answers on the scrubber, the map and the marker rows,
+ * where `ownsKeys` would silence it for the sake of the arrows.
+ */
+export function takesText(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  if (target instanceof HTMLInputElement) return !NOT_TYPED.test(target.type);
+  return /^(TEXTAREA|SELECT)$/.test(target.tagName) || isEditable(target);
+}
+
 /** True when the event's target handles this key itself. */
 export function ownsKeys(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return true;
+  return isEditable(target) || declaresOwnKeys(target);
+}
+
+function isEditable(target: Element): boolean {
   // `isContentEditable` is not implemented in jsdom, so ask the attribute as
   // well — which also covers a node inside an editable region.
   if (target instanceof HTMLElement && target.isContentEditable) return true;
-  if (target.closest('[contenteditable]:not([contenteditable="false"])')) return true;
-  return declaresOwnKeys(target);
+  return target.closest('[contenteditable]:not([contenteditable="false"])') !== null;
 }

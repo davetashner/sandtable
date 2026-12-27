@@ -107,7 +107,11 @@ describe('App shell', () => {
         name: 'Official histories and their document annexes',
       }),
     ).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Back to the narrative/ }));
+    // Two ways out now: the work it was opened from, and the story (sand-vys.4).
+    expect(
+      screen.getByRole('button', { name: /Back to The First World War, Volume I: To Arms/ }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Return to story' }));
     expect(window.location.search).not.toContain('card=');
   }, 15000);
 

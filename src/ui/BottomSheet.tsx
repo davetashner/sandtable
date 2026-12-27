@@ -21,6 +21,11 @@ export interface BottomSheetProps {
    */
   raiseFor?: string | undefined;
   raiseTo?: Detent;
+  /**
+   * What the sheet is showing. When it changes the sheet scrolls back to the
+   * top, so the next beat is not opened at the foot of the last (sand-vys.4).
+   */
+  contentKey?: string | undefined;
   label?: string;
   /** Tests/embedding can observe detent changes. */
   onDetent?: (d: Detent) => void;
@@ -37,6 +42,7 @@ export function BottomSheet({
   initial = 'peek',
   raiseFor,
   raiseTo = 'half',
+  contentKey,
   label = 'Dossier sheet',
   onDetent,
 }: BottomSheetProps) {
@@ -61,6 +67,11 @@ export function BottomSheet({
     lastRaise.current = raiseFor;
     setDetentState((d) => (ORDER.indexOf(d) < ORDER.indexOf(raiseTo) ? raiseTo : d));
   }, [raiseFor, raiseTo]);
+
+  const body = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (body.current) body.current.scrollTop = 0;
+  }, [contentKey]);
 
   const onPointerDown = (e: PointerEvent<HTMLButtonElement>) => {
     startY.current = e.clientY;
@@ -92,7 +103,9 @@ export function BottomSheet({
       >
         <span className="sheet__grip" aria-hidden="true" />
       </button>
-      <div className="sheet__body">{children}</div>
+      <div className="sheet__body" ref={body}>
+        {children}
+      </div>
     </section>
   );
 }

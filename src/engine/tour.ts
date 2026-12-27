@@ -16,7 +16,7 @@
  * view and the panel in ui/TourPanel.tsx renders the narration.
  */
 import type { DecisionPoint, NarrativeBeat, Tour, TourStep } from '../packs/schema/index.js';
-import { DEFAULT_SPEED } from './clock.js';
+import { READING_SPEED } from './clock.js';
 import { ownsKeys } from './shortcuts.js';
 
 /**
@@ -24,10 +24,11 @@ import { ownsKeys } from './shortcuts.js';
  * otherwise: **one hour per second**. Fast enough that a week is not a wait,
  * slow enough to read the narration while the tokens move (sand-1l0.28).
  *
- * The same reading pace the timeline starts at — defined once in clock.ts so
- * the guided path and the manual one cannot drift apart (sand-1l0.31).
+ * The same reading pace a battle starts at, defined once in clock.ts. A campaign
+ * played by hand starts faster (`defaultSpeedFor`), because nothing stops it to
+ * be read the way a tour's breaks do.
  */
-export const TOUR_SPEED = DEFAULT_SPEED;
+export const TOUR_SPEED = READING_SPEED;
 
 /** Words a reader gets through in a minute, for dwell timing. */
 const WORDS_PER_MINUTE = 200;

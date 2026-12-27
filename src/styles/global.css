@@ -172,15 +172,18 @@ h1 {
     grid-template-columns: 1fr;
   }
 
+  /* The floor is what the panel needs to give the beat its 280px with the
+     stepper and the cast under it; below that they ran over the filter
+     (sand-vys.4). */
   .surface--dossier {
-    max-height: 46vh;
+    max-height: max(46vh, 480px);
   }
 
   /* A card is much longer than a beat — a portrait alone is taller than 46vh
      leaves. Give it room while one is open, so the bio is on screen rather
      than behind a scroll the reader cannot see (sand-neh.9). */
   .surface--dossier[data-card] {
-    max-height: 72vh;
+    max-height: max(72vh, 480px);
   }
 }
 

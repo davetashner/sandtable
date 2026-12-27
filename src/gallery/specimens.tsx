@@ -38,6 +38,10 @@ import { CopyLink } from '../ui/CopyLink.js';
 import { DecisionCardView } from '../ui/DecisionCardView.js';
 import { DiagramFigure } from '../ui/DiagramFigure.js';
 import { DocumentCardView } from '../ui/DocumentCardView.js';
+import { beatPosition } from '../engine/beats.js';
+import { BeatStepper } from '../ui/BeatStepper.js';
+import { CardBack } from '../ui/CardBack.js';
+import { PreviousCardContext } from '../ui/card-trail-context.js';
 import { Dossier } from '../ui/Dossier.js';
 import { FormationCardView } from '../ui/FormationCardView.js';
 import { HumanCostLine } from '../ui/HumanCostLine.js';
@@ -243,7 +247,13 @@ const castMembers: CastMember[] = seed.cast.map((c) => {
 
 const phases: TimelinePhase[] = seed.beats
   .filter((b) => !b.branch && !b.focus)
-  .map((b) => ({ id: b.id, title: b.title, from: Date.parse(b.from), to: Date.parse(b.to) }));
+  .map((b) => ({
+    id: b.id,
+    title: b.title,
+    dateLabel: b.dateLabel,
+    from: Date.parse(b.from),
+    to: Date.parse(b.to),
+  }));
 
 const markers: TimelineMarker[] = [
   ...seed.events
@@ -652,6 +662,41 @@ export const SECTIONS: GallerySection[] = [
               branch={hypothetical ?? branch}
               packTitle={pack.title}
             />
+          </DossierSurface>
+        ),
+      },
+      {
+        id: 'beat-stepper',
+        title: 'Beat stepper',
+        note: 'The foot of the dossier: on the first beat, on the last, and in a gap between two.',
+        covers: ['BeatStepper'],
+        column: true,
+        render: () => (
+          <DossierSurface>
+            {[phases[0]!.from, phases.at(-1)!.from, Infinity].map((at) => (
+              <BeatStepper
+                key={at}
+                position={beatPosition(seed.beats, at, branch.id)}
+                onStep={() => {}}
+              />
+            ))}
+          </DossierSurface>
+        ),
+      },
+      {
+        id: 'card-back',
+        title: 'The way out of a card',
+        note: 'One door from a card opened off the story; two from a card opened off another card.',
+        covers: ['CardBack'],
+        column: true,
+        render: () => (
+          <DossierSurface>
+            <CardBack onBack={() => {}} />
+            <PreviousCardContext.Provider
+              value={{ label: only(seed.people, 'person').name, onBack: () => {} }}
+            >
+              <CardBack onBack={() => {}} />
+            </PreviousCardContext.Provider>
           </DossierSurface>
         ),
       },
