@@ -12,22 +12,15 @@
  * twelve-hour battle, or five years of the Eastern Front.
  */
 
+import { READING_SPEED } from './tour-length.js';
+
 export const SECOND = 1_000;
 export const MINUTE = 60 * SECOND;
 export const HOUR = 60 * MINUTE;
 export const DAY = 24 * HOUR;
 export const WEEK = 7 * DAY;
 
-/**
- * The reading pace: **one simulated hour per real second**. Slow enough to read
- * the narrative while the tokens move (sand-1l0.28, sand-1l0.31), so it is what
- * a battle plays at and what the guided tour plays at (`TOUR_SPEED` in tour.ts).
- *
- * It is not what a campaign starts at: at an hour a second the 115 days of 1914
- * take 46 minutes and look stalled. `defaultSpeedFor` picks the pace from the
- * length of the range (sand-vys.4).
- */
-export const READING_SPEED = 1 * HOUR;
+export { READING_SPEED };
 
 /** A range this short is a battle, and plays at the reading pace. */
 const BATTLE_SPAN = 3 * DAY;

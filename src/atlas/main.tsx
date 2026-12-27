@@ -9,6 +9,8 @@
  */
 import '../styles/tokens.css';
 import '../styles/global.css';
+import { initTheme } from '../engine/theme.js';
 import { mountAtlas } from './mount.js';
 
+initTheme();
 mountAtlas();

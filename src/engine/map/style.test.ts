@@ -6,7 +6,6 @@ import {
   BASEMAP_SOURCE,
   buildStyle,
   DEFAULT_TILES_URL,
-  detectTheme,
   DROPPED_LAYERS,
   MAP_PALETTE,
 } from './style.js';
@@ -103,15 +102,6 @@ describe('buildStyle', () => {
     expect((dark.sources[BASEMAP_SOURCE] as { url: string }).url).toBe(
       'pmtiles://https://example.org/tiles/x.pmtiles',
     );
-  });
-
-  it('detects the theme from data-theme, else the OS setting', () => {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    expect(detectTheme()).toBe('dark');
-    document.documentElement.setAttribute('data-theme', 'light');
-    expect(detectTheme()).toBe('light');
-    document.documentElement.removeAttribute('data-theme');
-    expect(['light', 'dark']).toContain(detectTheme());
   });
 
   it('refines the basemap into a staff map: rivers and rails early, modern political layers gone', () => {

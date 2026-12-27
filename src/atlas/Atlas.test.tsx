@@ -6,9 +6,13 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi, afterEach } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import axe from 'axe-core';
+import { listPackIds, packSummary } from '../../scripts/lib/pack-bundle.js';
 import { resolvePackUrl, namesAView, PACK_SLOT } from '../packs/content-bundle.js';
 import { groupByArc, type Arc } from './arcs.js';
+import { scopeFacts, stageOf, type PackScope } from './scope.js';
+import { extentLabel } from './theatre.js';
 
 /**
  * The arc table as an author wrote it. Read rather than restated, so this
@@ -33,6 +37,8 @@ const INDEX = {
       region: [0, 47, 9, 52],
       status: 'seed',
       bytes: 1099266,
+      scope: { beatCount: 83, battleCount: 13, branchCount: 3, hasTour: true, tourMinutes: 15 },
+      theatre: { land: 'M0 0l320 0 0 90z', box: [76, 28, 168, 144] },
     },
     {
       id: '1915-attrition',
@@ -43,6 +49,8 @@ const INDEX = {
       region: [1.5, 47, 8.5, 51.6],
       status: 'seed',
       bytes: 209264,
+      scope: { beatCount: 2, battleCount: 0, branchCount: 1, hasTour: false },
+      theatre: { land: 'M0 0l320 0 0 90z', box: [76, 28, 168, 144] },
     },
     {
       id: '1941-pearl-harbor',
@@ -53,6 +61,8 @@ const INDEX = {
       region: [99, -12, -155, 52],
       status: 'seed',
       bytes: 310000,
+      scope: { beatCount: 13, battleCount: 3, branchCount: 2, hasTour: false },
+      theatre: { land: 'M0 0l320 0 0 90z', box: [76, 28, 168, 144] },
     },
   ],
 };
@@ -63,13 +73,27 @@ const stub = (body: unknown, ok = true) =>
     vi.fn(async () => ({ ok, status: ok ? 200 : 404, json: async () => body })),
   );
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  document.documentElement.removeAttribute('data-theme');
+});
+
+/** The campaign cards, without the "start here" link above them. */
+const cards = async () => {
+  const lists = await screen.findAllByRole('list');
+  return lists.flatMap((l) => within(l).getAllByRole('link'));
+};
+const card = (name: RegExp) => screen.getByRole('link', { name });
+
+/** Words that belong to the people building this, not to the people reading it. */
+const JARGON =
+  /\b(seed|scenario packs?|packs?|this project|the project|this build|stub|scaffold\w*|ADR|bundle|index|layer|sand-\w+)\b/i;
 
 describe('<Atlas>', () => {
   it('lists every era with its span, and links each one into the campaign shell', async () => {
     stub(INDEX);
     render(<Atlas />);
-    const eras = await screen.findAllByRole('link');
+    const eras = await cards();
     expect(eras).toHaveLength(3);
 
     // Every era names itself, the seed one included: `/` is this page now, so
@@ -119,28 +143,129 @@ describe('<Atlas>', () => {
     expect(screen.queryByText(/A second paragraph/)).not.toBeInTheDocument();
   });
 
-  it('says when a pack is still being written, rather than letting it pass as finished', async () => {
+  it('says how much there is in each campaign, and how finished it is', async () => {
     stub(INDEX);
     render(<Atlas />);
-    await screen.findAllByRole('link');
-    expect(screen.getAllByText('seed')).toHaveLength(3);
+    await cards();
+    const flagship = card(/Schlieffen Plan/);
+    expect(flagship).toHaveAttribute('data-stage', 'flagship');
+    expect(flagship).toHaveAccessibleDescription(
+      'Flagship campaign 83 beats · 15 min guided tour · 3 branches · 13 close-up maps',
+    );
+    const draft = card(/failed breakthroughs/);
+    expect(draft).toHaveAttribute('data-stage', 'draft');
+    expect(draft).toHaveAccessibleDescription('Early draft 2 beats');
+    const progress = card(/Pearl Harbor/);
+    expect(progress).toHaveAttribute('data-stage', 'progress');
+    expect(progress).toHaveAccessibleDescription(
+      'In progress 13 beats · 2 branches · 3 close-up maps',
+    );
+  });
+
+  it('draws the theatre of every campaign, with its coordinates in words', async () => {
+    stub(INDEX);
+    const { container } = render(<Atlas />);
+    await cards();
+    expect(container.querySelectorAll('svg.theatre__map')).toHaveLength(3);
+    expect(container.querySelectorAll('img')).toHaveLength(0);
+    expect(within(card(/Pearl Harbor/)).getByText('12°S–52°N, 99°E–155°W')).toBeInTheDocument();
+  });
+
+  it('tells a newcomer where to start', async () => {
+    stub(INDEX);
+    render(<Atlas />);
+    expect(await screen.findByText(/New here\? Start with 1914/)).toHaveTextContent(
+      /about 15 minutes/,
+    );
+    expect(screen.getByRole('link', { name: 'Open the 1914 campaign' })).toHaveAttribute(
+      'href',
+      '/?pack=1914-schlieffen-marne',
+    );
+  });
+
+  it('still lists every campaign from an index that carries no scope or theatre', async () => {
+    const packs = INDEX.packs.map((p) => ({ ...p, scope: undefined, theatre: undefined }));
+    stub({ ...INDEX, packs });
+    render(<Atlas />);
+    expect(await cards()).toHaveLength(3);
+    expect(screen.queryByText(/New here/)).not.toBeInTheDocument();
+  });
+
+  it('switches between light and dark', async () => {
+    stub(INDEX);
+    render(<Atlas />);
+    await cards();
+    fireEvent.click(screen.getByRole('button', { name: 'Dark theme' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+  });
+
+  it('has no accessibility violations axe can see', async () => {
+    stub(INDEX);
+    const { container } = render(<Atlas />);
+    await cards();
+    const { violations } = await axe.run(container, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+    expect(violations.map((v) => v.id)).toEqual([]);
+  });
+
+  it('speaks to a reader: no internal vocabulary, on the campaigns as authored', async () => {
+    // The real summaries, not the fixture: they are printed on this page, and
+    // one of them called itself "the first pack in the project".
+    const packs = listPackIds('content').map((id) => packSummary('content', id));
+    stub({ ...INDEX, packs });
+    const { container } = render(<Atlas />);
+    expect(container.textContent).not.toMatch(JARGON);
+    expect(await cards()).toHaveLength(packs.length);
+    expect(container.textContent).not.toMatch(JARGON);
   });
 
   it('keeps a way into the campaign when the index cannot be read', async () => {
     stub(null, false);
     render(<Atlas />);
     const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent(/could not be read/);
+    expect(alert).toHaveTextContent(/could not be loaded/);
+    expect(alert.textContent).not.toMatch(JARGON);
     // A dead end is not an option: the campaigns are still there.
-    const out = screen.getByRole('link', { name: /open the seed campaign/i });
+    const out = screen.getByRole('link', { name: /open the 1914 campaign/i });
     expect(out.getAttribute('href')).toMatch(/^\/\?pack=/);
   });
 
   it('says it is working while it reads', async () => {
     stub(INDEX);
     render(<Atlas />);
-    expect(screen.getByRole('status')).toHaveTextContent(/Reading the atlas/);
+    expect(screen.getByRole('status')).toHaveTextContent(/Opening the atlas/);
     await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
+  });
+});
+
+describe('scope (sand-vys.7)', () => {
+  const scope = (over: Partial<PackScope> = {}): PackScope => ({
+    beatCount: 12,
+    battleCount: 0,
+    branchCount: 1,
+    hasTour: false,
+    ...over,
+  });
+
+  it('works the stage out from what is written, not from a flag alone', () => {
+    expect(stageOf('seed', scope({ hasTour: true }))).toBe('flagship');
+    expect(stageOf('seed', scope({ beatCount: 4 }))).toBe('draft');
+    expect(stageOf('seed', scope({ beatCount: 5 }))).toBe('progress');
+    expect(stageOf('seed', undefined)).toBe('progress');
+    expect(stageOf('published', scope())).toBeUndefined();
+  });
+
+  it('names only what is there, and counts one of a thing as one', () => {
+    expect(scopeFacts(scope({ beatCount: 1, battleCount: 1 }))).toEqual([
+      '1 beat',
+      '1 close-up map',
+    ]);
+    expect(scopeFacts(scope({ hasTour: true }))).toEqual(['12 beats', 'guided tour']);
+  });
+
+  it('writes an extent the way a chart does', () => {
+    expect(extentLabel([0, 47, 9, 52])).toBe('47°N–52°N, 0°–9°E');
   });
 });
 

@@ -22,9 +22,12 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { PACK_BUNDLE_DIR, type ContentBundle } from '../../src/packs/content-bundle.js';
+import { tourMinutes } from '../../src/engine/tour-length.js';
+import type { Tour } from '../../src/packs/schema/index.js';
 import { BEATS_DIR, DIAGRAMS_DIR, PACK_FILE } from '../../src/packs/schema/files.js';
 import { readRegistry } from './registry.js';
 import { sharedFor, type SharedRegistries } from './shared-refs.js';
+import { COAST_FILE, theatreFor, type Borders, type Theatre } from './theatre.js';
 
 /** The pack the shell boots into when the URL names none (`sand-shn.1`). */
 export const SEED_PACK_ID = '1914-schlieffen-marne';
@@ -54,9 +57,26 @@ export function listPackIds(root: string): string[] {
 }
 
 /**
+ * How much there is in an era, counted from the files the bundle carries, so
+ * the atlas can tell a full campaign from two beats and a plan (`sand-vys.7`).
+ */
+export interface PackScope {
+  /** Every beat, the ones inside zoom-ins and on counterfactual branches included. */
+  beatCount: number;
+  /** Entries in `battles.json`: every zoom-in, not all of which are battles. */
+  battleCount: number;
+  /** Branches, the historical one included. */
+  branchCount: number;
+  hasTour: boolean;
+  /** Length of the first tour, the one the launcher offers. Absent without one. */
+  tourMinutes?: number;
+}
+
+/**
  * What the atlas needs to draw an era without fetching its whole bundle: the
- * pack's own header, and nothing else. A few hundred bytes each, so the
- * landing page costs one small request rather than one bundle per era.
+ * pack's own header, its scope, and an outline of its theatre. A few kilobytes
+ * each, so the landing page costs one small request rather than one bundle per
+ * era.
  */
 export interface PackSummary {
   id: string;
@@ -70,6 +90,9 @@ export interface PackSummary {
   status: string;
   /** Bytes of the era's own bundle, so the atlas can be honest about the cost. */
   bytes: number;
+  scope: PackScope;
+  /** Absent when the coastline file is; the atlas then draws no map. */
+  theatre?: Theatre;
 }
 
 /** An arc as `content/shared/arcs.json` declares it (ADR 0024, `sand-shn.14`). */
@@ -109,8 +132,11 @@ export function readArcs(root: string): ArcSummary[] {
 }
 
 export function packSummary(root: string, id: string): PackSummary {
-  const pack = readJson(join(root, 'eras', id, PACK_FILE)) as Record<string, unknown>;
-  const json = contentBundleJson(root, id);
+  const bundle = buildContentBundle(root, id);
+  const pack = bundle.pack as Record<string, unknown>;
+  const region = pack['region'] as [number, number, number, number];
+  const coast = optionalJson(join(root, 'shared', 'geo', 'borders', COAST_FILE)) as
+    Borders | undefined;
   return {
     id,
     title: String(pack['title'] ?? id),
@@ -118,9 +144,23 @@ export function packSummary(root: string, id: string): PackSummary {
     summary: String(pack['summary'] ?? ''),
     ...(pack['arc'] ? { arc: String(pack['arc']) } : {}),
     timeRange: pack['timeRange'] as { start: string; end: string },
-    region: pack['region'] as [number, number, number, number],
+    region,
     status: String(pack['status'] ?? 'seed'),
-    bytes: Buffer.byteLength(json),
+    bytes: Buffer.byteLength(serialise(bundle)),
+    scope: packScope(bundle),
+    ...(coast ? { theatre: theatreFor(coast, region) } : {}),
+  };
+}
+
+function packScope(bundle: ContentBundle): PackScope {
+  const count = (v: unknown) => (Array.isArray(v) ? v.length : 0);
+  const tour = (bundle.collections['tours.json'] as Tour[] | undefined)?.[0];
+  return {
+    beatCount: bundle.beats.length,
+    battleCount: count(bundle.collections['battles.json']),
+    branchCount: count((bundle.pack as Record<string, unknown>)['branches']),
+    hasTour: tour !== undefined,
+    ...(tour ? { tourMinutes: tourMinutes(tour) } : {}),
   };
 }
 
@@ -209,7 +249,11 @@ export function buildContentBundle(root: string, id = SEED_PACK_ID): ContentBund
  * bundle instead of serving it.
  */
 export function contentBundleJson(root: string, id = SEED_PACK_ID): string {
-  return JSON.stringify(buildContentBundle(root, id))
+  return serialise(buildContentBundle(root, id));
+}
+
+function serialise(bundle: ContentBundle): string {
+  return JSON.stringify(bundle)
     .replace(/\u2028/g, '\\u2028')
     .replace(/\u2029/g, '\\u2029');
 }

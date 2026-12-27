@@ -64,6 +64,7 @@ import { SupplyGauges } from '../ui/SupplyGauges.js';
 import { TallyCardView } from '../ui/TallyCardView.js';
 import { TallyGauges } from '../ui/TallyGauges.js';
 import { TechCardView } from '../ui/TechCardView.js';
+import { ThemeToggle } from '../ui/ThemeToggle.js';
 import { Timeline, type TimelineMarker, type TimelinePhase } from '../ui/Timeline.js';
 import { TourLauncher, TourPanel } from '../ui/TourPanel.js';
 import { VignetteView } from '../ui/VignetteView.js';
@@ -317,6 +318,16 @@ function CommanderToggleSpecimen() {
   return <CommanderToggle on={on} onToggle={() => setOn((x) => !x)} available />;
 }
 
+function ThemeToggleSpecimen() {
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  return (
+    <ThemeToggle
+      theme={theme}
+      onToggle={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+    />
+  );
+}
+
 function FollowToggleSpecimen() {
   const [on, setOn] = useState(true);
   return <FollowToggle on={on} onToggle={() => setOn((x) => !x)} />;
@@ -562,6 +573,13 @@ export const SECTIONS: GallerySection[] = [
         note: 'Pressed and unpressed; the glyph is the only thing that moves.',
         covers: ['CommanderToggle'],
         render: () => <CommanderToggleSpecimen />,
+      },
+      {
+        id: 'theme-toggle',
+        title: 'Theme toggle',
+        note: 'Switches the document between light and dark and persists the choice.',
+        covers: ['ThemeToggle'],
+        render: () => <ThemeToggleSpecimen />,
       },
       {
         id: 'follow-toggle',

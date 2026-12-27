@@ -10,6 +10,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import type { ContentBundle } from '../src/packs/content-bundle.js';
 import { SHARED_REGISTRY_DIRS } from '../src/packs/schema/files.js';
 import { readRegistry } from './lib/registry.js';
@@ -189,6 +190,31 @@ describe('many packs (sand-shn.1)', () => {
     expect(s.region).toHaveLength(4);
     // The atlas is honest about what opening an era costs.
     expect(s.bytes).toBeGreaterThan(1000);
+  });
+
+  it('counts what each era holds, for the atlas (sand-vys.7)', () => {
+    for (const id of listPackIds('content')) {
+      const dir = join(CONTENT, 'eras', id);
+      const read = (name: string): unknown[] =>
+        existsSync(join(dir, name))
+          ? (JSON.parse(readFileSync(join(dir, name), 'utf8')) as unknown[])
+          : [];
+      const { scope } = packSummary('content', id);
+      expect(scope.beatCount).toBe(
+        readdirSync(join(dir, 'beats')).filter((f) => f.endsWith('.md')).length,
+      );
+      expect(scope.battleCount).toBe(read('battles.json').length);
+      expect(scope.branchCount).toBeGreaterThan(0);
+      expect(scope.hasTour).toBe(read('tours.json').length > 0);
+      expect(scope.tourMinutes !== undefined).toBe(scope.hasTour);
+    }
+    expect(packSummary('content', SEED_PACK_ID).scope.tourMinutes).toBeGreaterThan(5);
+  });
+
+  it('draws every era its theatre, and keeps the index small', () => {
+    const all = listPackIds('content').map((id) => packSummary('content', id));
+    for (const s of all) expect(s.theatre?.land).toMatch(/^M/);
+    expect(gzipSync(JSON.stringify(all)).byteLength / all.length).toBeLessThan(3000);
   });
 
   it('gives every pack its own content-addressed file name', () => {

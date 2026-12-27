@@ -81,7 +81,7 @@ export function packBundlePlugin(id = SEED_PACK_ID): Plugin {
         this.emitFile({ type: 'asset', fileName, source });
       }
       urls = next;
-      // The atlas reads this instead of every bundle: a few hundred bytes an
+      // The atlas reads this instead of every bundle: a few kilobytes an
       // era rather than a few hundred kilobytes.
       this.emitFile({
         type: 'asset',

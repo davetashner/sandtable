@@ -2,7 +2,7 @@
    one scale the campaign app never uses: a list read once, standing still. */
 
 .atlas {
-  max-width: 760px;
+  max-width: 940px;
   margin: 0 auto;
   padding: var(--space-6) var(--space-5) 64px;
 }
@@ -11,8 +11,16 @@
   margin-bottom: var(--space-6);
 }
 
+.atlas__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
 .atlas__eyebrow {
-  margin: 0 0 var(--space-3);
+  margin: 0;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   letter-spacing: var(--track-eyebrow);
@@ -23,7 +31,7 @@
 .atlas__title {
   margin: 0 0 var(--space-3);
   font-family: var(--font-display);
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-3xl);
   font-weight: 600;
   line-height: var(--lh-tight);
   text-wrap: balance;
@@ -31,8 +39,33 @@
 
 .atlas__lede {
   margin: 0;
-  max-width: 60ch;
+  max-width: 68ch;
   color: var(--muted);
+}
+
+/* Where to begin, said once, above the list rather than on a card in it. */
+.atlas__start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-5) 0 0;
+}
+
+.atlas__start-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--brass);
+  border-radius: var(--radius-sm);
+  color: var(--brass);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.atlas__start-link:hover {
+  background: var(--panel);
 }
 
 .atlas__note {
@@ -84,11 +117,10 @@
    it (docs/accessibility.md). */
 .atlas__era {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--space-4);
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--space-5);
   padding: var(--space-4);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--brass-dim);
   border-radius: var(--radius-sm);
   background: var(--panel);
   color: inherit;
@@ -97,27 +129,92 @@
 }
 
 .atlas__era:hover {
-  border-left-color: var(--brass);
+  border-color: var(--brass);
 }
 
-.atlas__era:focus-visible {
+.atlas__era:focus-visible,
+.atlas__start-link:focus-visible {
   outline: 2px solid var(--brass);
   outline-offset: 2px;
 }
 
+/* A flagship is larger and carries the brass; a draft is an outline on the
+   page's own ground. The badge says the same in words. */
+.atlas__era[data-stage='flagship'] {
+  grid-template-columns: 340px minmax(0, 1fr);
+  padding: var(--space-5);
+  border-color: var(--brass);
+  box-shadow: var(--shadow);
+}
+
+.atlas__era[data-stage='draft'] {
+  border-style: dashed;
+  background: transparent;
+}
+
+/* ---- the theatre: coast, extent, coordinates ---- */
+.theatre__map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: var(--sea);
+}
+
+.theatre__land {
+  fill: var(--panel);
+  stroke: var(--brass-dim);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.theatre__extent {
+  fill: var(--brass);
+  fill-opacity: 0.07;
+}
+
+.theatre__brackets {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.theatre__label {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+/* ---- the words ---- */
+.atlas__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.atlas__body > * {
+  margin: 0;
+}
+
+.atlas__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
 /* The year is the spine of the list: it is what a reader scans down. */
 .atlas__year {
-  font-family: var(--font-mono);
   font-size: var(--fs-lg);
   color: var(--brass);
   font-variant-numeric: tabular-nums;
-  line-height: 1.3;
-}
-
-.atlas__body {
-  display: grid;
-  gap: var(--space-1);
-  min-width: 0;
 }
 
 .atlas__era-title {
@@ -128,19 +225,22 @@
   text-wrap: balance;
 }
 
+.atlas__era[data-stage='flagship'] .atlas__era-title {
+  font-size: var(--fs-2xl);
+}
+
 .atlas__subtitle {
   color: var(--muted);
   font-size: var(--fs-sm);
 }
 
-.atlas__summary {
+.atlas__body > .atlas__summary {
   margin-top: var(--space-1);
   font-size: var(--fs-sm);
   line-height: var(--lh-body);
-  color: var(--ink);
 }
 
-.atlas__meta {
+.atlas__body > .atlas__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -148,22 +248,36 @@
   margin-top: var(--space-2);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
+}
+
+.atlas__stage {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--brass-dim);
+  border-radius: var(--radius-pill);
+  color: var(--brass);
+}
+
+.atlas__era[data-stage='flagship'] .atlas__stage {
+  border-color: var(--brass);
+  background: var(--brass);
+  color: var(--panel);
+}
+
+.atlas__era[data-stage='draft'] .atlas__stage {
+  border-style: dashed;
   color: var(--muted);
 }
 
-.atlas__status {
-  padding: 2px var(--space-2);
-  border: 1px dashed var(--brass-dim);
-  border-radius: var(--radius-pill);
-  color: var(--brass);
-  text-transform: uppercase;
-  letter-spacing: var(--track-eyebrow);
-}
+@media (max-width: 720px) {
+  .atlas {
+    padding-inline: var(--space-4);
+  }
 
-@media (max-width: 560px) {
-  .atlas__era {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
+  .atlas__era,
+  .atlas__era[data-stage='flagship'] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-4);
   }
 }
 

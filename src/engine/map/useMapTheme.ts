@@ -9,7 +9,8 @@
  */
 import { useSyncExternalStore } from 'react';
 import { resetTokenColors } from '../layers/colors.js';
-import { detectTheme, type MapTheme } from './style.js';
+import { detectTheme, subscribeTheme } from '../theme.js';
+import type { MapTheme } from './style.js';
 
 let painted: MapTheme | undefined;
 
@@ -22,19 +23,6 @@ function currentTheme(): MapTheme {
   return theme;
 }
 
-/** The OS setting, and the `data-theme` stamp that overrides it. */
-function subscribe(onChange: () => void): () => void {
-  const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
-  // Older Safari has the query without the event; the stamp still works there.
-  mq?.addEventListener?.('change', onChange);
-  const stamp = new MutationObserver(onChange);
-  stamp.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  return () => {
-    mq?.removeEventListener?.('change', onChange);
-    stamp.disconnect();
-  };
-}
-
 export function useMapTheme(): MapTheme {
-  return useSyncExternalStore(subscribe, currentTheme, () => 'light');
+  return useSyncExternalStore(subscribeTheme, currentTheme, () => 'light');
 }
