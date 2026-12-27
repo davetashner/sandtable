@@ -277,3 +277,67 @@ describe('the 1941 pack', () => {
     expect(words.filter(({ count }) => count < 180 || count > 260)).toEqual([]);
   });
 });
+
+describe('the 1918 pack', () => {
+  const ERA_1918 = join(CONTENT, 'eras', '1918-russian-civil-war');
+  const files = readdirSync(join(ERA_1918, 'beats')).map((name) => {
+    const [head = '', ...body] = readFileSync(join(ERA_1918, 'beats', name), 'utf8').split(
+      '\n---\n',
+    );
+    return { name, head, body: body.join('\n---\n') };
+  });
+  /** What the reader sees of a Markdown link: its text, not its target. */
+  const visible = (text: string) => text.replace(/\]\([^()\s]+\)/g, ']');
+
+  it('keeps the apparatus and raw ids out of what a reader sees', () => {
+    const shown = [
+      ...files.flatMap(({ name, head, body }) => [
+        { file: name, text: body },
+        ...[...head.matchAll(/^\s*(?:title|dateLabel|note): (.+)$/gm)].map((m) => ({
+          file: name,
+          text: m[1]!,
+        })),
+      ]),
+      ...jsonIn(ERA_1918).flatMap((file) =>
+        strings(JSON.parse(readFileSync(file, 'utf8')))
+          .filter((text) => /\s/.test(text))
+          .map((text) => ({ file, text })),
+      ),
+    ];
+    const LEAK =
+      /\b(this|the) (pack|project|repository|registry|card|beat)\b|\bpack's\b|what this beat does not say|could not (be )?(open|read)|read here|from here|\bREADME\b|\bADR\b|borrow-only|docs\/|this environment|no routes?\b|(?:1918-russian-civil-war|source):[a-z]/i;
+    expect(shown.filter(({ text }) => LEAK.test(visible(text)))).toEqual([]);
+  });
+
+  it('keeps every beat body to a readable length', () => {
+    const words = files.map(({ name, body }) => ({
+      name,
+      count: visible(body.replace(/\[\^[^\]]+\]/g, ''))
+        .trim()
+        .split(/\s+/).length,
+    }));
+    expect(words).toHaveLength(16);
+    expect(words.filter(({ count }) => count < 200 || count > 280)).toEqual([]);
+  });
+
+  it('keeps it out of the notes of every work and person the era cites', () => {
+    const text = [...files.map(({ name }) => join(ERA_1918, 'beats', name)), ...jsonIn(ERA_1918)]
+      .map((file) => readFileSync(file, 'utf8'))
+      .join('\n');
+    const LEAK =
+      /\b(this|the) (pack|project)\b|\b\d{4} pack\b|\bpack's\b|borrow-only|could not (be )?(open|read)|this environment|read here/i;
+    const shared = (kind: string, prefix: string) =>
+      [...new Set([...text.matchAll(new RegExp(`${prefix}:([a-z0-9-]+)`, 'g'))].map((m) => m[1]!))]
+        .map((id) => join(CONTENT, 'shared', kind, `${id}.json`))
+        .map((file) => ({ file, text: readFileSync(file, 'utf8') }));
+    const cited = [...shared('sources', 'source'), ...shared('people', 'person')];
+    expect(cited.length).toBeGreaterThan(20);
+    expect(cited.filter((entry) => LEAK.test(entry.text)).map(({ file }) => file)).toEqual([]);
+  });
+
+  it('ties every beat to a place on the map', () => {
+    expect(files.filter(({ body }) => !body.includes('](place:')).map(({ name }) => name)).toEqual(
+      [],
+    );
+  });
+});

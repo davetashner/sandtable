@@ -1,6 +1,6 @@
 ---
 id: 1918-russian-civil-war:beat-the-crimea
-title: Perekop, and a hundred and twenty-six ships
+title: Wrangel leaves Crimea
 dateLabel: November 1920 – January 1921
 from: 1920-11-01T00:00:00Z
 to: 1921-02-01T00:00:00Z
@@ -10,37 +10,16 @@ links:
     - '1918-russian-civil-war:event-crimea-evacuation'
   people: ['person:wrangel-pyotr']
   formations: ['1918-russian-civil-war:formation-wrangel-army']
-  places: ['place:perekop', 'place:sevastopol', 'place:constantinople']
+  places: ['place:sevastopol', 'place:perekop', 'place:constantinople']
 sources:
   - source: source:chamberlin-1935-2
     pages: 318–334, 534
 ---
 
-[Wrangel](person:wrangel-pyotr) is the interesting one, because he is the only
-White commander who tried to answer the question. His land law of 1920 gave the
-peasants the land they had already taken and told them the new government would
-not take it back — which is what Denikin had refused to say for two years, and
-by the time it was said the territory it could be said in was a peninsula.
+By the summer of 1920 the last large White army in European Russia was based in Crimea. The peninsula juts into the Black Sea and joins the mainland at [Perekop](place:perekop), an isthmus about seven kilometres wide. [Wrangel](person:wrangel-pyotr), who had succeeded Denikin in April, reorganised [the army](1918-russian-civil-war:formation-wrangel-army) there. He also issued a land law that recognised much of what the peasants had taken in 1917. Denikin had put the question off to a future assembly, and by now Wrangel governed little land to which a new law could apply.
 
-He came out of the Crimea into Northern Tavria in June, held the open ground
-through the summer while Poland occupied everyone's attention, and was driven
-back on 2 November. On the 11th the Red Army stormed
-[Perekop](place:perekop), the seven-kilometre isthmus that is the only way in
-by land.[^chamberlin-1935-2]
+In June, while the Red Army was occupied with Poland, he broke out north into Northern Tavria, the grain-growing steppe between the isthmus and the lower Dnieper. He held it through the summer. The armistice with Poland in October freed Soviet troops for the southern front, and by 2 November the Whites had been pushed back into the peninsula. On the 11th the Red Army stormed Perekop.[^chamberlin-1935-2]
 
-There was nowhere behind it but the sea, and this is the one operation of the
-White war that was planned, ordered and carried out exactly as intended. On
-14 November the evacuation began from Sevastopol, Yalta, Feodosia and Kerch;
-something like a hundred and forty-five thousand soldiers and civilians went out
-in a hundred and twenty-six ships and were landed at
-[Constantinople](place:constantinople). The White emigration starts on those quays.
+The evacuation began on 14 November from [Sevastopol](place:sevastopol), Yalta, Feodosia and Kerch. The figures usually given, which come from Wrangel's own staff, are about 145,000 soldiers and civilians in 126 ships. They sailed south across the Black Sea to [Constantinople](place:constantinople), then under Allied occupation. Many of the passengers never returned to Russia.
 
-_(The figures for the ships and the people are the ones usually given and come
-from Wrangel's own staff. This pack could not check them against a source it was
-able to read, and marks them as a claim rather than a count.)_
-
-The regular civil war ends here. Chamberlin dates it from the movement of the
-Czechoslovaks in May 1918 to the defeat of Wrangel in November 1920 — two and a
-half years.[^chamberlin-1935-2] What was left was the war the government had not
-noticed it was fighting, against its own population, and that one had four
-months to run before it broke something.
+Chamberlin ended the regular civil war with Wrangel's defeat, two and a half years after the Czechoslovak rising.[^chamberlin-1935-2] Fighting went on in the Caucasus and the Far East. In central Russia and western Siberia, the Soviet government still faced armed rebellion by the peasants from whom it was taking grain.

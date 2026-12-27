@@ -2,8 +2,8 @@
   "id": "1918-russian-civil-war:pack",
   "idPrefix": "1918-russian-civil-war",
   "title": "1918-1922: the Russian Civil War",
-  "subtitle": "Six fronts, no line, and a railway map instead of a front",
-  "summary": "Five years, six fronts and no continuous line anywhere. The Russian Civil War had no trench system, no flank to turn and no front to break, and for most of it no two armies were in contact along any measurable length of ground. It was fought along the railways. The unit of control was the junction; the unit of movement was the armoured train and the cavalry raid; and the space between the railways was a country of villages that mostly wanted both armies to go away.\n\nIt begins with a peace that gave away a third of European Russia and ends with the state that peace made possible. In between: a Czechoslovak corps strung out over five thousand miles of the Trans-Siberian; an admiral made dictator at Omsk; a general who came within two hundred and fifty miles of Moscow and had nothing behind him; a Baltic baron holding the Crimea with a land law nobody was left to apply; a war commissar who ran the whole thing from a train; peasants who fought everybody; and a famine at the end of it that the fighting had made certain.\n\nThe honest framing is that the Whites lost more than the Reds won, and that is a contested claim, which is why it is a card and not a sentence.",
+  "subtitle": "Red, White and peasant armies fight along the railways, from Warsaw to Vladivostok",
+  "summary": "Between 1918 and 1922 the Bolsheviks fought White armies, peasant insurgents, national movements and foreign expeditions across the former Russian Empire. The fighting stretched from Poland to the Pacific and from the Arctic ports to the Caspian. Continuous fronts were rare. Armies moved along the railways and fought for the junctions, while much of the countryside between them resisted both sides.\n\nThe Bolsheviks held the centre, around Moscow and Petrograd. In the east, the Czechoslovak Legion seized the Trans-Siberian railway and Admiral Kolchak became dictator at Omsk. In the south, Denikin came within two hundred and fifty miles of Moscow before his army was driven back to the Black Sea. In the north-west, Yudenich reached the edge of Petrograd. The Red Army marched to Warsaw in 1920 and was thrown back.\n\nPeasant revolts and the rising at Kronstadt forced the government to abandon grain requisitioning in 1921. Famine followed on the Volga, and in December 1922 the Soviet Union was formed. Historians still debate whether the Reds won the war or the Whites lost it.",
   "arc": "russia",
   "timeRange": {
     "start": "1918-01-01T00:00:00Z",
@@ -78,7 +78,7 @@
   "sources": [
     {
       "source": "source:chamberlin-1935-2",
-      "note": "the narrative backbone and the only account of the whole war this pack could read at page level"
+      "note": "the main narrative source, by a correspondent in Moscow"
     },
     {
       "source": "source:figes-1996",
@@ -94,7 +94,7 @@
     },
     {
       "source": "source:werth-2008",
-      "note": "the crimes, counted where they can be counted"
+      "note": "mass crimes, with figures by period and region"
     },
     {
       "source": "source:sumpf-2014",
@@ -106,24 +106,24 @@
     }
   ],
   "opening": {
-    "eyebrow": "Six fronts, and not one line",
+    "eyebrow": "Russia, 1918-1922",
     "headline": [
       "March 1918. The war with Germany ends.",
-      "The front does not move west. It dissolves.",
-      "What is left to fight over is a railway map."
+      "The old Eastern Front dissolves.",
+      "Russia's civil war spreads along the railways."
     ],
-    "lede": "For four years everyone in Europe had known where the war was: a line you could put a finger on. In Russia after Brest-Litovsk there is no line anywhere - only junctions, and armoured trains, and eight hundred miles of nothing between one army and the next.[^chamberlin-1935-2]",
+    "lede": "The Bolsheviks hold Moscow and Petrograd. Their enemies gather in Siberia to the east, on the Don and the Kuban to the south, and around the Baltic to the north-west. Great distances separate the armies, and control depends on the railway junctions between them.[^chamberlin-1935-2]",
     "camera": {
       "center": [55.0, 55.0],
       "zoom": 2.6
     },
     "claim": {
-      "label": "Eight hundred miles of nothing?",
+      "label": "Why did the railways matter?",
       "card": "1918-russian-civil-war:link-trotsky-order-to-the-civil-war"
     },
     "chain": {
       "label": "How did it start?",
-      "hint": "with a peace that gave a third of the empire away",
+      "hint": "with a peace that cost a third of European Russia's people",
       "focus": "1918-russian-civil-war:brest-litovsk",
       "card": "1918-russian-civil-war:link-october-to-brest-litovsk"
     },
