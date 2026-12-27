@@ -1,12 +1,12 @@
 [
   {
     "id": "1918-russian-civil-war:event-calendar-abolished",
-    "title": "The thirteen days are abolished",
+    "title": "Russia adopts the Western calendar",
     "at": "1918-02-14T00:00:00Z",
     "kind": "political",
     "significance": "major",
     "place": "place:petrograd",
-    "summary": "**31 January 1918 (O.S.) is followed by 14 February 1918 (N.S.).** The decree, agreed by the Council of People's Commissars on 24 January (6 February) and signed by Lenin on the 26th, orders that the first day after 31 January shall be counted not as 1 February but as 14 February - and then works patiently through what that does to wages, pensions, loan interest and the maturity of contracts, because thirteen days had to be taken out of everybody's book-keeping as well as out of the calendar.[^dekrety-1]\n\nIts tenth clause is the one this pack cares about: until 1 July 1918, every date was to be written in the new calendar with the old one in brackets after it. The Soviet state's own answer to the problem of dual dating was to do both for five months and then stop, which is close to what this pack does - see the pack README.[^dekrety-1]\n\nAfter this date there is one calendar, and every date in this pack is written plainly. Before it, dates carry the Russian date first and the Western one after, as in the 1917 pack.",
+    "summary": "**31 January 1918 (O.S.) was followed by 14 February 1918 (N.S.).** The Council of People's Commissars agreed the decree on 24 January (6 February) and Lenin signed it on the 26th. It set out how the thirteen missing days affected wages, pensions, loan interest and the maturity of contracts.[^dekrety-1]\n\nUntil 1 July 1918 every date was to be written in the new calendar with the old one in brackets after it.[^dekrety-1] Dates given here before 14 February show the Russian date first and the Western one second. After that day Russia and western Europe used the same calendar.",
     "links": {
       "documents": ["1918-russian-civil-war:document-calendar-decree"]
     },
@@ -24,7 +24,7 @@
     "kind": "diplomatic",
     "significance": "major",
     "place": "place:brest-litovsk",
-    "summary": "Russia leaves the World War by giving away Poland, Lithuania, Courland, Estonia, Livonia, Finland and Ukraine - about a third of the population of European Russia and rather more than a third of its industry and its grain. Article I says the state of war has ceased; Article III says the territories west of a line drawn on a map attached to the treaty 'will no longer be under her sovereignty'; Article V says Russia will demobilise 'without delay', including the units 'newly formed by her present government'.[^avalon-brest-litovsk-1918]\n\nLenin had to threaten resignation to get it signed. The Left Socialist Revolutionaries left the government over it in March and shot the German ambassador over it in July. And the argument that produced it - that the revolution had to survive somewhere before it could spread anywhere - is the argument that produced everything else in this pack.[^chamberlin-1935-2]",
+    "summary": "Russia left the World War by giving up Poland, Lithuania, Courland, Estonia, Livonia, Finland and Ukraine - about a third of the population of European Russia and rather more than a third of its industry and its grain. Article I says the state of war has ceased; Article III says the territories west of a line drawn on a map attached to the treaty 'will no longer be under her sovereignty'; Article V says Russia will demobilise 'without delay', including the units 'newly formed by her present government'.[^avalon-brest-litovsk-1918]\n\nLenin had to threaten resignation to get it signed. He argued that the revolution had to survive in Russia before it could spread abroad. The Left Socialist Revolutionaries left the government over the treaty in March, and two of their members killed the German ambassador in July.[^chamberlin-1935-2]",
     "links": {
       "documents": ["1918-russian-civil-war:document-brest-litovsk"],
       "battles": ["1918-russian-civil-war:brest-litovsk"]
@@ -48,7 +48,7 @@
     "kind": "political",
     "significance": "minor",
     "place": "place:moscow",
-    "summary": "Twelve days after signing away the western provinces, the Soviet government moves out of the capital the revolution was made in - Petrograd is a hundred and sixty kilometres from the new frontier, and the German army is on the other side of it. Moscow has been the capital ever since. The move is also the pack's geography in miniature: what matters from now on is not where the government is but which railways run out of it, and eleven trunk lines run out of Moscow.[^chamberlin-1935-2]",
+    "summary": "Nine days after signing away the western provinces, the Soviet government left Petrograd, which now lay about a hundred and sixty kilometres from the new frontier. Moscow stood deep in the interior, where eleven trunk railways met, and troops and supplies could be sent from there to any front. It has been the capital ever since.[^chamberlin-1935-2]",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -64,7 +64,7 @@
     "kind": "other",
     "significance": "major",
     "place": "place:chelyabinsk",
-    "summary": "A group of Hungarian prisoners of war meets a trainload of Czech soldiers at the Ural junction of Chelyabinsk. Somebody throws a piece of iron, a Czech is hit, and the Hungarian who threw it is killed. The local Soviet arrests several Czechs on 17 May; their comrades march into the town with their rifles, free them, occupy the station and disarm the Red Guards.\n\nChamberlin: 'This obscure brawl between representatives of the unfriendly races of the Austro-Hungarian Empire in an Ural railroad junction was the spark that ignited a blaze of civil war over a vast expanse of Russian territory.'[^chamberlin-1935-2]",
+    "summary": "A group of Hungarian prisoners of war met a trainload of Czech soldiers at the Ural junction of Chelyabinsk. A piece of iron was thrown, a Czech was hit, and the Hungarian who threw it was killed. The local Soviet arrested several Czechs on 17 May; their comrades marched into the town with their rifles, freed them, occupied the station and disarmed the Red Guards.\n\nChamberlin wrote: 'This obscure brawl between representatives of the unfriendly races of the Austro-Hungarian Empire in an Ural railroad junction was the spark that ignited a blaze of civil war over a vast expanse of Russian territory.'[^chamberlin-1935-2]",
     "links": {
       "formations": ["1918-russian-civil-war:formation-czechoslovak-legion"]
     },
@@ -78,12 +78,12 @@
   },
   {
     "id": "1918-russian-civil-war:event-trotsky-order-czechs",
-    "title": "Shot on the spot: the order that starts the war",
+    "title": "Trotsky orders the Legion disarmed",
     "at": "1918-05-25T12:00:00Z",
     "kind": "order",
     "significance": "major",
     "place": "place:chelyabinsk",
-    "summary": "Trotsky wires every Soviet along the line: 'All Soviets on the railroad line are instructed, under heavy responsibility, to disarm the Czecho-Slovaks. Every Czech who is found armed on the railroad is to be shot on the spot.' Railway workers are told not to let a single Czech train move east, and 'any delay is equivalent to treason'.[^chamberlin-1935-2]\n\nIt was an order the local Soviets had no means whatever of carrying out, and it converted a corps that wanted to go home into an army that took the Trans-Siberian. The first clashes are the same day at Marianovka near Omsk and at Marinsk; Novo-Nikolaevsk and Chelyabinsk fall on the 26th, Penza on the 28th, Omsk on 7 June, Samara on the 8th.[^chamberlin-1935-2]",
+    "summary": "Trotsky wired every Soviet along the line: 'All Soviets on the railroad line are instructed, under heavy responsibility, to disarm the Czecho-Slovaks. Every Czech who is found armed on the railroad is to be shot on the spot.' Railway workers were told not to let a single Czech train move east, and 'any delay is equivalent to treason'.[^chamberlin-1935-2]\n\nThe local Soviets had no means of carrying out the order, and the Legion responded by seizing the Trans-Siberian railway. The first clashes came the same day at Marianovka near Omsk and at Marinsk; Novo-Nikolaevsk and Chelyabinsk fell on the 26th, Penza on the 28th, Omsk on 7 June, Samara on the 8th.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:trotsky-leon"],
       "formations": ["1918-russian-civil-war:formation-czechoslovak-legion"]
@@ -103,7 +103,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:samara",
-    "summary": "The Czechoslovaks take Samara and the Socialist Revolutionary members of the Constituent Assembly that the Bolsheviks dissolved in January come out of hiding and constitute themselves a government - the Komuch. An anti-Bolshevik government is set up at Omsk the same day.\n\nThis is the 'democratic counter-revolution', and it lasts five months. Chamberlin's judgement on it, and on the Ufa Directory that succeeded it, is that the relatively democratic bodies of the civil war 'were pitifully weak and were brushed aside by Reds and Whites with little difficulty'.[^chamberlin-1935-2]",
+    "summary": "The Czechoslovaks took Samara, on the Volga. Socialist Revolutionary members of the Constituent Assembly, which the Bolsheviks had dissolved in January, came out of hiding and formed a government, the Komuch. Another anti-Bolshevik government was set up at Omsk, in Siberia, the same day.\n\nThis 'democratic counter-revolution' lasted five months. Chamberlin judged, of the Komuch and of the Ufa Directory that succeeded it, that the relatively democratic bodies of the civil war 'were pitifully weak and were brushed aside by Reds and Whites with little difficulty'.[^chamberlin-1935-2]",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -124,7 +124,7 @@
     "kind": "order",
     "significance": "major",
     "place": "place:moscow",
-    "summary": "At the First All-Russia Congress of Military Commissars, nine days after conscription was introduced, the War Commissar makes the case that will define the institution: \"There is not one of you, I am sure, who will say that our army can manage without specialist commanders.\" He divides a commander's duties into \"the purely technical and the moral-political\", which is the whole design of the commissar system in one sentence - the professional does the first, and the party watches him do it.[^trotsky-military-1]\n\nOn volunteering, which was already failing: \"Voluntary recruitment is only a temporary compromise to which we have had to resort in a critical period of complete collapse of the old army,\" and \"everyone knows that the army which we are now building on voluntary principles is regarded by the Soviet Government as merely provisional.\"[^trotsky-military-1]\n\nThe Red Army was therefore built, from its first months, on tens of thousands of officers nobody in the party trusted, under a supervision designed on the assumption that they might betray it. That assumption never left the institution, and it is the longest fuse in this pack.",
+    "summary": "At the First All-Russia Congress of Military Commissars, nine days after conscription was introduced, Trotsky, the War Commissar, made the case for hiring former imperial officers: \"There is not one of you, I am sure, who will say that our army can manage without specialist commanders.\" He divided a commander's duties into \"the purely technical and the moral-political\". Under the commissar system the professional officer handled the first, and a party representative supervised him.[^trotsky-military-1]\n\nOn volunteering, which was already failing: \"Voluntary recruitment is only a temporary compromise to which we have had to resort in a critical period of complete collapse of the old army,\" and \"everyone knows that the army which we are now building on voluntary principles is regarded by the Soviet Government as merely provisional.\"[^trotsky-military-1]\n\nFrom its first months the Red Army depended on tens of thousands of officers whom the party did not trust. Suspicion of its own professional soldiers persisted into the 1930s.",
     "links": {
       "people": ["person:trotsky-leon"],
       "events": ["1918-russian-civil-war:epilogue-event-military-purge"]
@@ -132,7 +132,7 @@
     "sources": [
       {
         "source": "source:trotsky-military-1",
-        "note": "'Speech at the First All-Russia Congress of Military Commissars', 7 June 1918; read in full on the Marxists Internet Archive, which carries no pagination"
+        "note": "'Speech at the First All-Russia Congress of Military Commissars', 7 June 1918; Marxists Internet Archive text, without pagination"
       },
       {
         "source": "source:chamberlin-1935-2",
@@ -143,12 +143,12 @@
   },
   {
     "id": "1918-russian-civil-war:event-committees-of-the-poor",
-    "title": "The Committees of the Poor, and the war for grain",
+    "title": "Committees of the Poor and the grain detachments",
     "at": "1918-06-11T12:00:00Z",
     "kind": "political",
     "significance": "major",
     "place": "place:moscow",
-    "summary": "The state that cannot buy grain - because the money is worthless and there is nothing to sell the peasant - starts taking it, through committees of the village poor and armed detachments sent out from the towns. This is the beginning of the policy the peasants would answer at Tambov and the sailors at Kronstadt, and it is the reason the Russian countryside spent three years at war with its own government as well as with everybody else.[^chamberlin-1935-2]",
+    "summary": "With its money worthless and few goods to offer in exchange, the state could not buy enough grain. It began to take it, through committees of the village poor and armed detachments sent out from the towns. Requisitioning provoked peasant risings for the next three years, among them the revolt in Tambov, and the sailors of Kronstadt protested against its methods in 1921.[^chamberlin-1935-2]",
     "links": {
       "historiography": ["1918-russian-civil-war:historiography-why-the-whites-lost"]
     },
@@ -172,7 +172,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:yekaterinburg",
-    "summary": "In the cellar of a merchant's house in Ekaterinburg, with the Czechoslovaks and the Whites eight days from the town, the former Tsar, his wife, his five children and four servants are shot by the local Ural Soviet. Whether Moscow ordered it or merely approved it afterwards was argued for seventy years and answered only when the archives opened.[^chamberlin-1935-2]",
+    "summary": "In the cellar of a merchant's house in Ekaterinburg, with the Czechoslovaks and the Whites eight days from the town, the former Tsar, his wife, his five children and four servants were shot by the local Ural Soviet. Whether Moscow ordered it or merely approved it afterwards was argued for seventy years and answered only when the archives opened.[^chamberlin-1935-2]",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -188,12 +188,12 @@
   },
   {
     "id": "1918-russian-civil-war:event-kazan-falls",
-    "title": "Kazan falls, and the gold with it",
+    "title": "Kazan and the imperial gold reserve fall",
     "at": "1918-08-06T12:00:00Z",
     "kind": "battle",
     "significance": "major",
     "place": "place:kazan",
-    "summary": "The Czechoslovaks and the Volga anti-Bolsheviks take Kazan - and with it a large part of the imperial gold reserve, which had been moved east for safety and which now funded Kolchak. It is the high point of the eastern advance and the moment at which the Soviet government could plausibly have been driven off the Volga.[^chamberlin-1935-2]",
+    "summary": "The Czechoslovaks and the Volga anti-Bolsheviks took Kazan and a large part of the imperial gold reserve, which had been moved east for safety and later funded Kolchak. The capture was the high point of their advance on the Volga.[^chamberlin-1935-2]",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -209,7 +209,7 @@
     "kind": "movement",
     "significance": "major",
     "place": "place:moscow",
-    "summary": "Trotsky's train is put together in Moscow on the night of 7-8 August 1918 and leaves for the Volga. It carried a secretariat, a printing press, a telegraph and radio station, a power plant, a library, a garage and a bath-house, was too heavy for one locomotive, and had its own machine-gunners because the country it ran through was not safe.[^trotsky-1930]\n\nOver the next two and a half years it made thirty-six journeys and, on Trotsky's own count, covered more than 105,000 kilometres - which is his figure, in his memoir, about himself.[^trotsky-1930] It is the single most useful object in this pack: in a war with no front, the way you command is to go there.[^chamberlin-1935-2]",
+    "summary": "Trotsky's train was assembled in Moscow on the night of 7-8 August 1918 and left for the Volga. It carried a secretariat, a printing press, a telegraph and radio station, a power plant, a library, a garage and a bath-house. It needed two locomotives and had its own machine-gunners.[^trotsky-1930]\n\nBy Trotsky's own count, given in his memoir, it made thirty-six journeys over the next two and a half years and covered more than 105,000 kilometres.[^trotsky-1930] It allowed him to command in person at whichever front was in most danger.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:trotsky-leon"]
     },
@@ -232,7 +232,7 @@
     "kind": "movement",
     "significance": "major",
     "place": "place:arkhangelsk",
-    "summary": "An Allied force occupies Archangel and an anti-Bolshevik North Russian government is organised behind it. A small mixed force under British command had already been at Murmansk since early in the year, guarding the Allied military stores that had accumulated there, and Chamberlin is careful about what that was: \"so long as this force was defensive in character the Soviet Government had no objection to its presence\". It turned aggressive at the end of June, concluding a separate agreement with the Murmansk Soviet, \"which was not loyal to Moscow\", and extending its occupation south to Kem.[^chamberlin-1935-2]\n\nMawdsley's summary of the whole thing is worth setting against the phrase \"fourteen foreign armies\": direct action by British, French, American and Japanese forces in 1918 \"was confined to occupation of remote ports in the northern parts of European Russia and of Vladivostok on the Pacific\".[^mawdsley-2014]",
+    "summary": "An Allied force occupied Archangel, in the far north, and an anti-Bolshevik North Russian government was organised behind it. A small mixed force under British command had already been at Murmansk since early in the year, guarding the Allied military stores that had accumulated there, and Chamberlin notes that \"so long as this force was defensive in character the Soviet Government had no objection to its presence\". It turned aggressive at the end of June, concluding a separate agreement with the Murmansk Soviet, \"which was not loyal to Moscow\", and extending its occupation south to Kem.[^chamberlin-1935-2]\n\nSoviet accounts later spoke of \"fourteen foreign armies\". Mawdsley's assessment is narrower: direct action by British, French, American and Japanese forces in 1918 \"was confined to occupation of remote ports in the northern parts of European Russia and of Vladivostok on the Pacific\".[^mawdsley-2014]",
     "links": {
       "historiography": ["1918-russian-civil-war:historiography-why-the-whites-lost"]
     },
@@ -260,7 +260,7 @@
     "kind": "movement",
     "significance": "minor",
     "place": "place:baku",
-    "summary": "A small British force under General Dunsterville, driven up from Persia, occupies Baku after the Bolshevik commune there has been thrown out by the population. It leaves in September; Ottoman troops enter on the 14th and a massacre of Armenians follows. Twenty-six of the commune's commissars are carried across the Caspian and shot in the desert between Krasnovodsk and Askhabad on 20 September, by order of the Transcaspian authorities.[^chamberlin-1935-2]",
+    "summary": "A small British force under General Dunsterville, coming north from Persia, occupied Baku after the population had thrown out the Bolshevik commune there. It left in September; Ottoman troops entered on the 14th and a massacre of Armenians followed. Twenty-six of the commune's commissars were carried across the Caspian and shot in the desert between Krasnovodsk and Askhabad on 20 September, by order of the Transcaspian authorities.[^chamberlin-1935-2]",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -276,7 +276,7 @@
     "kind": "other",
     "significance": "minor",
     "place": "place:krasnovodsk",
-    "summary": "Twenty-six commissars of the Baku commune are taken into the desert between Krasnovodsk and Askhabad and shot. It became one of the founding martyrologies of Soviet Azerbaijan, and one of the standing accusations against the British, whose part in it is argued about. This pack records the killing, which is not in dispute, and does not adjudicate the responsibility, which is.[^chamberlin-1935-2]",
+    "summary": "Twenty-six commissars of the Baku commune were taken into the desert between Krasnovodsk and Askhabad and shot. They became leading martyrs of Soviet Azerbaijan. Soviet accounts blamed the British, and the extent of British involvement remains disputed.[^chamberlin-1935-2]",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -292,7 +292,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:moscow",
-    "summary": "Lenin is shot and wounded leaving a factory meeting in Moscow; Uritsky, the head of the Petrograd Cheka, is killed the same day. Four days earlier the commissar for the interior, Petrovsky, had published an appeal for 'mass terror'. Six days later the terror is a decree.[^chamberlin-1935-2]",
+    "summary": "Lenin was shot and wounded leaving a factory meeting in Moscow; Uritsky, the head of the Petrograd Cheka, was killed the same day. Four days earlier the commissar for the interior, Petrovsky, had published an appeal for 'mass terror'. Six days later the government decreed the Red Terror.[^chamberlin-1935-2]",
     "links": {
       "events": ["1918-russian-civil-war:event-red-terror-decree"],
       "historiography": ["1918-russian-civil-war:historiography-the-terror"]
@@ -312,12 +312,12 @@
   },
   {
     "id": "1918-russian-civil-war:event-red-terror-decree",
-    "title": "The terror becomes a decree",
+    "title": "The Red Terror decree",
     "at": "1918-09-05T12:00:00Z",
     "kind": "order",
     "significance": "major",
     "place": "place:moscow",
-    "summary": "The Council of People's Commissars resolves 'that in the present situation the safeguarding of the rear by means of terror is necessary'; that the Soviet Republic must be safeguarded 'from class enemies by isolating them in concentration camps'; that 'all persons associated with White Guard organizations, plots and rebellions are liable to be shot'; and that the names of those shot and the reasons must be published.[^soviethistory-msu]\n\nWhat is new is not the killing - Chamberlin dates centralised mass terror from the risings of July - but that it is now an announced policy of the state, with an institution to run it. The scale is disputed, and the dispute is political; it has a card.[^chamberlin-1935-2]",
+    "summary": "The Council of People's Commissars resolved 'that in the present situation the safeguarding of the rear by means of terror is necessary'; that the Soviet Republic had to be safeguarded 'from class enemies by isolating them in concentration camps'; that 'all persons associated with White Guard organizations, plots and rebellions are liable to be shot'; and that the names of those shot and the reasons were to be published.[^soviethistory-msu]\n\nChamberlin dates centralised mass terror from the risings of July. The decree made it an announced policy of the state, carried out by the Cheka. Its scale remains disputed.[^chamberlin-1935-2]",
     "links": {
       "documents": ["1918-russian-civil-war:document-red-terror"],
       "people": ["person:dzerzhinsky-felix"],
@@ -326,7 +326,7 @@
     "sources": [
       {
         "source": "source:soviethistory-msu",
-        "note": "the resolution in Chamberlin's translation; the site's page reference is to the New York edition and is not carried here"
+        "note": "the resolution in Chamberlin's translation"
       },
       {
         "source": "source:chamberlin-1935-2",
@@ -337,12 +337,12 @@
   },
   {
     "id": "1918-russian-civil-war:event-kazan-retaken",
-    "title": "Kazan retaken: the turn on the Volga",
+    "title": "The Red Army retakes Kazan",
     "at": "1918-09-10T12:00:00Z",
     "kind": "battle",
     "significance": "major",
     "place": "place:kazan",
-    "summary": "The Red Army takes Kazan back after a month of skirmishing around Sviyazhsk with, on Chamberlin's figures, three or four thousand men against a little over two thousand - 'one of the most decisive battles of the civil war, if not the most decisive of all', fought by negligibly small forces with almost no equipment. The Whites had one aeroplane, the Reds five or six.[^chamberlin-1935-2]",
+    "summary": "The Red Army took Kazan back after a month of skirmishing around Sviyazhsk with, on Chamberlin's figures, three or four thousand men against a little over two thousand - 'one of the most decisive battles of the civil war, if not the most decisive of all', fought by negligibly small forces with almost no equipment. The Whites had one aeroplane, the Reds five or six.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:trotsky-leon"],
       "places": ["place:sviyazhsk"]
@@ -357,12 +357,12 @@
   },
   {
     "id": "1918-russian-civil-war:event-kolchak-coup",
-    "title": "A coup at Omsk makes an admiral dictator",
+    "title": "Kolchak becomes dictator at Omsk",
     "at": "1918-11-18T09:00:00Z",
     "kind": "political",
     "significance": "major",
     "place": "place:omsk",
-    "summary": "The Socialist Revolutionary members of the Directory are arrested in the night; the cabinet meets in the morning, agrees that 'a personal dictatorship offered the only solution', and elects Admiral Kolchak, who accepts with the title of Supreme Ruler and the office of commander-in-chief of all the land and naval forces of Russia. One minister dissented.[^chamberlin-1935-2]\n\nThis is the moment the democratic counter-revolution ends and the White movement becomes what its enemies said it was.",
+    "summary": "The Socialist Revolutionary members of the Directory were arrested in the night; the cabinet met in the morning, agreed that 'a personal dictatorship offered the only solution', and elected Admiral Kolchak, who accepted with the title of Supreme Ruler and the office of commander-in-chief of all the land and naval forces of Russia. One minister dissented.[^chamberlin-1935-2]\n\nThe coup ended the attempt to oppose the Bolsheviks in the name of the Constituent Assembly. The eastern White movement was now a military dictatorship.",
     "links": {
       "people": ["person:kolchak-alexander"],
       "historiography": ["1918-russian-civil-war:historiography-why-the-whites-lost"]
@@ -382,7 +382,7 @@
     "kind": "diplomatic",
     "significance": "major",
     "place": "place:moscow",
-    "summary": "Four days after the revolution in Germany, the Soviet government annuls the treaty that had cost it a third of the country. The German army goes home over the winter and the Red Army follows it west into the vacuum - Minsk in December, Riga and Kharkov in January, Kiev in February. Everything Brest-Litovsk had given away was now simply there to be fought over, by everyone.[^chamberlin-1935-2]",
+    "summary": "Four days after the revolution in Germany, the Soviet government annulled the treaty. The German army went home over the winter and the Red Army followed it west, taking Minsk in December, Riga and Kharkov in January, Kiev in February. The lands lost at Brest-Litovsk became a battleground for Soviet, nationalist, White and Polish forces.[^chamberlin-1935-2]",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -401,7 +401,7 @@
     "kind": "battle",
     "significance": "major",
     "place": "place:ufa",
-    "summary": "Kolchak's armies take Ufa on 13 March and come on westward towards the Volga, at the moment when Denikin is beginning to move in the south. It is the one period in which the two main White commands might have joined, and they were still eight hundred kilometres apart when it stopped: the offensive was halted before it reached the river, by defeats around Buzuluk and Buguruslan, on 26 April.[^chamberlin-1935-2]",
+    "summary": "Kolchak's armies took Ufa on 13 March and advanced west towards the Volga as Denikin was beginning to move in the south. The two main White commands never joined hands, and some eight hundred kilometres still separated them when the eastern offensive stopped. It was halted before it reached the river, by defeats around Buzuluk and Buguruslan, on 26 April.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:kolchak-alexander"],
       "formations": ["1918-russian-civil-war:formation-kolchak-army"]
@@ -416,12 +416,12 @@
   },
   {
     "id": "1918-russian-civil-war:event-denikin-takes-kharkov",
-    "title": "Denikin takes Kharkov and the south opens",
+    "title": "Denikin takes Kharkov",
     "at": "1919-06-25T12:00:00Z",
     "kind": "battle",
     "significance": "major",
     "place": "place:kharkov",
-    "summary": "Denikin's cavalry broke the Red front near Yuzovka on 19 May; by the end of June the Armed Forces of South Russia hold Kharkov, Tsaritsyn and Ekaterinoslav. In July he issues the Moscow directive - an order to advance on the capital along three axes at once, over a front from the Volga to the Romanian frontier, with no reserves behind it.[^chamberlin-1935-2]",
+    "summary": "Denikin's cavalry broke the Red front near Yuzovka on 19 May; by the end of June the Armed Forces of South Russia held Kharkov, Tsaritsyn and Ekaterinoslav. In July he issued the Moscow directive - an order to advance on the capital along three axes at once, over a front from the Volga to the Romanian frontier, with no reserves behind it.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:denikin-anton"],
       "formations": ["1918-russian-civil-war:formation-afsr"]
@@ -441,7 +441,7 @@
   },
   {
     "id": "1918-russian-civil-war:event-mamontov-raid",
-    "title": "Mamontov rides through the Red rear",
+    "title": "Mamontov raids behind the Red front",
     "timeRange": {
       "start": "1919-08-10T12:00:00Z",
       "end": "1919-09-19T12:00:00Z"
@@ -449,7 +449,7 @@
     "kind": "movement",
     "significance": "major",
     "place": "place:tambov",
-    "summary": "A Don Cossack general with seven or eight thousand picked cavalry goes through the Southern Front near Novokhopersk on 10 August - 'the lightly held and shifting fronts of the Russian civil war were rather easy to break through', Chamberlin notes in passing, which is the whole geography of this pack in one clause. He holds Tambov from the 18th to the 21st, takes Kozlov, Yelets and Ranenburg, wrecks railway and telegraph as he goes, fights the Voronezh garrison, and rejoins the White lines on 19 September after forty days and about five hundred miles.[^chamberlin-1935-2]\n\nIt achieved nothing that lasted. His Cossacks would not stop looting, which disorganised the corps faster than the riding did and made it impossible to raise the countryside; and Tambov province, which would rise against the Communists in its own name a year later, would not rise for a White general.[^chamberlin-1935-2]",
+    "summary": "A Don Cossack general with seven or eight thousand picked cavalry went through the Southern Front near Novokhopersk on 10 August - 'the lightly held and shifting fronts of the Russian civil war were rather easy to break through', Chamberlin notes. He held Tambov from the 18th to the 21st, took Kozlov, Yelets and Ranenburg, wrecked railway and telegraph lines as he went, fought the Voronezh garrison, and rejoined the White lines on 19 September after forty days and about five hundred miles.[^chamberlin-1935-2]\n\nThe raid had no lasting effect. His Cossacks would not stop looting, which disorganised the corps faster than the riding did and made it impossible to raise the countryside; and Tambov province, which would rise against the Communists in its own name a year later, would not rise for a White general.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:mamontov-konstantin"],
       "formations": ["1918-russian-civil-war:formation-mamontov-corps"],
@@ -465,12 +465,12 @@
   },
   {
     "id": "1918-russian-civil-war:event-orel-taken",
-    "title": "Orel: two hundred and fifty miles from Moscow",
+    "title": "The Volunteer Army takes Orel",
     "at": "1919-10-13T12:00:00Z",
     "kind": "battle",
     "significance": "major",
     "place": "place:orel",
-    "summary": "The Volunteer Army takes Orel, and there is one large town - Tula, where the rifles are made - between it and Moscow. It is the high-water mark of the White movement in the whole war.\n\nChamberlin dates it in his narrative to 13 October, the day after Chernigov; his own chronological table gives 14 October. This pack stores the narrative date and records the disagreement rather than tidying it away. Orel was retaken on the 20th.[^chamberlin-1935-2]",
+    "summary": "The Volunteer Army took Orel, two hundred and fifty miles south of Moscow. The one large town between them was Tula, where rifles were made. No White army came closer.\n\nChamberlin's narrative dates the capture to 13 October, the day after Chernigov; his chronological table gives 14 October. The narrative date is followed here. The Red Army retook Orel on the 20th.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:denikin-anton"],
       "places": ["place:tula"],
@@ -499,7 +499,7 @@
     "kind": "battle",
     "significance": "major",
     "place": "place:pulkovo",
-    "summary": "The North-Western Army, twenty thousand men out of Estonia, starts for Petrograd on 11 October and gets to the Pulkovo heights - sixteen kilometres from the middle of the city, close enough to see it. On 22 October it is pushed back out of the suburbs, and by November it is over the Estonian border, where the Estonian government, negotiating its own peace with Moscow, disarms and interns it.[^chamberlin-1935-2]",
+    "summary": "The North-Western Army, twenty thousand men out of Estonia, started for Petrograd on 11 October and reached the Pulkovo heights, sixteen kilometres from the middle of the city and within sight of it. On 22 October it was pushed back out of the suburbs. By November it was over the Estonian border, where the Estonian government, negotiating its own peace with Moscow, disarmed and interned it.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:yudenich-nikolai"],
       "formations": ["1918-russian-civil-war:formation-yudenich-army"]
@@ -514,12 +514,12 @@
   },
   {
     "id": "1918-russian-civil-war:event-makhno-takes-ekaterinoslav",
-    "title": "Makhno takes Ekaterinoslav out of Denikin's back",
+    "title": "Makhno takes Ekaterinoslav",
     "at": "1919-11-09T12:00:00Z",
     "kind": "battle",
     "significance": "major",
     "place": "place:ekaterinoslav",
-    "summary": "While the White front is at Orel, the insurgent army of a Ukrainian peasant anarchist is taking one town after another in southern Ukraine behind it, and Denikin's own headquarters at Taganrog is threatened. Troops that were needed at Tula went to deal with Makhno instead.\n\nChamberlin's formulation of what this means is the one the historiography card is built on: the three most redoubtable enemies of Soviet power in south Russia were Denikin, Wrangel and Makhno, and Makhno fought the first two harder than he fought the Communists. 'Between the conservative Generals and the peasant anarchist there could be no basis of cooperation.'[^chamberlin-1935-2]",
+    "summary": "As the White front reached Orel and then fell back, Makhno's insurgent army took one town after another behind it in southern Ukraine and threatened Denikin's headquarters at Taganrog. Troops needed for the drive on Moscow were sent against him.\n\nChamberlin counted the three most redoubtable enemies of Soviet power in south Russia as Denikin, Wrangel and Makhno, and noted that Makhno fought the first two harder than he fought the Communists. 'Between the conservative Generals and the peasant anarchist there could be no basis of cooperation.'[^chamberlin-1935-2]",
     "links": {
       "people": ["person:makhno-nestor"],
       "formations": ["1918-russian-civil-war:formation-makhno-army"],
@@ -550,7 +550,7 @@
     "kind": "battle",
     "significance": "major",
     "place": "place:omsk",
-    "summary": "The Red Army takes Kolchak's capital. What follows is the longest retreat of the war: the remains of the Siberian White armies, their government, and a civilian exodus move east along the Trans-Siberian through the winter, and are 'rapidly thinned by disease, hunger and cold'.[^chamberlin-1935-2]",
+    "summary": "The Red Army took Kolchak's capital, in western Siberia. In the long retreat that followed, the remains of the White armies, their government and thousands of civilians moved east along the Trans-Siberian through the winter, and were 'rapidly thinned by disease, hunger and cold'.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:kolchak-alexander"]
     },
@@ -574,7 +574,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:irkutsk",
-    "summary": "The Czechoslovak Legion, buying its own passage east, hands the Supreme Ruler over to the Political Centre at Irkutsk on 15 January; a revolutionary committee takes over three days later and is authorised to execute him at its discretion. He is shot on a hill outside the town on the morning of 7 February and put through a hole in the ice of the Angara. By general testimony, Chamberlin says, he bore himself with courage and dignity throughout.[^chamberlin-1935-2]",
+    "summary": "The Czechoslovak Legion, securing its own passage east, handed Kolchak over to the Political Centre at Irkutsk on 15 January 1920. A revolutionary committee took over three days later and was authorised to execute him at its discretion. He was shot on a hill outside the town on the morning of 7 February, and his body was put through a hole in the ice of the Angara. By general testimony, Chamberlin says, he bore himself with courage and dignity throughout.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:kolchak-alexander"],
       "formations": ["1918-russian-civil-war:formation-czechoslovak-legion"]
@@ -589,12 +589,12 @@
   },
   {
     "id": "1918-russian-civil-war:event-novorossiysk-evacuation",
-    "title": "Novorossiysk: what could not be lifted",
+    "title": "Novorossiysk falls and Denikin resigns",
     "at": "1920-03-27T12:00:00Z",
     "kind": "movement",
     "significance": "major",
     "place": "place:novorossiysk",
-    "summary": "The Red Army takes Novorossiysk and the Armed Forces of South Russia end as an army. What could be got aboard ship went to the Crimea; what could not was left on the quays. Denikin resigns on 4 April, nominating Wrangel, and leaves Russia on a British warship.[^chamberlin-1935-2]",
+    "summary": "The Red Army took Novorossiysk, on the Black Sea, and the Armed Forces of South Russia broke up. Some troops were shipped to Crimea; others were left on the quays. Denikin resigned on 4 April, nominated Wrangel as his successor, and left Russia on a British warship.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:denikin-anton", "person:wrangel-pyotr"]
     },
@@ -613,7 +613,7 @@
     "kind": "battle",
     "significance": "major",
     "place": "place:kiev",
-    "summary": "A Polish offensive in alliance with Petliura's Ukrainian nationalists takes Kiev. It lasts five weeks: Budyonny's cavalry gets into the Polish rear on 8 June and the Red Army is back in the city on the 12th. From there the front runs west without stopping for two months.[^chamberlin-1935-2]",
+    "summary": "A Polish offensive in alliance with Petliura's Ukrainian nationalists took Kiev. The occupation lasted five weeks. Budyonny's cavalry got into the Polish rear on 8 June and the Red Army was back in the city on the 12th. The front then moved west for two months.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:pilsudski-jozef", "person:budyonny-semyon"]
     },
@@ -635,7 +635,7 @@
     "kind": "battle",
     "significance": "major",
     "place": "place:warsaw",
-    "summary": "Minsk on 11 July, Vilna on the 14th, Brest-Litovsk on 1 August, and a Polish Revolutionary Committee of Polish Communists set up at Bialystok on 31 July to be the government of the Soviet Poland that was about to exist. Tukhachevsky's Western Front covered some seven hundred kilometres in six weeks, which on this map is not fast, and arrived at the Vistula with its supply and its communications a long way behind it.[^chamberlin-1935-2]\n\nThis is the moment the Russian revolution tried to become the European one, and the only time in the whole war that a Red army was advancing towards western Europe rather than defending the centre against something coming in.",
+    "summary": "The Red Army took Minsk on 11 July, Vilna on the 14th and Brest-Litovsk on 1 August. On 31 July a Polish Revolutionary Committee was set up at Bialystok to govern a future Soviet Poland. Tukhachevsky's Western Front covered some seven hundred kilometres in six weeks and arrived at the Vistula with its supply and its communications a long way behind it.[^chamberlin-1935-2]\n\nThe Bolshevik leaders hoped that a victory in Poland would carry the revolution on to Germany.",
     "links": {
       "people": ["person:tukhachevsky-mikhail"],
       "formations": ["1918-russian-civil-war:formation-red-western-front"],
@@ -660,7 +660,7 @@
     "kind": "battle",
     "significance": "major",
     "place": "place:warsaw",
-    "summary": "Polish forces south of Warsaw attack north into the flank of a Red Army group that has gone past the city, and the whole Soviet offensive comes apart: Brest-Litovsk is back in Polish hands on 21 August and the Red Army is in general retreat from the Vistula. Peace talks open at Riga on 21 September, a preliminary treaty is signed on 12 October, and the final treaty on 18 March 1921.\n\nA date to be careful with. Chamberlin's chronological table gives 15 August for the launch of the counter-offensive; the date usually given for the blow from the Wieprz is the 16th. This pack stores the date its read source gives and says so here rather than importing a date it has not checked.[^chamberlin-1935-2]",
+    "summary": "Polish forces south of Warsaw attacked north into the flank of the Red Army group that had passed the city, and the Soviet offensive collapsed. Brest-Litovsk was back in Polish hands on 21 August and the Red Army was in general retreat from the Vistula. Peace talks opened at Riga on 21 September, a preliminary treaty was signed on 12 October, and the final treaty on 18 March 1921.\n\nChamberlin's chronological table gives 15 August for the launch of the counter-offensive, the date followed here. Most later accounts date the blow from the Wieprz to the 16th.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:pilsudski-jozef", "person:tukhachevsky-mikhail"],
       "battles": ["1918-russian-civil-war:warsaw-1920"]
@@ -669,7 +669,7 @@
       {
         "source": "source:chamberlin-1935-2",
         "pages": "533-534",
-        "note": "the chronological table; the day, and the disagreement about it, are discussed in the summary"
+        "note": "the chronological table, which gives 15 August for the counter-offensive"
       }
     ]
   },
@@ -680,7 +680,7 @@
     "kind": "battle",
     "significance": "major",
     "place": "place:perekop",
-    "summary": "The Red Army goes through the seven-kilometre isthmus that is the only land way into the Crimea. Wrangel's army had come out into Northern Tavria in June and been driven back on 2 November; there is nowhere behind Perekop to retreat to except the sea.[^chamberlin-1935-2]",
+    "summary": "The Red Army stormed the seven-kilometre isthmus that joins Crimea to the mainland. Wrangel's army had come out into Northern Tavria in June and been driven back on 2 November; behind Perekop its only line of retreat was the sea.[^chamberlin-1935-2]",
     "links": {
       "people": ["person:wrangel-pyotr"],
       "formations": ["1918-russian-civil-war:formation-wrangel-army"]
@@ -703,7 +703,7 @@
     "kind": "movement",
     "significance": "major",
     "place": "place:sevastopol",
-    "summary": "Wrangel evacuates the Crimea. Something like a hundred and forty-five thousand soldiers and civilians go out of Sevastopol, Yalta, Feodosia and Kerch in a hundred and twenty-six ships and are landed at Constantinople. It is the one White operation of the war that was planned, ordered and carried out as intended, and it is a withdrawal.\n\nThe number is the one usually given and comes from Wrangel's own staff; this pack has not been able to check it against a source it could read, and marks it as a claim rather than a count.[^chamberlin-1935-2]",
+    "summary": "Wrangel began the evacuation of Crimea on 14 November.[^chamberlin-1935-2] Ships left Sevastopol, Yalta, Feodosia and Kerch for Constantinople.\n\nThe figures usually given are about 145,000 soldiers and civilians in 126 ships. They come from Wrangel's own staff.",
     "links": {
       "people": ["person:wrangel-pyotr"],
       "places": ["place:constantinople"]
@@ -712,7 +712,7 @@
       {
         "source": "source:chamberlin-1935-2",
         "pages": "534",
-        "note": "the chronological table gives the evacuation of 14 November; the number of ships and people is not from this source and is flagged as unverified in the summary"
+        "note": "the chronological table, for the evacuation of 14 November; the numbers of ships and people come from Wrangel's staff"
       }
     ]
   },
@@ -726,7 +726,7 @@
     "kind": "battle",
     "significance": "major",
     "place": "place:tambov",
-    "summary": "The province that had been the stormiest in the agrarian revolution of 1917 rises against the requisitioning, under a former Socialist Revolutionary and district police chief named Antonov. At its height in the early months of 1921 there were, on the estimate of a Chekist who fought them, some twenty thousand insurgents under arms - and all such estimates are uncertain, Chamberlin adds, because a man was a bandit one day and a peaceful farmer the next.[^chamberlin-1935-2]\n\nThe peasants were with them: 'The peasants met the bandits like good guests, bringing them cups of milk on the street and even voluntarily gave them their horses, while they hid what they could from us and looked forward to our coming as to the plague' - one of the men sent to suppress them, quoted by Chamberlin.[^chamberlin-1935-2]\n\nThe suppression was given to Tukhachevsky in 1921 and used hostage-taking, deportation and camps: by the end of July 1921 those camps held about fifty thousand people, most of them women, the old and children, with a mortality in the autumn of fifteen to twenty per cent a month.[^werth-2008]",
+    "summary": "The province that had been the stormiest in the agrarian revolution of 1917 rose against requisitioning, under a former Socialist Revolutionary and district police chief named Antonov. At its height in the early months of 1921 there were, on the estimate of a Chekist who fought them, some twenty thousand insurgents under arms - and all such estimates are uncertain, Chamberlin adds, because a man was a bandit one day and a peaceful farmer the next.[^chamberlin-1935-2]\n\nThe peasants were with them: 'The peasants met the bandits like good guests, bringing them cups of milk on the street and even voluntarily gave them their horses, while they hid what they could from us and looked forward to our coming as to the plague' - one of the men sent to suppress them, quoted by Chamberlin.[^chamberlin-1935-2]\n\nThe suppression was given to Tukhachevsky in 1921 and used hostage-taking, deportation and camps: by the end of July 1921 those camps held about fifty thousand people, most of them women, the old and children, with a mortality in the autumn of fifteen to twenty per cent a month.[^werth-2008]",
     "links": {
       "people": ["person:antonov-alexander", "person:tukhachevsky-mikhail"],
       "historiography": ["1918-russian-civil-war:historiography-the-terror"]
@@ -745,7 +745,7 @@
   },
   {
     "id": "1918-russian-civil-war:event-kronstadt",
-    "title": "Kronstadt",
+    "title": "The Kronstadt rising",
     "timeRange": {
       "start": "1921-03-01T12:00:00Z",
       "end": "1921-03-18T06:00:00Z"
@@ -753,7 +753,7 @@
     "kind": "battle",
     "significance": "major",
     "place": "place:kronstadt",
-    "summary": "The garrison of the naval fortress that had been the reddest place in Russia in 1917 turns on the government it made. Fifteen thousand sailors and workers on Anchor Square on 1 March pass a resolution demanding new soviet elections by secret ballot, freedom of speech and press for workers, peasants, anarchists and left socialist parties, the release of socialist political prisoners, the abolition of the requisitioning detachments that searched passengers on trains for food, equal rations, and the peasant's right to his own land and cattle so long as he hires no labour.[^avrich-1973]\n\nThe fortress is taken across the ice on the night of 16-17 March by picked units in white robes, after two failed assaults; three hundred delegates were sent from the Party congress sitting in Moscow to stiffen the attackers. 'The Cheka did not emulate the humanity of the Kronstadt insurgents, who spared all their Communist prisoners.'[^chamberlin-1935-2]\n\nLenin announced the New Economic Policy on 8 March, while the guns were firing.",
+    "summary": "The naval garrison on Kronstadt island, off Petrograd, had been among the Bolsheviks' strongest supporters in 1917. On 1 March 1921 fifteen thousand sailors and workers on Anchor Square passed a resolution demanding new soviet elections by secret ballot, freedom of speech and press for workers, peasants, anarchists and left socialist parties, the release of socialist political prisoners, the abolition of the requisitioning detachments that searched passengers on trains for food, equal rations, and the peasant's right to his own land and cattle so long as he hired no labour.[^avrich-1973]\n\nThe fortress was taken across the ice on the night of 16-17 March by picked units in white robes, after three failed assaults; three hundred delegates were sent from the Party congress sitting in Moscow to stiffen the attackers. 'The Cheka did not emulate the humanity of the Kronstadt insurgents, who spared all their Communist prisoners.'[^chamberlin-1935-2]\n\nLenin announced the New Economic Policy on 8 March, while the guns were firing.",
     "links": {
       "documents": ["1918-russian-civil-war:document-petropavlovsk"],
       "battles": ["1918-russian-civil-war:kronstadt-1921"],
@@ -762,7 +762,7 @@
     "sources": [
       {
         "source": "source:avrich-1973",
-        "note": "the Petropavlovsk resolution, read in the Marxists Internet Archive's reproduction; no pages"
+        "note": "the Petropavlovsk resolution, Marxists Internet Archive text, without pagination"
       },
       {
         "source": "source:chamberlin-1935-2",
@@ -773,12 +773,12 @@
   },
   {
     "id": "1918-russian-civil-war:event-nep",
-    "title": "The requisitioning stops",
+    "title": "A tax in kind replaces requisitioning",
     "at": "1921-03-16T12:00:00Z",
     "kind": "political",
     "significance": "major",
     "place": "place:moscow",
-    "summary": "On 8 March, with Kronstadt under bombardment, Lenin announces the New Economic Policy to the Tenth Party Congress; on 16 March a decree replaces the requisitioning of the peasants' produce with a fixed tax in kind. Everything above the tax is the peasant's to sell.\n\nIt is a concession made to peasants with rifles in their hands - in Tambov, in western Siberia, in Ukraine - and it worked: the risings subsided within months. What it did not do was give back the argument, and the men who conceded it in 1921 were mostly the men who took it back in 1929.[^chamberlin-1935-2]",
+    "summary": "On 8 March, with Kronstadt under bombardment, Lenin announced the New Economic Policy to the Tenth Party Congress. On 16 March a decree replaced the requisitioning of the peasants' produce with a fixed tax in kind. Peasants could sell everything above the tax.\n\nThe decree answered peasant revolts in Tambov, western Siberia and Ukraine, and the risings subsided within months. The party reversed the concession when it launched collectivisation in 1929.[^chamberlin-1935-2]",
     "links": {
       "historiography": ["1918-russian-civil-war:historiography-why-the-whites-lost"]
     },
@@ -805,7 +805,7 @@
     "kind": "other",
     "significance": "major",
     "place": "place:samara",
-    "summary": "Requisitioning had taken the surplus; then it took the seed. Sowing collapsed, the transport system had already collapsed, and in the summer of 1921 the drought arrived on a countryside with nothing put by. The famine ran along the Volga and into Ukraine and Kazakhstan.\n\nThe Soviet government appealed abroad in July. An agreement with Herbert Hoover's American Relief Administration was signed at Riga on 20 August 1921, the first kitchen opened in Petrograd on 7 September, and the number the ARA was feeding climbed to a high-water mark of 10,491,297 in August 1922.[^fisher-1927]\n\n**This pack gives no death toll, on purpose.** The figure usually quoted is five million; the works that establish it are the post-1991 archival demography, and this project could not open any of them. A number that large, printed without a source that was read, would be exactly the kind of borrowed authority the rest of this pack is built to avoid.",
+    "summary": "Requisitioning had taken grain reserves and seed, sowing had fallen sharply and the railways were in ruins when drought struck in the summer of 1921. The famine ran along the Volga and into Ukraine and Kazakhstan.\n\nThe Soviet government appealed abroad in July. An agreement with Herbert Hoover's American Relief Administration was signed at Riga on 20 August 1921, the first kitchen opened in Petrograd on 7 September, and the number the ARA was feeding climbed to a high-water mark of 10,491,297 in August 1922.[^fisher-1927]\n\nThe number who died is uncertain. About five million is the figure most often quoted. Fisher's history, based on the relief agency's own files, records the people fed and gives no overall toll.",
     "links": {
       "places": ["place:tsaritsyn", "place:kharkov"]
     },
@@ -823,7 +823,7 @@
       {
         "source": "source:fisher-1927",
         "pages": "469",
-        "note": "ch. XXI, 'The Causes of the Famine' - the chapter title and its sections are what this summary follows"
+        "note": "ch. XXI, 'The Causes of the Famine'"
       }
     ]
   },
@@ -834,7 +834,7 @@
     "kind": "diplomatic",
     "significance": "major",
     "place": "place:riga",
-    "summary": "Poland and Soviet Russia settle their frontier a long way east of where either had wanted it, and the Ukrainian and Belorussian lands are divided between them. Petliura's Ukrainian nationalists, Poland's allies of 1920, are on the wrong side of the line and are abandoned. The frontier lasts until September 1939.[^chamberlin-1935-2]",
+    "summary": "Poland and Soviet Russia settled their frontier and divided the Ukrainian and Belorussian lands between them. Petliura's Ukrainian nationalists, Poland's allies of 1920, were abandoned. The frontier lasted until September 1939.[^chamberlin-1935-2]",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -850,11 +850,11 @@
     "kind": "political",
     "significance": "major",
     "place": "place:moscow",
-    "summary": "Four republics - the Russian Federation, Ukraine, Belorussia and the Transcaucasian Federation - are constituted as a union. This is the state the civil war made, and it is not the state anyone had set out to make in 1917: centralised because the war had centralised it, run by a party that had spent five years learning to govern through commissars and tribunals, defended by a five-million-strong army built out of conscripted peasants and ex-tsarist officers, and holding a countryside it had just been forced to make peace with.\n\nThe pack ends here rather than at Kronstadt because this is the object the causal links point at.[^smith-2017]",
+    "summary": "Four republics - the Russian Federation, Ukraine, Belorussia and the Transcaucasian Federation - were constituted as a union. The civil war had shaped the new state. Power was centralised in a party that had learned to govern through commissars and tribunals. Its army had been built from conscripted peasants and former imperial officers, and it had recently made concessions to a rebellious countryside.[^smith-2017]",
     "sources": [
       {
         "source": "source:smith-2017",
-        "note": "the formation of the union and what the civil war left; no pages - see the pack README on what could be read"
+        "note": "the formation of the union and the legacy of the civil war"
       },
       {
         "source": "source:sumpf-2014"

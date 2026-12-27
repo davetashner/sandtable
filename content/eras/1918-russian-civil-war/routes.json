@@ -13,8 +13,8 @@
       [104.281, 52.287, "1920-02-07T06:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Omsk at the coup, Ufa at its capture, the Buzuluk-Buguruslan area where the offensive was stopped, and then the stations on the Trans-Siberian at the dates the chronological table gives for their fall. Every route in this pack is an axis, not a position. The waypoints are the towns a source names and the dates it gives them; the straight line between two of them is not a claim that anything was ever at any point on it. This one is 1,500 miles long and covers fifteen months; what it draws is the shape of a campaign, at the resolution of a chronology.",
-    "notes": "The 1919-12-14 waypoint is marked contested: the retreat past Novo-Nikolaevsk is in every account, the date is this pack's interpolation between Omsk on 14 November and Irkutsk in January, and no source read here dates it. It is on the path so that the line bends where the railway bends.",
+    "derivation": "Omsk at the coup, Ufa at its capture, the Buzuluk-Buguruslan area where the offensive was stopped, and then the stations on the Trans-Siberian at the dates the chronological table gives for their fall. The line shows the general direction of movement between dated towns; the exact path between them is not recorded. It covers 1,500 miles and fifteen months.",
+    "notes": "The date at Novo-Nikolaevsk, 14 December 1919, is an estimate between the fall of Omsk on 14 November and the arrival at Irkutsk in January, and is marked contested.",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -39,8 +39,8 @@
       [37.768, 44.723, "1920-03-27T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Ekaterinodar, Kharkov, Orel, Kharkov again, Rostov and Novorossiysk, at the dates those towns changed hands. Every route in this pack is an axis, not a position. The waypoints are the towns a source names and the dates it gives them; the straight line between two of them is not a claim that anything was ever at any point on it.",
-    "notes": "The Armed Forces of South Russia were never at any of these points as a body: at the moment the line touches Orel the same army was also at Kiev, at Tsaritsyn and in the Caucasus. Read the northward reach, not the position.",
+    "derivation": "Ekaterinodar, Kharkov, Orel, Kharkov again, Rostov and Novorossiysk, at the dates those towns changed hands. The line shows the general direction of movement between dated towns; the exact path between them is not recorded.",
+    "notes": "The Armed Forces of South Russia were never at any of these points as a body: at the moment the line touches Orel the same army was also at Kiev, at Tsaritsyn and in the Caucasus. The line shows how far north it reached.",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -65,8 +65,8 @@
       [39.5, 50.5, "1919-09-19T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "The break-in at Novokhopersk on 10 August and the junction with Shkuro's Kuban cavalry on 19 September are dated; Tambov is dated to the three days he held it. Kozlov, Yelets and Voronezh are named in order but not dated by the source read here, and their waypoints are marked contested for that reason. Every route in this pack is an axis, not a position. The waypoints are the towns a source names and the dates it gives them; the straight line between two of them is not a claim that anything was ever at any point on it.",
-    "notes": "This is the one route in the pack where the straight line is closest to being a lie, and the arithmetic says why it does not matter: Chamberlin gives about five hundred miles covered in forty days, and this path is barely four hundred. The difference is the riding that has no record.",
+    "derivation": "The break-in at Novokhopersk on 10 August and the junction with Shkuro's Kuban cavalry on 19 September are dated; Tambov is dated to the three days he held it. Chamberlin names Kozlov, Yelets and Voronezh in order without dating them, so their waypoints are marked contested. The line shows the general direction of movement between dated towns; the exact path between them is not recorded.",
+    "notes": "Chamberlin gives about five hundred miles covered in forty days. The line drawn is barely four hundred miles long, because the detours between the named towns are not recorded.",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -85,8 +85,8 @@
       [28.19, 59.377, "1919-11-14T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Out of Narva on 11 October, back from the suburbs on 22 October, over the Estonian frontier in November. The intermediate waypoint at Gatchina is undated in the source read here and is marked contested. Every route in this pack is an axis, not a position. The waypoints are the towns a source names and the dates it gives them; the straight line between two of them is not a claim that anything was ever at any point on it.",
-    "notes": "The shortest route in the pack and the only one at anything like a campaign scale: a hundred and twenty kilometres out and a hundred and twenty back, in five weeks.",
+    "derivation": "Out of Narva on 11 October, back from the suburbs on 22 October, over the Estonian frontier in November. Chamberlin gives no date for Gatchina, so that waypoint is marked contested. The line shows the general direction of movement between dated towns; the exact path between them is not recorded.",
+    "notes": "The advance and retreat were short by the standards of this war: a hundred and twenty kilometres out and a hundred and twenty back, in five weeks.",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -104,8 +104,8 @@
       [28.979, 41.008, "1920-11-17T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Sevastopol to Constantinople, at the dates of the evacuation and the arrival. The crossing is about 550 km in three days, or under 8 km/h, which is a convoy of everything that would float moving at the speed of its slowest ship.",
-    "notes": "Drawn as one line from one port, and there were four ports. It is the end of the White movement rather than a naval movement, and it is here because the pack should show it leaving.",
+    "derivation": "Sevastopol to Constantinople, at the dates of the evacuation and the arrival. The crossing is about 550 km in three days, or under 8 km/h, consistent with a mixed convoy moving at the speed of its slowest ship.",
+    "notes": "The ships left from four ports, Sevastopol, Yalta, Feodosia and Kerch. A single line from Sevastopol stands for all of them.",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -127,8 +127,8 @@
       [104.281, 52.287, "1920-01-18T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Sviyazhsk, Kazan, Ufa, Chelyabinsk, Omsk and Irkutsk at the dates the chronological table gives. Marked rail because the pursuit across Siberia was a pursuit along one railway - which is also why it was possible at all. Every route in this pack is an axis, not a position. The waypoints are the towns a source names and the dates it gives them; the straight line between two of them is not a claim that anything was ever at any point on it.",
-    "notes": "Five thousand kilometres in seventeen months. On any 1914 map this would be an absurdity; here it is the ordinary scale of the war.",
+    "derivation": "Sviyazhsk, Kazan, Ufa, Chelyabinsk, Omsk and Irkutsk at the dates the chronological table gives. The pursuit across Siberia followed the Trans-Siberian railway. The line shows the general direction of movement between dated towns; the exact path between them is not recorded.",
+    "notes": "The advance covered five thousand kilometres in seventeen months.",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -147,8 +147,8 @@
       [37.768, 44.723, "1920-03-27T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Orel retaken on 20 October, and then the towns of the pursuit at the dates they fell. Every route in this pack is an axis, not a position. The waypoints are the towns a source names and the dates it gives them; the straight line between two of them is not a claim that anything was ever at any point on it.",
-    "notes": "The mirror of the Armed Forces of South Russia's route, five months later and going the other way. The two paths lying on top of each other is the most useful thing this pack's map does with routes.",
+    "derivation": "Orel retaken on 20 October, and then the towns of the pursuit at the dates they fell. The line shows the general direction of movement between dated towns; the exact path between them is not recorded.",
+    "notes": "The pursuit retraced the northward advance of the Armed Forces of South Russia in the opposite direction.",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -169,8 +169,8 @@
       [27.5, 52.0, "1920-10-12T12:00:00Z", "contested"]
     ],
     "confidence": "low",
-    "derivation": "Two dated points - Rostov on 8 January 1920 and Zhitomir on 8 June - with the Voronezh sector, the ride west across Ukraine, the approaches to Lvov in August and the position at the armistice interpolated between them and marked contested. Every route in this pack is an axis, not a position. The waypoints are the towns a source names and the dates it gives them; the straight line between two of them is not a claim that anything was ever at any point on it.",
-    "notes": "The most speculative path in the pack, and the reason it is here anyway is that the argument about whether this army should have turned north to Warsaw in August 1920 is unintelligible without seeing how far south of Warsaw it was.",
+    "derivation": "Two dated points - Rostov on 8 January 1920 and Zhitomir on 8 June - with the Voronezh sector, the ride west across Ukraine, the approaches to Lvov in August and the position at the armistice interpolated between them and marked contested. The line shows the general direction of movement between dated towns; the exact path between them is not recorded.",
+    "notes": "Much of this path is estimated. It shows how far south of Warsaw the army was in August 1920, which matters to the later argument over whether it should have turned north.",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -194,8 +194,8 @@
       [27.567, 53.9, "1920-10-01T12:00:00Z", "contested"]
     ],
     "confidence": "low",
-    "derivation": "The start line on the Berezina, then Minsk on 11 July and Brest-Litovsk on 1 August at the dates given, then the outskirts of Warsaw and the position after the retreat, both interpolated and marked contested. Every route in this pack is an axis, not a position. The waypoints are the towns a source names and the dates it gives them; the straight line between two of them is not a claim that anything was ever at any point on it.",
-    "notes": "Seven hundred kilometres out in six weeks, which is a little under half a kilometre an hour of straight-line displacement - and was, in this war, an astonishing pace.",
+    "derivation": "The start line on the Berezina, then Minsk on 11 July and Brest-Litovsk on 1 August at the dates given, then the outskirts of Warsaw and the position after the retreat, both interpolated and marked contested. The line shows the general direction of movement between dated towns; the exact path between them is not recorded.",
+    "notes": "The front advanced about seven hundred kilometres in six weeks.",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",
@@ -213,8 +213,8 @@
       [26.5, 53.5, "1920-10-12T12:00:00Z", "contested"]
     ],
     "confidence": "low",
-    "derivation": "The assembly area of the strike group on the Wieprz on the day the source read here dates the counter-offensive, Brest-Litovsk on its recapture, and the line at the preliminary peace, interpolated and marked contested. Every route in this pack is an axis, not a position. The waypoints are the towns a source names and the dates it gives them; the straight line between two of them is not a claim that anything was ever at any point on it.",
-    "notes": "The date of the first waypoint is Chamberlin's chronology: 15 August. Most later accounts date the blow from the Wieprz to the 16th. The pack stores the date it has read.",
+    "derivation": "The assembly area of the strike group on the Wieprz on the day Chamberlin gives for the counter-offensive, Brest-Litovsk on its recapture, and the line at the preliminary peace, interpolated and marked contested. The line shows the general direction of movement between dated towns; the exact path between them is not recorded.",
+    "notes": "The date of the first waypoint is Chamberlin's chronology: 15 August. Most later accounts date the blow from the Wieprz to the 16th.",
     "sources": [
       {
         "source": "source:chamberlin-1935-2",

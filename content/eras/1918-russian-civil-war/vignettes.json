@@ -6,7 +6,7 @@
     "place": "place:sviyazhsk",
     "voice": "Leon Trotsky, People's Commissar for Military and Naval Affairs",
     "kind": "memoir",
-    "text": "\"Every detachment led its own life. The one common desire was for retreat. . . . The earth itself was seized by panic. Fresh Red detachments, which arrived in good sentiment, were immediately caught up by the mood of retreat. . . . Everything was breaking in pieces; there was no longer any firm point. The situation seemed hopeless.\"[^chamberlin-1935-2]\n\nOut of that, in a month, came the Fifth Army - by indefatigable propaganda, by tireless organisation, and by having the commander and commissar of a regiment that ran away shot along with every tenth soldier.[^chamberlin-1935-2]",
+    "text": "\"Every detachment led its own life. The one common desire was for retreat. . . . The earth itself was seized by panic. Fresh Red detachments, which arrived in good sentiment, were immediately caught up by the mood of retreat. . . . Everything was breaking in pieces; there was no longer any firm point. The situation seemed hopeless.\"[^chamberlin-1935-2]\n\nWithin a month the Fifth Army had been formed from these detachments. Propaganda and reorganisation played their part. So did executions: when one regiment ran away, its commander, its commissar and every tenth soldier were shot.[^chamberlin-1935-2]",
     "people": ["person:trotsky-leon"],
     "links": {
       "events": [
@@ -18,7 +18,7 @@
       {
         "source": "source:chamberlin-1935-2",
         "pages": "117-118",
-        "note": "Trotsky's words as Chamberlin prints them, ellipses included, together with what followed; reached through Chamberlin and not from Trotsky's own text"
+        "note": "Trotsky's words as quoted by Chamberlin, ellipses included"
       }
     ]
   },
@@ -38,7 +38,7 @@
       {
         "source": "source:chamberlin-1935-2",
         "pages": "437-438",
-        "note": "a participant in the suppression, quoted by Chamberlin; the man is not named there and is not named here"
+        "note": "an unnamed participant in the suppression, quoted by Chamberlin"
       }
     ]
   },

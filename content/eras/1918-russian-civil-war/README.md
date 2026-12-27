@@ -32,7 +32,7 @@ that rule unchanged and retires the second half on 14 February 1918.**
   _23 February (O.S.) / 8 March (N.S.)_ — as the 1917 pack writes it. In
   practice this affects almost nothing in the pack: the only dated entities
   before the change are the calendar decree itself and the events of the Brest
-  negotiations, and the beat that carries them says the rule out loud.
+  negotiations, and the calendar event states the rule for the reader.
 - **From 14 February 1918, dates are written plainly, with no suffix at all.**
   Carrying an "(N.S.)" past the day on which there ceased to be an alternative
   would assert a distinction that had stopped existing, and would make four
@@ -81,12 +81,13 @@ Four things this pack could not honestly draw as routes, and did not:
   already doing that work.
 
 What the pack draws instead is **ten routes, every one of them `confidence:
-"low"`, every one of them an axis rather than a position**, with a derivation on
-each that says so in as many words:
+"low"`, every one of them an axis rather than a position**. The waypoints
+are the towns a source names and the dates it gives them; the straight line
+between two of them is not a claim that anything was ever at any point on it. The
+derivations tell the reader so in plainer words:
 
-> Every route in this pack is an axis, not a position. The waypoints are the
-> towns a source names and the dates it gives them; the straight line between
-> two of them is not a claim that anything was ever at any point on it.
+> The line shows the general direction of movement between dated towns; the exact
+> path between them is not recorded.
 
 Individual waypoints that are interpolations rather than dated facts carry
 `"contested"` as their fourth element, which draws them as approximate. At the
@@ -198,6 +199,10 @@ See [ADR 0002](../../../docs/decisions/0002-geography.md)'s 2026-08-29 note.
 
 ## What was read, and what was not
 
+The reader-facing prose does not discuss how the pack was made (`sand-vys.9`).
+Where a number is uncertain it says so as history; the record of what was opened,
+and why some sources were not, is kept here.
+
 This section exists because the alternative is to let the citations imply a
 reading that did not happen. It is a better story than the 1917 pack's, because
 one large thing turned out to be readable.
@@ -248,7 +253,7 @@ Mawdsley's _The Russian Civil War_ (1987), Kenez's two volumes on south Russia,
 Smele's _The 'Russian' Civil Wars, 1916–1926_ (2015), Leggett's _The Cheka_,
 Ryan's _Lenin's Terror_, Buldakov's _Krasnaia smuta_, the Black Book of
 Communism, Pipes's second volume, Figes and Smith at page level. What that costs
-is stated on the cards rather than glossed:
+is recorded here, and the cards carry the historical half of it:
 
 - The [Whites card](../../../docs/historiography-1918.md) quotes three of its
   four positions and states the fourth (Figes) from the work rather than from a

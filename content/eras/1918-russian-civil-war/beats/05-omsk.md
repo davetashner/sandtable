@@ -1,6 +1,6 @@
 ---
 id: 1918-russian-civil-war:beat-omsk
-title: 'Omsk: the democratic counter-revolution ends'
+title: Kolchak takes power at Omsk
 dateLabel: October 1918 – February 1919
 from: 1918-10-01T00:00:00Z
 to: 1919-03-01T00:00:00Z
@@ -9,7 +9,7 @@ links:
     - '1918-russian-civil-war:event-brest-annulled'
     - '1918-russian-civil-war:event-kolchak-coup'
   people: ['person:kolchak-alexander']
-  places: ['place:omsk']
+  places: ['place:omsk', 'place:moscow', 'place:minsk', 'place:kiev', 'place:kharkov']
   historiography: ['1918-russian-civil-war:historiography-why-the-whites-lost']
 sources:
   - source: source:chamberlin-1935-2
@@ -17,46 +17,12 @@ sources:
   - source: source:sumpf-2014
 ---
 
-Germany's revolution on 9 November did two things at once. It let the Soviet
-government annul Brest-Litovsk on the 13th, and it took the reason for the
-Allied intervention away — as Mawdsley puts it, victory in the west "eliminated
-the main incentive and military potential for large-scale involvement in
-Russia". The German army went home over the winter and everything Brest-Litovsk
-had signed away became a vacuum with several armies walking into it: the Red
-Army took Minsk in December, Riga and Kharkov in January, Kiev in February.
+Revolution broke out in Germany on 9 November 1918, and on the 13th the Soviet government annulled the peace of Brest-Litovsk. German troops went home over the winter. In the west and south-west the Red Army advanced behind them, taking [Minsk](place:minsk) in December, Riga and [Kharkov](place:kharkov) in January and [Kiev](place:kiev) in February.[^chamberlin-1935-2]
 
-Five days after the annulment, the anti-Bolshevik movement decided what it was
-going to be.
+In the east the anti-Bolshevik camp was changing hands. Its government, the Directory, had been formed in September at Ufa, near the Urals, and sat at [Omsk](place:omsk) in western Siberia. During the night of 17–18 November its Socialist Revolutionary members were arrested.[^chamberlin-1935-2]
 
-At [Omsk](place:omsk) on the night of 17–18 November the Socialist
-Revolutionary members of the Directory — the government that the Ufa conference
-had put together in September to unify the eastern anti-Bolsheviks — were
-arrested. The cabinet met in the morning. Nobody proposed releasing them.
-"There was some half-hearted talk of carrying on the administration with a
-Directory of three… But this was soon dropped; and there was general agreement
-that a personal dictatorship offered the only solution for the political
-crisis. Only one Minister, Shumilovsky, expressed dissent."[^chamberlin-1935-2]
-The question then was who, and the cabinet chose
-[Admiral Kolchak](person:kolchak-alexander), who accepted with the title of
-Supreme Ruler and took the office of commander-in-chief of all Russian land and
-naval forces as well.[^chamberlin-1935-2]
+The cabinet met in the morning. No one proposed releasing the prisoners, and there was "general agreement that a personal dictatorship offered the only solution for the political crisis". One minister dissented. The others chose [Admiral Kolchak](person:kolchak-alexander), who took the title of Supreme Ruler and the command of all Russian land and naval forces.[^chamberlin-1935-2]
 
-That is the moment the democratic counter-revolution ended. It had lasted from
-8 June to 18 November, and its epitaph is Chamberlin's: the relatively
-democratic bodies of the civil war — the Samara government, the Ufa Directory,
-the Kuban Rada, the Ukrainian nationalists — "were pitifully weak and were
-brushed aside by Reds and Whites with little difficulty".[^chamberlin-1935-2]
-A group of Socialist Revolutionaries took to calling themselves _Ninisti_, from
-the slogan "neither Lenin nor Kolchak"; the answer history gave them, in
-Chamberlin's phrase, was "either Lenin or Kolchak".[^chamberlin-1935-2]
+The coup ended the attempt, begun at Samara in June, to fight the Bolsheviks in the name of an elected assembly. Some Socialist Revolutionaries now adopted the slogan "neither Lenin nor Kolchak", but Chamberlin wrote that the choice had become "either Lenin or Kolchak".[^chamberlin-1935-2]
 
-It is also the moment the White movement acquired the thing it could never put
-down: a politics that had nothing to offer anybody. Sumpf's summary of what
-would beat them is short — what they lacked to win was "the unity provided by an
-ideology, an uncontested leader and a clearly defined project for a multiethnic
-nation in revolution".[^sumpf-2014] They had just acquired the second of those
-and destroyed any chance of the first and third in the same night.
-
-Whether that is really why they lost is argued about, and the argument has a
-card: [Did the Reds win, or did the Whites
-lose?](1918-russian-civil-war:historiography-why-the-whites-lost)
+Kolchak's authority was thin outside Siberia. Denikin commanded in the south, more than two thousand kilometres away, and other White forces were gathering in the north and north-west. Sumpf argues that the Whites lacked "the unity provided by an ideology, an uncontested leader and a clearly defined project for a multiethnic nation in revolution".[^sumpf-2014] Historians still debate [how far that explains their defeat](1918-russian-civil-war:historiography-why-the-whites-lost).

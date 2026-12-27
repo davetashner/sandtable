@@ -1,6 +1,6 @@
 ---
 id: 1918-russian-civil-war:beat-the-end-in-the-south
-title: Irkutsk and Novorossiysk
+title: White defeat in Siberia and the south
 dateLabel: December 1919 – April 1920
 from: 1919-12-01T00:00:00Z
 to: 1920-04-15T00:00:00Z
@@ -10,44 +10,22 @@ links:
     - '1918-russian-civil-war:event-novorossiysk-evacuation'
   people: ['person:kolchak-alexander', 'person:denikin-anton', 'person:wrangel-pyotr']
   places:
+    - 'place:omsk'
     - 'place:irkutsk'
-    - 'place:novorossiysk'
     - 'place:rostov-on-don'
     - 'place:ekaterinodar'
+    - 'place:novorossiysk'
+    - 'place:sevastopol'
   formations: ['1918-russian-civil-war:formation-czechoslovak-legion']
 sources:
   - source: source:chamberlin-1935-2
     pages: 203, 525–534
 ---
 
-Two endings, four thousand kilometres apart, five weeks apart.
+After the fall of [Omsk](place:omsk), Kolchak's army, his officials and thousands of civilians fled east along the Trans-Siberian railway through the Siberian winter. They were "rapidly thinned by disease, hunger and cold".[^chamberlin-1935-2]
 
-The [Czechoslovak Legion](1918-russian-civil-war:formation-czechoslovak-legion),
-which had begun the war by refusing to be disarmed and was now buying its
-passage east along a railway it still controlled, handed
-[Kolchak](person:kolchak-alexander) over to the Political Centre at
-[Irkutsk](place:irkutsk) on 15 January 1920. A revolutionary committee took
-over three days later with authorisation to execute him at its discretion. He
-was shot on a hill outside the town on the morning of 7 February, together with
-his prime minister Pepelyaev, and both bodies were put through a hole in the ice
-of the Angara. He knew what was coming and, by general testimony, "bore himself
-with courage and dignity throughout the period of his
-imprisonment".[^chamberlin-1935-2]
+[Kolchak](person:kolchak-alexander) got as far as [Irkutsk](place:irkutsk), near Lake Baikal. The [Czechoslovak Legion](1918-russian-civil-war:formation-czechoslovak-legion) still controlled the line and wanted safe passage to the Pacific. On 15 January 1920 it handed him to the Political Centre, the socialist-led body that had taken over the town. A Bolshevik revolutionary committee replaced the Centre a few days later. On the morning of 7 February Kolchak and his prime minister, Pepelyaev, were shot on a hill outside Irkutsk, and their bodies were put through a hole in the ice of the Angara river.[^chamberlin-1935-2]
 
-What went east behind him was worse than an army in retreat. The Siberian
-educated and middle classes, government officials, officers and their families
-and everyone who had already fled Bolshevism once now had to move again, and
-were "rapidly thinned by disease, hunger and cold".[^chamberlin-1935-2]
+On the southern front the retreat from Orel had become a collapse. The Red Army took [Rostov](place:rostov-on-don), at the mouth of the Don, on 8 January. It crossed into the Kuban, the steppe north of the Caucasus where the Volunteer Army had fought its first campaigns, and entered [Ekaterinodar](place:ekaterinodar) on 17 March. Ten days later it reached the Black Sea port of [Novorossiysk](place:novorossiysk). The troops who found room on the ships were taken across to Crimea. Many others were left on the quays.[^chamberlin-1935-2]
 
-In the south the Red Army took [Rostov](place:rostov-on-don) on 8 January and
-[Novorossiysk](place:novorossiysk) on 27 March. What could be got aboard a ship
-went to the Crimea; what could not was left on the quay. The Kuban capital,
-[Ekaterinodar](place:ekaterinodar), where Kornilov had been killed by a shell in
-April 1918 and where the Volunteer Army had begun, went on 17 March.
-[Denikin](person:denikin-anton) resigned on 4 April, nominated
-[Wrangel](person:wrangel-pyotr) to succeed him, and left Russia on a British
-warship. He lived another twenty-seven years and refused, in the next war, to
-have anything to do with the Germans.
-
-There was one White army left, on a peninsula, with a seven-kilometre isthmus
-behind it.
+[Denikin](person:denikin-anton) resigned on 4 April, named [Wrangel](person:wrangel-pyotr) as his successor and left Russia on a British warship.[^chamberlin-1935-2] The Whites now held one significant base in European Russia, the Crimean peninsula.
