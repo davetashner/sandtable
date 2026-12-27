@@ -24,6 +24,7 @@ import {
   type LabelPlacement,
 } from '../engine/layers/places.js';
 import { buildStyle, type MapTheme } from '../engine/map/style.js';
+import { useMapTheme } from '../engine/map/useMapTheme.js';
 import { tilesUrlFor } from '../engine/map/tiles.js';
 import { useMovementLayers, type MovementSource } from '../engine/layers/useMovementLayers.js';
 import { buildTallyLayers, tallyLabelCandidates, tallyMarkers } from '../engine/layers/tallies.js';
@@ -141,6 +142,9 @@ export function MapSurface({
 }: MapSurfaceProps) {
   const { now, range } = useClock();
   const label = labelNow(now, range);
+  // Every layer below reads its colours from the tokens as it is built, so the
+  // theme is an input to all four families even though none of them names it.
+  const theme = useMapTheme();
   const handle = useRef<MapHandle | null>(null);
   const { project, viewTick, follow } = useScreenProjection(handle);
   const {
@@ -150,6 +154,7 @@ export function MapSurface({
   } = useMovementLayers(movement, branch, {
     project: viewTick > 0 ? project : undefined,
     placementKey: viewTick,
+    theme,
     onSelect: onSelectFormation,
   });
   const { commanders, drawCommanders } = useCommanderTokens({
@@ -158,6 +163,7 @@ export function MapSurface({
     showCommanders,
     labelPerson,
     portrait,
+    theme,
     onSelect: onSelectCommander,
   });
   const placed = useLabelPasses({
@@ -174,7 +180,8 @@ export function MapSurface({
   // independent of the others — only the placements above are ordered.
   const placeLayers = useMemo(
     () => buildPlacesLayers({ places, placement: placed.places, placementKey: viewTick }),
-    [places, placed.places, viewTick],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- theme: see above
+    [places, placed.places, viewTick, theme],
   );
   const tallyLayers = useMemo(
     () =>
@@ -185,7 +192,8 @@ export function MapSurface({
         placementKey: viewTick,
         ...(onSelectTally ? { onSelect: onSelectTally } : {}),
       }),
-    [tallies, now, placed.tallies, viewTick, onSelectTally],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- theme: see above
+    [tallies, now, placed.tallies, viewTick, onSelectTally, theme],
   );
   const commanderLayers = useMemo(
     () => drawCommanders(placed.commanders, viewTick),
@@ -300,6 +308,7 @@ function useCommanderTokens({
   showCommanders,
   labelPerson,
   portrait,
+  theme,
   onSelect,
 }: {
   tracks: PersonTrack[];
@@ -307,6 +316,8 @@ function useCommanderTokens({
   showCommanders: boolean;
   labelPerson: ((personId: string) => string | undefined) | undefined;
   portrait: ((personId: string) => PortraitSource | undefined) | undefined;
+  /** The theme the rings and names are painted in. */
+  theme: string;
   onSelect: ((personId: string) => void) | undefined;
 }): {
   /** The commanders on the map at this instant — what the roster reads. */
@@ -332,8 +343,9 @@ function useCommanderTokens({
           })
         : [],
     // iconTick is a deliberate extra dependency: same inputs, a new portrait.
+    // theme is another: same inputs, new token colours.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [showCommanders, tracks, now, sides, labelPerson, icons, iconTick],
+    [showCommanders, tracks, now, sides, labelPerson, icons, iconTick, theme],
   );
   useEffect(() => {
     if (!portrait) return;
@@ -354,7 +366,8 @@ function useCommanderTokens({
             ...(onSelect ? { onSelect } : {}),
           })
         : [],
-    [commanders, tracks, now, sides, labelPerson, icons, iconTick, onSelect],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- theme, as above
+    [commanders, tracks, now, sides, labelPerson, icons, iconTick, onSelect, theme],
   );
 
   return { commanders, drawCommanders };

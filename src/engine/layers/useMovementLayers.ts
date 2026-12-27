@@ -33,6 +33,8 @@ export interface MovementLayoutOptions {
   project?: ((lngLat: [number, number]) => [number, number] | null) | undefined;
   /** Bump when the projection changes (map moves) so labels re-lay-out while the clock is paused. */
   placementKey?: number | undefined;
+  /** The theme the layers are painted in; a new one repaints them (`useMapTheme`). */
+  theme?: string | undefined;
   /**
    * What a click on a token does beyond highlighting it — opening the
    * formation's card (sand-y0u.29). The highlight is the hook's own business
@@ -60,7 +62,7 @@ export function useMovementLayers(
     () => composeRoutes(source.routes, source.formations, source.sides, branch),
     [source, branch],
   );
-  const { project, placementKey, onSelect } = layout;
+  const { project, placementKey, theme, onSelect } = layout;
   const scene = useMemo(
     () =>
       buildMovementScene({
@@ -76,8 +78,9 @@ export function useMovementLayers(
         project,
       }),
     // placementKey is a deliberate extra dependency: same projection function, new camera.
+    // So is theme: the colours are read from the tokens while the scene is built.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [composed, now, range.start, source.sides, selected, project, placementKey, onSelect],
+    [composed, now, range.start, source.sides, selected, project, placementKey, theme, onSelect],
   );
   return {
     layers: scene.layers,

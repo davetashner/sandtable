@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { useClock, useViewState } from '../engine/ClockContext.js';
 import { bedFor, cueFor } from '../engine/score.js';
-import { cueById, sourcesFor } from '../packs/audio-index.js';
+import { cueById, sourcesFor, type AudioIndexEntry } from '../packs/audio-index.js';
 import type { ScoreEntry } from '../packs/schema/index.js';
 import './score.css';
 
@@ -61,6 +61,16 @@ function fade(el: HTMLAudioElement, to: number, ms: number, done?: () => void): 
     }
   }, STEP_MS);
   return () => window.clearInterval(id);
+}
+
+/**
+ * The first source this browser says it can decode; they are listed best first.
+ * When it will not vouch for any of them the first is still tried, because
+ * `canPlayType` answers "maybe" at best and a wrong "no" should not mean silence.
+ */
+function playableSrc(el: HTMLAudioElement, entry: AudioIndexEntry): string {
+  const srcs = sourcesFor(entry);
+  return (srcs.find((s) => el.canPlayType(s.type) !== '') ?? srcs[0])?.src ?? '';
 }
 
 function play(el: HTMLAudioElement) {
@@ -152,8 +162,8 @@ function useCue(
       idle.dataset['cue'] = wanted;
       idle.loop = entry.loop;
       idle.volume = 0;
-      const srcs = sourcesFor(entry);
-      if (idle.getAttribute('src') !== srcs[0]?.src) idle.setAttribute('src', srcs[0]?.src ?? '');
+      const src = playableSrc(idle, entry);
+      if (idle.getAttribute('src') !== src) idle.setAttribute('src', src);
       play(idle);
       cancels.current.push(fade(idle, VOLUME, FADE_MS));
       if (current && !current.paused) {
@@ -195,9 +205,9 @@ function useBed(
     const entry = cueById(wantedBed);
     if (!entry) return;
     bed.loop = entry.loop;
-    const srcs = sourcesFor(entry);
-    if (bed.getAttribute('src') !== srcs[0]?.src) {
-      bed.setAttribute('src', srcs[0]?.src ?? '');
+    const src = playableSrc(bed, entry);
+    if (bed.getAttribute('src') !== src) {
+      bed.setAttribute('src', src);
       bed.volume = 0;
     }
     if (bed.paused) {
@@ -280,10 +290,8 @@ export function ScorePlayer({ score, opening, vignette }: ScorePlayerProps) {
           is not carried by sound alone (ADR 0008). */}
       <p className="score__status" role="status">
         <span className="score__status-text">{label}</span>
-        {enabled && verdict.silent ? (
-          <span className="score__note">
-            The score stops here: 22 August 1914 was the bloodiest day in French history.
-          </span>
+        {enabled && verdict.silent && verdict.entry?.note ? (
+          <span className="score__note">{verdict.entry.note}</span>
         ) : null}
       </p>
       {/* Two elements, so a cue can come up while the last one goes down. */}
