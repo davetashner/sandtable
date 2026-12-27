@@ -1,0 +1,57 @@
+/* Beat stepper, the foot of the dossier — tokens only. */
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.stepper__button {
+  appearance: none;
+  min-height: var(--target-min);
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--brass);
+  font: inherit;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.stepper__button:hover:not([aria-disabled='true']) {
+  border-color: var(--line);
+  background: var(--panel-2);
+}
+
+.stepper__button[aria-disabled='true'] {
+  color: var(--muted);
+  cursor: default;
+}
+
+.stepper__place {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* On a phone the sheet scrolls and the dossier does not, so the stepper sticks
+   to the sheet's lower edge; the offset is the sheet's own bottom padding. At
+   peek there is room for the beat's title and nothing else. */
+.sheet__body .stepper {
+  position: sticky;
+  bottom: -14px;
+  z-index: 1;
+  padding-bottom: var(--space-2);
+}
+
+.sheet[data-detent='peek'] .stepper {
+  position: static;
+}

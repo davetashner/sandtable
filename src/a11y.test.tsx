@@ -23,7 +23,7 @@
 import { readFileSync } from 'node:fs';
 import axe, { type Result, type RunOptions } from 'axe-core';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { Gallery } from './gallery/Gallery.js';
 
 // MapLibre needs WebGL; the map surface stands in as the region it renders.
@@ -94,6 +94,17 @@ describe('accessibility (axe-core)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Back to the campaign' }));
     fireEvent.click(screen.getByRole('button', { name: /^The right wing bleeds/ }));
     expect(report(await violationsOf(container)), 'a card open').toBe('');
+
+    // A second card on top of the first: the frame gains its way back.
+    fireEvent.click(screen.getByRole('button', { name: /^Joseph Joffre — / }));
+    expect(screen.getByRole('button', { name: 'Return to story' })).toBeInTheDocument();
+    expect(report(await violationsOf(container)), 'a card behind a card').toBe('');
+
+    // The last chapter, where Next has nowhere to go.
+    const chapters = screen.getByRole('group', { name: /^Chapters/ });
+    fireEvent.click(within(chapters).getAllByRole('button').at(-1)!);
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveAttribute('aria-disabled', 'true');
+    expect(report(await violationsOf(container)), 'the last beat').toBe('');
   }, 30000);
 
   /**

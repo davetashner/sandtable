@@ -49,12 +49,13 @@ app.
    then the canvas, then its two zoom buttons and the attribution.
 5. **The cast** — one stop per portrait, in pack order.
 6. **The dossier** — the beat's picture (opens full size), its credit, the
-   names in the prose, the footnote references and their backrefs, then the
-   Related chips.
+   names in the prose, the footnote references and their backrefs, the
+   Related chips, then **Previous** and **Next** beat (`sand-vys.4`).
 7. **The Meanwhile filter** — one toggle per science field.
 8. **The transport** — jump to start · play · step · speed.
-9. **The scrubber**, then the timeline's markers — **one stop for the row** —
-   then the gauges under it.
+9. **The chapter bands** — one stop for the row (`sand-vys.4`) — then **the
+   scrubber**, then the timeline's markers — **one stop for the row** — then
+   the gauges under it.
 
 89 stops on that scene, of which 21 are cast portraits and **one** is the
 timeline's fifty-six event markers: the chrome is 15 and the rest is content.
@@ -84,6 +85,17 @@ not the range's.
 The hook is `src/engine/roving.ts`, and it is deliberately shared: the map's
 roster is the same shape and the same problem.
 
+### The chapter bands are one stop too (`sand-vys.4`)
+
+The bands along the top of the strip were decoration and are buttons now, each
+going to the start of its beat. They take the markers row's rules whole: a
+roving `tabindex`, `data-owns-keys`, and `Tab` landing on the chapter the clock
+is in. A band is drawn to scale and its button is not: a one-day beat in a
+five-month campaign is a few pixels wide, so the button keeps the target floor
+and the band is drawn inside it. Where two buttons overlap, the visible band is
+what takes the click. **Previous** and **Next** in the dossier reach every beat
+at full size whatever its length.
+
 ### Keys
 
 | Key                 | Does                                                                   | Where                                    |
@@ -93,14 +105,15 @@ roster is the same shape and the same problem.
 | `Shift`+`←` `→`     | step it further                                                        | ”                                        |
 | `Home` / `End`      | jump to the start or the end of the range                              | ”                                        |
 | `,` / `.`           | slower / faster                                                        | ”                                        |
+| `[` / `]`           | the previous / next beat, closing an open card                         | anywhere but a text field or a list      |
 | `←` `→` `↑` `↓`     | pan the map                                                            | with the map focused                     |
 | `+` / `-`           | zoom the map                                                           | ”                                        |
 | `Escape`            | close the chapter index, the full-size view, the premise; leave a tour | in each                                  |
 | `Space` / `→` / `←` | let a tour on, forward, back                                           | while a tour is running                  |
 | `↑` / `↓`           | raise or lower the dossier sheet                                       | on the sheet's handle, on a phone        |
-| `←` `→`             | move between events                                                    | in the timeline's markers row            |
+| `←` `→`             | move between events, or chapters                                       | in the timeline's markers or band row    |
 | `↑` `↓` `←` `→`     | move between the things on the map                                     | in the map's roster                      |
-| `Home` / `End`      | the first and the last of either row                                   | ”                                        |
+| `Home` / `End`      | the first and the last of any of those rows                            | ”                                        |
 | `Enter`             | open the roster; open what the keyboard is on                          | ”                                        |
 
 **"Anywhere the focus does not own its keys"** is `src/engine/shortcuts.ts`, and
@@ -131,7 +144,12 @@ says which keys drive it, because MapLibre gives it `tabindex` and nothing else.
   drag the keyboard back — the reader is already somewhere else, and chasing
   them would be a trap rather than a courtesy.
 - **A card** opens in the dossier where the beat was; "← Back to the narrative"
-  is its first stop.
+  is its first stop. A card opened from another card has two: "← Back to" the
+  card before, which puts the keyboard on that card's own first stop, and
+  "Return to story" (`sand-vys.4`).
+- **Previous and Next beat** keep the keyboard, so a reader can press through
+  the campaign. At either end the control is `aria-disabled` rather than
+  `disabled`, which would have dropped focus to the top of the page.
 
 ### The map has a keyboard now (`sand-pmz.11`)
 

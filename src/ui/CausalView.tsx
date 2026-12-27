@@ -10,6 +10,7 @@ import { chainAround, chainsFor, fullChain, RELATION_LABEL } from '../engine/cau
 import type { CausalLink, Source } from '../packs/schema/index.js';
 import './card.css';
 import './causal.css';
+import { CardBack } from './CardBack.js';
 import { Prose } from './Prose.js';
 
 export interface CausalViewProps {
@@ -59,11 +60,7 @@ export function CausalView({
 
   return (
     <article className="card causal" aria-label="Causal chain">
-      {onBack && (
-        <button type="button" className="card__back" onClick={onBack}>
-          ← Back to the narrative
-        </button>
-      )}
+      {onBack && <CardBack onBack={onBack} />}
       <p className="card__eyebrow">Causal chain</p>
       <h2 className="card__title">
         {name(focal.from)} → {name(focal.to)}

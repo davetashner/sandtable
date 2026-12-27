@@ -46,14 +46,18 @@ describe('focus', () => {
     expect(exitNow(memory, Date.UTC(1916, 0, 13))).toBe(memory.campaignNow);
     expect(exitNow(memory, Date.UTC(1905, 11, 1))).toBe(memory.campaignNow);
   });
-  it('keeps the pace a range can offer and swaps the one it cannot', () => {
-    // A zoom-in and the campaign both read at an hour a second.
-    expect(enterSpeed(HOUR, range)).toBe(HOUR);
-    expect(enterSpeed(HOUR, memory.campaignRange)).toBe(HOUR);
+  const campaign = memory.campaignRange;
+  it("enters at the level's own pace when the reader never chose one (sand-vys.4)", () => {
+    // Both ladders offer a day a second, which would play the Marne in 7 s.
+    expect(defaultSpeedFor(campaign)).toBe(DAY);
+    expect(enterSpeed(DAY, range, campaign)).toBe(HOUR);
+  });
+  it('keeps a pace the reader chose where the level offers it, and swaps one it cannot', () => {
+    expect(enterSpeed(6 * HOUR, range, campaign)).toBe(6 * HOUR);
     // Five years cannot: an hour a second would take a working day to play.
     const epilogue = { start: Date.UTC(1915, 0, 1), end: Date.UTC(1919, 11, 31) };
-    expect(enterSpeed(HOUR, epilogue)).toBe(defaultSpeedFor(epilogue));
-    expect(enterSpeed(HOUR, epilogue)).toBeGreaterThanOrEqual(DAY);
+    expect(enterSpeed(HOUR, epilogue, campaign)).toBe(defaultSpeedFor(epilogue));
+    expect(enterSpeed(HOUR, epilogue, campaign)).toBeGreaterThanOrEqual(DAY);
   });
   it('resolves the focus id against the pack battles', () => {
     expect(range.end - range.start).toBe(7 * DAY);

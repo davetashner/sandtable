@@ -35,7 +35,8 @@ export type OpenCard =
 
 const KINDS = Object.keys(CARD_FAMILIES) as EntityKind[];
 
-function resolveCard(id: string | undefined): OpenCard | undefined {
+/** The card an id opens, if any family answers to it. */
+export function resolveCard(id: string | undefined): OpenCard | undefined {
   if (!id) return undefined;
   if (id === BIBLIOGRAPHY_CARD) return { kind: 'bibliography', card: { id } };
   for (const kind of KINDS) {

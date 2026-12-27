@@ -39,6 +39,24 @@
   text-decoration: underline;
 }
 
+/* Two doors on one line, or two lines when the card behind has a long name. */
+.card__trail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  margin: 0 0 8px;
+}
+
+.card__trail .card__back {
+  margin: 0;
+  text-align: left;
+}
+
+.card__back--story {
+  color: var(--muted);
+}
+
 .card__eyebrow {
   margin: 0 0 2px;
   font-family: var(--font-mono);

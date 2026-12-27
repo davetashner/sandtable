@@ -1,20 +1,27 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { ClockProvider } from '../engine/ClockContext.js';
 import { DAY } from '../engine/clock.js';
-import { Timeline } from './Timeline.js';
+import { Timeline, type TimelinePhase } from './Timeline.js';
 import { OWNS_KEYS } from '../engine/shortcuts.js';
 
 const START = Date.UTC(1914, 7, 4);
 const END = START + 42 * DAY;
 
-function mount() {
+function mount(onSelectPhase?: (p: TimelinePhase) => void) {
   return render(
     <ClockProvider range={{ start: START, end: END }} syncUrl={false}>
       <Timeline
         title="Test"
+        {...(onSelectPhase ? { onSelectPhase } : {})}
         phases={[
-          { id: 'p1', title: 'Mobilization', from: START, to: START + 5 * DAY },
+          {
+            id: 'p1',
+            title: 'Mobilization',
+            dateLabel: '4–9 August',
+            from: START,
+            to: START + 5 * DAY,
+          },
           {
             id: 'p2',
             title: 'The wide wheel',
@@ -38,8 +45,9 @@ describe('<Timeline>', () => {
     expect(document.querySelectorAll('.timeline__band').length).toBeGreaterThan(0);
     // The full title is printed once, where it fits, and it is real text.
     expect(screen.getByText('Mobilization', { selector: '.timeline__phase' })).toBeInTheDocument();
-    // The hover survives for the mouse, and nothing depends on it.
-    expect(document.querySelector('.timeline__band')).toHaveAttribute('title');
+    // A band says which chapter it is to the mouse and to a screen reader.
+    const band = screen.getByRole('button', { name: 'Go to Mobilization — 4–9 August' });
+    expect(band).toHaveAttribute('title', 'Mobilization — 4–9 August');
   });
 
   it('shows now, the active phase and the scrubber', () => {
@@ -158,6 +166,51 @@ describe('<Timeline>', () => {
       fireEvent.keyDown(slider, { key: 'ArrowRight', shiftKey: true });
       expect(screen.getByText('Day 1')).toBeInTheDocument();
     });
+  });
+
+  it('goes to the start of a chapter from its band (sand-vys.4)', () => {
+    const onSelectPhase = vi.fn();
+    mount(onSelectPhase);
+    const band = screen.getByRole('button', { name: 'Go to Hypothetical · The wide wheel' });
+    fireEvent.click(band);
+    expect(screen.getByText('Day 20')).toBeInTheDocument();
+    expect(band).toHaveAttribute('aria-current', 'step');
+    expect(onSelectPhase).toHaveBeenCalledWith(expect.objectContaining({ id: 'p2' }));
+  });
+
+  it('makes the bands one tab stop, at the current chapter, walked with the arrows', () => {
+    mount();
+    const bands = [...document.querySelectorAll<HTMLElement>('.timeline__band')];
+    expect(bands.map((b) => b.tabIndex)).toEqual([0, -1]);
+    fireEvent.keyDown(bands[0]!, { key: 'ArrowRight' });
+    expect(bands[1]).toHaveFocus();
+    expect(screen.getByText('Day 0')).toBeInTheDocument(); // the clock did not move
+  });
+
+  it('keeps brief neighbours from being drawn on top of one another', () => {
+    const at = (days: number) => START + days * DAY;
+    const phase = (id: string, from: number, to: number) => ({
+      id,
+      title: id,
+      from: at(from),
+      to: at(to),
+    });
+    render(
+      <ClockProvider range={{ start: START, end: at(100) }} syncUrl={false}>
+        <Timeline
+          phases={[phase('a', 0, 10), phase('b', 10, 11), phase('c', 11, 12), phase('d', 12, 100)]}
+        />
+      </ClockProvider>,
+    );
+    const bands = [...document.querySelectorAll<HTMLElement>('.timeline__band')];
+    expect(bands.map((b) => b.hasAttribute('data-brief'))).toEqual([false, true, true, false]);
+    // To scale, but never within 6px of the brief band before it.
+    expect(bands.map((b) => b.style.getPropertyValue('--at'))).toEqual([
+      '0cqw',
+      'min(max(10cqw), 100cqw - 6px)',
+      'min(max(11cqw, 10cqw + 6px), 100cqw - 6px)',
+      '12cqw',
+    ]);
   });
 
   it('toggles play with the button and space, changes speed with the select', () => {

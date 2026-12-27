@@ -42,14 +42,18 @@ export function enterNow(now: number, range: ClockRange, wanted?: number): numbe
 }
 
 /**
- * The pace to run at inside a range: the one already running where that range
- * can offer it, otherwise the range's own default. The campaign and every
- * zoom-in in it read at an hour a second and keep it; a chapter that spans
- * four years cannot — at an hour a second it would take a working day to play,
- * and the reader would be handed a scrubber that does not move.
+ * The pace to run at inside a range entered from `outer`: one the reader (or a
+ * tour) chose, where the new range can offer it, otherwise the new range's own
+ * default.
+ *
+ * The outer range's default does not count as a choice (sand-vys.4). A campaign
+ * starts at a day a second, and a week-long battle offers that pace too, so
+ * carrying it in would play the Marne in seven seconds.
  */
-export function enterSpeed(speed: number, range: ClockRange): number {
-  return speedPresetsFor(range).some((p) => p.speed === speed) ? speed : defaultSpeedFor(range);
+export function enterSpeed(speed: number, range: ClockRange, outer: ClockRange): number {
+  const chosen = speed !== defaultSpeedFor(outer);
+  const offered = speedPresetsFor(range).some((p) => p.speed === speed);
+  return chosen && offered ? speed : defaultSpeedFor(range);
 }
 
 /**

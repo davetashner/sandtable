@@ -19,16 +19,21 @@ export const DAY = 24 * HOUR;
 export const WEEK = 7 * DAY;
 
 /**
- * The reading pace: **one simulated hour per real second**, the speed a clock
- * runs at unless something asks for another. Slow enough to read the narrative
- * while the tokens move, which is the whole point (sand-1l0.28, sand-1l0.31) —
- * anything faster turns a dossier into a flicker. The guided tour plays at this
- * speed too (`TOUR_SPEED` in tour.ts).
+ * The reading pace: **one simulated hour per real second**. Slow enough to read
+ * the narrative while the tokens move (sand-1l0.28, sand-1l0.31), so it is what
+ * a battle plays at and what the guided tour plays at (`TOUR_SPEED` in tour.ts).
  *
- * A range too long for it lands on the slowest pace it does offer; see
- * `defaultSpeedFor`.
+ * It is not what a campaign starts at: at an hour a second the 115 days of 1914
+ * take 46 minutes and look stalled. `defaultSpeedFor` picks the pace from the
+ * length of the range (sand-vys.4).
  */
-export const DEFAULT_SPEED = 1 * HOUR;
+export const READING_SPEED = 1 * HOUR;
+
+/** A range this short is a battle, and plays at the reading pace. */
+const BATTLE_SPAN = 3 * DAY;
+
+/** How long one pass over anything longer should take, in real seconds. */
+const TARGET_PASS_SECONDS = 120;
 
 export interface ClockRange {
   /** Inclusive start, epoch ms. */
@@ -171,14 +176,13 @@ export function createClock(opts: ClockOptions): Clock {
  * Speed presets that suit a range: hours-per-second for a battle, days or
  * weeks per second for a campaign, months for a multi-year era.
  *
- * Every ladder short enough to read at brackets `DEFAULT_SPEED`, so the pace a
- * clock starts at is always one of the choices offered — see `defaultSpeedFor`.
- * The fast end is kept for scrubbing: at 1 day/s the whole 1914 campaign sweeps
- * past in two minutes, which is how you find a moment rather than read one.
+ * The rungs are what `defaultSpeedFor` chooses among, so the pace a clock starts
+ * at is always one of the choices offered. Every ladder has rungs slower than
+ * its default, for reading, and at least one faster, for finding a moment.
  */
 export function speedPresetsFor(range: ClockRange): SpeedPreset[] {
   const span = range.end - range.start;
-  if (span <= 3 * DAY) {
+  if (span <= BATTLE_SPAN) {
     return [
       { speed: 1 * MINUTE, label: '1 min / s' },
       { speed: 10 * MINUTE, label: '10 min / s' },
@@ -195,12 +199,14 @@ export function speedPresetsFor(range: ClockRange): SpeedPreset[] {
       { speed: 6 * HOUR, label: '6 h / s' },
       { speed: 12 * HOUR, label: '12 h / s' },
       { speed: 1 * DAY, label: '1 day / s' },
+      { speed: 2 * DAY, label: '2 days / s' },
     ];
   }
   if (span <= 3 * 365 * DAY) {
     return [
       { speed: 12 * HOUR, label: '12 h / s' },
       { speed: 1 * DAY, label: '1 day / s' },
+      { speed: 2 * DAY, label: '2 days / s' },
       { speed: 3 * DAY, label: '3 days / s' },
       { speed: 1 * WEEK, label: '1 week / s' },
       { speed: 4 * WEEK, label: '4 weeks / s' },
@@ -209,6 +215,7 @@ export function speedPresetsFor(range: ClockRange): SpeedPreset[] {
   return [
     { speed: 1 * DAY, label: '1 day / s' },
     { speed: 1 * WEEK, label: '1 week / s' },
+    { speed: 2 * WEEK, label: '2 weeks / s' },
     { speed: 4 * WEEK, label: '4 weeks / s' },
     { speed: 13 * WEEK, label: '3 months / s' },
     { speed: 52 * WEEK, label: '1 year / s' },
@@ -216,17 +223,23 @@ export function speedPresetsFor(range: ClockRange): SpeedPreset[] {
 }
 
 /**
- * The pace a clock over this range should start at: the reading pace where the
- * range is short enough to offer it, otherwise the slowest pace it does — a
- * five-year era at an hour a second would take a fortnight to watch.
+ * The pace a clock over this range should start at (sand-vys.4).
  *
- * Derived from `speedPresetsFor` rather than restated, so the starting speed is
+ * A battle plays at the reading pace. Anything longer plays at whichever preset
+ * brings one pass over the range closest to `TARGET_PASS_SECONDS`, which puts
+ * every campaign in the library between a minute and a half and three minutes.
+ * "Closest" is by ratio: twice too long is as far off as twice too short.
+ *
+ * Chosen from `speedPresetsFor` rather than computed, so the starting speed is
  * always selectable in the timeline's own control and the two cannot drift.
  */
 export function defaultSpeedFor(range: ClockRange): number {
-  const presets = speedPresetsFor(range);
-  const reading = presets.find((p) => p.speed === DEFAULT_SPEED);
-  return reading?.speed ?? presets[0]?.speed ?? DEFAULT_SPEED;
+  const span = range.end - range.start;
+  if (span <= BATTLE_SPAN) return READING_SPEED;
+  const miss = (speed: number) => Math.abs(Math.log(span / speed / TARGET_PASS_SECONDS));
+  return speedPresetsFor(range)
+    .map((p) => p.speed)
+    .reduce((best, speed) => (miss(speed) < miss(best) ? speed : best));
 }
 
 /**

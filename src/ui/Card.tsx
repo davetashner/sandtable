@@ -10,6 +10,7 @@ import { BIBLIOGRAPHY_CARD } from '../engine/bibliography.js';
 import type { Citation, Source } from '../packs/schema/index.js';
 import './card.css';
 import './bibliography.css';
+import { CardBack } from './CardBack.js';
 import { EntityLink, Prose } from './Prose.js';
 
 export interface CardChip {
@@ -56,11 +57,7 @@ export function Card({
   const md = [summary, body].filter(Boolean).join('\n\n');
   return (
     <article className="card" aria-label={title}>
-      {onBack && (
-        <button type="button" className="card__back" onClick={onBack}>
-          ← Back to the narrative
-        </button>
-      )}
+      {onBack && <CardBack onBack={onBack} />}
       <p className="card__eyebrow">{eyebrow}</p>
       <h2 className="card__title">{title}</h2>
       {meta && <p className="card__meta">{meta}</p>}

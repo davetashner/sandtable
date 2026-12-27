@@ -7,7 +7,9 @@ scenario pack it is given.
   with seek/step/play/pause/setSpeed/setRange, a requestAnimationFrame loop
   while playing, speed in simulated ms per real second, presets and keyboard
   steps that scale with the range (hours for a battle, days for a campaign,
-  weeks for an era). Framework-free; tests inject the scheduler.
+  weeks for an era). `defaultSpeedFor(range)` is the pace a range starts at: an
+  hour a second for a battle, otherwise the preset nearest a two-minute pass.
+  Framework-free; tests inject the scheduler.
 - `ticks.ts` — nice axis ticks (15 min → 10 years, UTC calendar-aware) and the
   labels for "now" (`Day 20 — Monday, 24 August 1914, 12:00`).
 - `url-state.ts` — deep links (ADR 0009): `?t=…&branch=…&focus=…&layers=…` ⇄
@@ -35,8 +37,11 @@ scenario pack it is given.
 - `focus.ts` — zoom-in logic: a battle's clock range, the instant to enter at,
   the instant to restore on exit; the App's FocusController applies it from
   the URL's `focus` slot.
-- `beats.ts` — which narrative beat is on now (time × branch × focus) and how a
-  citation reads; used by the dossier.
+- `beats.ts` — which narrative beat is on now (time × branch × focus), its number
+  and neighbours in the run (`beatPosition`), and how a citation reads; used by
+  the dossier.
+- `card-trail.ts` — the cards a reader came through, for the dossier's "Back to".
+  Held for the session and not in the URL.
 - `confidence.ts` — the pack's one vocabulary for how sure it is
   (`high | medium | low | contested`), the ordering (`weakest`), the rule that
   a waypoint inherits its route's or track's confidence unless it carries its

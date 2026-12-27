@@ -68,7 +68,8 @@ Four things the epilogue found, none of them invented for it:
   hour a second a five-year chapter takes a working day to play. `enterSpeed`
   takes the running pace when the new range's ladder offers it and the range's
   own default when it does not, and `FocusMemory` carries the campaign pace
-  back out. `exitNow` now ignores an instant the campaign cannot hold — a
+  back out. (As of `sand-vys.4` a campaign starts faster than its battles, so
+  only a pace the reader chose is carried in; the campaign's default is not.) `exitNow` now ignores an instant the campaign cannot hold — a
   chapter set outside it is always "later", and taking that would park every
   reader who opened the epilogue on the last day of the pack.
 - **Two ordering bugs on deep links into a focus**, both latent before there

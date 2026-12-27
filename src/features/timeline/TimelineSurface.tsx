@@ -22,6 +22,7 @@ export function TimelineSurface() {
         .map((b) => ({
           id: b.id,
           title: b.title,
+          dateLabel: b.dateLabel,
           ...packIndex.spans.beats.get(b.id)!,
           ...(branch.kind === 'counterfactual' && b.branch === branch.id
             ? { hypothetical: true }
@@ -87,6 +88,8 @@ export function TimelineSurface() {
         title={focus ? focus.title : seed.pack.title}
         phases={phases}
         markers={markers}
+        // The chapter opens in the dossier, so a card in front of it goes.
+        onSelectPhase={() => controls?.setCard(undefined)}
         onSelectMarker={(m) => {
           if (
             m.kind === 'tech' ||

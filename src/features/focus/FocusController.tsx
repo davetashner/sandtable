@@ -17,9 +17,9 @@ import { useFocus } from '../view/view.js';
  * back/forward work.
  *
  * The pace is part of it because a level may be a different length of thing
- * (ADR 0015): the campaign and its zoom-ins all read at an hour a second, but
- * a chapter spanning 1915–1919 cannot, so it is entered at a pace its own
- * ladder offers and the campaign's is put back on the way out.
+ * (ADR 0015): a campaign plays at days a second, a battle at an hour a second
+ * and a chapter spanning 1915–1919 at weeks, so each is entered at a pace that
+ * suits it (`enterSpeed`) and the campaign's is put back on the way out.
  */
 export function FocusController() {
   const focus = useFocus();
@@ -36,7 +36,7 @@ export function FocusController() {
       const range = battleRange(focus);
       const wanted = parseViewState(window.location.search).t;
       clock.setRange(range, enterNow(st.now, range, wanted));
-      clock.setSpeed(enterSpeed(st.speed, range));
+      clock.setSpeed(enterSpeed(st.speed, range, st.range));
     } else if (memory.current) {
       clock.setRange(memory.current.campaignRange, exitNow(memory.current, st.now));
       clock.setSpeed(memory.current.campaignSpeed);

@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   createClock,
   DAY,
-  DEFAULT_SPEED,
   defaultSpeedFor,
   HOUR,
   MINUTE,
+  READING_SPEED,
   speedLabel,
   speedPresetsFor,
   stepFor,
@@ -90,8 +90,9 @@ describe('createClock', () => {
     const clock = createClock({ range: { start: START, end: END }, now: START + 30 * DAY, ...s });
     clock.setRange({ start: START + 40 * DAY, end: START + 41 * DAY });
     expect(clock.get().now).toBe(START + 40 * DAY);
+    const before = clock.get().speed;
     clock.setSpeed(0);
-    expect(clock.get().speed).toBe(DEFAULT_SPEED);
+    expect(clock.get().speed).toBe(before);
     clock.setSpeed(6 * HOUR);
     expect(clock.get().speed).toBe(6 * HOUR);
   });
@@ -120,29 +121,50 @@ describe('presets', () => {
     expect(stepFor({ start: 0, end: 6 * HOUR }).large).toBe(HOUR);
   });
 
-  it('a clock starts at the reading pace, not a skim (sand-1l0.31)', () => {
-    // The 1914 campaign: 2 August to 25 November.
-    const campaign = { start: START, end: START + 115 * DAY };
-    expect(defaultSpeedFor(campaign)).toBe(HOUR);
-    expect(createClock({ range: campaign, raf: () => 0, caf: () => {} }).get().speed).toBe(HOUR);
-    // A battle offers it too.
-    expect(defaultSpeedFor({ start: 0, end: 12 * HOUR })).toBe(HOUR);
+  /** Real seconds to play a range through at the pace it starts at. */
+  const passOf = (days: number) => {
+    const range = { start: START, end: START + days * DAY };
+    return (days * DAY) / defaultSpeedFor(range);
+  };
+
+  it.each([
+    ['1941, two weeks', 15.33, 3 * HOUR],
+    ['1914, four months', 115, DAY],
+    ['1917, eight months', 247.5, 2 * DAY],
+    ['1915, a year', 364, 3 * DAY],
+    ['1918–22, five years', 1824.75, 2 * WEEK],
+  ])('plays a campaign through in 90 to 180 seconds — %s (sand-vys.4)', (_, days, speed) => {
+    expect(defaultSpeedFor({ start: START, end: START + days * DAY })).toBe(speed);
+    expect(passOf(days)).toBeGreaterThanOrEqual(90);
+    expect(passOf(days)).toBeLessThanOrEqual(180);
+  });
+
+  it('never strays far from that at any length between', () => {
+    for (let days = 4; days < 6000; days = Math.ceil(days * 1.07)) {
+      expect(passOf(days), `${days} days`).toBeGreaterThan(60);
+      expect(passOf(days), `${days} days`).toBeLessThan(240);
+    }
+  });
+
+  it('plays a battle at an hour a second, up to a week of one', () => {
+    for (const days of [0.25, 0.5, 1, 3, 7])
+      expect(defaultSpeedFor({ start: 0, end: days * DAY }), `${days} days`).toBe(READING_SPEED);
+  });
+
+  it('gives a new clock the default for its range, unless it is told a speed', () => {
+    const range = { start: START, end: END };
+    expect(createClock({ range }).get().speed).toBe(DAY);
+    expect(createClock({ range, speed: HOUR }).get().speed).toBe(HOUR);
   });
 
   it('the starting pace is always one of the offered presets', () => {
-    for (const span of [12 * HOUR, 115 * DAY, 2 * 365 * DAY, 5 * 365 * DAY]) {
+    for (const span of [12 * HOUR, 4 * DAY, 115 * DAY, 2 * 365 * DAY, 5 * 365 * DAY]) {
       const range = { start: START, end: START + span };
       expect(speedPresetsFor(range).map((p) => p.speed)).toContain(defaultSpeedFor(range));
     }
   });
 
-  it('a range too long to read at falls back to its slowest pace', () => {
-    const era = { start: START, end: START + 5 * 365 * DAY };
-    expect(defaultSpeedFor(era)).toBe(DAY);
-    expect(defaultSpeedFor(era)).not.toBe(DEFAULT_SPEED);
-  });
-
-  it('the campaign ladder brackets the reading pace and keeps a scrubbing speed', () => {
+  it('the campaign ladder keeps the reading pace, and a rung faster than its default', () => {
     const labels = speedPresetsFor({ start: START, end: END }).map((p) => p.label);
     expect(labels).toEqual([
       '15 min / s',
@@ -151,6 +173,7 @@ describe('presets', () => {
       '6 h / s',
       '12 h / s',
       '1 day / s',
+      '2 days / s',
     ]);
   });
 
