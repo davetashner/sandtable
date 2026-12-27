@@ -94,7 +94,7 @@ export interface AudioIndexEntry {
   key?: string;
   bpm?: number;
   loudness?: Loudness;
-  /** True when the master was present locally when the index was built. */
+  /** True when the master was on the machine that made these sources. */
   present: boolean;
 }
 
@@ -242,9 +242,41 @@ export function sourcesFor(
   ];
 }
 
+/**
+ * What to index for a cue whose master is not on this machine. Its derivatives
+ * are already in the bucket, so the encode another checkout recorded still
+ * stands; without this, adding one cue here would silence all the others.
+ */
+export function carryEncode(
+  entry: AudioIndexEntry,
+  stem: string,
+  previous?: AudioIndexEntry,
+): AudioIndexEntry {
+  // A renamed master is a different recording, and nothing is known about it.
+  const src = sourcesFor(entry.dir, stem)[0]!.src;
+  if (!previous?.sources.some((s) => s.src === src)) return entry;
+  return {
+    ...entry,
+    duration: previous.duration,
+    sources: previous.sources,
+    ...(previous.loudness ? { loudness: previous.loudness } : {}),
+    present: previous.present,
+  };
+}
+
+/** `aws s3 sync` filters: the derivatives, and never a master, some of which are .m4a. */
+export const UPLOAD_FILTERS = [
+  '--exclude',
+  '*',
+  '--include',
+  `*/${DERIVED_DIR}/*.opus`,
+  '--include',
+  `*/${DERIVED_DIR}/*.m4a`,
+];
+
 async function buildOne(
   manifestPath: string,
-  opts: { encode: boolean },
+  indexed: Map<string, AudioIndexEntry>,
 ): Promise<{ entry: AudioIndexEntry; warnings: string[] }> {
   const c: CueT = Cue.parse(JSON.parse(readFileSync(manifestPath, 'utf8')));
   const dir = dirname(manifestPath);
@@ -272,7 +304,7 @@ async function buildOne(
     present,
   };
 
-  if (!present || !opts.encode) return { entry, warnings };
+  if (!present) return { entry: carryEncode(entry, stem, indexed.get(c.id)), warnings };
 
   const p = probe(master);
   if (Math.abs(p.duration - c.duration) > 0.5) {
@@ -378,8 +410,9 @@ async function main() {
 
   const entries: AudioIndexEntry[] = [];
   const allWarnings: string[] = [];
+  const indexed = new Map(readIndex()?.entries.map((e) => [e.id, e]));
   for (const p of manifests) {
-    const { entry, warnings } = await buildOne(p, { encode: true });
+    const { entry, warnings } = await buildOne(p, indexed);
     entries.push(entry);
     allWarnings.push(...warnings);
     const how = entry.sources.length
@@ -395,7 +428,7 @@ async function main() {
   };
   writeFileSync(INDEX_FILE, JSON.stringify(index, null, 2) + '\n');
   console.log(
-    `wrote ${INDEX_FILE} (${entries.length} cues, ${entries.filter((e) => e.present).length} present locally)`,
+    `wrote ${INDEX_FILE} (${entries.length} cues, ${entries.filter((e) => e.sources.length).length} encoded)`,
   );
   for (const w of allWarnings) console.log(`  ! ${w}`);
 
@@ -408,12 +441,7 @@ async function main() {
         'sync',
         AUDIO_ROOT,
         `s3://${BUCKET}/audio`,
-        '--exclude',
-        '*',
-        '--include',
-        '*.opus',
-        '--include',
-        '*.m4a',
+        ...UPLOAD_FILTERS,
         '--cache-control',
         'public, max-age=31536000, immutable',
         '--only-show-errors',

@@ -31,6 +31,52 @@ headroom in a voice recording. Generated masters arrive far louder and uneven; t
 prints what each one came in at and what it went out at, and warns if a cue
 lands more than 1.5 LU from target.
 
+## Narration from Audio Studio
+
+`scripts/narration-bridge.ts` carries an era to Audio Studio, on the Mac Studio,
+and brings the readings back. `--era` is the directory under `content/eras/`.
+
+```bash
+npm run narration:export -- --era 1941-pearl-harbor
+#   writes ~/Studio/projects/sandtable-1941-pearl-harbor (--out, --voice change that)
+#   … render, listen and retake in Audio Studio's /audiobooks/ …
+npm run narration:import -- --era 1941-pearl-harbor \
+  --from ~/Studio/projects/sandtable-1941-pearl-harbor --wire
+npm run audio -- --upload     # publish the derivatives, before merging
+```
+
+- **Export** writes one chapter per beat and one turn per paragraph. A turn's
+  `text` is the prose as printed; `spoken_override` is there when a speech model
+  would misread it ("XVII Corps", "0755"). Names are respelled in the project's
+  `glossary.json`, which starts from `scripts/lib/narration-glossary.ts`.
+- **Exporting again** after a beat changes rewrites that chapter only, and keeps
+  its unchanged paragraphs with their retakes. `--force` discards script,
+  glossary and settings edits made in Audio Studio. Renders are never touched.
+- **Import** takes each rendered chapter's master, writes
+  `narration-<era>-<slug>/cue.json` beside a git-ignored copy of it, and runs
+  `npm run audio`. `--wire` also sets `narration:` in the beat. `--chapter ch01`
+  imports one, and `--no-audio` leaves the encode for later.
+- **A reading that is not the page is refused**, because the page is the
+  transcript. What is compared is the `spoken_text` in the render's
+  `transcript.json`, allowing the respellings in the glossary it was rendered
+  with; a render without that record is refused. Respell a name in the glossary.
+  `spoken_override` is for the same words written out, and never change a turn's
+  `text`.
+- **The voice is the one the render names**, not the one the project is cast in
+  now. A chapter rendered before a recast has to be rendered again.
+- **Dave is credited only on evidence.** Audio Studio makes up a synthetic voice
+  when it cannot find the reference clips, so import compares the copies in
+  `renders/chNN/voices/` with `~/Studio/voices/dave`, and refuses if there are
+  none or any is not Dave's. If the odd one is left from an earlier render,
+  delete that `voices/` folder and render again. Another voice, a passage
+  recorded in person, or a render that cannot be checked needs `--voice-note`,
+  which becomes `provenance.voice`.
+- **A cue belongs to one beat.** Import refuses to write over a cue that is not
+  already a narration of the same beat.
+
+`npm run audio` keeps the index entry of any cue whose master is not on this
+machine, so importing a reading does not need the music masters.
+
 ## Layout
 
 ```text
