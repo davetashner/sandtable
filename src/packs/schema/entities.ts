@@ -1509,8 +1509,12 @@ export const ScoreEntry = z
     /** Matches while the clock is inside this window. */
     from: IsoTime.optional(),
     to: IsoTime.optional(),
-    /** Why this cue here — read by people, not by the player. */
-    note: z.string().optional(),
+    note: z
+      .string()
+      .optional()
+      .describe(
+        'Why this cue here, for authors — except on a silence, where the player shows it to the reader as the reason the music stopped',
+      ),
   })
   .superRefine((e, ctx) => {
     const named = e.cue !== undefined;

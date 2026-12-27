@@ -38,7 +38,7 @@
 }
 
 .clock-table tr[data-never] td {
-  color: var(--side-central-1, #a33);
+  color: var(--accent-red);
 }
 
 .clock-table__note {
@@ -97,12 +97,12 @@
 }
 
 .ratio__a {
-  background: var(--side-central-1, #a33);
+  background: var(--army-1);
   border-radius: 2px;
 }
 
 .ratio__b {
-  background: color-mix(in srgb, var(--side-central-1, #a33) 35%, transparent);
+  background: color-mix(in srgb, var(--army-1) 35%, transparent);
   border-radius: 2px;
 }
 
@@ -122,5 +122,5 @@
 }
 
 .clock-table tr[data-sign='minus'] td:nth-child(3) {
-  color: var(--side-central-1, #a33);
+  color: var(--accent-red);
 }

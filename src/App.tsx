@@ -93,7 +93,7 @@ import { BibliographyView, SourceCardView } from './ui/Bibliography.js';
 import { BIBLIOGRAPHY_CARD, countCitations, type SourceUse } from './engine/bibliography.js';
 import { formatViewState, layerOn, parseViewState } from './engine/url-state.js';
 import { citeView } from './engine/cite.js';
-import { labelNow } from './engine/ticks.js';
+import { labelNow, labelSpan } from './engine/ticks.js';
 import type { Battle, Camera, Links, ScienceField } from './packs/schema/index.js';
 import type { ClockRange } from './engine/clock.js';
 
@@ -844,9 +844,11 @@ function TourStart() {
  * The opening sequence (sand-1l0.26). It plays on a cold arrival only: a deep
  * link is someone coming for a particular moment, and putting a cinematic in
  * front of that would be rude. Skipping is remembered for the session, so a
- * reload during a reading session does not replay it.
+ * reload during a reading session does not replay it — for this campaign only:
+ * each era has a premise of its own, and having read one is not having read the
+ * next.
  */
-const OPENING_KEY = 'sandtable:opening-seen';
+const OPENING_KEY = `sandtable:opening-seen:${seed.id}`;
 
 function openingSeen(): boolean {
   try {
@@ -1134,6 +1136,7 @@ function MapSection() {
           places={seed.places}
           tallies={focus ? [] : seed.tallies}
           tracks={seed.tracks}
+          sides={seed.pack.sides}
           showCommanders={commanders.on}
           labelPerson={(id) => shortPersonName(id)}
           portrait={(id) => {
@@ -1216,10 +1219,21 @@ function useViewCitation() {
 function DossierCard({ card }: { card: OpenCard }): ReactElement {
   const { pick } = useViewState();
   const controls = useViewStateControls();
+  const clock = useClockControls();
+  const tour = useTour();
   const citation = useViewCitation();
   const labeller = useLabeller();
   // Every card carries the same door back to the beat it was opened from.
   const onBack = () => controls?.setCard(undefined);
+  // "Play this on the map" is a promise about the map, so the card gets out of
+  // its way and the clock runs. A guided tour holds the clock for as long as it
+  // is open, and choosing another road is leaving it.
+  const playBranch = (branch: string | undefined) => {
+    if (tour.pos) tour.exit();
+    controls?.setBranch(branch);
+    controls?.setCard(undefined);
+    clock.play();
+  };
   switch (card.kind) {
     case 'bibliography':
       return (
@@ -1341,7 +1355,7 @@ function DossierCard({ card }: { card: OpenCard }): ReactElement {
           labeller={labeller}
           pick={pick}
           onPick={(id) => controls?.setPick(id)}
-          onPlayBranch={(b) => controls?.setBranch(b)}
+          onPlayBranch={playBranch}
           onBack={onBack}
         />
       );
@@ -1614,6 +1628,14 @@ function TimelineSurface() {
   );
 }
 
+/** The tab, the history entry and the bookmark name the campaign, and the zoom-in. */
+function useDocumentTitle(focus: Battle | undefined) {
+  const title = [focus?.title, seed.pack.title, 'Sandtable'].filter(Boolean).join(' · ');
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+}
+
 function AppShell() {
   // While the premise is up, the app behind it is inert: nothing under the
   // dialog takes focus or a click (sand-1l0.26).
@@ -1626,11 +1648,12 @@ function AppShell() {
   // A zoom-in widens the reading rail (sand-neh.27); the shell is where both
   // columns are, so it is the element that carries the state.
   const zoomedIn = useFocus();
+  useDocumentTitle(zoomedIn);
   return (
     <div className="app" inert={showing || undefined}>
       <header className="app__header">
         <div className="app__header-text">
-          <p className="eyebrow">Operational study · Western Front, 1914</p>
+          <p className="eyebrow">Operational study · {labelSpan(RANGE)}</p>
           <h1 className="brand">
             {/* The name is on the link, not on whichever lockup the theme
                 happens to be showing: the light image carried the `alt`, and

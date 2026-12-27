@@ -221,6 +221,9 @@ function serveRange(route, body, contentType) {
   });
 }
 
+/** Where MapLibre's sprite sheet lives; `stubAssets` answers for it. */
+const SPRITE_ORIGIN = 'https://protomaps.github.io';
+
 /**
  * Serve `/assets/*` from inside the browser instead of the network.
  *
@@ -256,7 +259,7 @@ export async function stubAssets(ctx) {
   // style error would be a console error and console errors are the gate's
   // breakage tier. Sprites are map icons and no text is measured against them,
   // so unlike the fonts below they cost the audit nothing.
-  await ctx.route('https://protomaps.github.io/**', (route) => {
+  await ctx.route(`${SPRITE_ORIGIN}/**`, (route) => {
     const url = route.request().url().split('?')[0];
     if (/\.json$/i.test(url))
       return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
@@ -363,10 +366,15 @@ export function watchForLeaks(page, origin, into) {
   });
   // A failed request reached for the network and did not get there, which is
   // the same defect wearing a different hat: on a runner with no egress this
-  // is how the leak shows up.
+  // is how the leak shows up. The exception is a request the page itself
+  // cancelled on an origin the stub answers: the walk flips the theme, and on
+  // a slow machine MapLibre drops the old theme's sprite sheet before the stub
+  // has replied. Nothing left the machine. Any other failure there still counts.
   page.on('requestfailed', (req) => {
     const key = foreign(req.url());
-    if (key) count(key);
+    if (!key) return;
+    if (key === SPRITE_ORIGIN && req.failure()?.errorText === 'net::ERR_ABORTED') return;
+    count(key);
   });
 }
 

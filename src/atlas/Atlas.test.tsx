@@ -94,8 +94,8 @@ describe('<Atlas>', () => {
     render(<Atlas />);
     const arcs = await screen.findAllByRole('heading', { level: 2 });
     expect(arcs.map((h) => h.textContent)).toEqual([
-      'The Western Front, 1914–1918',
-      'The Pacific War, 1931–1945',
+      AUTHORED.find((a) => a.id === 'western-front')!.title,
+      AUTHORED.find((a) => a.id === 'pacific')!.title,
     ]);
     // The arc's one line is on the page, not only its name.
     expect(screen.getByText(/the trench line that followed it/)).toBeInTheDocument();

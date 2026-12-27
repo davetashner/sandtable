@@ -129,7 +129,7 @@
 }
 
 .clocks__gauge[data-tone='behind'] .clocks__slip {
-  color: var(--side-central-1, #a33);
+  color: var(--accent-red);
 }
 
 .clocks__gauge[data-tone='ahead'] .clocks__slip {
@@ -165,7 +165,7 @@
 }
 
 .clocks__tick--entry[data-sign='minus'][data-reached] {
-  background: var(--side-central-1, #a33);
+  background: var(--army-1);
 }
 
 .clocks__tick--entry[data-sign='plus'][data-reached] {

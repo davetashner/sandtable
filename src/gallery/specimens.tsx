@@ -495,7 +495,7 @@ function MapObjectsSpecimen() {
   ];
   return (
     <div className="specimen-map">
-      <MapObjects objects={objects} when="22 August 1914" defaultOpen />
+      <MapObjects objects={objects} when="23 August 1914" defaultOpen />
     </div>
   );
 }

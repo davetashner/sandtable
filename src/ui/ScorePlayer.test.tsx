@@ -7,10 +7,13 @@ import { ScorePlayer } from './ScorePlayer.js';
 const START = Date.UTC(1914, 7, 2);
 const END = Date.UTC(1914, 10, 25);
 
+const WHY = 'The score stops here: a reason only the pack could know.';
+
 // The first cue in the real index, so cueById resolves.
 const score: ScoreEntry[] = [
   { from: '1914-08-04T00:00:00Z', to: '1914-08-16T00:00:00Z', cue: 'cue:iron-and-rails' },
-  { from: '1914-08-22T00:00:00Z', to: '1914-08-23T00:00:00Z', silence: true },
+  { from: '1914-08-22T00:00:00Z', to: '1914-08-23T00:00:00Z', silence: true, note: WHY },
+  { from: '1914-08-24T00:00:00Z', to: '1914-08-25T00:00:00Z', silence: true },
 ];
 
 function setup(t: string) {
@@ -86,12 +89,40 @@ describe('<ScorePlayer>', () => {
     }
   });
 
-  it('says why it is silent on 22 August rather than looking broken', () => {
+  it('says why it is silent, in the pack’s own words, rather than looking broken', () => {
     window.localStorage.setItem('sandtable:score', '1');
     setup('1914-08-22T09:00:00Z');
     const status = screen.getByRole('status');
     expect(status).toHaveTextContent('Silent here');
-    expect(status).toHaveTextContent(/bloodiest day in French history/i);
+    expect(status).toHaveTextContent(WHY);
+  });
+
+  it('gives no reason for a silence the pack gives none for', () => {
+    window.localStorage.setItem('sandtable:score', '1');
+    setup('1914-08-24T09:00:00Z');
+    expect(screen.getByRole('status')).toHaveTextContent(/^Silent here$/);
+  });
+
+  it.each([
+    ['takes the best source when it can', ['audio/ogg', 'audio/mp4'], /\.opus$/],
+    ['falls through to AAC where Opus will not decode', ['audio/mp4'], /\.m4a$/],
+    ['still tries the first when the browser vouches for none', [], /\.opus$/],
+  ])('%s', (_, decodes, expected) => {
+    vi.useFakeTimers();
+    const can = vi
+      .spyOn(HTMLMediaElement.prototype, 'canPlayType')
+      .mockImplementation((type) => (decodes.some((d) => type.startsWith(d)) ? 'probably' : ''));
+    try {
+      window.localStorage.setItem('sandtable:score', '1');
+      const { container } = setup('1914-08-10T00:00:00Z');
+      act(() => {
+        vi.advanceTimersByTime(1200);
+      });
+      expect(container.querySelector('audio[src]')?.getAttribute('src')).toMatch(expected);
+    } finally {
+      can.mockRestore();
+      vi.useRealTimers();
+    }
   });
 
   it('gives the button a real accessible name in both states', () => {

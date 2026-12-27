@@ -74,7 +74,7 @@ export function buildTallyLayers(o: TallyLayerOptions): Layer[] {
   const brass = tokenColor('--brass');
   const panel = tokenColor('--panel');
   const ink = tokenColor('--ink');
-  const red = tokenColor('--side-central-1');
+  const red = tokenColor('--accent-red');
   return [
     new ScatterplotLayer<MarkerDatum>({
       id: 'tally-markers',

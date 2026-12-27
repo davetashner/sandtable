@@ -32,7 +32,8 @@ import { unwrapEast } from '../geo.js';
 import { OWNS_KEYS } from '../shortcuts.js';
 import { bordersMeaningful, fetchBorders, mountBorders, showBorders } from './borders.js';
 import { fetchFront, mountFront, unmountFront, type FrontGeoJSON } from './front.js';
-import { BASEMAP_SOURCE, buildStyle, detectTheme, type MapTheme } from './style.js';
+import { BASEMAP_SOURCE, buildStyle, type MapTheme } from './style.js';
+import { useMapTheme } from './useMapTheme.js';
 import './map.css';
 import { mark } from '../perf.js';
 
@@ -180,7 +181,8 @@ export function MapView({
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const overlayRef = useRef<MapboxOverlay | null>(null);
-  const [systemTheme, setSystemTheme] = useState<MapTheme>(() => detectTheme());
+  // Follows the OS / document theme unless a theme prop pins it.
+  const systemTheme = useMapTheme();
   const [ready, setReady] = useState(false);
   /**
    * The archive the pack named could not be read (`sand-lry.18`). Every era's
@@ -250,20 +252,6 @@ export function MapView({
     },
   };
   useImperativeHandle(ref, () => handle);
-
-  // Follow the OS / document theme unless a theme prop pins it.
-  useEffect(() => {
-    if (theme || typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const update = () => setSystemTheme(detectTheme());
-    mq.addEventListener('change', update);
-    const obs = new MutationObserver(update);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => {
-      mq.removeEventListener('change', update);
-      obs.disconnect();
-    };
-  }, [theme]);
 
   // Mount the map once.
   useEffect(() => {

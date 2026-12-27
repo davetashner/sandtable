@@ -45,20 +45,21 @@ no specimen, so the gallery cannot quietly fall behind the library.
 
 ## Colour
 
-| Token             | Role                                  | Light                         | Dark                          |
-| ----------------- | ------------------------------------- | ----------------------------- | ----------------------------- |
-| `--bg`            | page ground                           | `#e6dfcb`                     | `#10161a`                     |
-| `--panel`         | dossier, timeline, controls           | `#efe9d8`                     | `#1a2228`                     |
-| `--panel-2`       | chips, inputs, bands                  | `#e0d9c4`                     | `#202a31`                     |
-| `--ink`           | body text                             | `#241f16`                     | `#e9e1cb`                     |
-| `--muted`         | secondary text (AA on every ground)   | `#5f5849`                     | `#93998f`                     |
-| `--brass`         | accent and instrument text (AA)       | `#745519`                     | `#c9a24b`                     |
-| `--brass-dim`     | brass for rules and borders, not text | `#b7a97c`                     | `#6e6142`                     |
-| `--line`          | hairlines                             | `#c9bfa4`                     | `#384049`                     |
-| `--accent-red`    | readable warning/red text (✗, errors) | `#9a2e22`                     | `#e0765e`                     |
-| `--army-1/2/3`    | oxblood family — Central Powers sides | `#9a2e22` `#832820` `#6e241e` | `#d45b3f` `#b94734` `#97392a` |
-| `--french`        | slate blue — first Entente side       | `#24566e`                     | `#6fa6c4`                     |
-| `--sea`, `--land` | map grounds                           | `#d6ccae` `#e6dfcb`           | `#0b1013` `#1d262c`           |
+| Token             | Role                                    | Light                         | Dark                          |
+| ----------------- | --------------------------------------- | ----------------------------- | ----------------------------- |
+| `--bg`            | page ground                             | `#e6dfcb`                     | `#10161a`                     |
+| `--panel`         | dossier, timeline, controls             | `#efe9d8`                     | `#1a2228`                     |
+| `--panel-2`       | chips, inputs, bands                    | `#e0d9c4`                     | `#202a31`                     |
+| `--ink`           | body text                               | `#241f16`                     | `#e9e1cb`                     |
+| `--muted`         | secondary text (AA on every ground)     | `#5f5849`                     | `#93998f`                     |
+| `--brass`         | accent and instrument text (AA)         | `#745519`                     | `#c9a24b`                     |
+| `--brass-dim`     | brass for rules and borders, not text   | `#b7a97c`                     | `#6e6142`                     |
+| `--line`          | hairlines                               | `#c9bfa4`                     | `#384049`                     |
+| `--accent-red`    | readable warning/red text (✗, errors)   | `#9a2e22`                     | `#e0765e`                     |
+| `--army-1/2/3`    | oxblood family — first alliance's sides | `#9a2e22` `#832820` `#6e241e` | `#d45b3f` `#b94734` `#97392a` |
+| `--french`        | slate blue — second alliance's lead     | `#24566e`                     | `#6fa6c4`                     |
+| `--olive`         | olive — third alliance's lead           | `#3f6b2f`                     | `#7fae5a`                     |
+| `--sea`, `--land` | map grounds                             | `#d6ccae` `#e6dfcb`           | `#0b1013` `#1d262c`           |
 
 Contrast (AA ≥ 4.5 for text; the test enforces every cell):
 
@@ -75,9 +76,14 @@ The army fills (`--army-2`, `--army-3`, dark `--army-1`) are **not** text
 tokens: they colour tokens, trails and swatches, which always carry a label in
 `--ink` or a panel-coloured outline. Use `--accent-red` when red must be read.
 
-Sides map to the families in pack order (`src/engine/layers/colors.ts`):
-Central Powers → `--army-1`, `--army-2`, `--army-3`; Entente → `--french`,
-`--brass`, `--muted`; anything else → `--brass`, `--muted`, `--ink`.
+A pack's alliances take palettes in the order the pack lists them
+(`src/engine/layers/colors.ts`): the first leads with `--army-1`, the second
+with `--french`, then `--olive`, `--ink`, `--brass` and `--muted`. Every alliance's leading
+side is served before any second member, so two alliances never share a colour
+while there is one left. Central Powers (`--army-1`, `--army-2`, `--army-3`) and
+Entente (`--french`, `--brass`, `--muted`) are pinned to theirs in any order when both are present. A
+side with no alliance takes whichever of `--brass`, `--ink` and `--muted` is
+free.
 
 ## Type
 

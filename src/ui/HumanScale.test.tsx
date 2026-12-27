@@ -30,7 +30,7 @@ const sides: Side[] = [
 const records: CasualtyRecord[] = [
   {
     id: '1914:casualties-22-august',
-    title: '22 August 1914',
+    title: 'The bloodiest day',
     timeRange: { start: '1914-08-22T00:00:00Z', end: '1914-08-23T00:00:00Z' },
     figures: [
       {
@@ -136,7 +136,7 @@ describe('<CasualtyCardView>', () => {
         Date.UTC(1914, 7, 10),
       ),
     );
-    expect(screen.getByRole('heading', { name: '22 August 1914' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'The bloodiest day' })).toBeInTheDocument();
     expect(screen.getByText(/The Ardennes\./)).toBeInTheDocument();
     expect(screen.getByText(/The figures\./)).toBeInTheDocument();
     expect(screen.getByText(/No recorded period has ended yet/)).toBeInTheDocument();
@@ -176,7 +176,7 @@ describe('<VignetteView>', () => {
     expect(container).toBeEmptyDOMElement();
   });
   it('labels a midnight moment by date alone', () => {
-    expect(momentLabel('1914-08-22T00:00:00Z')).toBe('22 August 1914');
+    expect(momentLabel('1914-08-23T00:00:00Z')).toBe('23 August 1914');
     expect(momentLabel('1914-09-09T11:30:00Z')).toBe('9 September 1914 · 11:30');
   });
 });

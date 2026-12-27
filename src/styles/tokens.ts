@@ -34,12 +34,14 @@ export interface ColorTokens {
   line: string;
   /** Warning/red text that must stay readable (✗ marks, errors). */
   'accent-red': string;
-  /** Oxblood family: Central Powers sides in pack order. Fills and strokes. */
+  /** Oxblood family: the first alliance's sides in pack order. Fills and strokes. */
   'army-1': string;
   'army-2': string;
   'army-3': string;
-  /** Slate blue: the first Entente side. Fills, strokes and text. */
+  /** Slate blue: the second alliance's leading side. Fills, strokes and text. */
   french: string;
+  /** Olive: a third alliance's leading side. Fills and strokes. */
+  olive: string;
   /** Map grounds. */
   sea: string;
   land: string;
@@ -60,6 +62,7 @@ export const colors: Record<ThemeName, ColorTokens> = {
     'army-2': '#832820',
     'army-3': '#6e241e',
     french: '#24566e',
+    olive: '#3f6b2f',
     sea: '#d6ccae',
     land: '#e6dfcb',
   },
@@ -77,6 +80,7 @@ export const colors: Record<ThemeName, ColorTokens> = {
     'army-2': '#b94734',
     'army-3': '#97392a',
     french: '#6fa6c4',
+    olive: '#7fae5a',
     sea: '#0b1013',
     land: '#1d262c',
   },

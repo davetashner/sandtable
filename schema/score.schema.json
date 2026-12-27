@@ -43,6 +43,7 @@
         "description": "ISO-8601 date-time with offset, e.g. 1914-08-04T08:00:00Z"
       },
       "note": {
+        "description": "Why this cue here, for authors — except on a silence, where the player shows it to the reader as the reason the music stopped",
         "type": "string"
       }
     },

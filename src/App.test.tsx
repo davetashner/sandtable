@@ -150,6 +150,42 @@ describe('App shell', () => {
     expect(window.location.search).not.toContain('pick=');
   });
 
+  it.each([
+    ['from the narrative', '/?t=1914-08-25T12:00:00Z&card=1914:decision-1914-08-25-two-corps-east'],
+    // The tour holds the clock while it is open, so the choice has to leave it.
+    ['from inside the tour', '/?tour=1914:tour-the-campaign&step=two-corps-east'],
+  ])('plays a choice on the map: branch on, card away, clock running — %s', async (_, address) => {
+    window.history.replaceState(null, '', address);
+    render(<App />);
+    fireEvent.click(
+      await screen.findByRole(
+        'button',
+        { name: /Keep every corps on the right wing/ },
+        { timeout: 8000 },
+      ),
+    );
+    expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Play this choice on the map' }));
+    expect(window.location.search).toContain('branch=1914:schlieffen-success');
+    expect(window.location.search).not.toContain('card=');
+    expect(window.location.search).not.toContain('tour=');
+    expect(screen.queryByText('Decision point ◇')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
+  });
+
+  it('names the campaign, and the zoom-in, in the header and the tab', () => {
+    window.history.replaceState(null, '', '/?t=1914-09-01T00:00:00Z');
+    const { unmount } = render(<App />);
+    expect(screen.getByText('Operational study · 2 Aug – 25 Nov 1914')).toBeInTheDocument();
+    expect(document.title).toBe('The Schlieffen Plan and the march to the Marne · Sandtable');
+    unmount();
+    window.history.replaceState(null, '', '/?focus=1914:marne');
+    render(<App />);
+    expect(document.title).toBe(
+      'First Battle of the Marne · The Schlieffen Plan and the march to the Marne · Sandtable',
+    );
+  });
+
   it('shows the plan-vs-reality gauges under the timeline and opens the timetable card', async () => {
     window.history.replaceState(null, '', '/?t=1914-08-17T12:00:00Z');
     render(<App />);
@@ -205,7 +241,7 @@ describe('App shell', () => {
     const line = screen.getByRole('button', { name: /Human cost to date/ });
     expect(line).toHaveAccessibleName(/No recorded losses yet/);
     // the beat's chip opens the record
-    fireEvent.click(screen.getByRole('button', { name: /22 August 1914 — the bloodiest day/ }));
+    fireEvent.click(screen.getByRole('button', { name: /August 1914 — the bloodiest day/ }));
     expect(window.location.search).toContain('card=1914:casualties-22-august');
     expect(screen.getByText('Human cost', { selector: '.card__eyebrow' })).toBeInTheDocument();
     const rows = screen.getAllByRole('row');
@@ -383,6 +419,18 @@ describe('App shell', () => {
       // a reload in the same session goes straight to the map
       render(<App />);
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(window.sessionStorage.getItem('sandtable:opening-seen:1914-schlieffen-marne')).toBe(
+        '1',
+      );
+    });
+
+    it('still opens a campaign after another one’s premise has been read', () => {
+      fresh();
+      window.sessionStorage.setItem('sandtable:opening-seen:1941-pearl-harbor', '1');
+      // …and the key every era used to share no longer speaks for any of them.
+      window.sessionStorage.setItem('sandtable:opening-seen', '1');
+      render(<App />);
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
     it('opens the evidence behind the premise instead of asserting it', () => {
