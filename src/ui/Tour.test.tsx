@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { Source, Tour } from '../packs/schema/index.js';
 import { TourLauncher, TourPanel } from './TourPanel.js';
 
@@ -115,6 +115,39 @@ describe('TourPanel at a break in the narrative (sand-1l0.28)', () => {
       'false',
     );
     expect(screen.getByText(/continue when you are ready/)).toBeInTheDocument();
+  });
+});
+
+describe('TourPanel as the whole of the dossier (sand-vys.5)', () => {
+  it('puts the open card in the same scroll as the narration', () => {
+    panel({ card: <article>The timetable</article>, cardId: '1914:clock' });
+    const scroll = document.querySelector('.tour__scroll')!;
+    expect(scroll).toHaveTextContent('The forts hold until 16 August');
+    expect(scroll).toHaveTextContent('The timetable');
+    expect(scroll).not.toContainElement(screen.getByRole('button', { name: 'Exit tour' }));
+  });
+
+  it('puts Continue in the head beside the title on a phone, once', () => {
+    panel({ compact: true, waiting: true, onContinue: vi.fn() });
+    const go = screen.getByRole('button', { name: /^Continue/ });
+    expect(document.querySelector<HTMLElement>('.tour__head')).toContainElement(go);
+    expect(document.querySelector('.tour__head')).toHaveTextContent('Liège holds');
+  });
+
+  it('scrolls to a card the reader opened, and stays at the title for the step’s own', () => {
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: Element,
+    ) {
+      return { top: this.classList.contains('tour__card') ? 500 : 100 } as DOMRect;
+    });
+    const step = { ...tour.steps[1]!, card: '1914:its-own' };
+    const card = <article>A card</article>;
+    panel({ step, card, cardId: '1914:its-own' });
+    expect(document.querySelector('.tour__scroll')!.scrollTop).toBe(0);
+    cleanup();
+    panel({ step, card, cardId: 'person:joffre-joseph' });
+    expect(document.querySelector('.tour__scroll')!.scrollTop).toBe(400);
+    rect.mockRestore();
   });
 });
 

@@ -2,13 +2,15 @@ import { Suspense, lazy, useContext, useMemo } from 'react';
 import { useViewStateControls } from '../../engine/ClockContext.js';
 import { movementSourceFor } from '../../engine/focus.js';
 import type { PortraitSource } from '../../engine/layers/portrait-icons.js';
-import { useMediaQuery, usePhone } from '../../engine/useMediaQuery.js';
+import { useMediaQuery } from '../../engine/useMediaQuery.js';
 import { largestSrc, portraitFor } from '../../packs/media-index.js';
 import type { Tally } from '../../packs/schema/index.js';
 import { packIndex, seed } from '../../packs/seed.js';
 import { useOpening } from '../opening/opening-context.js';
 import { useTour } from '../tour/tour-context.js';
-import { TourNarrator } from '../tour/TourNarrator.js';
+import { FollowStory } from '../framing/FollowStory.js';
+import { useFraming, useFramingActions } from '../framing/framing-context.js';
+import { useHighlightedEntity } from '../highlight/useHighlightedEntity.js';
 import { useBranch, useFocus } from '../view/view.js';
 import { CommandersCtx } from './commanders-context.js';
 import { MapKey } from './MapKey.js';
@@ -90,29 +92,18 @@ export function MapSection() {
   // Inside a zoom-in with its own routes the map animates those (sand-1l0.10).
   const movement = useMemo(() => movementSourceFor(focus, MOVEMENT_SOURCE), [focus]);
   const commanders = useContext(CommandersCtx);
-  const phone = usePhone();
-  /**
-   * The lower third is mounted, so it is covering the map's bottom-left corner
-   * (sand-neh.29). The camera is told, and frames the step's geography into
-   * what is left — up and to the right — instead of putting it under the panel.
-   * The numbers are the panel's own: 360px wide at 16px from the edge, and
-   * enough below to clear the shortest useful height of it.
-   */
-  const narrating = !phone && Boolean(pos);
-  const inset = useMemo(() => (narrating ? { left: 392, bottom: 96 } : undefined), [narrating]);
+  const { frame } = useFraming();
+  const { release } = useFramingActions();
+  const highlighted = useHighlightedEntity();
   return (
     <section className="surface surface--map" data-hypothetical={hypothetical || undefined}>
       {hypothetical && <p className="hypothetical-ribbon">Hypothetical · {branch.title}</p>}
-      {/* The two things the map owns that are not the map: the narrator and
-          the key. Both are laid over the terrain rather than stacked in the
-          reading rail, which is what ADR 0006 used to say (sand-neh.26). */}
-      {narrating && (
-        <div className="map-overlay map-overlay--narrator">
-          <TourNarrator variant="lower-third" />
-        </div>
-      )}
+      {/* The two things laid over the map: the key to its colours, and the
+          switch for its camera. A tour drives the camera itself, so the switch
+          is away while one runs. */}
       <div className="map-overlay map-overlay--key">
         <MapKey />
+        {!pos && <FollowStory />}
       </div>
       <Suspense fallback={<p className="surface__hint surface__hint--loading">Loading the map…</p>}>
         <MapSurface
@@ -123,7 +114,6 @@ export function MapSection() {
           movement={movement}
           region={seed.pack.region}
           tiles={seed.pack.tiles}
-          inset={inset}
           focusRegion={focus?.region}
           focusTiles={focus?.tiles}
           places={seed.places}
@@ -136,6 +126,10 @@ export function MapSection() {
           onSelectCommander={setCard}
           onSelectFormation={setCard}
           cameraTarget={cameraTarget}
+          frame={frame}
+          onUserMove={release}
+          highlightedEntityId={highlighted.id}
+          highlightedAt={highlighted.at}
           onSelectTally={setCard}
         />
       </Suspense>

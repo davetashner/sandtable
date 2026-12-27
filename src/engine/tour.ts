@@ -15,7 +15,7 @@
  * Nothing is era- or 1914-specific; the controller in features/tour applies the
  * view and the panel in ui/TourPanel.tsx renders the narration.
  */
-import type { DecisionPoint, NarrativeBeat, Tour, TourStep } from '../packs/schema/index.js';
+import type { DecisionPoint, Tour, TourStep } from '../packs/schema/index.js';
 import { READING_SPEED } from './clock.js';
 import { ownsKeys } from './shortcuts.js';
 
@@ -120,7 +120,7 @@ export function holdMs(step: TourStep): number {
 
 // ------------------------------------------------------------------- stops
 
-export type StopKind = 'card' | 'beat' | 'decision' | 'step-end';
+export type StopKind = 'card' | 'decision' | 'step-end';
 
 /** A place the tour stops mid-step so the reader can catch up (sand-1l0.28). */
 export interface TourStop {
@@ -132,46 +132,34 @@ export interface TourStop {
 }
 
 export interface StopContext {
-  beats: NarrativeBeat[];
   decisions: DecisionPoint[];
-  /** The pack's default branch, for steps that do not name one. */
-  defaultBranch: string;
 }
 
 /**
  * Every break in the narrative a step passes through, in order: the card it
- * reveals on arrival, each beat that begins inside its window, each decision
- * point it crosses, and the end of the step itself. Playback stops at each
- * one; `continue` (or a dwell, when auto-advance is on) moves to the next.
+ * reveals on arrival, each decision point it crosses, and the end of the step
+ * itself. Playback stops at each one; `continue` (or a dwell, when auto-advance
+ * is on) moves to the next. A beat that begins inside the window is not a break:
+ * the tour narrates in the beat's place (sand-vys.5), so stopping for one would
+ * be a pause with nothing new to read.
  *
  * A still step has one stop — its own end.
  */
 export function stopsForStep(step: TourStep, view: TourView, ctx: StopContext): TourStop[] {
   const start = view.t;
   const end = view.playTo;
-  // The branch and zoom-in are the step's own, so the beats counted here are
-  // exactly the ones the reader will be shown.
-  const branch = view.branch ?? ctx.defaultBranch;
-  const focus = view.focus;
   const stops: TourStop[] = [];
   if (step.card) stops.push({ at: start, kind: 'card', id: step.card, text: step.narration });
   if (end !== undefined) {
-    const visible = ctx.beats.filter(
-      (b) => (!b.branch || b.branch === branch) && (b.focus ?? undefined) === focus,
-    );
-    for (const b of visible) {
-      const at = Date.parse(b.from);
-      if (at > start && at < end) stops.push({ at, kind: 'beat', id: b.id, text: b.body });
-    }
     for (const d of ctx.decisions) {
       const at = Date.parse(d.at);
       if (at > start && at < end)
         stops.push({ at, kind: 'decision', id: d.id, text: `${d.question} ${d.reasoning}` });
     }
-    stops.sort((a, b) => a.at - b.at || (a.kind === 'decision' ? -1 : 1));
+    stops.sort((a, b) => a.at - b.at);
   }
   stops.push({ at: end ?? start, kind: 'step-end', text: step.narration });
-  // One stop per instant: a decision on a beat boundary is one pause, not two.
+  // One stop per instant: two decisions at the same moment are one pause.
   return stops.filter((s, i) => i === 0 || s.at !== stops[i - 1]!.at || s.kind === 'step-end');
 }
 

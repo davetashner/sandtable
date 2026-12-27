@@ -1,18 +1,24 @@
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
-import { useViewStateControls } from '../../engine/ClockContext.js';
+import { useClockControls, useViewStateControls } from '../../engine/ClockContext.js';
 import { parseViewState } from '../../engine/url-state.js';
-import { useMediaQuery } from '../../engine/useMediaQuery.js';
-import { seed } from '../../packs/seed.js';
+import { packIndex, seed } from '../../packs/seed.js';
 import { OpeningSequence } from '../../ui/OpeningSequence.js';
+import { useFramingActions } from '../framing/framing-context.js';
 import { useTour } from '../tour/tour-context.js';
 import { OpeningCtx, type OpeningValue } from './opening-context.js';
 import { openingSeen, rememberOpening } from './opening-seen.js';
+
+/** Where "Begin the campaign" goes: `seed.beats` is in time order. */
+const FIRST_BEAT = seed.beats.find(
+  (b) => !b.focus && (!b.branch || b.branch === seed.pack.defaultBranch),
+);
 
 export function OpeningProvider({ children }: { children: ReactNode }) {
   const opening = seed.pack.opening;
   const controls = useViewStateControls();
   const tour = useTour();
-  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const clock = useClockControls();
+  const { frameBeat } = useFramingActions();
   // Read the URL once, at mount: any slot means the viewer asked for something
   // specific, so the premise stands aside.
   const deepLinked = useRef<boolean | null>(null);
@@ -49,7 +55,6 @@ export function OpeningProvider({ children }: { children: ReactNode }) {
         <OpeningSequence
           opening={opening}
           sources={seed.sources}
-          reduced={reduced}
           tourMinutes={tour.minutes}
           onPlay={
             seed.tours[0]
@@ -59,6 +64,12 @@ export function OpeningProvider({ children }: { children: ReactNode }) {
                 }
               : undefined
           }
+          onBegin={() => {
+            dismiss();
+            if (!FIRST_BEAT) return;
+            clock.seek(packIndex.spans.beats.get(FIRST_BEAT.id)!.from);
+            frameBeat(FIRST_BEAT);
+          }}
           onExplore={dismiss}
           {...(chain?.label ? { chainLabel: chain.label } : {})}
           {...(chain?.hint ? { chainHint: chain.hint } : {})}

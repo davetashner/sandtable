@@ -14,6 +14,11 @@ export interface BottomSheetProps {
   children: ReactNode;
   initial?: Detent;
   /**
+   * How much the peek shows: a beat's title, or, `tall`, a tour's step title
+   * and the button that lets it on (sand-vys.5).
+   */
+  peek?: 'title' | 'tall';
+  /**
    * Raise the sheet to at least this detent whenever the value changes to a
    * new non-empty key — a card opening, say. At peek the body is clipped to
    * 112px, so content asked for while the sheet is down would otherwise be
@@ -40,6 +45,7 @@ export function nextDetent(d: Detent, dir: 1 | -1): Detent {
 export function BottomSheet({
   children,
   initial = 'peek',
+  peek = 'title',
   raiseFor,
   raiseTo = 'half',
   contentKey,
@@ -87,7 +93,7 @@ export function BottomSheet({
   };
 
   return (
-    <section className="sheet" data-detent={detent} aria-label={label}>
+    <section className="sheet" data-detent={detent} data-peek={peek} aria-label={label}>
       <button
         type="button"
         className="sheet__handle"

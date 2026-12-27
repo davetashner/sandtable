@@ -10,7 +10,8 @@ import { PreviousCardContext } from '../../ui/card-trail-context.js';
 import { Dossier } from '../../ui/Dossier.js';
 import { MeanwhileFilter } from '../../ui/MeanwhileFilter.js';
 import { useMeanwhileContext } from '../timeline/meanwhile.js';
-import { TourNarrator } from '../tour/TourNarrator.js';
+import { EntityScope } from '../highlight/EntityScope.js';
+import { useTour } from '../tour/tour-context.js';
 import { useCard } from '../view/useCard.js';
 import { useLabeller } from '../view/useLabeller.js';
 import { useBranch, useFocus } from '../view/view.js';
@@ -19,6 +20,7 @@ import { DossierCard } from './DossierCard.js';
 import { DossierCast } from './DossierCast.js';
 import { DossierStepper } from './DossierStepper.js';
 import { useCardTrail } from './useCardTrail.js';
+import { TourStage } from './TourStage.js';
 import { useRelatedChips } from './useRelatedChips.js';
 
 export function DossierSurface() {
@@ -35,12 +37,16 @@ export function DossierSurface() {
     sameItems,
   );
   const phone = usePhone();
-  const dossier = (
+  const { pos: tour } = useTour();
+  const cardView = card && (
+    <PreviousCardContext.Provider value={previousCard}>
+      <DossierCard card={card} />
+    </PreviousCardContext.Provider>
+  );
+  const dossier = tour ? (
+    <TourStage card={cardView} open={card} compact={phone} />
+  ) : (
     <>
-      {/* On a phone the map is too short to give a corner to the narrator, so
-          the tour stays here, above the beat (sand-neh.26). Everywhere else it
-          is a lower third on the map. */}
-      {phone && <TourNarrator variant="stacked" />}
       <Dossier
         beats={seed.beats}
         spans={packIndex.spans.beats}
@@ -56,13 +62,7 @@ export function DossierSurface() {
         resolveDiagram={(file) => seed.diagrams[file]}
         castLabel={`${CAST_MEMBERS.length} in the cast`}
         cast={<DossierCast card={card} />}
-        card={
-          card && (
-            <PreviousCardContext.Provider value={previousCard}>
-              <DossierCard card={card} />
-            </PreviousCardContext.Provider>
-          )
-        }
+        card={cardView}
         stepper={<DossierStepper hidden={card !== undefined} />}
       />
       <MeanwhileFilter
@@ -77,13 +77,22 @@ export function DossierSurface() {
   // (sand-neh.9): the sheet raises itself off peek, where the body is clipped
   // to 112px, and the surface is allowed more height while a card is open.
   const cardKey = card ? `${card.kind}:${card.card.id}` : undefined;
+  const contentKey = tour?.key ?? cardKey ?? beat?.id;
+  const scoped = (
+    <EntityScope contentKey={`${tour?.key}/${cardKey}/${beat?.id}`}>{dossier}</EntityScope>
+  );
   return phone ? (
-    <BottomSheet initial="peek" raiseFor={cardKey} contentKey={cardKey ?? beat?.id}>
-      {dossier}
+    <BottomSheet
+      initial="peek"
+      peek={tour ? 'tall' : 'title'}
+      raiseFor={cardKey}
+      contentKey={contentKey}
+    >
+      {scoped}
     </BottomSheet>
   ) : (
-    <div className="surface surface--dossier" data-card={card ? '' : undefined}>
-      {dossier}
+    <div className="surface surface--dossier" data-card={card || tour ? '' : undefined}>
+      {scoped}
     </div>
   );
 }

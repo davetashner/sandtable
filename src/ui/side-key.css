@@ -10,7 +10,7 @@
   background: color-mix(in srgb, var(--panel) 88%, transparent);
   backdrop-filter: blur(6px);
   box-shadow: var(--shadow);
-  max-width: min(320px, calc(100% - 16px));
+  max-width: 320px;
 }
 
 /* Open, it stops being a pill and becomes a small panel. */

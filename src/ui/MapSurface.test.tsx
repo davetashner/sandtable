@@ -1,5 +1,6 @@
 import { act, render } from '@testing-library/react';
 import type { Layer } from '@deck.gl/core';
+import { useImperativeHandle, type Ref } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClockProvider } from '../engine/ClockContext.js';
 import { resetTokenColors } from '../engine/layers/colors.js';
@@ -7,14 +8,18 @@ import type { Branch, Camera, PersonTrack, Place, Side, Tally } from '../packs/s
 
 // MapLibre needs WebGL; what is under test is the layers it would be handed.
 let drawn: Layer[] = [];
+const flyTo = vi.fn();
+const fitRegion = vi.fn();
 vi.mock('../engine/map/MapView.js', () => ({
-  MapView: ({ deckLayers }: { deckLayers: Layer[] }) => {
+  MapView: ({ deckLayers, ref }: { deckLayers: Layer[]; ref?: Ref<unknown> }) => {
     drawn = deckLayers;
+    useImperativeHandle(ref, () => ({ flyTo, fitRegion, getMap: () => null }));
     return null;
   },
 }));
 
 const { MapSurface } = await import('./MapSurface.js');
+type Props = Partial<Parameters<typeof MapSurface>[0]>;
 
 const START = Date.UTC(1941, 11, 7);
 const END = Date.UTC(1941, 11, 8);
@@ -47,6 +52,31 @@ const route = {
   confidence: 'high',
   waypoints: track.waypoints,
 };
+
+const MOVEMENT = { routes: [route], formations: [formation], sides } as never;
+const REGION: [number, number, number, number] = [130, 20, 150, 40];
+
+const surface = (props: Props = {}) => (
+  <ClockProvider
+    range={{ start: START, end: END }}
+    initialNow={START + 6 * 3600_000}
+    syncUrl={false}
+  >
+    <MapSurface
+      camera={{ center: [140, 30], zoom: 4 } as Camera}
+      borderYear={1941}
+      branch={{ id: 'x:history', title: 'History', kind: 'historical' } as unknown as Branch}
+      movement={MOVEMENT}
+      region={REGION}
+      places={[place]}
+      tallies={[tally]}
+      tracks={[track]}
+      sides={sides}
+      showCommanders
+      {...props}
+    />
+  </ClockProvider>
+);
 
 /** One theme's worth of tokens, as tokens.css would supply them. */
 function paint(theme: 'light' | 'dark', army: string, ink: string, red: string) {
@@ -83,26 +113,7 @@ describe('<MapSurface>', () => {
 
   it('repaints all four layer families when the theme changes, with the clock paused', async () => {
     paint('light', '#9a2e22', '#241f16', '#9a2e23');
-    render(
-      <ClockProvider
-        range={{ start: START, end: END }}
-        initialNow={START + 6 * 3600_000}
-        syncUrl={false}
-      >
-        <MapSurface
-          camera={{ center: [140, 30], zoom: 4 } as Camera}
-          borderYear={1941}
-          branch={{ id: 'x:history', title: 'History', kind: 'historical' } as unknown as Branch}
-          movement={{ routes: [route], formations: [formation], sides } as never}
-          region={[130, 20, 150, 40]}
-          places={[place]}
-          tallies={[tally]}
-          tracks={[track]}
-          sides={sides}
-          showCommanders
-        />
-      </ClockProvider>,
-    );
+    render(surface());
     expect(painted()).toEqual({
       place: [36, 31, 22, 255],
       tally: [154, 46, 35, 255],
@@ -120,5 +131,38 @@ describe('<MapSurface>', () => {
       token: [212, 91, 63, 255],
       commander: [212, 91, 63, 255],
     });
+  });
+
+  it('emphasises and rings the formation it is told to, and lets go of it', () => {
+    const radius = () => colorOf('movement-tokens', 'getRadius');
+    const ring = () => drawn.find((l) => l.id === 'highlight-ring');
+    const { rerender } = render(surface());
+    const plain = radius() as number;
+    expect(ring()).toBeUndefined();
+    rerender(surface({ highlightedEntityId: 'x:fleet' }));
+    expect(radius()).toBeCloseTo(plain * 1.3);
+    expect(ring()).toBeDefined();
+    expect(drawn.at(-1)!.id).toBe('highlight-ring'); // over everything else
+    rerender(surface({ highlightedEntityId: 'person:x' }));
+    expect(radius()).toBe(plain);
+    expect(ring()).toBeDefined();
+    rerender(surface());
+    expect(ring()).toBeUndefined();
+  });
+
+  it('moves to each frame once, and not back to it when the zoom-in is left', () => {
+    const frame = { key: 'a#1', region: [132, 22, 138, 28] as [number, number, number, number] };
+    const { rerender } = render(surface());
+    fitRegion.mockClear();
+    rerender(surface({ frame }));
+    expect(fitRegion).toHaveBeenCalledTimes(1);
+    expect(fitRegion.mock.lastCall![0]).toEqual(frame.region);
+
+    rerender(surface({ frame, focusRegion: [139, 29, 141, 31] }));
+    rerender(surface({ frame }));
+    expect(fitRegion.mock.lastCall![0]).toEqual(REGION);
+
+    rerender(surface({ frame: { key: 'b#2', camera: { center: [140, 30], zoom: 7 } } }));
+    expect(flyTo).toHaveBeenCalledWith({ center: [140, 30], zoom: 7 });
   });
 });

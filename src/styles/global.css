@@ -233,9 +233,8 @@ h1 {
   padding: 0;
   min-height: 480px;
   display: grid;
-  /* The map now carries two things that are not the map — the tour's lower
-     third and the key to the sides (sand-neh.26, amending ADR 0006) — so it
-     is the containing block for them. */
+  /* The containing block for what is laid over it: the key to the sides and
+     the follow switch (ADR 0006, as amended). */
   position: relative;
 }
 
@@ -252,18 +251,17 @@ h1 {
   pointer-events: auto;
 }
 
-/* Bottom-left, clear of MapLibre's scale bar, which is also bottom-left. */
-.map-overlay--narrator {
-  left: var(--space-4);
-  bottom: calc(var(--space-4) + 26px);
-  max-width: min(420px, 44%);
-}
-
 /* Top-left is the one corner MapLibre leaves empty: navigation is top-right
    and the attribution is bottom-right. */
 .map-overlay--key {
   left: var(--space-4);
   top: var(--space-4);
+  /* Clear of the zoom buttons opposite. An open key and the switch do not both
+     fit across a phone, so the switch goes under it. */
+  max-width: calc(100% - 80px);
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
 }
 
 /* A zoom-in collapses the map's information density but not its footprint, so
@@ -323,6 +321,12 @@ h1 {
      filter under it keeps its own height. */
   grid-template-rows: minmax(0, 1fr) auto;
   min-height: 0;
+}
+
+/* Listens for the entity under the pointer and takes no part in the layout
+   (sand-vys.5). */
+.entity-scope {
+  display: contents;
 }
 
 .surface--timeline {

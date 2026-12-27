@@ -1194,6 +1194,9 @@ export const BeatFrontMatter = z
       'Absent: shown in every branch; present: only in that branch (use the historical branch id for beats after a divergence)',
     ),
     focus: Id.optional().describe('Battle id when the beat belongs to a zoom-in'),
+    camera: Camera.optional().describe(
+      'Where the map moves when a reader steps to this beat; absent: a frame around the places, events and battles in `links`',
+    ),
     pullQuote: z
       .object({ text: z.string().min(1), attribution: z.string().min(1) })
       .strict()

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { DecisionPoint, NarrativeBeat, Tour, TourStep } from '../packs/schema/index.js';
+import type { DecisionPoint, Tour, TourStep } from '../packs/schema/index.js';
 import {
   TOUR_SPEED,
   atStop,
@@ -120,37 +120,16 @@ describe('dwellMs and holdMs (sand-1l0.28)', () => {
 });
 
 describe('stopsForStep (sand-1l0.28)', () => {
-  const beats = [
-    { id: '1914:beat-a', from: '1914-08-04T00:00:00Z', body: 'A.' },
-    { id: '1914:beat-b', from: '1914-08-06T00:00:00Z', body: 'B.' },
-    { id: '1914:beat-cf', from: '1914-08-07T00:00:00Z', body: 'C.', branch: '1914:concept' },
-    { id: '1914:beat-zoom', from: '1914-08-07T12:00:00Z', body: 'Z.', focus: '1914:liege' },
-  ] as unknown as NarrativeBeat[];
   const decisions = [
     { id: '1914:decision-x', at: '1914-08-05T12:00:00Z', question: 'Q?', reasoning: 'R.' },
   ] as unknown as DecisionPoint[];
-  const ctx = { beats, decisions, defaultBranch: '1914:historical' };
+  const ctx = { decisions };
 
-  it('stops at every beat and decision inside the window, then at the step’s end', () => {
+  it('stops at every decision inside the window, then at the step’s end', () => {
     const s = step({ id: 'play', at: '1914-08-04T00:00:00Z', playUntil: '1914-08-09T00:00:00Z' });
     const stops = stopsForStep(s, viewForStep(s, '1914:historical'), ctx);
-    expect(stops.map((x) => x.kind)).toEqual(['decision', 'beat', 'step-end']);
+    expect(stops.map((x) => x.kind)).toEqual(['decision', 'step-end']);
     expect(stops[0]!.id).toBe('1914:decision-x');
-    expect(stops[1]!.id).toBe('1914:beat-b'); // beat-a starts *at* the window's start
-    expect(stops[1]!.text).toBe('B.'); // the dwell reads the beat the reader lands on
-  });
-
-  it('only counts the beats the reader will actually see', () => {
-    const s = step({ id: 'play', at: '1914-08-04T00:00:00Z', playUntil: '1914-08-09T00:00:00Z' });
-    // a counterfactual beat shows on that branch…
-    const cf = { ...s, branch: '1914:concept' };
-    const onBranch = stopsForStep(cf, viewForStep(cf, '1914:historical'), ctx);
-    expect(onBranch.map((x) => x.id)).toContain('1914:beat-cf');
-    // …and a zoom-in's beats only inside the zoom-in
-    const zoom = { ...s, focus: '1914:liege' };
-    expect(
-      stopsForStep(zoom, viewForStep(zoom, '1914:historical'), ctx).map((x) => x.id),
-    ).toContain('1914:beat-zoom');
   });
 
   it('stops on a card reveal before playing, and gives a still step one stop', () => {
@@ -205,7 +184,7 @@ describe('dwellForStop (sand-1l0.28)', () => {
 
   it('gives every other break a dwell scaled to what it put in front of the reader', () => {
     const body = Array.from({ length: 100 }, () => 'word').join(' ');
-    expect(dwellForStop(s, { at: 0, kind: 'beat', text: body })).toBe(dwellMs(body));
+    expect(dwellForStop(s, { at: 0, kind: 'decision', text: body })).toBe(dwellMs(body));
     expect(dwellForStop(s, { at: 0, kind: 'card' })).toBe(dwellMs(undefined));
     expect(dwellForStop(s, undefined)).toBe(dwellMs(undefined));
   });

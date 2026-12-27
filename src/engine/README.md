@@ -37,6 +37,9 @@ scenario pack it is given.
 - `focus.ts` — zoom-in logic: a battle's clock range, the instant to enter at,
   the instant to restore on exit; the App's FocusController applies it from
   the URL's `focus` slot.
+- `framing.ts` — the box round a set of points, never tighter than a share of the
+  theatre and never outside it.
+- `layers/highlight.ts` — where an entity is on the map, and the ring round it.
 - `beats.ts` — which narrative beat is on now (time × branch × focus), its number
   and neighbours in the run (`beatPosition`), and how a citation reads; used by
   the dossier.

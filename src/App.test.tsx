@@ -335,9 +335,8 @@ describe('App shell', () => {
     await screen.findByRole('button', { name: 'Pause the tour' });
 
     // The reader takes over: opening a card is not something this step did.
-    const face = await screen.findByRole('button', { name: /Joseph Joffre — / }, { timeout: 8000 });
-    fireEvent.click(face);
-    await screen.findByRole('heading', { level: 2, name: 'Joseph Joffre' }, { timeout: 8000 });
+    fireEvent.click(screen.getByRole('button', { name: /^The right wing bleeds/ }));
+    await screen.findByRole('heading', { level: 2, name: /^The right wing bleeds/ });
     // Which is why the tour stops — that part was always right.
     const resume = await screen.findByRole('button', { name: 'Resume the tour' });
 
@@ -350,7 +349,7 @@ describe('App shell', () => {
     });
     await waitFor(() => {
       expect(
-        screen.queryByRole('heading', { level: 2, name: 'Joseph Joffre' }),
+        screen.queryByRole('heading', { level: 2, name: /^The right wing bleeds/ }),
       ).not.toBeInTheDocument();
     });
     expect(window.location.search).toContain('step=the-other-story');
@@ -362,8 +361,7 @@ describe('App shell', () => {
     await screen.findByRole('region', { name: /Guided tour/ });
     fireEvent.click(await screen.findByRole('button', { name: 'Resume the tour' }));
     await screen.findByRole('button', { name: 'Pause the tour' });
-    const face = await screen.findByRole('button', { name: /Joseph Joffre — / }, { timeout: 8000 });
-    fireEvent.click(face);
+    fireEvent.click(screen.getByRole('button', { name: /^The right wing bleeds/ }));
     await screen.findByRole('button', { name: 'Resume the tour' });
     // The keyboard has to take the same route the button does, or Space is dead
     // in exactly the same way.
@@ -407,7 +405,7 @@ describe('App shell', () => {
     it('hands off into the guided tour', async () => {
       fresh();
       render(<App />);
-      fireEvent.click(screen.getByRole('button', { name: /Play the campaign/ }));
+      fireEvent.click(screen.getByRole('button', { name: /Play guided tour/ }));
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
       expect(window.location.search).toContain('tour=1914:tour-the-campaign');
       expect(await screen.findByRole('region', { name: /Guided tour/ })).toBeInTheDocument();

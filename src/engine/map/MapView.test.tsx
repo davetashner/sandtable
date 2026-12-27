@@ -184,9 +184,7 @@ describe('<MapView>', () => {
         [0, 47],
         [9, 52],
       ],
-      // Padding is per-edge now, because an overlay covers one corner and not
-      // the whole frame (sand-neh.29). With no inset every edge is the same.
-      expect.objectContaining({ padding: { top: 40, right: 40, bottom: 40, left: 40 } }),
+      expect.objectContaining({ padding: 40 }),
     );
   });
 
@@ -235,62 +233,28 @@ describe('<MapView>', () => {
     );
   });
 
-  it('hands out one handle for life, and it reads the inset of the moment (sand-vys.3)', () => {
-    const onReady = vi.fn<(h: Handle) => void>();
-    const ref = createRef<Handle>();
-    const view = (inset?: { left: number }) => (
+  it('says when the reader moves the map, and not when the app does (sand-vys.5)', () => {
+    const first = vi.fn();
+    const second = vi.fn();
+    const view = (onUserMove: () => void) => (
       <MapView
-        ref={ref}
         camera={{ center: [4.2, 49.7], zoom: 6.3 }}
         theme="light"
-        inset={inset}
-        onReady={onReady}
+        onUserMove={onUserMove}
         styleFor={EMPTY_STYLE}
       />
     );
-    const { rerender } = render(view());
-    act(() => maps[0]!.fire('styledata'));
-    const atMount = onReady.mock.calls[0]![0];
+    const { rerender } = render(view(first));
+    maps[0]!.fire('movestart', {}); // a flight, or a resize
+    expect(first).not.toHaveBeenCalled();
+    maps[0]!.fire('movestart', { originalEvent: new Event('wheel') });
+    expect(first).toHaveBeenCalledTimes(1);
 
-    // The tour's panel opens after the map did.
-    rerender(view({ left: 392 }));
-    expect(ref.current).toBe(atMount);
-    atMount.fitRegion([0, 0, 1, 1], { padding: 10 });
-    expect(maps[0]!.fitBounds.mock.lastCall![1]).toMatchObject({
-      padding: { top: 10, right: 10, bottom: 10, left: 402 },
-    });
-
-    rerender(view());
-    atMount.fitRegion([0, 0, 1, 1], { padding: 10 });
-    expect(maps[0]!.fitBounds.mock.lastCall![1]).toMatchObject({ padding: { left: 10 } });
-  });
-
-  it('keeps the covered corner clear when an overlay sits on the map (sand-neh.29)', () => {
-    const ref = createRef<Handle>();
-    render(
-      <MapView
-        ref={ref}
-        camera={{ center: [4, 50], zoom: 6 }}
-        inset={{ left: 392, bottom: 96 }}
-        styleFor={() => ({ version: 8, sources: {}, layers: [] })}
-      />,
-    );
-    const map = maps.at(-1)!;
-
-    // A fit adds the inset to its own padding, so the region lands in what is
-    // left of the map — with the lower third bottom-left, up and to the right.
-    ref.current!.fitRegion([0, 47, 9, 52], { padding: 48 });
-    expect(map.fitBounds).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.objectContaining({ padding: { top: 48, right: 48, bottom: 144, left: 440 } }),
-    );
-
-    // A tour's own camera answers the panel too, or the framing would change
-    // character every time a step set one.
-    ref.current!.flyTo({ center: [2.35, 48.86], zoom: 9 });
-    expect(map.flyTo).toHaveBeenCalledWith(
-      expect.objectContaining({ padding: { top: 0, right: 0, bottom: 96, left: 392 } }),
-    );
+    // The map outlives the render, so it has to hear the callback of the moment.
+    rerender(view(second));
+    maps[0]!.fire('movestart', { originalEvent: new Event('mousedown') });
+    expect(first).toHaveBeenCalledTimes(1);
+    expect(second).toHaveBeenCalledTimes(1);
   });
 
   // sand-pmz.4: the canvas is the only focusable thing on the map, MapLibre

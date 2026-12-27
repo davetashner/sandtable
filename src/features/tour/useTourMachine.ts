@@ -36,14 +36,7 @@ export function useTourMachine(): TourMachine {
     [pos],
   );
   const stops = useMemo(
-    () =>
-      pos && expected
-        ? stopsForStep(pos.step, expected, {
-            beats: seed.beats,
-            decisions: seed.decisions,
-            defaultBranch: seed.pack.defaultBranch,
-          })
-        : [],
+    () => (pos && expected ? stopsForStep(pos.step, expected, { decisions: seed.decisions }) : []),
     [pos, expected],
   );
   return { pos, expected, stops, state, dispatch };

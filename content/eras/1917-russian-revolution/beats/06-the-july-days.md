@@ -5,6 +5,7 @@ dateLabel: '18 June – 8 July (O.S.) / 1–21 July (N.S.) 1917'
 from: 1917-07-01T00:00:00Z
 to: 1917-07-22T00:00:00Z
 branch: 1917-russian-revolution:historical
+camera: { center: [30.32, 59.94], zoom: 9.5 }
 links:
   events:
     [

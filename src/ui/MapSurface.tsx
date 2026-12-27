@@ -14,6 +14,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import type { Layer } from '@deck.gl/core';
 import { useClock } from '../engine/ClockContext.js';
+import { buildHighlightLayers, highlightMarks } from '../engine/layers/highlight.js';
+import { useMediaQuery } from '../engine/useMediaQuery.js';
 import {
   DEFAULT_PLACE_KINDS,
   buildPlacesLayers,
@@ -39,12 +41,7 @@ import {
   type PortraitIcons,
   type PortraitSource,
 } from '../engine/layers/portrait-icons.js';
-import {
-  MapView,
-  type CameraTarget,
-  type MapHandle,
-  type MapInset,
-} from '../engine/map/MapView.js';
+import { MapView, type CameraTarget, type MapHandle } from '../engine/map/MapView.js';
 import { labelNow } from '../engine/ticks.js';
 import { publishMapProbe } from '../engine/map-probe.js';
 import { lngSpan } from '../engine/geo.js';
@@ -66,8 +63,6 @@ export interface MapSurfaceProps {
   borderYear: number;
   /** Shared front-line series to draw under the clock (`pack.frontLine`). */
   frontSeries?: string | undefined;
-  /** Edges an overlay covers, kept clear by every camera move (sand-neh.29). */
-  inset?: MapInset | undefined;
   branch: Branch;
   movement: MovementSource;
   /** Campaign extent, fitted when leaving a zoom-in. */
@@ -105,12 +100,31 @@ export interface MapSurfaceProps {
    * than the campaign or battle extent.
    */
   cameraTarget?: (CameraTarget & { key: string }) | undefined;
+  /**
+   * Where the chapter the reader has just stepped to is happening (sand-vys.5):
+   * its own camera, or a box around its places. Moved to once per `key`.
+   */
+  frame?: MapFrame | undefined;
+  /** The reader has started to pan or zoom the map themselves. */
+  onUserMove?: (() => void) | undefined;
+  /**
+   * What the reader is pointing at in the dossier, or has open there
+   * (sand-vys.5): a formation, a person or a place, ringed wherever the map has
+   * drawn it.
+   */
+  highlightedEntityId?: string | undefined;
+  /** Where that is, when it is something the map draws no token for. */
+  highlightedAt?: readonly [number, number] | undefined;
   onSelectTally?: ((tallyId: string) => void) | undefined;
 }
 
-/** A stable identity for the inset, so an inline literal cannot refit forever. */
-const insetKeyOf = (i?: MapInset) =>
-  i ? `${i.top ?? 0}:${i.right ?? 0}:${i.bottom ?? 0}:${i.left ?? 0}` : '';
+/** Something to look at: a camera an author chose, or a box to fit. */
+export type Framing = { camera: Camera } | { region: BBox };
+export type MapFrame = Framing & { key: string };
+
+/** One pulse of the highlight, and how many it makes before it holds still. */
+const PULSE_MS = 700;
+const PULSES = 2;
 
 /** Screen projection, or nothing while the map has not been drawn yet. */
 type Project = (lngLat: [number, number]) => [number, number] | null;
@@ -128,7 +142,6 @@ export function MapSurface({
   camera,
   borderYear,
   frontSeries,
-  inset,
   branch,
   movement,
   region,
@@ -146,6 +159,10 @@ export function MapSurface({
   onSelectFormation,
   onSelectTally,
   cameraTarget,
+  frame,
+  onUserMove,
+  highlightedEntityId,
+  highlightedAt,
 }: MapSurfaceProps) {
   const { now, range } = useClock();
   const label = labelNow(now, range);
@@ -162,6 +179,8 @@ export function MapSurface({
     project: viewTick > 0 ? project : undefined,
     placementKey: viewTick,
     theme,
+    // Only a formation's own id: any other would rebuild the scene for nothing.
+    highlight: movement.formations.find((f) => f.id === highlightedEntityId)?.id,
     onSelect: onSelectFormation,
   });
   const { commanders, drawCommanders } = useCommanderTokens({
@@ -183,7 +202,8 @@ export function MapSurface({
   });
 
   // The four layer families, in the order deck draws them: towns under the
-  // strength markers, both under the army tokens, commanders on top. Each is
+  // strength markers, both under the army tokens, commanders on top, and the
+  // ring round whatever the dossier is pointing at over all of them. Each is
   // independent of the others — only the placements above are ordered.
   const placeLayers = useMemo(
     () => buildPlacesLayers({ places, placement: placed.places, placementKey: viewTick }),
@@ -206,9 +226,33 @@ export function MapSurface({
     () => drawCommanders(placed.commanders, viewTick),
     [drawCommanders, placed.commanders, viewTick],
   );
+  const marks = useMemo(
+    () =>
+      highlightMarks({
+        entityId: highlightedEntityId,
+        at: highlightedAt,
+        tokens,
+        commanders,
+        formations: movement.formations,
+        places,
+      }),
+    [highlightedEntityId, highlightedAt, tokens, commanders, movement.formations, places],
+  );
+  const pulse = usePulse(marks.length > 0 ? highlightedEntityId : undefined);
+  const highlightLayers = useMemo(
+    () => buildHighlightLayers(marks, pulse),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- theme: see above
+    [marks, pulse, theme],
+  );
   const layers = useMemo(
-    () => [...placeLayers, ...tallyLayers, ...movementLayers, ...commanderLayers],
-    [placeLayers, tallyLayers, movementLayers, commanderLayers],
+    () => [
+      ...placeLayers,
+      ...tallyLayers,
+      ...movementLayers,
+      ...commanderLayers,
+      ...highlightLayers,
+    ],
+    [placeLayers, tallyLayers, movementLayers, commanderLayers, highlightLayers],
   );
 
   // What the map drew, for the visual gate to read (`sand-pmz.9.2`). A no-op
@@ -229,7 +273,7 @@ export function MapSurface({
     onSelectCommander,
     onSelectTally,
   });
-  useMapFraming(handle, { region, focusRegion, insetKey: insetKeyOf(inset), cameraTarget });
+  useMapFraming(handle, { region, focusRegion, cameraTarget, frame });
 
   return (
     <MapView
@@ -240,13 +284,13 @@ export function MapSurface({
       // what decides whether they are evidence for what is on screen
       // (`sand-neh.32`).
       focusSpanDeg={focusRegion ? lngSpan(focusRegion) : undefined}
-      inset={inset}
       tilesUrl={tilesUrl}
       frontSeries={frontSeries}
       frontAt={now}
       label={`Map — ${label.date}`}
       styleFor={styleFor}
       deckLayers={layers}
+      onUserMove={onUserMove}
       onReady={(h) => {
         handle.current = h;
         follow(h);
@@ -256,6 +300,35 @@ export function MapSurface({
       <MapObjects objects={objects} when={label.date} />
     </MapView>
   );
+}
+
+/**
+ * How far through a pulse the highlight is, 0 to 1, or undefined once it has
+ * settled. A new `key` starts it again; a reader who asked for less motion gets
+ * the ring and no pulse.
+ */
+function usePulse(key: string | undefined): number | undefined {
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const [pulse, setPulse] = useState<number | undefined>(undefined);
+  useEffect(() => {
+    if (key === undefined || reduced) return;
+    let start: number | undefined;
+    let raf = requestAnimationFrame(function step(now) {
+      start ??= now;
+      const t = (now - start) / PULSE_MS;
+      if (t >= PULSES) {
+        setPulse(undefined);
+        return;
+      }
+      setPulse(t % 1);
+      raf = requestAnimationFrame(step);
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      setPulse(undefined);
+    };
+  }, [key, reduced]);
+  return pulse;
 }
 
 /**
@@ -547,20 +620,20 @@ function useMapRoster({
 
 /**
  * What the camera is looking at: the campaign region, the battle extent while
- * zoomed in, and a tour's own camera over both.
+ * zoomed in, a tour's own camera over both, and the chapter a reader steps to.
  */
 function useMapFraming(
   handle: RefObject<MapHandle | null>,
   {
     region,
     focusRegion,
-    insetKey,
     cameraTarget,
+    frame,
   }: {
     region: BBox;
     focusRegion: BBox | undefined;
-    insetKey: string;
     cameraTarget: (CameraTarget & { key: string }) | undefined;
+    frame: MapFrame | undefined;
   },
 ) {
   const first = useRef(true);
@@ -573,10 +646,7 @@ function useMapFraming(
     if (!h) return;
     if (focusRegion) h.fitRegion(focusRegion, { padding: 48, maxZoom: 11 });
     else h.fitRegion(region, { padding: 24, maxZoom: 8 });
-    // `inset` is a dependency because the framing has to answer the panel:
-    // when the tour's lower third appears or goes, the same region wants a
-    // different camera (sand-neh.29).
-  }, [handle, focusRegion, region, insetKey]);
+  }, [handle, focusRegion, region]);
 
   // A tour's camera wins over the region fit for as long as the step lasts.
   const lastCameraKey = useRef<string | null>(null);
@@ -592,6 +662,21 @@ function useMapFraming(
     const { key: _key, ...target } = cameraTarget;
     h.flyTo(target);
   }, [handle, cameraTarget]);
+
+  // Last, so a step wins over a fit in the same commit. The key is remembered
+  // for good: leaving a tour or a zoom-in must not replay the last step.
+  const lastFrameKey = useRef<string | null>(null);
+  useEffect(() => {
+    const h = handle.current;
+    if (!frame || !h || lastFrameKey.current === frame.key) return;
+    lastFrameKey.current = frame.key;
+    if ('camera' in frame) h.flyTo(frame.camera);
+    else
+      h.fitRegion(
+        frame.region,
+        focusRegion ? { padding: 48, maxZoom: 11 } : { padding: 24, maxZoom: 8 },
+      );
+  }, [handle, frame, focusRegion]);
 }
 
 export default MapSurface;

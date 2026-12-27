@@ -1,7 +1,8 @@
 # 0006 — Information architecture: one map, one dossier, one timeline
 
 - **Status:** accepted; **amended 2026-08-27** (`sand-neh.26`) — see
-  "Amendment: what the map may host"
+  "Amendment: what the map may host"; **amended 2026-12-27** (`sand-vys.5`) —
+  see "Amendment: the tour narrates in the dossier"
 - **Date:** 2026-08-22
 - **Bead:** `sand-neh.5`
 
@@ -24,11 +25,11 @@ on it.
 timeline or the map) that opens a **card** inside the dossier, or a **mode**
 of one of the three surfaces.
 
-| Surface                                               | Owns                                                                                                                                                                | Never hosts                                            |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| **Map**                                               | geography, borders, places, the armies and their routes, battle regions, markers that open cards; the key to the sides; the tour's lower third (amended, below)     | a fourth surface; prose the reader must scroll to read |
-| **Dossier** (right on desktop, bottom sheet on phone) | the narrative beat for now × branch × focus; every card (person, formation, battle, document, tech, science, decision point, causal link, source); the branch panel | a second scrolling panel; navigation between eras      |
-| **Timeline** (bottom)                                 | the clock and its controls, phase bands, event and card glyphs, the branch's divergence mark, the focus sub-range                                                   | prose; lists                                           |
+| Surface                                               | Owns                                                                                                                                                                                       | Never hosts                                            |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| **Map**                                               | geography, borders, places, the armies and their routes, battle regions, markers that open cards; the key to the sides and the switch that lets the story move the camera (amended, below) | a fourth surface; prose the reader must scroll to read |
+| **Dossier** (right on desktop, bottom sheet on phone) | the narrative beat for now × branch × focus; every card (person, formation, battle, document, tech, science, decision point, causal link, source); the branch panel                        | a second scrolling panel; navigation between eras      |
+| **Timeline** (bottom)                                 | the clock and its controls, phase bands, event and card glyphs, the branch's divergence mark, the focus sub-range                                                                          | prose; lists                                           |
 
 Shell chrome — title, branch toggle, focus breadcrumb — sits in a single thin
 header row above the three surfaces. That is the whole inventory.
@@ -57,7 +58,8 @@ field) are a dossier control, not a new bar.
 - The **causal explorer** is a dossier _mode_ (a chain view that replaces the
   beat until closed), not a panel. The **about-this-branch** panel is already
   a dossier mode; **tours** (`sand-1l0.14`) are a timeline mode that drives
-  the clock and camera and narrates **on the map** (amended, below).
+  the clock and camera and narrates **in the dossier**, in place of the beat
+  (amended twice, below).
 - **Sources** render as footnotes under the beat and as a bibliography card.
   **Search** (`sand-shn.6`) is a dossier mode. The **atlas of eras**
   (`sand-shn.1`) is the only other screen in the app, and it is a landing
@@ -181,6 +183,33 @@ What is still forbidden, and is the part of the original rule that was doing
 the real work: **a fourth panel**, and **prose on the map that the reader must
 scroll to read**. The lower third narrates the step the reader is on; it is
 not a second dossier.
+
+## Amendment: the tour narrates in the dossier (2026-12-27, `sand-vys.5`)
+
+The second bullet above is withdrawn. With the narration in a box at the foot
+of the map and the beat still in the dossier, a desktop tour put two narratives
+in front of the reader at once, each with its own scroll, and the box covered
+the ground the step was about. The camera then had to be padded away from it.
+
+- **A tour takes the dossier's stage.** While one runs, the dossier holds the
+  step's title, its narration, the card the step opens and the controls, and
+  nothing else: no beat, no stepper, no cast. Title and controls stay put and
+  one region scrolls between them. Leaving the tour gives the beat back.
+- **On a phone** the same column is the bottom sheet, and at rest the sheet
+  stands tall enough for the step's title and Continue.
+- **A tour no longer stops where a beat begins.** The beat is not on screen, so
+  the pause had nothing to read in it. Cards, decisions and the end of the step
+  still stop it.
+- **The map hosts the key and one switch**, "Follow the story". While it is on,
+  stepping to a beat or choosing a chapter moves the camera to what that beat
+  is about. Panning or zooming by hand turns it off, and it stays off until the
+  reader turns it back on. Playing and scrubbing never move the camera.
+
+The dossier and the map now point at each other: the entity the reader is
+pointing at in the dossier, or the open card, is ringed on the map.
+
+The rule itself is unchanged. There are three surfaces, and no prose on the map
+that must be scrolled.
 
 ## Consequences
 

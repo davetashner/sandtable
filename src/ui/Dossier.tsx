@@ -211,6 +211,7 @@ export function Dossier({
                     type="button"
                     className="card__chip"
                     data-kind={c.kind}
+                    data-entity={c.id}
                     onClick={c.onClick}
                     disabled={!c.onClick}
                   >

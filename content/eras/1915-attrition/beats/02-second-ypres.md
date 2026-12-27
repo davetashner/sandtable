@@ -5,6 +5,7 @@ dateLabel: '22 April – 25 May 1915'
 from: 1915-04-22T17:00:00Z
 to: 1915-05-25T00:00:00Z
 branch: 1915:historical
+camera: { center: [2.9, 50.87], zoom: 9 }
 sources:
   - source: source:1914-1918-online-ypres
     note: Second Ypres — the dates, the ground given up and the shortened salient

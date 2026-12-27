@@ -7,6 +7,8 @@ import { HumanCostLine } from '../../ui/HumanCostLine.js';
 import { SupplyGauges } from '../../ui/SupplyGauges.js';
 import { TallyGauges } from '../../ui/TallyGauges.js';
 import { Timeline, type TimelineMarker, type TimelinePhase } from '../../ui/Timeline.js';
+import { useFramingActions } from '../framing/framing-context.js';
+import { useTour } from '../tour/tour-context.js';
 import { stripRange, useBranch, useFocus } from '../view/view.js';
 import { onTheStrip, useMeanwhileContext } from './meanwhile.js';
 
@@ -32,6 +34,8 @@ export function TimelineSurface() {
   );
   const controls = useViewStateControls();
   const { card: viewCard } = useViewState();
+  const { frameBeat } = useFramingActions();
+  const tour = useTour();
   const markers = useMemo<TimelineMarker[]>(() => {
     const events: TimelineMarker[] = (focus ? (focus.events ?? []) : seed.events)
       .filter((e) => e.significance === 'major' && (!e.branch || e.branch === branch.id))
@@ -88,8 +92,14 @@ export function TimelineSurface() {
         title={focus ? focus.title : seed.pack.title}
         phases={phases}
         markers={markers}
-        // The chapter opens in the dossier, so a card in front of it goes.
-        onSelectPhase={() => controls?.setCard(undefined)}
+        // The chapter opens in the dossier, so a card in front of it goes, and
+        // so does a tour, which would otherwise be there in the chapter's place.
+        onSelectPhase={(p) => {
+          if (tour.pos) tour.exit();
+          controls?.setCard(undefined);
+          const beat = packIndex.beats.get(p.id);
+          if (beat) frameBeat(beat);
+        }}
         onSelectMarker={(m) => {
           if (
             m.kind === 'tech' ||
