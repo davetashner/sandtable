@@ -4,6 +4,7 @@
  * "which beat is on now" and how a citation reads.
  */
 import type { NarrativeBeat, Source } from '../packs/schema/index.js';
+import { spanOf, type Spans } from './spans.js';
 
 /** The beat visible at `now` for a branch and focus (half-open [from, to)). */
 export function selectBeat(
@@ -12,13 +13,12 @@ export function selectBeat(
   branchId: string,
   focus?: string,
   rangeEnd?: number,
+  spans?: Spans,
 ): NarrativeBeat | undefined {
-  const visible = beats.filter(
-    (b) => (!b.branch || b.branch === branchId) && (b.focus ?? undefined) === (focus ?? undefined),
-  );
-  return visible.find((b) => {
-    const from = Date.parse(b.from);
-    const to = Date.parse(b.to);
+  return beats.find((b) => {
+    if (b.branch && b.branch !== branchId) return false;
+    if ((b.focus ?? undefined) !== (focus ?? undefined)) return false;
+    const { from, to } = spanOf(spans, b.id, b.from, b.to);
     return (
       now >= from && (now < to || (rangeEnd !== undefined && now >= rangeEnd && to >= rangeEnd))
     );

@@ -16,8 +16,16 @@ scenario pack it is given.
   default (`commanders`, `-meanwhile.physics`); ask `layerOn` / `withLayer`
   rather than reading it. Parameters this build does not know are carried
   through untouched, so an old or newer link is never demolished by a write.
-- `ClockContext.tsx` — React binding: `<ClockProvider range>`, `useClock()`
-  (re-renders on ticks), `useClockControls()` (stable), `useViewState()`.
+- `ClockContext.tsx` — React binding: `<ClockProvider range>`,
+  `useClockSelector(selector, isEqual?)` (re-renders when the slice changes;
+  `useClockPlaying`, `useClockRange` and `useClockSpeed` are the common ones),
+  `useClock()` (re-renders on **every tick** — sixty times a second while
+  playing, so only for something that draws `now`), `useClockControls()`
+  (stable), `useViewState()`. A selector that builds a new array or object
+  wants `sameItems` or `sameFields` from `equality.ts`.
+- `spans.ts` — entity times as epoch ms, parsed once by `PackIndex`; the
+  per-tick helpers take them as an optional last argument.
+- `useActiveBeat.ts` — the beat that is on, as a subscription to the beat.
 
 - `map/` — MapLibre GL + PMTiles + deck.gl: `style.ts` (themed Protomaps v4
   basemap from our own archive), `borders.ts` (historical borders per year),

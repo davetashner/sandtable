@@ -181,24 +181,39 @@ export function unmountFront(map: FrontHost): void {
 }
 
 /**
+ * Which snapshot each mounted source is holding; `null` for none yet. Keyed by
+ * the source object rather than kept beside the map, so that a source a theme
+ * change threw away takes its entry with it and the new one starts unknown.
+ */
+const holding = new WeakMap<object, FrontFeature | null>();
+
+/**
  * Put the snapshot in force at `at` on the map: update the data if the source
- * is already there, mount source and layers if it is not. Drawing nothing —
- * before the front was continuous — is a real answer and leaves an empty
- * source rather than tearing the layers down, so scrubbing back and forth
- * across 25 November 1914 does not thrash the style.
+ * is already there, mount source and layers if it is not. This is called on
+ * every tick and a snapshot stands for weeks or months, so a source already
+ * holding the right one is left alone: `setData` re-tiles the line in a worker
+ * whether or not anything in it changed.
+ *
+ * Drawing nothing — before the front was continuous — is a real answer and
+ * leaves an empty source rather than tearing the layers down, so scrubbing
+ * back and forth across 25 November 1914 does not thrash the style.
  */
 export function mountFront(map: FrontHost, geo: FrontGeoJSON, at: number, theme: MapTheme): void {
-  const wanted = only(snapshotAt(geo, at));
+  const snapshot = snapshotAt(geo, at) ?? null;
   const source = map.getSource(FRONT_SOURCE) as { setData: (d: unknown) => void } | undefined;
   if (source) {
-    source.setData(wanted);
+    if (holding.get(source) === snapshot) return;
+    source.setData(only(snapshot ?? undefined));
+    holding.set(source, snapshot);
     return;
   }
   map.addSource(FRONT_SOURCE, {
     type: 'geojson',
-    data: wanted,
+    data: only(snapshot ?? undefined),
     attribution: geo.attribution ?? '',
   });
+  const added = map.getSource(FRONT_SOURCE);
+  if (added) holding.set(added, snapshot);
   // Above the borders, below the labels, so place names stay readable.
   const firstSymbol = map.getStyle().layers.find((l) => l.type === 'symbol')?.id;
   for (const l of frontLayers(theme)) map.addLayer(l, firstSymbol);

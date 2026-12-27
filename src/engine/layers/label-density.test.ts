@@ -39,7 +39,7 @@ const PEOPLE = readdirSync(join('content', 'shared', 'people'))
   );
 
 /**
- * The surname alone, exactly as `shortPersonName` in `src/App.tsx` derives it.
+ * The surname alone, exactly as `shortPersonName` in `src/features/map/MapSection.tsx` derives it.
  * Measuring with anything else measures the wrong label: the text width is
  * what displaces a neighbour, so a stub that returns the full id reports a
  * cost the app never pays.

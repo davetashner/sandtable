@@ -11,8 +11,10 @@
  * — which will mount here as modes rather than as new panels.
  */
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { useClock } from '../engine/ClockContext.js';
-import { selectBeat, withFootnotes } from '../engine/beats.js';
+import { useClockSelector } from '../engine/ClockContext.js';
+import { withFootnotes } from '../engine/beats.js';
+import { spanOf, type Spans } from '../engine/spans.js';
+import { useActiveBeat } from '../engine/useActiveBeat.js';
 import { BIBLIOGRAPHY_CARD } from '../engine/bibliography.js';
 import type { Branch, NarrativeBeat, Source, Vignette } from '../packs/schema/index.js';
 import { VignetteView } from './VignetteView.js';
@@ -26,6 +28,8 @@ import './bibliography.css';
 
 export interface DossierProps {
   beats: NarrativeBeat[];
+  /** The beats' dates, already parsed (`PackIndex.spans`); parsed here without it. */
+  spans?: Spans;
   sources: Source[];
   branch: Branch;
   /** Battle id when inside a zoom-in (sand-a55.14); beats with that focus win. */
@@ -63,8 +67,24 @@ export interface CardChipLike {
   onClick?: () => void;
 }
 
+/** The campaign beat that starts soonest after `now`, for a gap between beats. */
+function nextBeat(beats: NarrativeBeat[], now: number, branchId: string, spans?: Spans) {
+  let next: NarrativeBeat | undefined;
+  let nextFrom = Infinity;
+  for (const b of beats) {
+    if (b.focus || (b.branch && b.branch !== branchId)) continue;
+    const { from } = spanOf(spans, b.id, b.from);
+    if (from > now && from < nextFrom) {
+      next = b;
+      nextFrom = from;
+    }
+  }
+  return next;
+}
+
 export function Dossier({
   beats,
+  spans,
   sources,
   branch,
   focus,
@@ -79,11 +99,7 @@ export function Dossier({
   label,
   resolvePortrait,
 }: DossierProps) {
-  const { now, range } = useClock();
-  const beat = useMemo(
-    () => selectBeat(beats, now, branch.id, focus, range.end),
-    [beats, now, branch.id, focus, range.end],
-  );
+  const beat = useActiveBeat(beats, branch.id, focus, spans);
   const markdown = useMemo(() => (beat ? withFootnotes(beat, sources) : ''), [beat, sources]);
   const hypothetical = branch.kind === 'counterfactual';
   // One picture per beat, in one slot, at the top (ADR 0012): the schema gives
@@ -106,12 +122,9 @@ export function Dossier({
     return () => window.clearTimeout(t);
   }, [beat?.id, shown]);
 
-  const next = useMemo(() => {
-    if (beat) return undefined;
-    return beats
-      .filter((b) => (!b.branch || b.branch === branch.id) && !b.focus && Date.parse(b.from) > now)
-      .sort((a, b) => Date.parse(a.from) - Date.parse(b.from))[0];
-  }, [beat, beats, branch.id, now]);
+  const next = useClockSelector((s) =>
+    beat ? undefined : nextBeat(beats, s.now, branch.id, spans),
+  );
 
   return (
     <aside className="dossier" aria-label="Dossier" data-entering={entering || undefined}>

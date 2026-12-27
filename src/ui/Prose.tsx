@@ -13,7 +13,7 @@
  * ordinary Markdown link syntax, so authors need no HTML and the escaping
  * behaviour is unchanged.
  */
-import { useContext, type ReactNode } from 'react';
+import { memo, useContext, type ReactNode } from 'react';
 import Markdown, { defaultUrlTransform, type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useViewState, useViewStateControls } from '../engine/ClockContext.js';
@@ -91,12 +91,18 @@ const COMPONENTS: Components = { a: ProseAnchor };
  */
 const urlTransform = (url: string) => (isEntityHref(url) ? url : defaultUrlTransform(url));
 
-/** Render a Markdown string with entity links live. */
-export function Prose({ children }: { children: string | null | undefined }) {
+/**
+ * Render a Markdown string with entity links live.
+ *
+ * Memoised on the string, because parsing it is the most expensive thing the
+ * dossier does. The links inside still follow the view: each `EntityLink`
+ * subscribes to the URL slots for itself.
+ */
+export const Prose = memo(function Prose({ children }: { children: string | null | undefined }) {
   if (!children) return null;
   return (
     <Markdown remarkPlugins={[remarkGfm]} components={COMPONENTS} urlTransform={urlTransform}>
       {children}
     </Markdown>
   );
-}
+});

@@ -11,9 +11,10 @@
  *     fades out and stays out, and the control says so.
  *   - nothing is signalled by audio alone: the control names the cue in text.
  */
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { useClock, useViewState } from '../engine/ClockContext.js';
-import { bedFor, cueFor } from '../engine/score.js';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useClockSelector, useViewState } from '../engine/ClockContext.js';
+import { sameFields } from '../engine/equality.js';
+import { bedFor, cueFor, type ScoreState } from '../engine/score.js';
 import { cueById, sourcesFor, type AudioIndexEntry } from '../packs/audio-index.js';
 import type { ScoreEntry } from '../packs/schema/index.js';
 import './score.css';
@@ -236,17 +237,13 @@ export interface ScorePlayerProps {
 }
 
 export function ScorePlayer({ score, opening, vignette }: ScorePlayerProps) {
-  const { now } = useClock();
   const { focus, branch } = useViewState();
   const [enabled, toggle] = useRemembered();
 
-  const state = useMemo(
-    () => ({ t: now, focus, branch, opening, vignette }),
-    [now, focus, branch, opening, vignette],
-  );
-  const verdict = useMemo(() => cueFor(score, state), [score, state]);
+  const at = (t: number): ScoreState => ({ t, focus, branch, opening, vignette });
+  const verdict = useClockSelector((s) => cueFor(score, at(s.now)), sameFields);
   const wanted = verdict.cue;
-  const wantedBed = useMemo(() => bedFor(score, state), [score, state]);
+  const wantedBed = useClockSelector((s) => bedFor(score, at(s.now)));
 
   // A bed joins the cue rather than replacing it, so it gets its own element —
   // and it is declared here because both hooks reach for it: the bed follows

@@ -26,7 +26,16 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 // hand us its real URL to register before the first map is created.
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { Protocol } from 'pmtiles';
-import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react';
+import {
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+  type Ref,
+} from 'react';
 import type { BBox, Camera } from '../../packs/schema/index.js';
 import { unwrapEast } from '../geo.js';
 import { OWNS_KEYS } from '../shortcuts.js';
@@ -195,63 +204,73 @@ export function MapView({
   const [basemapMissing, setBasemapMissing] = useState(false);
   const activeTheme = theme ?? systemTheme;
 
-  /**
-   * The inset as MapLibre's `padding`, with a floor on every edge so a fit is
-   * never flush to the frame. MapLibre applies `padding` to the *camera*, not
-   * to the canvas: it shrinks the box the target has to land inside, which is
-   * exactly what is wanted — the geography moves away from the covered corner
-   * instead of the panel being drawn over whatever happened to be there.
-   */
-  const cameraPadding = (base: number) => ({
-    top: base + (inset?.top ?? 0),
-    right: base + (inset?.right ?? 0),
-    bottom: base + (inset?.bottom ?? 0),
-    left: base + (inset?.left ?? 0),
-  });
+  // The handle outlives any one render — `onReady` gives it away once, at
+  // mount — so it reads the inset from here at call time. A layout effect, so
+  // that it is current before any effect of the parent's moves the camera.
+  const insetRef = useRef(inset);
+  useLayoutEffect(() => {
+    insetRef.current = inset;
+  }, [inset]);
 
-  const handle: MapHandle = {
-    flyTo(t) {
-      const map = mapRef.current;
-      if (!map) return;
-      const opts = {
-        ...(t.center ? { center: t.center } : {}),
-        ...(t.zoom !== undefined ? { zoom: t.zoom } : {}),
-        ...(t.bearing !== undefined ? { bearing: t.bearing } : {}),
-        ...(t.pitch !== undefined ? { pitch: t.pitch } : {}),
-        padding: cameraPadding(0),
-        essential: true,
-      };
-      if (t.duration === 0 || reducedMotion()) map.jumpTo(opts);
-      else map.flyTo({ ...opts, duration: t.duration ?? 1400, curve: 1.3 });
-    },
-    fitRegion(region, o = {}) {
-      const map = mapRef.current;
-      if (!map) return;
-      // A region may cross the antimeridian, and then its west edge is the
-      // larger number (`sand-lry.22`). Unwrapping the east edge past +180
-      // makes the box an ordinary interval, which is the form that fits the
-      // theatre rather than the other 306° of the world. MapLibre's
-      // `cameraForBounds` would do the same thing itself — it calls
-      // `LngLatBounds.adjustAntiMeridian()` first — but the wrap is a property
-      // of our content, so it is stated here where it can be tested and where
-      // a reader of `fitRegion` can see that a Pacific box is expected.
-      const bounds: LngLatBoundsLike = [
-        [region[0], region[1]],
-        [unwrapEast(region), region[3]],
-      ];
-      map.fitBounds(bounds, {
-        padding: cameraPadding(o.padding ?? 40),
-        duration: reducedMotion() ? 0 : (o.duration ?? 1400),
-        maxZoom: o.maxZoom ?? 12,
-        essential: true,
-      });
-    },
-    getMap: () => mapRef.current,
-    setDeckLayers(layers) {
-      overlayRef.current?.setProps({ layers });
-    },
-  };
-  useImperativeHandle(ref, () => handle);
+  const handle = useMemo<MapHandle>(() => {
+    /**
+     * The inset as MapLibre's `padding`, with a floor on every edge so a fit is
+     * never flush to the frame. MapLibre applies `padding` to the *camera*, not
+     * to the canvas: it shrinks the box the target has to land inside, which is
+     * exactly what is wanted — the geography moves away from the covered corner
+     * instead of the panel being drawn over whatever happened to be there.
+     */
+    const cameraPadding = (base: number) => ({
+      top: base + (insetRef.current?.top ?? 0),
+      right: base + (insetRef.current?.right ?? 0),
+      bottom: base + (insetRef.current?.bottom ?? 0),
+      left: base + (insetRef.current?.left ?? 0),
+    });
+
+    return {
+      flyTo(t) {
+        const map = mapRef.current;
+        if (!map) return;
+        const opts = {
+          ...(t.center ? { center: t.center } : {}),
+          ...(t.zoom !== undefined ? { zoom: t.zoom } : {}),
+          ...(t.bearing !== undefined ? { bearing: t.bearing } : {}),
+          ...(t.pitch !== undefined ? { pitch: t.pitch } : {}),
+          padding: cameraPadding(0),
+          essential: true,
+        };
+        if (t.duration === 0 || reducedMotion()) map.jumpTo(opts);
+        else map.flyTo({ ...opts, duration: t.duration ?? 1400, curve: 1.3 });
+      },
+      fitRegion(region, o = {}) {
+        const map = mapRef.current;
+        if (!map) return;
+        // A region may cross the antimeridian, and then its west edge is the
+        // larger number (`sand-lry.22`). Unwrapping the east edge past +180
+        // makes the box an ordinary interval, which is the form that fits the
+        // theatre rather than the other 306° of the world. MapLibre's
+        // `cameraForBounds` would do the same thing itself — it calls
+        // `LngLatBounds.adjustAntiMeridian()` first — but the wrap is a property
+        // of our content, so it is stated here where it can be tested and where
+        // a reader of `fitRegion` can see that a Pacific box is expected.
+        const bounds: LngLatBoundsLike = [
+          [region[0], region[1]],
+          [unwrapEast(region), region[3]],
+        ];
+        map.fitBounds(bounds, {
+          padding: cameraPadding(o.padding ?? 40),
+          duration: reducedMotion() ? 0 : (o.duration ?? 1400),
+          maxZoom: o.maxZoom ?? 12,
+          essential: true,
+        });
+      },
+      getMap: () => mapRef.current,
+      setDeckLayers(layers) {
+        overlayRef.current?.setProps({ layers });
+      },
+    };
+  }, []);
+  useImperativeHandle(ref, () => handle, [handle]);
 
   // Mount the map once.
   useEffect(() => {

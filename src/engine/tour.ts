@@ -12,7 +12,7 @@
  *   what did that key ask    tourCommandFor(key, target)
  *   has the viewer taken over  diverged(expected, actual, now)
  *
- * Nothing is era- or 1914-specific; the controller in App.tsx applies the
+ * Nothing is era- or 1914-specific; the controller in features/tour applies the
  * view and the panel in ui/TourPanel.tsx renders the narration.
  */
 import type { DecisionPoint, NarrativeBeat, Tour, TourStep } from '../packs/schema/index.js';

@@ -8,7 +8,7 @@
  * place that knows that.
  *
  * **The module has a top-level `await` on purpose.** Everything downstream —
- * `seed.ts`, `media-index.ts`, `App.tsx`, the gallery, the tests — reads the
+ * `seed.ts`, `media-index.ts`, `src/features/`, the gallery, the tests — reads the
  * pack at module scope, and an async module makes every one of those importers
  * async without a line of change in any of them. The bytes are not on the
  * critical path anyway: `scripts/lib/vite-plugin-pack.ts` puts a four-line

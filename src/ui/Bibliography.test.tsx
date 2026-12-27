@@ -1,9 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { act, render, screen, within } from '@testing-library/react';
 import type { Source } from '../packs/schema/index.js';
 import type { SourceUse } from '../engine/bibliography.js';
 import { BibliographyView, SourceCardView } from './Bibliography.js';
-import { citeView } from '../engine/cite.js';
+import type { Clock } from '../engine/clock.js';
+import { ClockProvider, useClockControls } from '../engine/ClockContext.js';
 import { Card } from './Card.js';
 
 const sources: Source[] = [
@@ -43,16 +44,38 @@ const use = new Map<string, SourceUse>([
   ['source:kluck-1920', { citations: 1, withPages: 0 }],
 ]);
 
-const citation = citeView({
-  title: 'The Schlieffen Plan and the march to the Marne',
-  when: '24 August 1914, 12:00',
-  accessed: new Date('2026-08-29T04:31:00Z'),
-  url: 'https://sandtable.davetashner.com/?pack=1914-schlieffen-marne&t=1914-08-24T12:00:00Z',
-});
+const START = Date.UTC(1914, 7, 2);
+const HOUR = 3600_000;
+let clock: Clock;
+const Grab = () => {
+  clock = useClockControls();
+  return null;
+};
+/** The card on 24 August 1914 at noon, read on 29 August 2026. */
+const mountCitation = () => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-08-29T04:31:00Z') });
+  return render(
+    <ClockProvider
+      range={{ start: START, end: START + 42 * 24 * HOUR }}
+      initialNow={Date.UTC(1914, 7, 24, 12)}
+      syncUrl={false}
+    >
+      <Grab />
+      <BibliographyView
+        sources={sources}
+        use={use}
+        packTitle="The Schlieffen Plan and the march to the Marne"
+        onBack={() => {}}
+      />
+    </ClockProvider>,
+  );
+};
 
 describe('<BibliographyView> cite this view', () => {
+  afterEach(() => vi.useRealTimers());
+
   it('offers a citation naming the view’s own date and the date it was read', () => {
-    render(<BibliographyView sources={sources} use={use} cite={citation} onBack={() => {}} />);
+    mountCitation();
     const heading = screen.getByRole('heading', { level: 3, name: 'Cite this view' });
     const group = heading.closest('.bib__group') as HTMLElement;
     expect(within(group).getByText(/the view at 24 August 1914, 12:00/)).toBeInTheDocument();
@@ -63,8 +86,15 @@ describe('<BibliographyView> cite this view', () => {
     );
   });
 
+  it('follows the clock, so a reader who scrubs is not handed the date they opened it at', () => {
+    mountCitation();
+    act(() => clock.seek(Date.UTC(1914, 8, 5, 6)));
+    expect(screen.getByText(/the view at 5 September 1914, 06:00/)).toBeInTheDocument();
+    expect(screen.getByText(/t=1914-09-05T06:00:00Z/)).toBeInTheDocument();
+  });
+
   it('gives the citation its own copy control, named for what it copies', () => {
-    render(<BibliographyView sources={sources} use={use} cite={citation} onBack={() => {}} />);
+    mountCitation();
     // Named for the citation rather than the link, so a screen reader reading
     // the card does not meet two controls both called "Copy a link to this
     // view". What it actually writes is CopyLink's test.
@@ -73,7 +103,7 @@ describe('<BibliographyView> cite this view', () => {
     ).toBeInTheDocument();
   });
 
-  it('is absent when no citation is given, so the card stays a pure function of its props', () => {
+  it('is absent when no pack is named, and the card then needs no clock', () => {
     render(<BibliographyView sources={sources} use={use} onBack={() => {}} />);
     expect(screen.queryByRole('heading', { level: 3, name: 'Cite this view' })).toBeNull();
   });

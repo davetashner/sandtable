@@ -24,7 +24,10 @@ import {
   type SourceUse,
 } from '../engine/bibliography.js';
 import type { Source } from '../packs/schema/index.js';
-import type { ViewCitation } from '../engine/cite.js';
+import { citeView, type ViewCitation } from '../engine/cite.js';
+import { useClock, useViewState } from '../engine/ClockContext.js';
+import { labelNow } from '../engine/ticks.js';
+import { formatViewState } from '../engine/url-state.js';
 import { Card } from './Card.js';
 import { CopyLink } from './CopyLink.js';
 import { EntityLink } from './Prose.js';
@@ -102,15 +105,15 @@ export interface BibliographyViewProps {
   /** Citation counts for the loaded pack (`countCitations`). */
   use: Map<string, SourceUse>;
   /**
-   * A citation for the view the reader is on (`sand-shn.5.1`). Passed in
-   * rather than built here: it needs the clock, the pack and the address bar,
-   * and this card is otherwise a pure function of its props.
+   * The pack's title, which is what a citation for the reader's own view names
+   * (`sand-shn.5.1`). Omit it and the card offers no citation and needs no
+   * clock.
    */
-  cite?: ViewCitation | undefined;
+  packTitle?: string | undefined;
   onBack?: () => void;
 }
 
-export function BibliographyView({ sources, use, cite, onBack }: BibliographyViewProps) {
+export function BibliographyView({ sources, use, packTitle, onBack }: BibliographyViewProps) {
   const bib = bibliography(sources, use);
   return (
     <Card
@@ -145,9 +148,32 @@ export function BibliographyView({ sources, use, cite, onBack }: BibliographyVie
         <h3 className="bib__heading">Further reading</h3>
         <p className="bib__rubric">{FURTHER_READING}</p>
       </div>
-      {cite ? <CiteThisView cite={cite} /> : null}
+      {packTitle ? <CiteThisView title={packTitle} /> : null}
     </Card>
   );
+}
+
+/**
+ * The citation for the view as it stands (`sand-shn.5.1`).
+ *
+ * Rebuilt on every tick on purpose: the citation names the instant the view is
+ * showing, so a reader who scrubs the timeline with the bibliography open must
+ * not be handed the date they started at. The URL is assembled the way
+ * `bindUrlState` assembles the address bar — the clock owns `t`, the binding
+ * owns the rest — rather than read back out of `window.location`, so the
+ * citation cannot lag a navigation that has not been written yet.
+ */
+function useViewCitation(title: string): ViewCitation {
+  const { now, range } = useClock();
+  const slots = useViewState();
+  const path = typeof window === 'undefined' ? '/' : window.location.pathname;
+  const origin = typeof window === 'undefined' ? '' : window.location.origin;
+  return citeView({
+    title,
+    when: labelNow(now, range).date,
+    accessed: new Date(),
+    url: `${origin}${path}${formatViewState({ t: now, ...slots })}`,
+  });
 }
 
 /**
@@ -155,8 +181,12 @@ export function BibliographyView({ sources, use, cite, onBack }: BibliographyVie
  * because it is apparatus about this page rather than a work the pack cites,
  * and it is in the bibliography rather than beside the copy-link glyph
  * because it is the scholarly form of that act.
+ *
+ * It is a component of its own because it follows the clock: the ticks end
+ * here rather than re-rendering the ninety works above it.
  */
-function CiteThisView({ cite }: { cite: ViewCitation }) {
+function CiteThisView({ title }: { title: string }) {
+  const cite = useViewCitation(title);
   return (
     <div className="bib__group">
       <h3 className="bib__heading">Cite this view</h3>

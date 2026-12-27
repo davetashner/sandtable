@@ -13,7 +13,7 @@
  *      on screen at once, with the same choices.
  *   3. It knows nothing about 1914: every word comes from `pack.opening`.
  *
- * Presentational; the controller in App.tsx owns when it shows and what the
+ * Presentational; the controller in features/opening owns when it shows and what the
  * choices do.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';

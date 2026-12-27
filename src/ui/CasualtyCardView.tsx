@@ -5,8 +5,9 @@
  * adds up to, per side, labelled as a sum of recorded periods only. Nothing
  * here is a score. Opened from the human-cost line or ?card=<id>.
  */
-import { useClock } from '../engine/ClockContext.js';
+import { useClockSelector } from '../engine/ClockContext.js';
 import { withFootnotes } from '../engine/beats.js';
+import { sameItems } from '../engine/equality.js';
 import {
   CATEGORY_LABEL,
   estimate,
@@ -14,6 +15,7 @@ import {
   recordsToDate,
   totals,
 } from '../engine/human.js';
+import type { Spans } from '../engine/spans.js';
 import type { CasualtyRecord, Citation, Confidence, Side, Source } from '../packs/schema/index.js';
 import { Card } from './Card.js';
 import { whenLabel } from './ScienceCardView.js';
@@ -34,6 +36,8 @@ export interface CasualtyCardViewProps {
   record: CasualtyRecord;
   /** Every record in the pack, for the to-date sum. */
   records: CasualtyRecord[];
+  /** The records' periods, already parsed (`PackIndex.spans`); parsed here without it. */
+  spans?: Spans;
   sides: Side[];
   sources: Source[];
   labeller: EntityLabeller;
@@ -60,12 +64,14 @@ function periodLabel(r: CasualtyRecord): string {
 export function CasualtyCardView({
   record,
   records,
+  spans,
   sides,
   sources,
   labeller,
   onBack,
 }: CasualtyCardViewProps) {
-  const { now } = useClock();
+  // The records, not the instant: the card re-renders when a period ends.
+  const done = useClockSelector((s) => recordsToDate(records, s.now, spans), sameItems);
   const sideName = (id: string) => sides.find((s) => s.id === id)?.name ?? id;
   const body = [
     record.summary,
@@ -74,7 +80,6 @@ export function CasualtyCardView({
     .filter(Boolean)
     .join('\n\n');
   const md = body ? withFootnotes({ body, sources: record.sources }, sources) : undefined;
-  const done = recordsToDate(records, now);
   const sums = totals(done);
   return (
     <Card
