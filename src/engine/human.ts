@@ -13,6 +13,7 @@ import type {
   Vignette,
 } from '../packs/schema/index.js';
 import { weakest } from './confidence.js';
+import { spanOf, type Spans } from './spans.js';
 
 export { weakest };
 
@@ -34,10 +35,11 @@ export function vignetteNear(
   now: number,
   branchId: string,
   windowMs = VIGNETTE_MOMENT_MS,
+  spans?: Spans,
 ): boolean {
   return vignettes.some((v) => {
     if (v.branch && v.branch !== branchId) return false;
-    const at = Date.parse(v.at);
+    const at = spanOf(spans, v.id, v.at).from;
     return at <= now && now - at <= windowMs;
   });
 }
@@ -45,20 +47,18 @@ export function vignetteNear(
 /** Vignettes that belong to `beat`, are visible on `branchId`, and whose moment the clock has passed. */
 export function vignettesFor(
   vignettes: Vignette[],
-  beat: Pick<NarrativeBeat, 'from' | 'to'> | undefined,
+  beat: Pick<NarrativeBeat, 'id' | 'from' | 'to'> | undefined,
   now: number,
   branchId: string,
+  spans?: { readonly beats?: Spans; readonly vignettes?: Spans },
 ): Vignette[] {
   if (!beat) return [];
-  const from = Date.parse(beat.from);
-  const to = Date.parse(beat.to);
+  const { from, to } = spanOf(spans?.beats, beat.id, beat.from, beat.to);
+  const at = (v: Vignette) => spanOf(spans?.vignettes, v.id, v.at).from;
   return vignettes
     .filter((v) => !v.branch || v.branch === branchId)
-    .filter((v) => {
-      const at = Date.parse(v.at);
-      return at >= from && at < to && at <= now;
-    })
-    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    .filter((v) => at(v) >= from && at(v) < to && at(v) <= now)
+    .sort((a, b) => at(a) - at(b));
 }
 
 export interface Estimate {
@@ -88,10 +88,13 @@ export interface SideTotal {
 }
 
 /** Records whose period has fully elapsed by `now`, in order of their end. */
-export function recordsToDate(records: CasualtyRecord[], now: number): CasualtyRecord[] {
-  return records
-    .filter((r) => Date.parse(r.timeRange.end) <= now)
-    .sort((a, b) => Date.parse(a.timeRange.end) - Date.parse(b.timeRange.end));
+export function recordsToDate(
+  records: CasualtyRecord[],
+  now: number,
+  spans?: Spans,
+): CasualtyRecord[] {
+  const end = (r: CasualtyRecord) => spanOf(spans, r.id, r.timeRange.start, r.timeRange.end).to;
+  return records.filter((r) => end(r) <= now).sort((a, b) => end(a) - end(b));
 }
 
 /**

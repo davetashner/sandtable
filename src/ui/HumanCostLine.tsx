@@ -3,23 +3,26 @@
  * text — no bar, no needle — that reads what the completed records add up to
  * at the clock, per side. Click opens the most recent record's card.
  */
-import { useClock } from '../engine/ClockContext.js';
+import { useClockSelector } from '../engine/ClockContext.js';
+import { sameItems } from '../engine/equality.js';
 import { CATEGORY_LABEL, formatEstimate, recordsToDate, totals } from '../engine/human.js';
+import type { Spans } from '../engine/spans.js';
 import type { CasualtyRecord, Side } from '../packs/schema/index.js';
 import './clock-gauges.css';
 import './human.css';
 
 export interface HumanCostLineProps {
   records: CasualtyRecord[];
+  /** The records' periods, already parsed (`PackIndex.spans`); parsed here without it. */
+  spans?: Spans;
   sides: Side[];
   onSelect?: (id: string) => void;
   selected?: string | undefined;
 }
 
-export function HumanCostLine({ records, sides, onSelect, selected }: HumanCostLineProps) {
-  const { now } = useClock();
+export function HumanCostLine({ records, spans, sides, onSelect, selected }: HumanCostLineProps) {
+  const done = useClockSelector((s) => recordsToDate(records, s.now, spans), sameItems);
   if (records.length === 0) return null;
-  const done = recordsToDate(records, now);
   const latest = done[done.length - 1];
   const order = (side: string) => {
     const i = sides.findIndex((s) => s.id === side);

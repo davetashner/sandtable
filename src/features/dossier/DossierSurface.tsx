@@ -1,0 +1,78 @@
+import { useClockSelector } from '../../engine/ClockContext.js';
+import { sameItems } from '../../engine/equality.js';
+import { vignettesFor } from '../../engine/human.js';
+import { useActiveBeat } from '../../engine/useActiveBeat.js';
+import { usePhone } from '../../engine/useMediaQuery.js';
+import { mediaById, portraitFor } from '../../packs/media-index.js';
+import { packIndex, seed } from '../../packs/seed.js';
+import { BottomSheet } from '../../ui/BottomSheet.js';
+import { Dossier } from '../../ui/Dossier.js';
+import { MeanwhileFilter } from '../../ui/MeanwhileFilter.js';
+import { useMeanwhileContext } from '../timeline/meanwhile.js';
+import { TourNarrator } from '../tour/TourNarrator.js';
+import { useCard } from '../view/useCard.js';
+import { useLabeller } from '../view/useLabeller.js';
+import { useBranch, useFocus } from '../view/view.js';
+import { CAST_MEMBERS } from './cast-members.js';
+import { DossierCard } from './DossierCard.js';
+import { DossierCast } from './DossierCast.js';
+import { useRelatedChips } from './useRelatedChips.js';
+
+export function DossierSurface() {
+  const branch = useBranch();
+  const focus = useFocus();
+  const card = useCard();
+  const meanwhile = useMeanwhileContext();
+  const labeller = useLabeller();
+  const beat = useActiveBeat(seed.beats, branch.id, focus?.id, packIndex.spans.beats);
+  const related = useRelatedChips(beat);
+  const voices = useClockSelector(
+    (s) => vignettesFor(seed.vignettes, beat, s.now, branch.id, packIndex.spans),
+    sameItems,
+  );
+  const phone = usePhone();
+  const dossier = (
+    <>
+      {/* On a phone the map is too short to give a corner to the narrator, so
+          the tour stays here, above the beat (sand-neh.26). Everywhere else it
+          is a lower third on the map. */}
+      {phone && <TourNarrator variant="stacked" />}
+      <Dossier
+        beats={seed.beats}
+        spans={packIndex.spans.beats}
+        sources={seed.sources}
+        branch={branch}
+        focus={focus?.id}
+        packTitle={focus ? focus.title : seed.pack.title}
+        related={related}
+        vignettes={voices}
+        label={(id) => labeller.label(id)}
+        resolvePortrait={portraitFor}
+        resolveMedia={mediaById}
+        resolveDiagram={(file) => seed.diagrams[file]}
+        castLabel={`${CAST_MEMBERS.length} in the cast`}
+        cast={<DossierCast card={card} />}
+        card={card && <DossierCard card={card} />}
+      />
+      <MeanwhileFilter
+        available={meanwhile.available}
+        active={meanwhile.active}
+        onToggle={meanwhile.toggle}
+      />
+    </>
+  );
+  // A card is far longer than a beat — a portrait alone is taller than the
+  // pane the dossier gets at medium widths. Both layouts need telling
+  // (sand-neh.9): the sheet raises itself off peek, where the body is clipped
+  // to 112px, and the surface is allowed more height while a card is open.
+  const cardKey = card ? `${card.kind}:${card.card.id}` : undefined;
+  return phone ? (
+    <BottomSheet initial="peek" raiseFor={cardKey}>
+      {dossier}
+    </BottomSheet>
+  ) : (
+    <div className="surface surface--dossier" data-card={card ? '' : undefined}>
+      {dossier}
+    </div>
+  );
+}

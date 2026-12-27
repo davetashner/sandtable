@@ -63,6 +63,7 @@ import {
 } from './schema/index.js';
 import { splitFrontMatter } from './validate/frontmatter.js';
 import { mark } from '../engine/perf.js';
+import { buildPackIndex, type PackIndex } from './pack-index.js';
 
 /** A pack collection by file name; an absent file is an empty collection. */
 const collection = (file: string): unknown => contentBundle.collections[file] ?? [];
@@ -183,4 +184,6 @@ function loadSeed(): SeedPack {
 }
 
 export const seed: SeedPack = loadSeed();
+/** The same content by id, with its times parsed — see `pack-index.ts`. */
+export const packIndex: PackIndex = buildPackIndex(seed);
 mark('sandtable:pack-ready');

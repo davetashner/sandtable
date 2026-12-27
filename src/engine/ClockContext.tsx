@@ -3,6 +3,8 @@
  *
  *   <ClockProvider range={...}>            one clock for the whole app
  *     const { now, range, playing, speed } = useClock();   re-renders on change
+ *     const beat = useClockSelector((s) => …);      re-renders when the slice does
+ *     const playing = useClockPlaying();             …and useClockRange, useClockSpeed
  *     const clock = useClockControls();      seek/play/pause/setSpeed (stable)
  *     const { branch, focus } = useViewState();
  */
@@ -90,11 +92,61 @@ function useCtx(): ClockContextValue {
   return ctx;
 }
 
-/** The live clock state; re-renders the caller on every change. */
+/**
+ * The live clock state; re-renders the caller on every change — which, while
+ * the clock plays, is every animation frame. Right for something that draws
+ * `now`; anything else wants `useClockSelector`.
+ */
 export function useClock(): ClockState {
   const { clock } = useCtx();
   return useSyncExternalStore(clock.subscribe, clock.get, clock.get);
 }
+
+/**
+ * One slice of the clock; re-renders the caller only when that slice changes
+ * by `isEqual`. The selector runs on every tick, so keep it cheap, and pass an
+ * `isEqual` (`equality.ts`) when it builds a new object or array each time.
+ *
+ * An inline selector is fine. A new selector or a new `isEqual` is re-run
+ * during render, and a result equal to the one on screen keeps the old
+ * identity, so the value is safe in a dependency list.
+ */
+export function useClockSelector<T>(
+  selector: (state: ClockState) => T,
+  isEqual: (a: T, b: T) => boolean = Object.is,
+): T {
+  const { clock } = useCtx();
+  /** What the last commit rendered, for a new selector to compare against. */
+  const committed = useRef<{ value: T } | null>(null);
+  const getSelection = useMemo(() => {
+    let last: { state: ClockState; value: T } | null = null;
+    return () => {
+      const state = clock.get();
+      if (last?.state === state) return last.value;
+      const next = selector(state);
+      const prev = last ?? committed.current;
+      const value = prev && isEqual(prev.value, next) ? prev.value : next;
+      last = { state, value };
+      return value;
+    };
+  }, [clock, selector, isEqual]);
+  const value = useSyncExternalStore(clock.subscribe, getSelection, getSelection);
+  useEffect(() => {
+    committed.current = { value };
+  }, [value]);
+  return value;
+}
+
+const selectPlaying = (s: ClockState) => s.playing;
+const selectRange = (s: ClockState) => s.range;
+const selectSpeed = (s: ClockState) => s.speed;
+
+/** Whether the clock is running. */
+export const useClockPlaying = (): boolean => useClockSelector(selectPlaying);
+/** The window the clock may travel: the campaign's, or a zoom-in's own. */
+export const useClockRange = (): ClockRange => useClockSelector(selectRange);
+/** Simulated ms per real second. */
+export const useClockSpeed = (): number => useClockSelector(selectSpeed);
 
 /** Stable controls; does not re-render on ticks. */
 export function useClockControls(): Clock {

@@ -16,7 +16,7 @@ const vignette = (over: Partial<Vignette>): Vignette => ({
 });
 
 describe('vignettesFor', () => {
-  const beat = { from: '1914-08-05T00:00:00Z', to: '1914-08-16T00:00:00Z' };
+  const beat = { id: '1914:beat-x', from: '1914-08-05T00:00:00Z', to: '1914-08-16T00:00:00Z' };
   const vs = [
     vignette({ id: '1914:vignette-b', at: '1914-08-10T00:00:00Z' }),
     vignette({ id: '1914:vignette-a', at: '1914-08-07T08:00:00Z' }),

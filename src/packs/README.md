@@ -10,6 +10,10 @@ Scenario-pack schema and validation:
   the speed of its mode. No filesystem: `scripts/validate-content.ts` reads
   `content/` into a `RawContent` tree and calls it; a browser loader
   (`sand-shn.1`) will do the same from fetched files.
+- `seed.ts` / `pack-index.ts` — the loaded era, parsed: `seed` is the content in
+  file order, for listing; `packIndex` is the same content as one `Map` per
+  family plus every label and every time as epoch ms, for looking up. Use the
+  index rather than `seed.<family>.find(...)`.
 
 Rules and entity intent: `docs/content-model.md`. Content itself lives under
 `content/`, never here.

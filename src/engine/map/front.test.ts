@@ -194,6 +194,43 @@ describe('mountFront / unmountFront (sand-pmz.26)', () => {
     expect(m.layers.map((l) => l.id)).toEqual([...FRONT_LAYER_IDS]);
   });
 
+  it('leaves the source alone while the clock stays inside one snapshot (sand-vys.3)', () => {
+    const m = host();
+    mountFront(m, geo, at('1916-07-11'), 'dark');
+    const setData = vi.spyOn(m.sources.get(FRONT_SOURCE)!, 'setData');
+    for (const d of ['1916-07-12', '1916-11-01', '1917-04-04']) mountFront(m, geo, at(d), 'dark');
+    expect(setData).not.toHaveBeenCalled();
+
+    // Crossing into the next one is exactly one update, and so is coming back.
+    mountFront(m, geo, at('1917-04-05'), 'dark');
+    mountFront(m, geo, at('1917-06-01'), 'dark');
+    expect(setData).toHaveBeenCalledTimes(1);
+    mountFront(m, geo, at('1917-04-04'), 'dark');
+    expect(setData).toHaveBeenCalledTimes(2);
+  });
+
+  it('counts "no front yet" as a snapshot too, and updates on leaving and re-entering it', () => {
+    const m = host();
+    mountFront(m, geo, at('1914-08-02'), 'dark');
+    const setData = vi.spyOn(m.sources.get(FRONT_SOURCE)!, 'setData');
+    mountFront(m, geo, at('1914-09-01'), 'dark');
+    expect(setData).not.toHaveBeenCalled();
+    mountFront(m, geo, at('1914-12-01'), 'dark');
+    mountFront(m, geo, at('1914-08-02'), 'dark');
+    expect(setData).toHaveBeenCalledTimes(2);
+    expect(setData).toHaveBeenLastCalledWith({ type: 'FeatureCollection', features: [] });
+  });
+
+  it('fills a source it did not mount, whatever the last one was holding', () => {
+    const m = host();
+    mountFront(m, geo, at('1917-01-01'), 'dark');
+    // A theme change replaces the style, and the source with it.
+    m.sources.clear();
+    m.addSource(FRONT_SOURCE, { data: only(undefined) });
+    mountFront(m, geo, at('1917-01-01'), 'dark');
+    expect(m.sources.get(FRONT_SOURCE)!.data).toEqual(only(geo.features[1]));
+  });
+
   it('mounts an empty source before the front was continuous, and does not thrash', () => {
     const m = host();
     mountFront(m, geo, at('1914-08-02'), 'light');

@@ -15,8 +15,10 @@
  * The parts below are each one row of the strip and one rule — the phase
  * bands, the date axis, the transport, the markers row — plus the two hooks
  * that are rules with no row of their own: the speed ladder and the keyboard.
- * `Timeline` itself is the frame that holds them, the scrubber, and the clock
- * they all read.
+ * `Timeline` itself is the frame that holds them, and it does not follow the
+ * clock: each part subscribes to what it draws, so a playing clock moves the
+ * date, the progress bar and the scrubber and leaves the fifty markers, the
+ * axis and the transport alone until something about them changes.
  */
 import {
   useCallback,
@@ -34,7 +36,15 @@ import {
   type ClockRange,
   type SpeedPreset,
 } from '../engine/clock.js';
-import { useClock, useClockControls } from '../engine/ClockContext.js';
+import {
+  useClock,
+  useClockControls,
+  useClockPlaying,
+  useClockRange,
+  useClockSelector,
+  useClockSpeed,
+} from '../engine/ClockContext.js';
+import { sameFields } from '../engine/equality.js';
 import { usePhone } from '../engine/useMediaQuery.js';
 import { labelNow, ticksFor } from '../engine/ticks.js';
 import { declaresOwnKeys, ownsKeys, OWNS_KEYS } from '../engine/shortcuts.js';
@@ -97,9 +107,8 @@ export function Timeline({
   globalShortcuts = true,
   onSelectMarker,
 }: TimelineProps) {
-  const { now, range, playing } = useClock();
-  const clock = useClockControls();
-  const id = useId();
+  const range = useClockRange();
+  const playing = useClockPlaying();
   const stripRef = useRef<HTMLDivElement>(null);
 
   const span = range.end - range.start;
@@ -110,50 +119,23 @@ export function Timeline({
   const steps = useMemo(() => stepFor(range), [range]);
   const speeds = useSpeedLadder(range);
   const onKey = useTransportKeys({ steps, speeds, globalShortcuts, strip: stripRef });
-  const label = labelNow(now, range);
-  const activePhase = activePhaseAt(phases, now, range);
 
   return (
     <div className="timeline" ref={stripRef} onKeyDown={onKey} data-playing={playing || undefined}>
       <div className="timeline__head">
-        <div className="timeline__now" aria-live="off">
-          <span className="timeline__counter">{label.counter}</span>
-          <span className="timeline__date">
-            {label.weekday}, {label.date}
-          </span>
-          {activePhase && (
-            <span
-              className="timeline__phase"
-              data-hypothetical={activePhase.hypothetical || undefined}
-            >
-              {activePhase.hypothetical ? 'Hypothetical · ' : ''}
-              {activePhase.title}
-            </span>
-          )}
-        </div>
+        <NowReadout phases={phases} />
         <Transport steps={steps} speeds={speeds} />
       </div>
 
       <div className="timeline__track">
-        <PhaseBands phases={phases} active={activePhase} pct={pct} />
+        <PhaseBands phases={phases} pct={pct} />
         <TickRow range={range} pct={pct} />
-        <div className="timeline__progress" style={{ width: pct(now) }} aria-hidden="true" />
+        <Progress pct={pct} />
         {/* Before the markers, not after them: the rows no longer overlap, so
             nothing paints over anything, and a keyboard reader reaches the
             control the strip is for without tabbing past fifty events to get
             to it (sand-pmz.4). */}
-        <input
-          id={`${id}-scrubber`}
-          className="timeline__scrubber"
-          type="range"
-          min={range.start}
-          max={range.end}
-          step={Math.max(1000, Math.round(span / 2000))}
-          value={now}
-          onChange={(e) => clock.seek(Number(e.target.value))}
-          aria-label={title ? `Time — ${title}` : 'Time'}
-          aria-valuetext={label.aria}
-        />
+        <Scrubber title={title} />
         <MarkerRow markers={markers} pct={pct} onSelect={onSelectMarker} />
       </div>
     </div>
@@ -173,9 +155,62 @@ function activePhaseAt(phases: TimelinePhase[], now: number, range: ClockRange) 
   );
 }
 
+/** …as a subscription: the caller re-renders when the phase changes. */
+const useActivePhase = (phases: TimelinePhase[]) =>
+  useClockSelector((s) => activePhaseAt(phases, s.now, s.range));
+
+/** Where the clock is, in words: the day count, the date and the phase. */
+function NowReadout({ phases }: { phases: TimelinePhase[] }) {
+  const label = useClockSelector((s) => labelNow(s.now, s.range), sameFields);
+  const phase = useActivePhase(phases);
+  return (
+    <div className="timeline__now" aria-live="off">
+      <span className="timeline__counter">{label.counter}</span>
+      <span className="timeline__date">
+        {label.weekday}, {label.date}
+      </span>
+      {phase && (
+        <span className="timeline__phase" data-hypothetical={phase.hypothetical || undefined}>
+          {phase.hypothetical ? 'Hypothetical · ' : ''}
+          {phase.title}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** The part of the strip already played; moves on every tick. */
+function Progress({ pct }: { pct: Position }) {
+  const width = useClockSelector((s) => pct(s.now));
+  return <div className="timeline__progress" style={{ width }} aria-hidden="true" />;
+}
+
+/** The control the strip is for; follows every tick. */
+function Scrubber({ title }: { title: string | undefined }) {
+  const { now, range } = useClock();
+  const clock = useClockControls();
+  const id = useId();
+  return (
+    <input
+      id={`${id}-scrubber`}
+      className="timeline__scrubber"
+      type="range"
+      min={range.start}
+      max={range.end}
+      step={Math.max(1000, Math.round((range.end - range.start) / 2000))}
+      value={now}
+      onChange={(e) => clock.seek(Number(e.target.value))}
+      aria-label={title ? `Time — ${title}` : 'Time'}
+      aria-valuetext={labelNow(now, range).aria}
+    />
+  );
+}
+
 /** ⏮ ▶ ⏭ and the speed select — everything the transport does with a pointer. */
 function Transport({ steps, speeds }: { steps: Steps; speeds: SpeedLadder }) {
-  const { range, playing, speed } = useClock();
+  const range = useClockRange();
+  const playing = useClockPlaying();
+  const speed = useClockSpeed();
   const clock = useClockControls();
   return (
     <div className="timeline__controls" role="group" aria-label="Playback">
@@ -227,15 +262,8 @@ function Transport({ steps, speeds }: { steps: Steps; speeds: SpeedLadder }) {
 }
 
 /** The narrative beats as bands under the strip; decoration, so `aria-hidden`. */
-function PhaseBands({
-  phases,
-  active,
-  pct,
-}: {
-  phases: TimelinePhase[];
-  active: TimelinePhase | undefined;
-  pct: Position;
-}) {
+function PhaseBands({ phases, pct }: { phases: TimelinePhase[]; pct: Position }) {
+  const active = useActivePhase(phases);
   return (
     <div className="timeline__phases" aria-hidden="true">
       {phases.map((p) => (
@@ -297,16 +325,21 @@ function MarkerRow({
   pct: Position;
   onSelect: ((marker: TimelineMarker) => void) | undefined;
 }) {
-  const { now } = useClock();
   const clock = useClockControls();
+  // The latest marker instant the clock has reached. It stands in for `now`
+  // everywhere in the row — a marker is past this exactly when it is past the
+  // clock — and it changes only when the clock passes a marker.
+  const reached = useClockSelector((s) =>
+    markers.reduce((at, m) => (m.at <= s.now && m.at > at ? m.at : at), -Infinity),
+  );
   // Where Tab lands in the row before the reader has moved: the last event the
   // clock has passed, so entering the row puts them at "now" rather than at the
   // outbreak of the war.
   const entry = useMemo(() => {
     let i = 0;
-    for (let k = 0; k < markers.length; k++) if (markers[k]!.at <= now) i = k;
+    for (let k = 0; k < markers.length; k++) if (markers[k]!.at <= reached) i = k;
     return i;
-  }, [markers, now]);
+  }, [markers, reached]);
   const roving = useRoving<HTMLDivElement>(markers.length, { orientation: 'horizontal', entry });
   return (
     <div
@@ -326,7 +359,7 @@ function MarkerRow({
             {...roving.itemProps(i)}
             className="timeline__marker"
             data-kind={kind}
-            data-past={m.at <= now || undefined}
+            data-past={m.at <= reached || undefined}
             style={{ left: pct(m.at) }}
             onClick={() => {
               clock.seek(m.at);
@@ -364,7 +397,7 @@ interface SpeedLadder {
  * ladder. Show it rather than mislabelling what is actually running.
  */
 function useSpeedLadder(range: ClockRange): SpeedLadder {
-  const { speed } = useClock();
+  const speed = useClockSpeed();
   const clock = useClockControls();
   const presets = useMemo(() => speedPresetsFor(range), [range]);
   const options = useMemo(
@@ -406,7 +439,7 @@ function useTransportKeys({
   globalShortcuts: boolean;
   strip: RefObject<HTMLDivElement | null>;
 }) {
-  const { range } = useClock();
+  const range = useClockRange();
   const clock = useClockControls();
   const changeSpeed = speeds.change;
 

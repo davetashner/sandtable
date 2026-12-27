@@ -102,6 +102,8 @@ import type { MapHandle as Handle } from './MapView.js';
 const { MapView } = await import('./MapView.js');
 const { setWorkerUrl } = await import('maplibre-gl');
 
+const EMPTY_STYLE = () => ({ version: 8 as const, sources: {}, layers: [] });
+
 describe('<MapView>', () => {
   beforeEach(() => {
     maps.length = 0;
@@ -231,6 +233,36 @@ describe('<MapView>', () => {
       ],
       expect.anything(),
     );
+  });
+
+  it('hands out one handle for life, and it reads the inset of the moment (sand-vys.3)', () => {
+    const onReady = vi.fn<(h: Handle) => void>();
+    const ref = createRef<Handle>();
+    const view = (inset?: { left: number }) => (
+      <MapView
+        ref={ref}
+        camera={{ center: [4.2, 49.7], zoom: 6.3 }}
+        theme="light"
+        inset={inset}
+        onReady={onReady}
+        styleFor={EMPTY_STYLE}
+      />
+    );
+    const { rerender } = render(view());
+    act(() => maps[0]!.fire('styledata'));
+    const atMount = onReady.mock.calls[0]![0];
+
+    // The tour's panel opens after the map did.
+    rerender(view({ left: 392 }));
+    expect(ref.current).toBe(atMount);
+    atMount.fitRegion([0, 0, 1, 1], { padding: 10 });
+    expect(maps[0]!.fitBounds.mock.lastCall![1]).toMatchObject({
+      padding: { top: 10, right: 10, bottom: 10, left: 402 },
+    });
+
+    rerender(view());
+    atMount.fitRegion([0, 0, 1, 1], { padding: 10 });
+    expect(maps[0]!.fitBounds.mock.lastCall![1]).toMatchObject({ padding: { left: 10 } });
   });
 
   it('keeps the covered corner clear when an overlay sits on the map (sand-neh.29)', () => {

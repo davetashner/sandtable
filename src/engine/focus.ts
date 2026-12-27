@@ -68,11 +68,6 @@ export function exitNow(memory: FocusMemory, battleNow: number): number {
   return Math.max(campaignNow, battleNow);
 }
 
-/** The battle a focus id names, if it is one of the pack's. */
-export function resolveFocus(battles: Battle[], focus: string | undefined): Battle | undefined {
-  return focus ? battles.find((b) => b.id === focus) : undefined;
-}
-
 /**
  * A **chapter** is a Battle that carries no routes of its own (the convention
  * PR #63 introduced, written down in the pack README). With no routes

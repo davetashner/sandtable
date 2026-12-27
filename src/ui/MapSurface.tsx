@@ -117,6 +117,13 @@ type Project = (lngLat: [number, number]) => [number, number] | null;
 /** What one label pass decided: candidate id → where its text goes. */
 type Placement = Map<string, LabelPlacement>;
 
+// Defaults with an identity of their own: a literal `[]` in the signature is a
+// new array on every render, and every memo below would see a change.
+const NO_PLACES: Place[] = [];
+const NO_TALLIES: Tally[] = [];
+const NO_TRACKS: PersonTrack[] = [];
+const NO_SIDES: Side[] = [];
+
 export function MapSurface({
   camera,
   borderYear,
@@ -128,10 +135,10 @@ export function MapSurface({
   tiles,
   focusRegion,
   focusTiles,
-  places = [],
-  tallies = [],
-  tracks = [],
-  sides = [],
+  places = NO_PLACES,
+  tallies = NO_TALLIES,
+  tracks = NO_TRACKS,
+  sides = NO_SIDES,
   showCommanders = false,
   labelPerson,
   portrait,

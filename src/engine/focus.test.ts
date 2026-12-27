@@ -1,14 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Battle } from '../packs/schema/index.js';
 import { DAY, HOUR, defaultSpeedFor } from './clock.js';
-import {
-  battleRange,
-  enterNow,
-  enterSpeed,
-  exitNow,
-  movementSourceFor,
-  resolveFocus,
-} from './focus.js';
+import { battleRange, enterNow, enterSpeed, exitNow, movementSourceFor } from './focus.js';
 
 const marne: Battle = {
   id: '1914:marne',
@@ -63,9 +56,6 @@ describe('focus', () => {
     expect(enterSpeed(HOUR, epilogue)).toBeGreaterThanOrEqual(DAY);
   });
   it('resolves the focus id against the pack battles', () => {
-    expect(resolveFocus([marne], '1914:marne')).toBe(marne);
-    expect(resolveFocus([marne], '1914:nope')).toBeUndefined();
-    expect(resolveFocus([marne], undefined)).toBeUndefined();
     expect(range.end - range.start).toBe(7 * DAY);
     expect(HOUR * 24).toBe(DAY);
   });

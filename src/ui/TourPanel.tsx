@@ -4,7 +4,7 @@
  * controls are always visible — a tour that cannot be stopped is a trap — and
  * the step title is announced politely so a screen reader hears each advance.
  *
- * Presentational: the controller in App.tsx owns the state.
+ * Presentational: the controller in features/tour owns the state.
  */
 import { useMemo } from 'react';
 import { withFootnotes } from '../engine/beats.js';
