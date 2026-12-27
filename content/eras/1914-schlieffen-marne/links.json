@@ -13,7 +13,8 @@
         "note": "chapters on Kluck's wheel and the Ourcq"
       },
       {
-        "source": "source:reichsarchiv-weltkrieg-1"
+        "source": "source:reichsarchiv-weltkrieg-3",
+        "pages": "139–141"
       }
     ]
   },
@@ -174,7 +175,7 @@
     "relation": "shaped",
     "claim": "Germany had one deployment plan, and it faced west. A quarrel in the Balkans between Vienna and St Petersburg therefore reached Belgium: because the General Staff's answer to a two-front war was to beat France first through Belgian territory, Russian mobilization produced a German ultimatum to Brussels within seventy-two hours. This is the step at which a Balkan crisis became a Western war — not because anyone chose it in July, but because it had been chosen years before.",
     "confidence": "high",
-    "historiography": "Whether a fixed 'Schlieffen Plan' existed is itself contested — Zuber calls the 1905 memorandum a staff study and a plea for divisions, Mombauer, Holmes and Foley reply that Moltke inherited and altered a real deployment concept. The pack's counterfactual branches argue that case at length. For this link the weaker claim suffices, and is not disputed: by 1914 the German army had a single mobilization scheme and it opened with an advance through Belgium.",
+    "historiography": "Whether a fixed 'Schlieffen Plan' existed is itself contested — Zuber calls the 1905 memorandum a staff study and a plea for divisions, Mombauer, Holmes and Foley reply that Moltke inherited and altered a real deployment concept. The two counterfactual branches set out that debate. A narrower point is not disputed: by 1914 the German army had a single mobilization scheme and it opened with an advance through Belgium.",
     "evidence": [
       {
         "source": "source:mombauer-2001"
@@ -271,7 +272,7 @@
     "from": "1914:event-invasion-of-belgium",
     "to": "1914:event-siege-of-liege",
     "relation": "caused",
-    "claim": "The invasion opened at Liège because it had to: the Meuse crossings and the railway through the city were the gate the right wing's timetable depended on. What the plan allowed for as a coup de main became a twelve-day siege, and the campaign this pack follows begins there.",
+    "claim": "The invasion opened at Liège because it had to: the Meuse crossings and the railway through the city were the gate the right wing's timetable depended on. What the plan allowed for as a coup de main became a twelve-day siege, and the western campaign began there.",
     "confidence": "high",
     "evidence": [
       {
@@ -327,7 +328,7 @@
     "relation": "shaped",
     "claim": "Two corps that were on the wheel on 25 August were in East Prussia on 5 September, and the wing that had to cover the ground between Kluck and Bülow was short of them when the gap opened.",
     "confidence": "contested",
-    "historiography": "Moltke's own circle treated the transfer as the mistake that cost the campaign, and it is the most quoted might-have-been of 1914. Against it: the two corps were only part of a wider bleed (Antwerp, Maubeuge, Givet), they came from the 2nd and 3rd Armies rather than from Kluck's flank where the gap actually opened, and Herwig argues the Marne turned on the coordination of the German right and Joffre's redeployment more than on any two corps. The pack states the arithmetic and leaves the counterfactual open.",
+    "historiography": "Moltke's own circle treated the transfer as the mistake that cost the campaign, and it is the most quoted might-have-been of 1914. Against it: the two corps were only part of a wider bleed (Antwerp, Maubeuge, Givet), they came from the 2nd and 3rd Armies rather than from Kluck's flank where the gap actually opened, and Herwig argues the Marne turned on the coordination of the German right and Joffre's redeployment more than on any two corps. The question remains open.",
     "evidence": [
       { "source": "source:herwig-2009", "note": "the thinned right wing at the Marne" },
       { "source": "source:mombauer-2001" },

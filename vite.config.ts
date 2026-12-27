@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
@@ -74,5 +75,14 @@ export default defineConfig({
     // for one of them is written in the same language it is.
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.{ts,mjs}'],
     css: false,
+    // Vitest defaults to one worker per core less one. On a many-core machine
+    // that is dozens of jsdom environments contending for the same memory, and
+    // the App tests time out: on 30 cores the default failed 7 tests in 76s, 10
+    // workers failed 2 in 63s, and 6 passed all of them in 59s. Smaller
+    // machines, CI's runner among them, keep Vitest's own default.
+    maxWorkers: Math.max(1, Math.min(6, availableParallelism() - 1)),
+    // The App tests wait up to 8s for the lazy map (`findByRole`); the default
+    // 5s test timeout would end the test before that wait could finish.
+    testTimeout: 15_000,
   },
 });

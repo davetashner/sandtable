@@ -1,0 +1,191 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { composeRoutes, positionAt } from '../src/engine/layers/movement.js';
+import type { Formation, Pack, Route } from '../src/packs/schema/index.js';
+import { countCitations } from '../src/engine/bibliography.js';
+
+const CONTENT = join(import.meta.dirname, '..', 'content');
+const ERA_1914 = join(CONTENT, 'eras', '1914-schlieffen-marne');
+
+/** Every string in a JSON value except `$comment`, which no reader sees. */
+function strings(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(strings);
+  if (value && typeof value === 'object')
+    return Object.entries(value).flatMap(([key, v]) => (key === '$comment' ? [] : strings(v)));
+  return [];
+}
+
+const jsonIn = (dir: string) =>
+  readdirSync(dir)
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => join(dir, name));
+
+const eras = readdirSync(join(CONTENT, 'eras')).map((name) => join(CONTENT, 'eras', name));
+const beats = eras.flatMap((era) =>
+  readdirSync(join(era, 'beats')).map((name) => join(era, 'beats', name)),
+);
+const data = [
+  ...eras.flatMap(jsonIn),
+  join(CONTENT, 'shared', 'arcs.json'),
+  ...jsonIn(join(CONTENT, 'shared', 'sources')),
+];
+
+const prose = [
+  ...beats.map((file) => ({ file, text: readFileSync(file, 'utf8') })),
+  ...data.map((file) => ({
+    file,
+    text: strings(JSON.parse(readFileSync(file, 'utf8'))).join('\n'),
+  })),
+];
+const matching = (pattern: RegExp) =>
+  prose.filter(({ text }) => pattern.test(text)).map(({ file }) => file);
+
+describe('reader-facing prose', () => {
+  it('leaks no issue-tracker id', () => {
+    expect(matching(/\bsand-[0-9a-z]{3}\b/)).toEqual([]);
+  });
+
+  it('never links the adjective "French" to Sir John French', () => {
+    expect(matching(/\[French\]\(person:french-john\)/)).toEqual([]);
+  });
+});
+
+const read1914 = <T>(name: string): T =>
+  JSON.parse(readFileSync(join(ERA_1914, name), 'utf8')) as T;
+
+describe('the 1914 pack and the notes in its bibliography', () => {
+  const APPARATUS =
+    /\b(this|the) (pack|project|repository|registry|card)\b|\bpack's\b|\bADR\b|borrow-only|\b403\b|pace check|\bmanifest\b|docs\/|own slot|source:[a-z]/i;
+  const leaks = (texts: string[]) => texts.filter((text) => APPARATUS.test(text));
+
+  /**
+   * An entity id left where a reader sees it. A string that is nothing but an
+   * id is a reference, and the target of a Markdown link is never displayed.
+   */
+  const exposedIds = (text: string) =>
+    /\s/.test(text)
+      ? (text
+          .replace(/\]\([^()\s]+\)/g, ']')
+          .match(/(?<![\w:/])(?:\d{4}|[a-z]+):[a-z][a-z0-9]*(?:-[a-z0-9]+)*/g) ?? [])
+      : [];
+
+  it('tells an exposed entity id from a link to one', () => {
+    expect(exposedIds('as `1914:event-ruffey-relieved` already carries it')).toEqual([
+      '1914:event-ruffey-relieved',
+    ]);
+    expect(exposedIds("Bohr's atom (1914:science-bohr-atom-1913)")).toHaveLength(1);
+    expect(exposedIds('[1914:ypres](1914:ypres) and more')).toEqual(['1914:ypres']);
+    expect(exposedIds('cited from source:edmonds-1922 here')).toHaveLength(1);
+    expect(exposedIds('[Ruffey](1914:event-ruffey-relieved) went')).toEqual([]);
+    expect(exposedIds('see https://example.org/a at 20:30, 1914: a year')).toEqual([]);
+    expect(exposedIds('1914:event-ruffey-relieved')).toEqual([]);
+  });
+
+  it('exposes no entity id in the JSON', () => {
+    const exposed = [...jsonIn(ERA_1914), join(CONTENT, 'shared', 'arcs.json')].flatMap((file) =>
+      strings(JSON.parse(readFileSync(file, 'utf8')))
+        .flatMap(exposedIds)
+        .map((id) => `${file}: ${id}`),
+    );
+    expect(exposed).toEqual([]);
+  });
+
+  it('exposes no entity id in a beat, its title or its citation notes', () => {
+    const exposed = readdirSync(join(ERA_1914, 'beats')).flatMap((name) => {
+      const [head = '', ...body] = readFileSync(join(ERA_1914, 'beats', name), 'utf8').split(
+        '\n---\n',
+      );
+      const shown = [...head.matchAll(/^\s*(?:title|dateLabel|note): (.+)$/gm)].map((m) => m[1]!);
+      return [...shown, body.join('\n---\n')].flatMap(exposedIds).map((id) => `${name}: ${id}`);
+    });
+    expect(exposed).toEqual([]);
+  });
+
+  it('keeps the apparatus out of the beats', () => {
+    const bodies = readdirSync(join(ERA_1914, 'beats')).map(
+      (name) => readFileSync(join(ERA_1914, 'beats', name), 'utf8').split('\n---\n')[1] ?? '',
+    );
+    expect(leaks(bodies)).toEqual([]);
+  });
+
+  it.each(['tech.json', 'science.json', 'historiography.json'])('keeps it out of %s', (name) => {
+    const prose = strings(read1914(name)).filter((text) => /\s/.test(text));
+    expect(leaks(prose)).toEqual([]);
+  });
+
+  it('keeps it out of the notes of every work the pack cites', () => {
+    const cited = new Set(
+      jsonIn(ERA_1914).flatMap((f) => [
+        ...countCitations(JSON.parse(readFileSync(f, 'utf8'))).keys(),
+      ]),
+    );
+    for (const name of readdirSync(join(ERA_1914, 'beats')))
+      for (const [id] of readFileSync(join(ERA_1914, 'beats', name), 'utf8').matchAll(
+        /source:[a-z0-9][a-z0-9-]*/g,
+      ))
+        cited.add(id);
+    const notes = jsonIn(join(CONTENT, 'shared', 'sources'))
+      .map((f) => JSON.parse(readFileSync(f, 'utf8')) as { id: string; notes?: string })
+      .filter(({ id }) => cited.has(id));
+    expect(notes.length).toBeGreaterThan(90);
+    expect(notes.filter(({ notes: n }) => n && APPARATUS.test(n)).map(({ id }) => id)).toEqual([]);
+  });
+});
+
+describe('the success branch after 16 September', () => {
+  const routes = read1914<Route[]>('routes.json');
+  const formations = read1914<Formation[]>('formations.json');
+  const { sides, branches } = read1914<Pack>('pack.json');
+  const composed = (branch: string) =>
+    composeRoutes(
+      routes,
+      formations,
+      sides,
+      branches.find((b) => b.id === branch)!,
+    );
+  const success = composed('1914:schlieffen-success');
+  const historical = composed('1914:historical');
+  const from = Date.parse('1914-09-16T00:00:00Z');
+  const to = Date.parse('1914-11-25T00:00:00Z');
+
+  it('stops every army it diverted, the escaped BEF and French 6th Army included', () => {
+    const diverted = success.filter((r) => r.hypothetical);
+    expect(diverted.map((r) => r.formation.id).sort()).toEqual([
+      '1914:army-de-1',
+      '1914:army-de-2',
+      '1914:army-de-3',
+      '1914:army-fr-4',
+      '1914:army-fr-5',
+      '1914:army-fr-6',
+      '1914:army-fr-9',
+      '1914:bef',
+    ]);
+    for (const r of diverted)
+      expect(positionAt(r.points, to).lngLat).toEqual(positionAt(r.points, from).lngLat);
+  });
+
+  it('leaves every other formation on its historical course', () => {
+    const others = success.filter((r) => !r.hypothetical);
+    expect(others.length).toBeGreaterThan(0);
+    for (const r of others)
+      expect(r.points).toEqual(historical.find((h) => h.formation.id === r.formation.id)?.points);
+  });
+});
+
+describe('the 1914 counterfactual branches', () => {
+  it.each(['1914:schlieffen-concept', '1914:schlieffen-success'])(
+    '%s has a beat from its divergence to the end of the campaign',
+    (branch) => {
+      const windows = readdirSync(join(ERA_1914, 'beats'))
+        .map((name) => readFileSync(join(ERA_1914, 'beats', name), 'utf8'))
+        .filter((text) => text.includes(`\nbranch: ${branch}\n`))
+        .map((text) => [/^from: (.+)$/m.exec(text)?.[1], /^to: (.+)$/m.exec(text)?.[1]])
+        .sort(([a], [b]) => (a! < b! ? -1 : 1));
+      expect(windows[0]?.[0]).toBe('1914-08-25T00:00:00Z');
+      expect(windows.at(-1)?.[1]).toBe('1914-11-25T00:00:00Z');
+      for (const [i, [from]] of windows.entries()) if (i > 0) expect(from).toBe(windows[i - 1]![1]);
+    },
+  );
+});

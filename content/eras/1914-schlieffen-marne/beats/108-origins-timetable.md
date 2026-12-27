@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-origins-timetable
-title: 'The timetable, and what it took away'
+title: 'The mobilization timetable'
 dateLabel: 'The plan as a machine (chapter)'
 from: 1914-08-03T18:00:00Z
 to: 1914-08-04T00:00:00Z
@@ -19,13 +19,13 @@ sources:
   - source: source:zuber-2002
 ---
 
-By 1914 the plan had become a railway timetable, and a timetable is a machine: it does one thing, and it cannot be told to do another at short notice.
+By 1914 the German plan had become a railway timetable. The railway section of the General Staff had scheduled some 11,000 trains to put the field army on the frontiers in seventeen days.[^strachan-2001]
 
-The General Staff's railway section had scheduled some 11,000 trains to put the field army on the frontiers in seventeen days.[^strachan-2001] From that start the campaign was counted in mobilization days — Liège about M+12, Brussels M+19, the French frontier M+22, the decisive battle around M+39 or M+40 — and the whole schedule rested on an assumption about somebody else's railways: that Russia could not press the eastern frontier in strength for about six weeks.[^herwig-2009] Those two clocks run side by side under this pack's timeline.
+From that start the staff counted the campaign in days of mobilization. Liège was to be in German hands by about the twelfth day, Brussels by the nineteenth and the French frontier by the twenty-second, with the decisive battle on about the thirty-ninth or fortieth. The schedule rested on an estimate of somebody else's railways: that Russia could not attack in strength in the east for about six weeks.[^herwig-2009]
 
-What the machine removed was the option of stopping. On 1 August the Kaiser asked whether the deployment could be turned east against Russia alone; Moltke answered that a year's staff work could not be improvised in an evening.[^tuchman-1962] Whether that was true, or whether it was a staff officer defending his plan, is argued like everything else here.[^zuber-2002]
+Once the trains began to run they were hard to turn round. On 1 August, with a hope in the air that France and Britain might stay out of the war, the Kaiser asked whether the army could be sent east against Russia alone. Moltke answered that a year's staff work could not be improvised in an evening.[^tuchman-1962] Historians still argue over whether that was true, or whether Moltke was defending the only plan he had.[^zuber-2002]
 
-The elder Moltke had written that no plan survives the first encounter with the enemy's main body. In seventy-two hours the encounter begins.
+His uncle, the elder Moltke, had taught that no plan survives the first encounter with the enemy's main body. Within three days of that conversation, German troops were in Belgium.
 
 [^strachan-2001]: On the mobilization timetable and the railway deployment.
 

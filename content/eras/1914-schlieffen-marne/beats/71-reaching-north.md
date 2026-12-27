@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-reaching-north
-title: 'The race that was not a race'
+title: 'The Race to the Sea'
 dateLabel: 28 September – 10 October 1914
 from: 1914-09-28T00:00:00Z
 to: 1914-10-10T00:00:00Z
@@ -24,8 +24,8 @@ sources:
   - source: source:keegan-1998
 ---
 
-It is remembered as a race to the sea. It was a race for a flank, and the sea only ended it.
+The weeks that followed are remembered as the Race to the Sea, although neither side was trying to reach the coast. Each was trying to get round the other's northern flank. Joffre sent Castelnau's 2nd Army into Picardy, around Roye, and then an improvised 10th Army under [de Maud'huy](person:maud-huy-louis-de) to Arras. Each time the Germans were moving north by rail at the same speed, and each attempt to turn a flank only made the front longer.[^edmonds-1925] [^strachan-2001]
 
-Three times in three weeks Joffre takes an army out of the line, moves it north by rail, and sends it round what he believes is the German end: Castelnau into Picardy about Roye, then de Maud'huy's improvised Tenth Army at Arras. Each time the Germans are moving north by the same railways at the same speed, and each attempt to turn a flank simply lengthens the front.[^edmonds-1925] [^strachan-2001] On 4 October Joffre sends [Foch](person:foch-ferdinand) north as his deputy to coordinate the French armies there, and to persuade — he has no authority over — the British and the Belgians.
+On 4 October Joffre sent [Foch](person:foch-ferdinand) north as his deputy to coordinate the French armies there. Foch had no authority over the British and the Belgians and had to win their cooperation by persuasion.
 
-Behind the northern flank, Antwerp is dying. Beseler's siege guns work through the forts as they had at Liège and Namur; a British naval brigade arrives on the 4th, too light to change the arithmetic. The Belgian field army leaves westward on 6–8 October rather than be shut inside, and the city surrenders on the 10th.[^edmonds-1925] [^keegan-1998]
+Behind the northern flank the Belgian army was still shut up in Antwerp. General von Beseler's siege guns were breaking the outer forts as others had broken Liège and Namur. A British naval brigade arrived on the 4th, too weak to save the city. The Belgian field army slipped away westward between 6 and 8 October to avoid being trapped, and Antwerp surrendered on the 10th.[^edmonds-1925] [^keegan-1998]

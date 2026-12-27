@@ -484,7 +484,7 @@ describe('App shell', () => {
       render(<App />);
       expect(screen.getByText(/26 July 1918/, { selector: '.timeline__date' })).toBeInTheDocument();
       expect(
-        screen.getByRole('heading', { level: 2, name: /an exact solution at the Russian front/ }),
+        screen.getByRole('heading', { level: 2, name: /Schwarzschild at the front/ }),
       ).toBeInTheDocument();
     });
 

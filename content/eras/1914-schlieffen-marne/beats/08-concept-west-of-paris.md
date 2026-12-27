@@ -14,6 +14,6 @@ sources:
   - source: source:mombauer-2001
 ---
 
-**Hypothetical.** Here the memorandum's drawing and the historical map part company. On 30–31 August the real [Kluck](person:kluck-alexander-von) turned south-east to roll up the French left; on this map the 1st Army holds its course, crosses the Oise and the Seine below Paris and passes the capital on the outside, the 2nd Army keeping station inside it and the 3rd pinning the centre from Reims and Châlons.[^herwig-2009]
+**Hypothetical.** At the end of August the memorandum and the real campaign parted company. On 30–31 August the real [Kluck](person:kluck-alexander-von) turned south-east to roll up the French left. In this version the 1st Army held its course, crossed the Oise and the Seine below Paris and went round the far side of the capital. The 2nd Army kept station inside it, and the 3rd pinned the French centre from Reims and Châlons.[^herwig-2009]
 
-[Schlieffen](person:schlieffen-alfred-von)'s reasoning for the outside line was the pivot: an army turning _inside_ Paris drives the French armies towards their own fortresses and reserves; an army passing _outside_ it can turn east behind them and pin them against that line. The memorandum itself asked for more divisions than the army possessed to do it.[^zuber-2002] [^mombauer-2001]
+[Schlieffen](person:schlieffen-alfred-von) preferred the longer road because of where it led. An army that turned _inside_ Paris would drive the French back towards their own fortresses and reserves. One that passed _outside_ the city could turn east behind them and pin them against the fortress line. The memorandum itself said that this would take more divisions than the German army possessed.[^zuber-2002] [^mombauer-2001]

@@ -98,7 +98,7 @@ describe('<Atlas>', () => {
       'The Pacific War, 1931–1945',
     ]);
     // The arc's one line is on the page, not only its name.
-    expect(screen.getByText(/a line, and four years of trying to break it/)).toBeInTheDocument();
+    expect(screen.getByText(/the trench line that followed it/)).toBeInTheDocument();
 
     const western = arcs[0]!.closest('section')!;
     expect(within(western).getAllByRole('link')).toHaveLength(2);

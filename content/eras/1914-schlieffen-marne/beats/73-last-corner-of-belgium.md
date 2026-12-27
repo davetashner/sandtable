@@ -25,8 +25,8 @@ sources:
   - source: source:strachan-2001
 ---
 
-[Falkenhayn](person:falkenhayn-erich) tries for a decision one more time in 1914, and he tries for it here: a reconstituted Fourth Army of four new reserve corps, raised in the autumn and barely trained, thrown at the twenty-five kilometres between Ypres and the sea.[^edmonds-1925]
+[Falkenhayn](person:falkenhayn-erich) tried once more for a decision in 1914, and he tried for it in Flanders. A new 4th Army, built around four reserve corps that had been raised that autumn and barely trained, was sent against the twenty-five kilometres between Ypres and the sea.[^edmonds-1925]
 
-What stands there is not much. King Albert's field army has been retreating for ten weeks and holds the Yser embankment with six divisions that have lost their depots, their fortresses and most of their country. At Dixmude, Admiral Ronarc'h's brigade of naval reservists and Breton fishermen — sailors fighting as infantry — holds the town for three weeks.[^van-pul-2006]
+The defenders were few and tired. [King Albert](person:albert-i-of-belgium)'s army had been fighting and retreating for ten weeks. It held the embankment of the Yser with six divisions that had lost their depots, their fortresses and most of their country. At Dixmude the town was held for three weeks by [Admiral Ronarc'h](person:ronarch-pierre)'s brigade of French sailors, many of them Breton fishermen, fighting as infantry.[^van-pul-2006]
 
-The Germans force the Yser on the night of 21 October and put troops across on the far bank. There is no manoeuvre available to the defenders and no ground to trade: behind the Belgians are twenty kilometres of Belgium, then France, then the ports the British Army lives on. The line here will hold or the coast goes.[^strachan-2001] [^edmonds-1925]
+On the night of 21 October the Germans forced the river and put troops on the far bank. The Belgians had almost no ground left to give up. Behind them lay about twenty kilometres of their own country, then the French border, then the Channel ports on which the British army depended.[^strachan-2001] [^edmonds-1925]

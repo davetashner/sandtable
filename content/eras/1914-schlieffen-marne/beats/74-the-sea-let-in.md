@@ -22,8 +22,8 @@ sources:
   - source: source:edmonds-1925
 ---
 
-The Belgians are being pushed off the Yser, so they use the only weapon left in the country: the sea they have spent eight centuries keeping out.
+As the Yser line gave way, the Belgians turned to the sea, which the people of these low fields had spent centuries keeping out.
 
-At Nieuwpoort eight channels meet at a lock complex called the Ganzepoot. Men who work the polders for a living know which gates will flood the plain — [Karel Cogge](person:cogge-karel), water bailiff of the Veurne polders, and [Hendrik Geeraert](person:geeraert-hendrik), a bargeman who can find a sluice in the dark. On successive nights of the last week of October they open the gates to the flood tide and shut them to the ebb. By 30 October the water is four to five kilometres wide, the German positions are islands, and the attack across the Yser is over for good.[^van-pul-2006]
+At Nieuwpoort eight channels met at a complex of locks called the Ganzepoot. The army needed men who knew which gates would flood the plain. It found [Karel Cogge](person:cogge-karel), water bailiff of the Veurne polders, and [Hendrik Geeraert](person:geeraert-hendrik), a bargeman who could work the sluices in the dark. On successive nights in the last week of October the gates were opened to the flood tide and shut against the ebb. By the 30th the water was four to five kilometres wide and the German positions beyond the river had become islands. The attack across the Yser was over.[^van-pul-2006]
 
-Ten kilometres south the new German reserve corps attack towards Langemarck and lose heavily for very little ground. The communiqué that made those losses famous came three weeks later, described different fighting, and turned half-trained reservists into singing schoolboys.[^unruh-1986] [^1914-1918-online-langemarck]
+A short distance to the south, the new German reserve corps attacked towards Langemarck and lost heavily for very little ground. Three weeks later a German communiqué claimed that young regiments had charged there singing. It described different fighting, and most of the men in those corps were neither students nor volunteers, but the story of the singing schoolboys outlived the battle.[^unruh-1986] [^1914-1918-online-langemarck]

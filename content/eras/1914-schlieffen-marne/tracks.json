@@ -14,7 +14,7 @@
     ],
     "confidence": "medium",
     "derivation": "The towns OHL worked from and the dates it moved between them, not a building and not an hour: Koblenz from 17 August, Luxembourg from 30 August. Before that OHL was in Berlin, off the western map, so the track begins at Koblenz. It ends on 14 September, when Falkenhayn replaced Moltke. The distance from Koblenz to the right wing — some 300 km, on a telegraph and wireless net that lost messages — is the point the track is making.",
-    "notes": "An hq track is where the army was commanded from. Moltke himself left it once in the campaign, for the tour of 11 September; that journey is not yet reconstructed at hour resolution (sand-23b.9).",
+    "notes": "An hq track is where the army was commanded from. Moltke himself left it once in the campaign, for the tour of 11 September; that journey is not reconstructed here.",
     "sources": [
       {
         "source": "source:herwig-2009",
@@ -401,7 +401,7 @@
     ],
     "confidence": "medium",
     "derivation": "Three towns and the days the sources give: Louvain, where the Belgian headquarters heard on 6 August of the German coup against Liège and where it stayed until the King decided on the afternoon of 18 August to fall back on Antwerp; Malines, to which Lanrezac records the headquarters being moved on the 19th; and Antwerp, which the army reached on 20 August — the day the Germans entered Brussels — and from which the first sortie was made on 25 and 26 August. Towns and days; the one hour on the track is 'am 18. August nachmittags', the afternoon the decision was taken. The track stops on 26 August because that is as far as the volumes read carry the headquarters; the siege, the later sorties and the move to the Yser are not on it.",
-    "notes": "Albert commanded his own army in the field, which no other sovereign in this pack did; the track is the Belgian headquarters and, unusually, also the man.",
+    "notes": "Albert commanded his own army in the field, which no other sovereign in the campaign did; the track is the Belgian headquarters and, unusually, also the man.",
     "sources": [
       {
         "source": "source:reichsarchiv-weltkrieg-1",
@@ -435,8 +435,8 @@
       [5.5, 50.672, "1914-08-15T17:00:00Z"]
     ],
     "confidence": "high",
-    "derivation": "Two buildings inside one fortress and the days the sources give, not a journey across country: Leman's headquarters in the Rue Sainte-Foi in Liège, which he held from the opening of the attack until a German patrol reached it on the morning of 6 August, and Fort de Loncin, from which he directed the forts until he was dug out of its ruins on 15 August. The positions are as good as this pack's positions get — the German official history has him going into Loncin and conducting the defence of the forts from there on the 6th, and being taken out of it on the 15th — so the track is high, and only its two nominal hours are marked down. The move itself is the pair marked low: the hour he left the Rue Sainte-Foi is nominal inside 'the morning', and the hour he reached Loncin is nominal inside the afternoon in which Bd. 1 p. 117 has the 3rd Division marching off and Leman going into the fort. The 5 p.m. end is the day the volume gives and not an hour it prints; the 5.20 p.m. on the Loncin event is the Belgian fort record's and is nominal there, as that event already says. Nothing is interpolated between the two positions: for the nine days between 6 and 15 August the track stands still at Loncin, which is where the command was.",
-    "notes": "Migrated from a route on the pseudo-formation `1914:liege-leman-hq` (sand-23b.18): a man is not a formation, and the fortress commander was in the order of battle as a unit of kind `other` with a `dissolved` date standing in for his capture. This is an hq and not a journey because what it shows is the post — the Position fortifiée de Liège was run from the Rue Sainte-Foi and then from Loncin, at the resolution of a day or a part of one — and not the man at documented hours. `march` because the whole track is six kilometres inside his own fortified position; no source read here says he was driven, and an unmarked track would be read as road travel. Migrating it also lifts him out of the Liège zoom-in, where a battle-level route is all that renders, onto the campaign map with his portrait token.",
+    "derivation": "Two buildings inside one fortress and the days the sources give, not a journey across country: Leman's headquarters in the Rue Sainte-Foi in Liège, which he held from the opening of the attack until a German patrol reached it on the morning of 6 August, and Fort de Loncin, from which he directed the forts until he was dug out of its ruins on 15 August. The positions are well attested — the German official history has him going into Loncin and conducting the defence of the forts from there on the 6th, and being taken out of it on the 15th — so the track is high, and only its two nominal hours are marked down. The move itself is the pair marked low: the hour he left the Rue Sainte-Foi is nominal inside 'the morning', and the hour he reached Loncin is nominal inside the afternoon in which Bd. 1 p. 117 has the 3rd Division marching off and Leman going into the fort. The 5 p.m. end is the day the volume gives and not an hour it prints; the 5.20 p.m. on the Loncin event is the Belgian fort record's and is nominal there, as that event already says. Nothing is interpolated between the two positions: for the nine days between 6 and 15 August the track stands still at Loncin, which is where the command was.",
+    "notes": "This track shows the commander's post — the Position fortifiée de Liège was run from the Rue Sainte-Foi and then from Loncin, at the resolution of a day or a part of one — and not the man at documented hours. `march` because the whole track is six kilometres inside his own fortified position; no source read here says he was driven, and an unmarked track would be read as road travel.",
     "sources": [
       {
         "source": "source:reichsarchiv-weltkrieg-1",
@@ -580,7 +580,7 @@
     ],
     "confidence": "medium",
     "derivation": "Hentsch's itinerary by car as reconstructed in Herwig: Luxembourg, the 5th, 4th and 3rd Army headquarters on 8 September, Bülow's at Montmort that evening, Kluck's at Mareuil-sur-Ourcq late on the morning of the 9th, back to Luxembourg on the 10th. The hours are the reconstruction's, not a log; the line shows which headquarters he reached and in what order, not the roads he took.",
-    "notes": "Migrated from a route on the pseudo-formation `1914:marne-hentsch-mission` (sand-23b.9): a staff officer in a car is a man, not a formation, and a documented movement of a man is what a journey track is for. The pseudo-formation and its route are gone; the events and the decision that referenced it reference the person, as they already did.",
+    "notes": "A documented journey by one staff officer in a car, shown apart from the movements of the armies.",
     "sources": [
       {
         "source": "source:herwig-2009",

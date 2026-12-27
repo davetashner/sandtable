@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-epilogue-1915
-title: '1915: a number, a ridge, and four Thursdays in Berlin'
+title: '1915: Moseley at Gallipoli, Einstein in Berlin'
 dateLabel: '1915 (chapter)'
 from: 1915-01-01T00:00:00Z
 to: 1915-12-31T00:00:00Z
@@ -24,10 +24,8 @@ sources:
     note: the November series as a whole
 ---
 
-Two things happened in 1915 that this pack's campaign clock cannot reach. One took a man out of physics. The other put the rest of the century into it.
+Henry Moseley was one of the most promising physicists in Britain when the war began. In two papers, published in December 1913 and April 1914, he had shown that the X-ray lines of the elements follow a whole number: the electric charge on the nucleus. That number gives each element its place in the periodic table.[^moseley-1913] [He took a commission in the Royal Engineers in the first weeks of the war](1914:science-moseley-enlists) and went to Gallipoli as a signals officer. On 10 August 1915, on the Sari Bair ridge above Suvla, he was shot through the head while telephoning a report to divisional headquarters. He was twenty-seven.[^mhs-oxford-moseley]
 
-Henry Moseley had already done his work. In two papers, in December 1913 and April 1914, he showed that the X-ray lines of the elements march in step with a whole number — not the atomic weight, but the charge on the nucleus, which is to say the element's place in the table and the reason there is a table at all.[^moseley-1913] [He took a commission in the Royal Engineers in the first weeks of the war](1914:science-moseley-enlists), went to Gallipoli as a signals officer, and on 10 August 1915 was shot through the head on the Sari Bair ridge above Suvla while telephoning a report back to divisional headquarters. He was twenty-seven.[^mhs-oxford-moseley]
+Three months later Albert Einstein read papers to the Prussian Academy in Berlin on four successive Thursdays in November, correcting himself each week in front of the same audience.[^pais-1982] The paper of 18 November accounted for a small drift in the orbit of Mercury, some 43 seconds of arc a century, that Newton's gravity and the pull of the other planets could not explain.[^einstein-1915-perihel] The paper of 25 November was four pages long and gave the field equations of [general relativity](1914:science-general-relativity-1915).[^einstein-1915-feldgleichungen]
 
-Three months later, on four Thursdays in November — the 4th, the 11th, the 18th and the 25th — Einstein read papers to the Prussian Academy in Berlin, correcting himself each week in front of the same audience.[^pais-1982] The paper of 18 November accounted for the drift in Mercury's perihelion, some 43 seconds of arc a century that Newtonian gravity and the other planets could not explain, with nothing tuned to fit it.[^einstein-1915-perihel] The paper of 25 November was four pages long and gave the field equations of general relativity.[^einstein-1915-feldgleichungen]
-
-That fourth Thursday was 25 November 1915: a year to the day after the last date on this pack's campaign clock, when the trench line reached the Swiss frontier and the war of movement in the West was over. Nothing connects the two dates except the calendar. Both are in it.
+By then the trench line in the west had been closed for a year.

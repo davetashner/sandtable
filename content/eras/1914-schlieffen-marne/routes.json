@@ -60,7 +60,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "The IX Reserve Corps joined from Schleswig at the end of August; the III Reserve Corps stayed before Antwerp. 30–31 Aug: the turn south-east inside Paris; 6–9 Sep: the swing back north to the Ourcq; 9 Sep: the retreat to the Aisne. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "The IX Reserve Corps joined from Schleswig at the end of August; the III Reserve Corps stayed before Antwerp. 30–31 Aug: the turn south-east inside Paris; 6–9 Sep: the swing back north to the Ourcq; 9 Sep: the retreat to the Aisne. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-de-2",
@@ -123,7 +123,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "5–16 Aug: Emmich's Army of the Meuse (X Corps and others of this army) before Liège; The Guard Reserve Corps left for East Prussia on 25–26 Aug; the VII Reserve Corps stayed at Maubeuge until 7 Sep. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "5–16 Aug: Emmich's Army of the Meuse (X Corps and others of this army) before Liège; The Guard Reserve Corps left for East Prussia on 25–26 Aug; the VII Reserve Corps stayed at Maubeuge until 7 Sep. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-de-3",
@@ -184,7 +184,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "The XI Corps left for East Prussia on 25–26 Aug. 8 Sep: the night attack at Fère-Champenoise. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "The XI Corps left for East Prussia on 25–26 Aug. 8 Sep: the night attack at Fère-Champenoise. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-de-4",
@@ -230,7 +230,7 @@
       [3.02, 50.92, "1914-11-24T12:00:00Z"]
     ],
     "confidence": "medium",
-    "derivation": "Approximate centre of the army (the mass of its corps, not its headquarters) at noon each day, read off the day-by-day sketch maps in Herwig and the Reichsarchiv volume; ±10–15 km — except across the Ardennes. For 18–21 August Bd. 1 fixes this army by its right wing and by the depth of its march and gives no centre at all (pp. 224–225), so those four positions rest on Herwig alone and are marked low, which is the ±30 km the pack means by that word (sand-23b.39).",
+    "derivation": "Approximate centre of the army (the mass of its corps, not its headquarters) at noon each day, read off the day-by-day sketch maps in Herwig and the Reichsarchiv volume; ±10–15 km — except across the Ardennes. For 18–21 August Bd. 1 fixes this army by its right wing and by the depth of its march and gives no centre at all (pp. 224–225), so those four positions rest on Herwig alone and are marked low, meaning ±30 km.",
     "sources": [
       {
         "source": "source:herwig-2009"
@@ -248,7 +248,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "21–23 Aug: the Ardennes encounter battles (Neufchâteau, Rossignol); 26–28 Aug: the Meuse crossings about Sedan; 6–9 Sep: Vitry-le-François–Sermaize. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "21–23 Aug: the Ardennes encounter battles (Neufchâteau, Rossignol); 26–28 Aug: the Meuse crossings about Sedan; 6–9 Sep: Vitry-le-François–Sermaize. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-de-5",
@@ -309,7 +309,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "Longwy fell on 26 Aug; the army pivoted on Metz, masked Verdun from the north-west and fought at Revigny–Vaubécourt at the Marne. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "Longwy fell on 26 Aug; the army pivoted on Metz, masked Verdun from the north-west and fought at Revigny–Vaubécourt at the Marne. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-de-6",
@@ -366,7 +366,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "14–19 Aug: yielding before the French advance; 20 Aug: Morhange–Sarrebourg; 25 Aug: the Trouée de Charmes; 4–10 Sep: the Grand Couronné; 11–12 Sep: back behind the Seille. The army entrained for Picardy in the last week of September. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "14–19 Aug: yielding before the French advance; 20 Aug: Morhange–Sarrebourg; 25 Aug: the Trouée de Charmes; 4–10 Sep: the Grand Couronné; 11–12 Sep: back behind the Seille. The army entrained for Picardy in the last week of September. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-de-7",
@@ -414,7 +414,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "8–10 Aug and 19–24 Aug: Mulhouse lost and retaken; 20 Aug: Sarrebourg with the 6th Army; then the Vosges front about Saint-Dié. The XIV and XV Corps were railed north to the Aisne from 12 Sep; the army headquarters followed. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "8–10 Aug and 19–24 Aug: Mulhouse lost and retaken; 20 Aug: Sarrebourg with the 6th Army; then the Vosges front about Saint-Dié. The XIV and XV Corps were railed north to the Aisne from 12 Sep; the army headquarters followed. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-fr-1",
@@ -465,7 +465,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "14–19 Aug: the advance on Sarrebourg; 20 Aug: beaten back; 25 Aug: Rozelieures and the Trouée de Charmes; then the Mortagne–Vosges line while corps were railed away to the 6th Army and Picardy. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "14–19 Aug: the advance on Sarrebourg; 20 Aug: beaten back; 25 Aug: Rozelieures and the Trouée de Charmes; then the Mortagne–Vosges line while corps were railed away to the 6th Army and Picardy. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-fr-2",
@@ -541,7 +541,7 @@
         "note": "the Race to the Sea as successive redeployments north"
       }
     ],
-    "notes": "The redeployment the rail layer exists for (sand-1l0.21), and the largest of them: the army that had held Nancy since August is taken out of the line and set down beyond the Oise, and the Race to the Sea opens with it. Interior lines, one more time — and the last time they were fast enough to matter."
+    "notes": "The largest of the redeployments by rail: the army that had held Nancy since August is taken out of the line and set down beyond the Oise, and the Race to the Sea opens with it. Interior lines, one more time — and the last time they were fast enough to matter."
   },
   {
     "id": "1914:route-fr-2-picardy",
@@ -567,7 +567,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "Where the army was while the front settled between Amiens and the Oise, and no more than that: the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "Where the army was while the front settled between Amiens and the Oise, and no more than that."
   },
   {
     "id": "1914:route-fr-3",
@@ -622,7 +622,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "21–23 Aug: the Ardennes offensive towards Longwy–Virton (Éthe); then the retreat on Verdun; Sarrail replaced Ruffey on 30 Aug; 6–9 Sep: Revigny–Vassincourt with Verdun as the hinge. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "21–23 Aug: the Ardennes offensive towards Longwy–Virton (Éthe); then the retreat on Verdun; Sarrail replaced Ruffey on 30 Aug; 6–9 Sep: Revigny–Vassincourt with Verdun as the hinge. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-fr-4",
@@ -677,7 +677,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "Moved up from reserve on 20 Aug; 22 Aug: Neufchâteau and Rossignol; 26–28 Aug: the Meuse about Sedan and Mouzon; 6–9 Sep: Vitry-le-François. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "Moved up from reserve on 20 Aug; 22 Aug: Neufchâteau and Rossignol; 26–28 Aug: the Meuse about Sedan and Mouzon; 6–9 Sep: Vitry-le-François. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-fr-5",
@@ -737,7 +737,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "15–20 Aug: the move north to the Sambre–Meuse angle; 21–23 Aug: Charleroi; 29 Aug: Guise; 3 Sep: Franchet d'Espèrey takes over; 6–9 Sep: Montmirail. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "15–20 Aug: the move north to the Sambre–Meuse angle; 21–23 Aug: Charleroi; 29 Aug: Guise; 3 Sep: Franchet d'Espèrey takes over; 6–9 Sep: Montmirail. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-fr-6",
@@ -782,7 +782,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "29 Aug: Proyart; 30 Aug–3 Sep: back into the Paris camp; 5–9 Sep: the Ourcq; 7 Sep: the 7th Division partly by taxi. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "29 Aug: Proyart; 30 Aug–3 Sep: back into the Paris camp; 5–9 Sep: the Ourcq; 7 Sep: the 7th Division partly by taxi. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-fr-9",
@@ -817,7 +817,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "6–9 Sep: the marshes of Saint-Gond; 8 Sep: the right bent by Hausen's night attack; 12–13 Sep: Reims. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "6–9 Sep: the marshes of Saint-Gond; 8 Sep: the right bent by Hausen's night attack; 12–13 Sep: Reims. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-fr-alsace",
@@ -857,7 +857,7 @@
       [5.75, 49.02, "1914-08-26T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Centre of the reserve divisions on the Hauts-de-Meuse; the army was ordered into being on 19 August and broken up on 26 August, and this path runs between those two dates. Maunoury did not reach Verdun and take command until the evening of the 21st, so the first two days are Durand's group under the new army's name (sand-23b.39).",
+    "derivation": "Centre of the reserve divisions on the Hauts-de-Meuse; the army was ordered into being on 19 August and broken up on 26 August, and this path runs between those two dates. Maunoury did not reach Verdun and take command until the evening of the 21st, so the first two days are Durand's group under the new army's name.",
     "sources": [
       {
         "source": "source:afgg-1-1"
@@ -910,7 +910,7 @@
       {
         "source": "source:edmonds-1933",
         "pages": "62, 71, 96, 118, 132, 152, 212, 239, 246, 255, 268, 295, 308, 318, 332, 358, 377, 395, 428, 456",
-        "note": "Re-pointed from source:edmonds-1922 to the third edition, which is the one that is digitised and was read; the two paginations do not carry. Each page is the opening of the chapter that carries the day this path’s waypoints fall on, and each names its own date: p. 62 \"22nd August 1914\"; p. 71 the battle of Mons, 23rd August; p. 96 the retreat from Mons and the action of Elouges, 24th August; p. 118 the 25th; p. 132 the evening and night of 25th/26th; p. 152 Le Cateau, 26th August; p. 212 the 27th–28th; p. 239 the 29th–31st, with p. 246 printing the corps areas GHQ ordered at 5.15 p.m. on the 30th — Villers-Cotterêts, Feigneux–Béthisy St. Martin–Crépy en Valois, St. Sauveur–Verberie, and the Cavalry Division on the Oise beyond Verberie; p. 255 the 1st September; p. 268 the 2nd–5th; pp. 295, 308, 318, 332 the four days of the Marne; p. 358 the pursuit to the Aisne; pp. 377, 395, 428 the Aisne; p. 456 the \"Race to the Sea\" and the transfer to Flanders. The volume ends there, so the path’s last three points are Volume II’s."
+        "note": "Page numbers are those of the third edition and do not match the first edition’s. Each page is the opening of the chapter that carries the day this path’s waypoints fall on, and each names its own date: p. 62 \"22nd August 1914\"; p. 71 the battle of Mons, 23rd August; p. 96 the retreat from Mons and the action of Elouges, 24th August; p. 118 the 25th; p. 132 the evening and night of 25th/26th; p. 152 Le Cateau, 26th August; p. 212 the 27th–28th; p. 239 the 29th–31st, with p. 246 printing the corps areas GHQ ordered at 5.15 p.m. on the 30th — Villers-Cotterêts, Feigneux–Béthisy St. Martin–Crépy en Valois, St. Sauveur–Verberie, and the Cavalry Division on the Oise beyond Verberie; p. 255 the 1st September; p. 268 the 2nd–5th; pp. 295, 308, 318, 332 the four days of the Marne; p. 358 the pursuit to the Aisne; pp. 377, 395, 428 the Aisne; p. 456 the \"Race to the Sea\" and the transfer to Flanders. The volume ends there, so the path’s last three points are Volume II’s."
       },
       {
         "source": "source:herwig-2009"
@@ -924,7 +924,7 @@
         "source": "source:strachan-2001"
       }
     ],
-    "notes": "23 Aug: Mons; 26 Aug: Le Cateau; 1 Sep: Néry and Villers-Cotterêts; 3 Sep: across the Marne; 6–9 Sep: into the gap; 13 Sep: the Aisne. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "23 Aug: Mons; 26 Aug: Le Cateau; 1 Sep: Néry and Villers-Cotterêts; 3 Sep: across the Marne; 6–9 Sep: into the gap; 13 Sep: the Aisne. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-belgian-field-army",
@@ -967,7 +967,7 @@
         "note": "Volume II covers only the last third of this path; its narrative begins on 19 September, so it is not a source for the field army in August or for the two sorties. p. 62: the capitulation of Antwerp signed at Contich towards the evening of 9 October and formally surrendered on the morning of the 10th. p. 64: Kitchener’s instruction that Rawlinson cover \"the retirement of the Belgian Army from the line Ghent–Selzaete to the area Ostend–Thourout–Dixmude\". p. 103: the Allied dispositions on 15 October — \"Belgian Army . . On Yser. Five divisions from Dixmude to Nieuport, and one, with the cavalry, in reserve\" — which is the position this path holds from the 16th to the end."
       }
     ],
-    "notes": "12 Aug: Haelen; 18 Aug: the Gette; 20 Aug: into Antwerp; 24–26 Aug and 9–13 Sep: the sorties towards Mechelen and Aarschot. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "12 Aug: Haelen; 18 Aug: the Gette; 20 Aug: into Antwerp; 24–26 Aug and 9–13 Sep: the sorties towards Mechelen and Aarschot. Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-de-1-schlieffen-concept",
@@ -1158,7 +1158,7 @@
       {
         "source": "source:edmonds-1933",
         "pages": "246",
-        "note": "Re-pointed from source:edmonds-1922 to the third edition, which is the one that is digitised and was read. p. 246 prints the proposal this hypothetical path begins from: \"Sir John French proposed to retire 'westwards' behind the Seine, to an area just west of Paris ; but it was pointed out to him by the French General Staff that such a march would cross the communications of the Sixth Army.\" The page also records that he agreed instead to retire east of Paris, behind the Marne between Meaux and Neuilly — which is what makes this path a counterfactual and not a record."
+        "note": "Page numbers are those of the third edition and do not match the first edition’s. p. 246 prints the proposal this hypothetical path begins from: \"Sir John French proposed to retire 'westwards' behind the Seine, to an area just west of Paris ; but it was pointed out to him by the French General Staff that such a march would cross the communications of the Sixth Army.\" The page also records that he agreed instead to retire east of Paris, behind the Marne between Meaux and Neuilly — which is what makes this path a counterfactual and not a record."
       },
       {
         "source": "source:tuchman-1962"
@@ -1248,7 +1248,7 @@
     ],
     "confidence": "low",
     "derivation": "Schematic: the forward end of the 1st Army's railway supply as the lines through Liège, Brussels and Valenciennes were repaired — Aachen until the Liège line reopened, Liège from 21 Aug, Leuven and Brussels in the last week of August, Valenciennes–Cambrai in early September, Saint-Quentin by the Marne. Drawn from Herwig's and Strachan's accounts of the railheads lagging 100–150 km behind the corps; positions approximate to a day and a town.",
-    "notes": "Beyond the railhead everything went by horse; both authors put the breaking point of horse-drawn supply at roughly 100 km. Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12).",
+    "notes": "Beyond the railhead everything went by horse; both authors put the breaking point of horse-drawn supply at roughly 100 km. Extended past 16 September only far enough to say where the army was while the front settled.",
     "sources": [
       {
         "source": "source:herwig-2009"
@@ -1292,7 +1292,7 @@
         "note": "No pages: this volume’s narrative begins on 19 September 1914 and covers Antwerp and Flanders. It carries nothing on the German railheads behind the 1st and 2nd Armies in August and September, which is the whole of this path."
       }
     ],
-    "notes": "Extended past 16 September only far enough to say where the army was while the front settled; the epilogue is a chapter, not a daily reconstruction (sand-1l0.12)."
+    "notes": "Extended past 16 September only far enough to say where the army was while the front settled."
   },
   {
     "id": "1914:route-xviii-by-rail",
@@ -1425,7 +1425,7 @@
       [2.88, 50.92, "1914-11-24T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Schematic: the sector held by the French forces in Flanders, not their daily positions. Begins on 20 October, the day Edmonds gives for d'Urbal taking command and for the name; French divisions and territorials were in Flanders before that, but not as this formation (sand-23b.39).",
+    "derivation": "Schematic: the sector held by the French forces in Flanders, not their daily positions. Begins on 20 October, the day Edmonds gives for d'Urbal taking command and for the name; French divisions and territorials were in Flanders before that, but not as this formation.",
     "sources": [
       {
         "source": "source:edmonds-1925",
@@ -1447,7 +1447,7 @@
       [2.92, 51.03, "1914-11-24T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Schematic: the detrainment area west and south-west of Brussels on 13 October, then the corps' sector on the lower Yser; not daily positions. Edmonds gives the four new corps one detrainment area and does not distinguish them inside it, so all four paths share that first point; the later points are this corps' own (sand-23b.39).",
+    "derivation": "Schematic: the detrainment area west and south-west of Brussels on 13 October, then the corps' sector on the lower Yser; not daily positions. Edmonds gives the four new corps one detrainment area and does not distinguish them inside it, so all four paths share that first point; the later points are this corps' own.",
     "sources": [
       {
         "source": "source:edmonds-1925",
@@ -1469,7 +1469,7 @@
       [2.93, 50.99, "1914-11-24T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Schematic: the detrainment area west and south-west of Brussels on 13 October, then the corps' sector before Dixmude; not daily positions. Edmonds gives the four new corps one detrainment area and does not distinguish them inside it, so all four paths share that first point; the later points are this corps' own (sand-23b.39).",
+    "derivation": "Schematic: the detrainment area west and south-west of Brussels on 13 October, then the corps' sector before Dixmude; not daily positions. Edmonds gives the four new corps one detrainment area and does not distinguish them inside it, so all four paths share that first point; the later points are this corps' own.",
     "sources": [
       {
         "source": "source:edmonds-1925",
@@ -1491,7 +1491,7 @@
       [2.93, 50.92, "1914-11-24T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Schematic: the detrainment area west and south-west of Brussels on 13 October, then the corps' sector about Langemarck; not daily positions. Edmonds gives the four new corps one detrainment area and does not distinguish them inside it, so all four paths share that first point; the later points are this corps' own (sand-23b.39).",
+    "derivation": "Schematic: the detrainment area west and south-west of Brussels on 13 October, then the corps' sector about Langemarck; not daily positions. Edmonds gives the four new corps one detrainment area and does not distinguish them inside it, so all four paths share that first point; the later points are this corps' own.",
     "sources": [
       {
         "source": "source:edmonds-1925",
@@ -1516,7 +1516,7 @@
       [3.0, 50.84, "1914-11-24T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Schematic: the detrainment area west and south-west of Brussels on 13 October, then the corps' sector on the Menin road; not daily positions. Edmonds gives the four new corps one detrainment area and does not distinguish them inside it, so all four paths share that first point; the later points are this corps' own (sand-23b.39).",
+    "derivation": "Schematic: the detrainment area west and south-west of Brussels on 13 October, then the corps' sector on the Menin road; not daily positions. Edmonds gives the four new corps one detrainment area and does not distinguish them inside it, so all four paths share that first point; the later points are this corps' own.",
     "sources": [
       {
         "source": "source:edmonds-1925",

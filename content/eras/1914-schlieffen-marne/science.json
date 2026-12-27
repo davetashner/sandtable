@@ -4,11 +4,11 @@
     "title": "Special relativity, 1905 — the year of the memorandum",
     "field": "physics",
     "at": "1905-09-26",
-    "summary": "On 26 September 1905 the *Annalen der Physik* printed 'Zur Elektrodynamik bewegter Körper', by a twenty-six-year-old technical examiner in the Bern patent office. It threw out the ether, made the speed of light the same for every observer however fast they were moving, and made simultaneity a question you had to finish with 'for whom'. Three months later, in Berlin, Schlieffen finished [the memorandum this pack is named for](1914:document-schlieffen-memorandum-1905-12).",
-    "body": "The paper was received on 30 June 1905 and published on 26 September, at pp. 891–921 of volume 17.[^einstein-1905-elektrodynamik] A three-page sequel later the same year — 'Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?' — drew out the consequence: a body that radiates energy *L* loses mass *L/c²*, the relation later written *E = mc²*.[^einstein-1905-traegheit]\n\nNeither paper mentions gravity, and neither made Einstein famous. He was still examining patent applications in Bern; he left the office only in 1909, for an associate professorship at Zurich, and the theory of gravitation he began groping towards in 1907 took him until November 1915 to finish.[^pais-1982] What 1905 fixed was the frame everything afterwards had to fit inside — including, eventually, the timetables. The card is here because the two documents of 1905 in this pack were written six months apart by men who never heard of each other, and only one of them is remembered for what he got right.",
+    "summary": "On 26 September 1905 the *Annalen der Physik* printed 'Zur Elektrodynamik bewegter Körper', by a twenty-six-year-old technical examiner in the Bern patent office. It threw out the ether, made the speed of light the same for every observer however fast they were moving, and made simultaneity a question you had to finish with 'for whom'. Three months later, in Berlin, Schlieffen finished [the memorandum that became known as the Schlieffen Plan](1914:document-schlieffen-memorandum-1905-12).",
+    "body": "The paper was received on 30 June 1905 and published on 26 September, at pp. 891–921 of volume 17.[^einstein-1905-elektrodynamik] A three-page sequel later the same year — 'Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?' — drew out the consequence: a body that radiates energy *L* loses mass *L/c²*, the relation later written *E = mc²*.[^einstein-1905-traegheit]\n\nNeither paper mentions gravity, and neither made Einstein famous. He was still examining patent applications in Bern; he left the office only in 1909, for an associate professorship at Zurich, and the theory of gravitation he began groping towards in 1907 took him until November 1915 to finish.[^pais-1982] What 1905 fixed was the frame everything afterwards had to fit inside — including, eventually, the timetables. Schlieffen finished his memorandum six months after Einstein sent off his paper.",
     "connections": [
       {
-        "to": "The field equations, 25 November 1915 (1914:science-general-relativity-1915)",
+        "to": "The field equations, 25 November 1915",
         "note": "special relativity holds locally; gravity took another decade"
       },
       {
@@ -46,7 +46,7 @@
     "body": "'On the Constitution of Atoms and Molecules' ran as Parts I–III of volume 26: pp. 1–25, 476–502 and 857–875.[^bohr-1913] Bohr had spent 1912 in Rutherford's Manchester laboratory, where the nucleus was barely a year old and nobody could explain why the orbiting electrons did not radiate their energy away and spiral into it within a fraction of a second.[^pais-1991] Bohr's answer was to forbid the question. There are stationary states in which the electron simply does not radiate; radiation happens only in the jump between two of them, at a frequency fixed by the difference in energy divided by Planck's constant. Out of that fell the Balmer formula for the hydrogen lines — an empirical fit since 1885 — with the Rydberg constant now written in terms of the electron's charge and mass and Planck's constant.[^bohr-1913] [^pais-1991]\n\nBohr's atom is wrong the way a scaffold is wrong: quantum mechanics took the orbits away in 1925–26 and kept the energy levels.[^pais-1991] What it did in 1913 was make the atom a thing that could be calculated rather than pictured — and give [Moseley](1914:science-moseley-atomic-number) a ladder whose rungs he could go and measure.",
     "connections": [
       {
-        "to": "Moseley's law, 1913–14 (1914:science-moseley-atomic-number)",
+        "to": "Moseley's law, 1913–14",
         "note": "the experiment that showed the rungs are numbered by nuclear charge"
       },
       {
@@ -75,10 +75,10 @@
     "field": "physics",
     "at": "1914-08-20",
     "summary": "Henry Moseley, twenty-six, had just shown that the atomic number — not the atomic weight — orders the elements, from the X-ray spectra of the metals. In August 1914 he left Rutherford's laboratory and the Manchester–Oxford circle to take a commission as a signals officer. He was killed at Gallipoli on 10 August 1915.",
-    "body": "Moseley's law (1913) turned Mendeleev's table from an empirical arrangement into a count of nuclear charge, predicted the missing elements (43, 61, 72, 75), and tied chemistry to Rutherford's nucleus and Bohr's atom.[^heilbron-1974] His death on the Sari Bair ridge above Suvla is the case usually cited when the war's cost to science is counted; after 1915 Britain kept more of its scientists out of the line.[^heilbron-1974] The card stands for the others who enlisted in August 1914 — among them Lawrence Bragg and the young Göttingen and Cambridge physicists — and for the question of what a year of silence in the laboratories cost.",
+    "body": "Moseley's law (1913) turned Mendeleev's table from an empirical arrangement into a count of nuclear charge, predicted the missing elements (43, 61, 72, 75), and tied chemistry to Rutherford's nucleus and Bohr's atom.[^heilbron-1974] His death on the Sari Bair ridge above Suvla is the case usually cited when the war's cost to science is counted; after 1915 Britain kept more of its scientists out of the line.[^heilbron-1974] Many others enlisted in August 1914, among them Lawrence Bragg and young physicists from Göttingen and Cambridge.",
     "connections": [
       {
-        "to": "Moseley's number, and the hill above Suvla (1914:science-moseley-atomic-number)",
+        "to": "Moseley's number, and the hill above Suvla",
         "note": "the work he left behind, and the day it ended"
       },
       {
@@ -86,7 +86,7 @@
         "note": "the modern table follows Moseley"
       },
       {
-        "to": "Bohr's atom, 1913 (1914:science-bohr-atom-1913)",
+        "to": "Bohr's atom, 1913",
         "note": "the quantum atom the law confirmed"
       }
     ],
@@ -111,11 +111,11 @@
     "body": "Einstein's 1911 prediction (half the value general relativity would give in 1915) could have been tested — and 'disproved' — that August. War spared the theory an embarrassment and delayed its test until Eddington's expedition of May 1919, which made Einstein famous months after Versailles.[^pais-1982] Freundlich and his instruments were held in Russia and exchanged for Russian officers in September 1914.[^crelinsten-2006] Meanwhile in Berlin, Einstein spent the autumn of 1914 on the flawed 'Entwurf' theory, the last detour before the field equations of November 1915.[^pais-1982]",
     "connections": [
       {
-        "to": "The field equations, 25 November 1915 (1914:science-general-relativity-1915)",
+        "to": "The field equations, 25 November 1915",
         "note": "the correct deflection, twice the 1911 value"
       },
       {
-        "to": "The eclipse of 29 May 1919 (1914:science-eddington-eclipse-1919)",
+        "to": "The eclipse of 29 May 1919",
         "note": "the test that finally happened — and made relativity a world story"
       },
       {
@@ -211,18 +211,18 @@
     "field": "physics",
     "at": "1915-11-25",
     "summary": "On four Thursdays in November 1915 — the 4th, 11th, 18th and 25th — Einstein read papers to the Prussian Academy in Berlin, correcting himself each week. The paper of 18 November explained Mercury's stubborn perihelion with nothing tuned to fit it. The paper of 25 November, four pages long, gave the field equations of general relativity. The war was in its sixteenth month.",
-    "body": "Both papers are in the *Sitzungsberichte* of the Academy for 1915: the perihelion of Mercury at pp. 831–839, read 18 November, and 'Die Feldgleichungen der Gravitation' at pp. 844–847, read 25 November.[^einstein-1915-perihel] [^einstein-1915-feldgleichungen] Gravity in this account is not a force but the curvature of spacetime, and the equations say how matter and energy do the curving. Two numbers came out of it at once. Mercury's perihelion, drifting about 43 seconds of arc a century more than Newtonian gravity and the other planets could account for, came out right.[^einstein-1915-perihel] And starlight grazing the Sun should be bent by about 1.7 seconds of arc — twice the value Einstein had published in 1911 from an incomplete theory, and twice what Newtonian gravity gives a light corpuscle.[^pais-1982] [The expedition the war interned in the Crimea in August 1914](1914:science-freundlich-eclipse) would have gone looking for the smaller number.\n\nWhether Einstein was first is one of the few genuine priority disputes in the field. David Hilbert submitted a paper at Göttingen dated 20 November 1915, five days before Einstein's, containing equations essentially equivalent; it was published on 31 March 1916. Corry, Renn and Stachel found the printer's proofs in 1997 and argued that what Hilbert originally submitted was not generally covariant and did not contain the explicit equations — that the proofs were revised after Einstein's paper appeared.[^corry-renn-stachel-1997] That reading has been contested ever since. What is agreed is that the two men had been corresponding through the autumn and that neither worked in ignorance of the other; the pack goes no further than that.",
+    "body": "Both papers are in the *Sitzungsberichte* of the Academy for 1915: the perihelion of Mercury at pp. 831–839, read 18 November, and 'Die Feldgleichungen der Gravitation' at pp. 844–847, read 25 November.[^einstein-1915-perihel] [^einstein-1915-feldgleichungen] Gravity in this account is not a force but the curvature of spacetime, and the equations say how matter and energy do the curving. Two numbers came out of it at once. Mercury's perihelion, drifting about 43 seconds of arc a century more than Newtonian gravity and the other planets could account for, came out right.[^einstein-1915-perihel] And starlight grazing the Sun should be bent by about 1.7 seconds of arc — twice the value Einstein had published in 1911 from an incomplete theory, and twice what Newtonian gravity gives a light corpuscle.[^pais-1982] [The expedition the war interned in the Crimea in August 1914](1914:science-freundlich-eclipse) would have gone looking for the smaller number.\n\nWhether Einstein was first is one of the few genuine priority disputes in the field. David Hilbert submitted a paper at Göttingen dated 20 November 1915, five days before Einstein's, containing equations essentially equivalent; it was published on 31 March 1916. Corry, Renn and Stachel found the printer's proofs in 1997 and argued that what Hilbert originally submitted was not generally covariant and did not contain the explicit equations — that the proofs were revised after Einstein's paper appeared.[^corry-renn-stachel-1997] That reading has been contested ever since. What is agreed is that the two men had been corresponding through the autumn and that neither worked in ignorance of the other.",
     "connections": [
       {
-        "to": "Schwarzschild's solution, January 1916 (1914:science-schwarzschild-solution)",
+        "to": "Schwarzschild's solution, January 1916",
         "note": "the first exact solution, worked out at the Russian front a month later"
       },
       {
-        "to": "The eclipse of 29 May 1919 (1914:science-eddington-eclipse-1919)",
+        "to": "The eclipse of 29 May 1919",
         "note": "the deflection measured, and the theory made a world story"
       },
       {
-        "to": "Noether's theorem, 1918 (1914:science-noether-theorem-1918)",
+        "to": "Noether's theorem, 1918",
         "note": "the conservation-of-energy problem these equations created, and its answer"
       },
       {
@@ -258,14 +258,14 @@
     "field": "physics",
     "at": "1916-01-13",
     "summary": "Karl Schwarzschild, forty-two, director of the observatory at Potsdam and a volunteer since August 1914, was computing trajectories for an artillery unit on the Russian front when [Einstein's November papers](1914:science-general-relativity-1915) reached him. Within weeks he had the first exact solution of the field equations and sent it to Einstein in a letter of 22 December 1915. Einstein read it to the Academy on his behalf on 13 January 1916. Schwarzschild was dead by May.",
-    "body": "'Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie' fills pp. 189–196 of the *Sitzungsberichte* for 1916 and opens by saying plainly what it is: an answer to the problem Einstein had set in the Mercury paper of 18 November 1915.[^schwarzschild-1916] Einstein had solved his own equations only approximately. Schwarzschild solved them exactly for the field outside a single spherical mass — and the formula contains a radius at which the arithmetic stops making sense.\n\n'As you see, the war treated me kindly enough, in spite of the heavy gunfire, to allow me to get away from it all and take this walk in the land of your ideas,' he wrote on 22 December, in the letter that carried the solution. Einstein replied that he had not expected an exact solution could be stated so simply, and presented the paper for him.[^cpae-8]\n\nSchwarzschild had served at a weather station in Belgium, then with an artillery unit in France on trajectory calculations, then in Russia. He contracted pemphigus — an autoimmune disease of the skin, untreatable then — at the front, was invalided home in March 1916 and died on 11 May, four months after the paper was read.[^schwarzschild-werke-1992] The radius in his formula was treated for decades as an artefact of the coordinates he happened to choose. The object it actually describes did not acquire the name it now has until long after everyone named on this card was dead.",
+    "body": "'Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie' fills pp. 189–196 of the *Sitzungsberichte* for 1916 and opens by saying plainly what it is: an answer to the problem Einstein had set in the Mercury paper of 18 November 1915.[^schwarzschild-1916] Einstein had solved his own equations only approximately. Schwarzschild solved them exactly for the field outside a single spherical mass — and the formula contains a radius at which the arithmetic stops making sense.\n\n'As you see, the war treated me kindly enough, in spite of the heavy gunfire, to allow me to get away from it all and take this walk in the land of your ideas,' he wrote on 22 December, in the letter that carried the solution. Einstein replied that he had not expected an exact solution could be stated so simply, and presented the paper for him.[^cpae-8]\n\nSchwarzschild had served at a weather station in Belgium, then with an artillery unit in France on trajectory calculations, then in Russia. He contracted pemphigus — an autoimmune disease of the skin, untreatable then — at the front, was invalided home in March 1916 and died on 11 May, four months after the paper was read.[^schwarzschild-werke-1992] The radius in his formula was treated for decades as an artefact of the coordinates he happened to choose. The object it actually describes did not acquire the name it now has until long after everyone named here was dead.",
     "connections": [
       {
         "to": "Black holes",
         "note": "the Schwarzschild radius is the horizon; half a century passed before it was read as physics rather than a coordinate accident"
       },
       {
-        "to": "The field equations, 25 November 1915 (1914:science-general-relativity-1915)",
+        "to": "The field equations, 25 November 1915",
         "note": "one month old when he solved them exactly"
       },
       {
@@ -302,7 +302,7 @@
         "note": "every conservation law in it is read off a symmetry by Noether's first theorem"
       },
       {
-        "to": "The field equations, 25 November 1915 (1914:science-general-relativity-1915)",
+        "to": "The field equations, 25 November 1915",
         "note": "the theory whose energy problem she was brought to Göttingen to solve"
       },
       {
@@ -332,14 +332,14 @@
     "field": "physics",
     "at": "1919-05-29",
     "summary": "Two British expeditions photographed the stars around the eclipsed Sun on 29 May 1919 — one at Sobral in Brazil, one on the island of Príncipe. On 6 November, at a joint meeting of the Royal Society and the Royal Astronomical Society, they reported that the starlight had been deflected by roughly the amount Einstein's theory required. *The Times* the next morning: 'Revolution in Science… Newtonian Ideas Overthrown.' A British expedition had confirmed a German's theory, months after the peace was signed at Versailles.",
-    "body": "The full report is Dyson, Eddington and Davidson, *Philosophical Transactions of the Royal Society A* 220 (1920), pp. 291–333.[^dyson-eddington-davidson-1920] General relativity predicted a deflection at the Sun's limb of about 1.7 seconds of arc; Newtonian gravity acting on a light corpuscle gives half of that.[^pais-1982] Three sets of plates were exposed. The Sobral four-inch lens gave 1.98 ± 0.12 seconds of arc; Príncipe, shooting through cloud, gave 1.61 ± 0.30 from two usable plates; and the Sobral astrographic plates, whose focus had shifted, gave 0.93 and were set aside as discordant by more than their accidental error could explain.[^dyson-eddington-davidson-1920]\n\nThat third set is why this is not a clean story, and the pack does not pretend it is one. Earman and Glymour argued in 1980 that the astrographic plates were dropped because they disagreed with Einstein, and that the 1919 announcement was a case of a theory choosing its own evidence.[^earman-glymour-1980] Kennefick, and more recently Gilmore and Tausch-Pebody, have answered that the rejection was made on stated instrumental grounds, that it was Dyson — the sceptic of the two — and not Eddington who made the call, and that later re-reductions of the surviving plates support the published figures.[^kennefick-2019] [^gilmore-tausch-pebody-2022] The argument is still running; a reader who wants a verdict will have to read all three and pick.\n\nWhat is not in dispute is what happened next. J. J. Thomson, in the chair on 6 November, called it the most important result obtained in connection with the theory of gravitation since Newton's day, and the newspapers took it from there.[^kennefick-2019] Within a fortnight a middle-aged pacifist from the losing side, whose colleagues had signed [the Manifesto of the Ninety-Three](1914:science-manifesto-of-the-93) and were still shut out of international science, was the most famous living human being.[^crelinsten-2006]",
+    "body": "The full report is Dyson, Eddington and Davidson, *Philosophical Transactions of the Royal Society A* 220 (1920), pp. 291–333.[^dyson-eddington-davidson-1920] General relativity predicted a deflection at the Sun's limb of about 1.7 seconds of arc; Newtonian gravity acting on a light corpuscle gives half of that.[^pais-1982] Three sets of plates were exposed. The Sobral four-inch lens gave 1.98 ± 0.12 seconds of arc; Príncipe, shooting through cloud, gave 1.61 ± 0.30 from two usable plates; and the Sobral astrographic plates, whose focus had shifted, gave 0.93 and were set aside as discordant by more than their accidental error could explain.[^dyson-eddington-davidson-1920]\n\nThe third set has been argued over ever since. Earman and Glymour argued in 1980 that the astrographic plates were dropped because they disagreed with Einstein, and that the 1919 announcement was a case of a theory choosing its own evidence.[^earman-glymour-1980] Kennefick, and more recently Gilmore and Tausch-Pebody, have answered that the rejection was made on stated instrumental grounds, that it was Dyson — the sceptic of the two — and not Eddington who made the call, and that later re-reductions of the surviving plates support the published figures.[^kennefick-2019] [^gilmore-tausch-pebody-2022] The argument is still running; a reader who wants a verdict will have to read all three and pick.\n\nWhat is not in dispute is what happened next. J. J. Thomson, in the chair on 6 November, called it the most important result obtained in connection with the theory of gravitation since Newton's day, and the newspapers took it from there.[^kennefick-2019] Within a fortnight a middle-aged pacifist from the losing side, whose colleagues had signed [the Manifesto of the Ninety-Three](1914:science-manifesto-of-the-93) and were still shut out of international science, was the most famous living human being.[^crelinsten-2006]",
     "connections": [
       {
-        "to": "The eclipse that did not test relativity, 21 August 1914 (1914:science-freundlich-eclipse)",
+        "to": "The eclipse that did not test relativity, 21 August 1914",
         "note": "the expedition the war interned, five years and one theory earlier"
       },
       {
-        "to": "The isolation of German science, 1919–1926 (1914:science-manifesto-of-the-93)",
+        "to": "The isolation of German science, 1919–1926",
         "note": "the confirmation came from the country that had done the excluding"
       },
       {

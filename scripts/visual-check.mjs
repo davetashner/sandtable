@@ -172,7 +172,19 @@ if (!base) {
 
 const started = Date.now();
 const timings = flag('timings') ? newTimings() : null;
-const browser = await chromium.launch({ args: LAUNCH_ARGS });
+/**
+ * On macOS, headless Chromium rasterises WebGL in software unless told
+ * otherwise, and the pages of one browser share that rasteriser: a whole walk
+ * took ten minutes on an M5 Ultra, and one scene missed the 30s navigation
+ * limit in one run and not in the next (`sand-vys.10`). On Metal the same walk
+ * takes about 30s. The audit reads DOM boxes and the probe reads what the
+ * layers were handed, so neither depends on which one draws. Linux, CI's
+ * runner included, keeps Chromium's default. It is here and not in
+ * `LAUNCH_ARGS` because `npm run perf` shares those, and its headless numbers
+ * are SwiftShader's on purpose (ADR 0016).
+ */
+const GL_ARGS = process.platform === 'darwin' ? ['--use-angle=metal'] : [];
+const browser = await chromium.launch({ args: [...LAUNCH_ARGS, ...GL_ARGS] });
 /** origin -> requests that left ours, the font origins aside (`sand-pmz.2.7`). */
 const leaks = new Map();
 /** 'ok'/'bad' counts for the declared font origins (`sand-pmz.2.7`). */
