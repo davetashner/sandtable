@@ -396,14 +396,3 @@ export function buildStyle(opts: BuildStyleOptions = {}): StyleSpecification {
     layers,
   };
 }
-
-/** Resolve the active theme from the document (data-theme or the OS setting). */
-export function detectTheme(
-  doc: Document | undefined = typeof document !== 'undefined' ? document : undefined,
-): MapTheme {
-  const forced = doc?.documentElement.getAttribute('data-theme');
-  if (forced === 'dark' || forced === 'light') return forced;
-  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches)
-    return 'dark';
-  return 'light';
-}

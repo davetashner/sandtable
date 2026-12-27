@@ -1,0 +1,37 @@
+/* Light / Dark theme toggle, matched to the header utility controls. Tokens only. */
+
+.theme-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--brass-dim);
+}
+
+.theme-toggle[aria-pressed='true'] {
+  color: var(--brass);
+  border-color: var(--brass);
+}
+
+.theme-toggle__glyph {
+  font-size: var(--fs-sm);
+  line-height: 1;
+}

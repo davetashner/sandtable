@@ -992,6 +992,14 @@ extract stops at z10 and an assault is measured in hundreds of metres: Betio at
 z14 is not inside `central-pacific-z10`. Put `tiles` on the battle in
 `battles.json` and it applies while that zoom-in is open, and only then.
 
+**What the home page says about a pack is worked out, not written.** The atlas
+counts its beats, branches, zoom-ins and tour, and labels it from those
+(`src/atlas/scope.ts`): a guided tour makes it a flagship campaign, fewer than
+five beats an early draft, and anything between is in progress until `status`
+is `published`. Its small map is drawn from `region`. The one part you write is
+the **first paragraph of `summary`**, which is printed there: address a reader
+who has never heard of a pack, and a test fails if it uses our own vocabulary.
+
 Then formations → routes → events → beats, in that order, validating as you
 go. A pack is valid alone; the shared registries are its only dependency. If
 the era needs a new tile extract or border year, see `scripts/tiles-extract.sh`

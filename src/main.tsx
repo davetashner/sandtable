@@ -22,9 +22,12 @@
  * browser's preload scanner sees it, so neither page waits a round trip for
  * its own paint. They are the two both pages share.
  */
+import { initTheme } from './engine/theme.js';
 import { namesAView } from './packs/content-bundle.js';
 import './styles/tokens.css';
 import './styles/global.css';
+
+initTheme();
 
 if (namesAView(window.location.search)) {
   await import('./campaign-main.js');
