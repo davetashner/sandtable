@@ -15,9 +15,12 @@ import {
   AAC_KBPS,
   TARGET_LUFS,
   NARRATION_LUFS,
+  UPLOAD_FILTERS,
+  carryEncode,
   loudnormFilter,
   sourcesFor,
   targetLufsFor,
+  type AudioIndexEntry,
   type LoudnormMeasurement,
 } from './audio-pipeline.js';
 import { Cue } from '../src/packs/schema/index.js';
@@ -75,6 +78,46 @@ describe('sourcesFor', () => {
     expect(s[1]!.src).toBe(`forty-days/${DERIVED_DIR}/the-clockwork-minute.m4a`);
     expect(s[0]!.bitrateKbps).toBe(OPUS_KBPS);
     expect(s[1]!.bitrateKbps).toBe(AAC_KBPS);
+  });
+});
+
+describe('carryEncode', () => {
+  const fresh: AudioIndexEntry = {
+    id: 'cue:ground',
+    dir: 'ground',
+    title: 'A new title',
+    role: 'cue',
+    duration: 10,
+    loop: true,
+    mixDb: 0,
+    sources: [],
+    credit: 'c',
+    licence: 'l',
+    present: false,
+  };
+  const indexed: AudioIndexEntry = {
+    ...fresh,
+    title: 'Ground',
+    duration: 229.2,
+    sources: sourcesFor('ground', 'ground').map((s) => ({ ...s, bytes: 1 })),
+    loudness: { inputLufs: -14, outputLufs: -20, targetLufs: -20 },
+    present: true,
+  };
+
+  it('keeps an encode made on another machine when the master is not here', () => {
+    expect(carryEncode(fresh, 'ground', indexed)).toEqual({ ...indexed, title: 'A new title' });
+  });
+
+  it('claims nothing for a cue never encoded, or one whose master was renamed', () => {
+    expect(carryEncode(fresh, 'ground')).toEqual(fresh);
+    expect(carryEncode(fresh, 'ground-2', indexed)).toEqual(fresh);
+  });
+});
+
+describe('UPLOAD_FILTERS', () => {
+  it('uploads derivatives only, since a narration master can be an .m4a too', () => {
+    const included = UPLOAD_FILTERS.filter((_, i) => UPLOAD_FILTERS[i - 1] === '--include');
+    expect(included).toEqual([`*/${DERIVED_DIR}/*.opus`, `*/${DERIVED_DIR}/*.m4a`]);
   });
 });
 

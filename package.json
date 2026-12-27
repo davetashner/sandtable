@@ -29,7 +29,9 @@
     "tokens": "tsx scripts/generate-tokens.ts",
     "new-pack": "tsx scripts/new-pack.ts",
     "media": "tsx scripts/media-pipeline.ts",
-    "audio": "tsx scripts/audio-pipeline.ts"
+    "audio": "tsx scripts/audio-pipeline.ts",
+    "narration:export": "tsx scripts/narration-bridge.ts export",
+    "narration:import": "tsx scripts/narration-bridge.ts import"
   },
   "keywords": [],
   "author": "",
