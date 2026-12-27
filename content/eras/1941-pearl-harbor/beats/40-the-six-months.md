@@ -1,6 +1,6 @@
 ---
 id: 1941-pearl-harbor:beat-the-six-months
-title: 'The six months, and the week they ran out'
+title: Six months to Midway
 dateLabel: 'December 1941 – June 1942'
 from: 1941-12-11T00:00:00Z
 to: 1942-06-07T00:00:00Z
@@ -12,38 +12,31 @@ links:
       'person:yamamoto-isoroku',
       'person:nagumo-chuichi',
       'person:nimitz-chester',
-      'person:fuchida-mitsuo',
       'person:tashner-john-charles-jr',
     ]
   places: ['place:midway', 'place:pearl-harbor']
   historiography: ['1941-pearl-harbor:historiography-the-third-wave']
 sources:
   - source: source:agawa-1979
-    note: not read at page level; nothing quoted
+    note: Yamamoto's estimate, paraphrased
   - source: source:morton-1962
     note: ch. VI and after
+  - source: source:building-bases-1947
+    note: ch. 22 — the salvage and repair of the floating dry dock YFD-2, and *Helena* docked in Dock No. 2
   - source: source:parshall-tully-2005
   - source: source:tashner-service-record
     note: >-
-      the Ballard entry, May–July 1942, quoted. Family-transcribed text; no
-      scan and no archive reference — the source entry carries the doubts
+      the Ballard entry, May–July 1942, quoted from the family's transcription
   - source: source:nhc-midway-rescue
     note: >-
       the identification of the carrier as Hiryū, the PBY sighting, the date
-      of the rescue and the thirty-five, quoted; also the photographs of the
-      prisoners. Read via the ibiblio mirror — the source entry says why
+      of the rescue and the photographs of the prisoners
 ---
 
-An epilogue, outside the campaign clock.
+[Yamamoto](person:yamamoto-isoroku) had expected to run wild for six months or a year.[^agawa-1979] From December to May, Japanese forces took the Philippines, Malaya, Singapore, the Netherlands East Indies, Burma, Rabaul and the Solomons, and their carriers raided into the Indian Ocean.[^morton-1962]
 
-[Yamamoto](person:yamamoto-isoroku)'s estimate had been that he could run wild in the Pacific for six months or a year and had no confidence in what came after.[^agawa-1979] What the Hawaii operation was for was the first half of that sentence. It was not a war-winning blow and he never said it was; it was a way of buying the months in which the Southern Resource Area could be taken and, if the luck held, a negotiated end found before American industry arrived.
+[Chester Nimitz](person:nimitz-chester) took command of the Pacific Fleet on the last day of 1941. The attack had left him three carriers, a submarine force, and a base at [Pearl Harbor](place:pearl-harbor) that could still fuel and repair ships. Its oil tanks and repair shops had been overlooked.[^morton-1962] The floating dry dock YFD-2 had been sunk and needed extensive repairs, but the new Dock No. 2 was far enough advanced to take in the torpedoed cruiser _Helena_.[^building-bases-1947] How much a [third strike](1941-pearl-harbor:historiography-the-third-wave) could have changed that is still argued.
 
-The six months were bought, more or less exactly. Between December and May the Japanese took the Philippines, Malaya and Singapore, the Netherlands East Indies, Burma, Rabaul and the Solomons, and ran a carrier raid into the Indian Ocean, at a cost that in any earlier war would have been called nothing.[^morton-1962]
+In early June 1942 [Nagumo](person:nagumo-chuichi) led four of his six Pearl Harbor carriers against [Midway](place:midway). All four were lost.[^parshall-tully-2005]
 
-The other half of the sentence arrived on schedule too. On the last day of December 1941 [Nimitz](person:nimitz-chester) took the Pacific Fleet and found that what the attack had left him was the part of it that mattered next: three carriers that had been at sea on the morning of the 7th, a submarine force, and a base at [Pearl Harbor](place:pearl-harbor) whose fuel, dry docks and workshops were undamaged.[^morton-1962] The battle line that had been sunk was the fleet the pre-war plans were written around, and it was not the fleet the war was fought with.
-
-Six months to the week after the striking force launched off Oahu, four of its six carriers burned in a morning at [Midway](place:midway) — under the same admiral, and losing, with them, the aircrew that could not be replaced.[^parshall-tully-2005]
-
-The pack's one participant voice was there for both ends of the six months. [Jay Tashner](person:tashner-john-charles-jr), the twenty-year-old radioman handed a rifle at Pearl Harbor, was a radioman second class aboard the seaplane tender USS _Ballard_ by May 1942, and his service record gives him the battle in two lines: "Standing radio watches during battle of Midway and search of battle area", and "Participated in capture of 36 Japanese officers and men from sunken Japanese Carrier."[^tashner-service-record] The carrier was _Hiryū_, and the capture is the last event this pack carries — run the clock past the battle and the epilogue closes on it, and on the Navy's photographs of the men _Ballard_ took from the sea.[^nhc-midway-rescue]
-
-That is where this pack stops, and it is also where two of its threads meet. The [third-wave argument](1941-pearl-harbor:historiography-the-third-wave) is really an argument about whether Pearl Harbor could have been made unusable for those six months, because everything Nimitz did in them was run from it. And the reason the Midway story that most people know is wrong — the packed decks, the five fateful minutes — is the same reason this pack cites [Fuchida](person:fuchida-mitsuo) as a subject and never as an authority.[^parshall-tully-2005]
+[Jay Tashner](person:tashner-john-charles-jr), who had been a twenty-year-old radioman at Pearl Harbor on 7 December, was by then a radioman second class aboard the seaplane tender USS _Ballard_. His service record describes his part in the battle as “Standing radio watches during battle of Midway and search of battle area”. It also credits him with something that happened two weeks later: “Participated in capture of 36 Japanese officers and men from sunken Japanese Carrier.”[^tashner-service-record] The Naval Historical Center's account of the rescue identifies the carrier as _Hiryū_.[^nhc-midway-rescue]

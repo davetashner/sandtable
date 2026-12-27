@@ -47,7 +47,7 @@
     "kind": "diplomatic",
     "significance": "minor",
     "place": "place:washington-dc",
-    "summary": "**6 December, Washington.** The President writes directly to the Emperor of Japan. By then the striking force had been eleven days at sea and was a day and a half from its launching point. Only the date is documented here; the hour shown is nominal.",
+    "summary": "**6 December, Washington.** The President writes directly to the Emperor of Japan. The striking force has been at sea for almost eleven days and is about a day from its launching point. Only the date is documented; the hour shown is nominal.",
     "links": {
       "people": ["person:roosevelt-franklin"],
       "places": ["place:washington-dc", "place:tokyo"]
@@ -74,7 +74,7 @@
     "sources": [
       {
         "source": "source:craven-cate-aaf-1",
-        "note": "ch. 6 — “At 0702 the station plotted a group of airplanes at approximately 130 miles, bearing 0° to 3° east of north. This fact was reported by telephone to the information center about fifteen minutes later.” The officer's reasons are quoted from the same passage. No page is written; see the pack README"
+        "note": "ch. 6 — “At 0702 the station plotted a group of airplanes at approximately 130 miles, bearing 0° to 3° east of north. This fact was reported by telephone to the information center about fifteen minutes later.” The officer's reasons are quoted from the same passage"
       }
     ]
   },
@@ -103,7 +103,7 @@
       },
       {
         "source": "source:morton-1962",
-        "note": "ch. VI — the first wave “reached Oahu, ‘still asleep in the morning mist,’ at 0750”, and the first bombs fell five minutes later. The two accounts differ by five minutes and the pack takes the later one"
+        "note": "ch. VI — the first wave “reached Oahu, ‘still asleep in the morning mist,’ at 0750”, and the first bombs fell five minutes later. The two accounts differ by five minutes on the arrival; the later time is used here"
       }
     ]
   },
@@ -167,7 +167,7 @@
     "sources": [
       {
         "source": "source:morton-1962",
-        "note": "ch. VI — “By 1000 the raid was over and the Japanese planes were heading north toward the carriers”; the ships, the aircraft, “American casualties for the day were 2,403 men killed and 1,178 wounded, most of them naval personnel”, and the Japanese loss of “only about fifty planes and five midget submarines”. No pages are written; see the pack README"
+        "note": "ch. VI — “By 1000 the raid was over and the Japanese planes were heading north toward the carriers”; the ships, the aircraft, “American casualties for the day were 2,403 men killed and 1,178 wounded, most of them naval personnel”, and the Japanese loss of “only about fifty planes and five midget submarines”"
       }
     ]
   },
@@ -178,7 +178,7 @@
     "kind": "decision",
     "significance": "major",
     "lngLat": [-157.99, 25.9],
-    "summary": "**Early afternoon, Honolulu time.** With the aircraft back aboard, the striking force turns north and leaves. That is what the operation order said it would do: after the second wave was launched, withdraw at about twenty-four knots. Whether it should have stayed and gone back a third time — against the fuel tanks, the repair shops and the submarine base, none of which had been touched — is the most argued-over question of the day, and the argument is a postwar one. See the historiography card.",
+    "summary": "**Just after midday, Honolulu time.** With the aircraft back aboard, the striking force turns north. The operation order had directed it to withdraw at about twenty-four knots after launching the second wave. Whether Nagumo should have attacked a third time, against the fuel tanks, repair shops and submarine base, has been argued since the war.",
     "links": {
       "formations": ["1941-pearl-harbor:kido-butai"],
       "people": ["person:nagumo-chuichi"],
@@ -187,8 +187,8 @@
     "sources": [
       {
         "source": "source:japanese-monograph-97",
-        "pages": "13",
-        "note": "“After the launching of the second attack units is completed, the task force will withdraw northward at a speed of about 24 knots.” The order provides for repeated attacks only if the destruction of enemy air strength progresses favourably; there is no third wave in it"
+        "pages": "13–14",
+        "note": "“After the launching of the second attack units is completed, the task force will withdraw northward at a speed of about 24 knots.” The order provides for repeated attacks if the destruction of enemy land-based air strength progresses favourably, and for attacking a powerful enemy surface fleet if one appears; it schedules no third wave"
       }
     ]
   },
@@ -199,7 +199,7 @@
     "kind": "battle",
     "significance": "major",
     "place": "place:kota-bharu",
-    "summary": "**The morning of 8 December, Malaya.** Advance units of the 25th Army, which had left Hainan on 4 December, land at Singora and Patani in southern Thailand and at Kota Bharu just across the Malayan border. The Thai landings are unopposed and are helped by the local authorities; the Kota Bharu force is met by British aircraft and beach guns and pulls back with heavy losses, then comes in again later in the day under stronger air cover and gets ashore.\n\nThe span shown is the morning of 8 December in Malaya, not a claim about the hour: no source this pack could open gives one.",
+    "summary": "**The morning of 8 December, Malaya.** Advance units of the 25th Army, which had left Hainan on 4 December, land at Singora and Patani in southern Thailand and at Kota Bharu just across the Malayan border. The Thai landings are unopposed and are helped by the local authorities; the Kota Bharu force is met by British aircraft and beach guns and pulls back with heavy losses, then comes in again later in the day under stronger air cover and gets ashore.\n\nThe span shown is the morning of 8 December in Malaya. The hours of the landings are not given in the account used here.",
     "links": {
       "places": ["place:kota-bharu", "place:singora", "place:patani"]
     },
@@ -222,7 +222,7 @@
     "sources": [
       {
         "source": "source:hough-ludwig-shaw-1958",
-        "note": "ch. II — “The word came at 0545 on 8 December (7 December, Pearl Harbor time). Captain McMillin was informed of the enemy attack by the Commander in Chief of the Asiatic Fleet. In less than three hours Saipan-based Japanese bombers were over the island.”"
+        "note": "Part II, ch. 2 — “The word came at 0545 on 8 December (7 December, Pearl Harbor time). Captain McMillin was informed of the enemy attack by the Commander in Chief of the Asiatic Fleet. In less than three hours Saipan-based Japanese bombers were over the island.”"
       }
     ]
   },
@@ -233,7 +233,7 @@
     "kind": "battle",
     "significance": "minor",
     "place": "place:hong-kong",
-    "summary": "**The morning of 8 December, Hong Kong.** Japanese aircraft from Canton bomb the airfield at Kai Tak, on the mainland across the harbour from the island. The colony held out until Christmas Day. The span shown is the morning of 8 December in Hong Kong; no hour is given by anything this pack could open.",
+    "summary": "**The morning of 8 December, Hong Kong.** Japanese aircraft from Canton bomb the airfield at Kai Tak, on the mainland across the harbour from the island. The colony held out until Christmas Day. The span shown is the morning of 8 December in Hong Kong; the hour of the raid is not given in the account used here.",
     "links": { "places": ["place:hong-kong"] },
     "sources": [
       {
@@ -254,7 +254,7 @@
     "sources": [
       {
         "source": "source:hough-ludwig-shaw-1958",
-        "note": "ch. III — the uncoded transmission at 0650, Morning Colors at 0800, First Lieutenant Lewis seeing the aircraft “at 1150”, and “By 1210 the strike was over”; and the volume's own footnote that Wake's 8 December “was the same as Sunday, 7 December east of the date line”"
+        "note": "Part III, ch. 2 — the uncoded transmission at 0650, Morning Colors at 0800, First Lieutenant Lewis seeing the aircraft “at 1150”, and “By 1210 the strike was over”; and the volume's own footnote that Wake's 8 December “was the same as Sunday, 7 December east of the date line”"
       }
     ]
   },
@@ -311,7 +311,7 @@
     "sources": [
       {
         "source": "source:hough-ludwig-shaw-1958",
-        "note": "ch. II — the flares over Dungcas Beach “at about 0400 on 10 December”, “some 400 Japanese sailors of the 5th Defense Force from Saipan came ashore”, and the surrender “shortly after 0600”"
+        "note": "Part II, ch. 2 — the flares over Dungcas Beach “at about 0400 on 10 December”, “some 400 Japanese sailors of the 5th Defense Force from Saipan came ashore”, and the surrender “shortly after 0600”"
       }
     ]
   },
@@ -322,7 +322,7 @@
     "kind": "battle",
     "significance": "major",
     "place": "place:kuantan",
-    "summary": "**10 December, off the east coast of Malaya.** Two British capital ships, sent out from Singapore without air cover to break up the landings, are sunk by land-based naval aircraft. Two capital ships under way at sea, with room to manoeuvre and no aircraft over them, destroyed by aircraft flying from land. The span shown is the calendar day in Malaya, and the place is the nearest town on the coast — no source this pack could open gives either the hour or the position.",
+    "summary": "**10 December, off the east coast of Malaya.** Two British capital ships, sent out from Singapore without air cover to break up the landings, are sunk by land-based naval aircraft. The span shown is the calendar day in Malaya, and the marker stands at the nearest town on the coast, because the account used here gives neither the hour nor the position.",
     "links": {
       "formations": ["1941-pearl-harbor:force-z"],
       "places": ["place:kuantan", "place:singapore"]

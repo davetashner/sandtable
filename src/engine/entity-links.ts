@@ -24,8 +24,11 @@ const WEB_SCHEMES = new Set([
 /** Shared registries whose ids are not era-qualified. */
 const SHARED_PREFIXES = new Set(['person', 'place', 'source', 'media']);
 
-/** `person:joffre-joseph`, `place:liege`, `1914:tech-railways` — a prefix and a slug. */
-const ENTITY_ID = /^([a-z][a-z0-9-]*|\d{3,4}):([a-z0-9][a-z0-9-]*)$/i;
+/**
+ * `person:joffre-joseph`, `1914:tech-railways`, `1941-pearl-harbor:oahu` — a
+ * prefix and a slug. An era prefix is a year alone or a pack's whole id.
+ */
+const ENTITY_ID = /^([a-z][a-z0-9-]*|\d{3,4}(?:-[a-z0-9]+)*):([a-z0-9][a-z0-9-]*)$/i;
 
 /**
  * True when a Markdown link target names an entity rather than a location.

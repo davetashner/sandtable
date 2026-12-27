@@ -189,3 +189,91 @@ describe('the 1914 counterfactual branches', () => {
     },
   );
 });
+
+describe('the 1941 pack', () => {
+  const ERA_1941 = join(CONTENT, 'eras', '1941-pearl-harbor');
+  const files = readdirSync(join(ERA_1941, 'beats')).map((name) => {
+    const text = readFileSync(join(ERA_1941, 'beats', name), 'utf8');
+    const [head = '', ...body] = text.split('\n---\n');
+    const field = (key: string) => new RegExp(`^${key}: (.+)$`, 'm').exec(head)?.[1];
+    return { name, head, body: body.join('\n---\n'), field };
+  });
+  const { timeRange, branches } = JSON.parse(
+    readFileSync(join(ERA_1941, 'pack.json'), 'utf8'),
+  ) as Pack;
+  const battles = JSON.parse(readFileSync(join(ERA_1941, 'battles.json'), 'utf8')) as {
+    id: string;
+    timeRange: { start: string; end: string };
+  }[];
+
+  /** The stretches of [start, end] no beat on this strip covers. */
+  const gaps = (start: string, end: string, branch: string, focus?: string) => {
+    const windows = files
+      .filter(
+        ({ field }) => field('focus') === focus && [undefined, branch].includes(field('branch')),
+      )
+      .map(({ field }) => [Date.parse(field('from')!), Date.parse(field('to')!)] as const)
+      .sort(([a], [b]) => a - b);
+    const found: string[] = [];
+    let covered = Date.parse(start);
+    for (const [from, to] of [...windows, [Date.parse(end), Date.parse(end)] as const]) {
+      if (from > covered)
+        found.push(`${new Date(covered).toISOString()} to ${new Date(from).toISOString()}`);
+      covered = Math.max(covered, to);
+    }
+    return found;
+  };
+
+  it.each(branches.map(({ id }) => id))('has a beat at every moment of %s', (branch) => {
+    expect(gaps(timeRange.start, timeRange.end, branch)).toEqual([]);
+  });
+
+  it.each(battles.map((b) => [b.id, b.timeRange] as const))(
+    'has a beat at every moment of the %s zoom-in',
+    (id, range) => {
+      expect(gaps(range.start, range.end, '1941-pearl-harbor:historical', id)).toEqual([]);
+    },
+  );
+
+  it('narrates the attack and the wider offensive on the main strip', () => {
+    const main = files
+      .filter(({ field }) => !field('focus'))
+      .map(({ body }) => body)
+      .join('\n');
+    expect(main).toContain('](1941-pearl-harbor:oahu)');
+    expect(main).toContain('](1941-pearl-harbor:the-other-openings)');
+    expect(main).toContain('[Doris Miller](person:miller-doris)');
+  });
+
+  it('keeps the apparatus and raw ids out of what a reader sees', () => {
+    const shown = [
+      ...files.flatMap(({ name, head, body }) => [
+        { file: name, text: body },
+        ...[...head.matchAll(/^\s*(?:- )?(?:title|dateLabel|note): (.+(?:\n {6,}.+)*)$/gm)].map(
+          (m) => ({ file: name, text: m[1]! }),
+        ),
+      ]),
+      ...jsonIn(ERA_1941).flatMap((file) =>
+        strings(JSON.parse(readFileSync(file, 'utf8')))
+          .filter((text) => /\s/.test(text))
+          .map((text) => ({ file, text })),
+      ),
+    ];
+    const LEAK =
+      /\b(this|the) (pack|project|repository|registry)\b|\bpack's\b|pace check|could not open|\bREADME\b|\bADR\b|docs\/|this environment|(?:1941-pearl-harbor|source):[a-z]/i;
+    const leaks = shown.filter(({ text }) => LEAK.test(text.replace(/\]\([^()\s]+\)/g, ']')));
+    expect(leaks).toEqual([]);
+  });
+
+  it('keeps every beat body to a readable length', () => {
+    const words = files.map(({ name, body }) => ({
+      name,
+      count: body
+        .replace(/\[\^[^\]]+\]/g, '')
+        .replace(/\]\([^()\s]+\)/g, ']')
+        .trim()
+        .split(/\s+/).length,
+    }));
+    expect(words.filter(({ count }) => count < 180 || count > 260)).toEqual([]);
+  });
+});

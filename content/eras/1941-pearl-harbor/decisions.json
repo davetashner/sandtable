@@ -4,23 +4,23 @@
     "at": "1941-12-07T22:45:00Z",
     "title": "Go back a third time?",
     "actor": "person:nagumo-chuichi",
-    "question": "It is the early afternoon of 7 December, Honolulu time, and you are a couple of hundred miles north of Oahu with the last of your aircraft back aboard.\n\nWhat you have done: eight battleships, three light cruisers and three destroyers sunk or out of action in under two hours; nearly two hundred American aircraft destroyed. What it cost: about fifty aircraft, and the crews in them.\n\nWhat you have not done: the fuel tank farms, the submarine base and the repair yard are untouched, and they are what makes the harbour a base. What you do not know: where the three American carriers are. They were not in port this morning and nobody can tell you where they went.\n\nYour orders say withdraw. There are four hours of usable daylight left.",
+    "question": "It is just after midday on 7 December, Honolulu time. You are a couple of hundred miles north of Oahu, and the last of your aircraft are back aboard.\n\nYour two waves have sunk or disabled eight battleships, three light cruisers and three destroyers, and destroyed nearly two hundred American aircraft. You have lost about fifty aircraft and many of the men who flew them.\n\nThe fuel tank farms, the submarine base and the repair shops have not been attacked. The three American carriers were not in port this morning, and nobody can tell you where they are.\n\nYour orders say to withdraw. Several hours of daylight remain.",
     "options": [
       {
         "id": "withdraw",
         "label": "Withdraw north, as ordered",
-        "summary": "Turn away at twenty-four knots and be out of aircraft range by dark. The operation is complete as it was written; the carriers cannot find you if you are not there."
+        "summary": "Turn away at twenty-four knots and open the distance from Oahu before dark. The attack has been carried out as ordered, and withdrawal reduces the danger from the missing American carriers."
       },
       {
         "id": "strike-again",
         "label": "Rearm and go back for the base itself",
-        "summary": "Hold south through the afternoon, arm for shore targets, and fly a third strike at the tanks, the docks and the submarine pens — targets nobody has briefed, against a defence that is now awake, with the enemy's carriers still unlocated.",
+        "summary": "Stay within range through the afternoon, arm for shore targets, and send a third strike against the tanks, docks and submarine base. Your crews have not been briefed for these targets, the defenders are alert, and the enemy carriers have not been found.",
         "branch": "1941-pearl-harbor:third-wave"
       }
     ],
     "historical": "withdraw",
-    "reasoning": "What Nagumo actually had in front of him is smaller than the argument that grew around it. His operation order told him to withdraw once the second wave was launched, and it named the speed to do it at. It contained no third wave — only a contingency for repeated attacks if the destruction of enemy air strength went well, which is a clause about air superiority and not about a naval base's plumbing. His aircrew had been trained and briefed for warships. His fuel had to take him three thousand miles home. And three enemy carriers were somewhere over the horizon.\n\nWhat he did not have was a staff thinking about the other side's logistics. That is a claim about the whole Imperial Navy rather than about one admiral, and it is the strongest part of the case against this counterfactual.",
-    "verdict": "He withdrew, and the argument started after the war rather than during it. It is usually traced to Gordon Prange and to Edwin Layton, who published Nimitz's remark that destroying the oil would have prolonged the war by two years; against them Alan Zimm argues that the third wave was never planned and would have achieved little, and Jonathan Parshall argues that the conference at which it is said to have been urged is a postwar invention of the man who told the story — Fuchida — whose account of it moved between his 1948 and 1963 interviews.\n\nThis pack labels the branch hypothetical and does not pick a winner. Read the historiography card before you decide you have one: two of the four positions on it could only be reached at second hand, and the pack says which.",
+    "reasoning": "Nagumo's operation order told him to withdraw at about twenty-four knots once the second wave had been launched. It scheduled no third wave, though it allowed repeated attacks if the destruction of enemy air strength went well. His aircrew had trained to attack warships. He needed fuel for a homeward voyage of some three thousand nautical miles, and three enemy carriers were somewhere at sea.\n\nLogistics had little place in his planning. The Imperial Navy as a whole paid limited attention to supply, its own or its enemy's, and the order did not list the fuel tanks or workshops as objectives for a further attack.",
+    "verdict": "Nagumo withdrew. The argument over his choice developed after the war. Gordon Prange and Edwin Layton are usually cited for the view that he missed a great opportunity; Layton published Nimitz's remark that destroying the oil would have prolonged the war by two years. Alan Zimm argues that a third wave was never planned and would have achieved little. Jonathan Parshall argues that the conference at which it was supposedly urged was a postwar invention by Fuchida, whose account changed between interviews in 1948 and 1963.\n\nThe question remains open. The [historiography card](1941-pearl-harbor:historiography-the-third-wave) compares the arguments and the evidence behind them.",
     "links": {
       "people": ["person:nagumo-chuichi", "person:fuchida-mitsuo"],
       "formations": ["1941-pearl-harbor:kido-butai", "1941-pearl-harbor:us-carriers"],
@@ -40,14 +40,20 @@
       },
       {
         "source": "source:parshall-2010",
-        "note": "the case that the proposal itself is postwar; read through source:combinedfleet"
+        "note": "the case that the proposal itself is postwar, as Parshall restates it on his website"
       },
       {
         "source": "source:zimm-2011",
-        "note": "the operational case against; read through a review"
+        "note": "the operational case against, as summarized in Charles C. Kolb's review"
       },
-      { "source": "source:prange-1981", "note": "the case for; not read" },
-      { "source": "source:layton-1985", "note": "the case for; not read" }
+      {
+        "source": "source:prange-1981",
+        "note": "the case for a third strike, as summarized in later literature"
+      },
+      {
+        "source": "source:layton-1985",
+        "note": "the case for a third strike, as summarized in later literature"
+      }
     ]
   }
 ]

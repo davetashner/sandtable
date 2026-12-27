@@ -58,6 +58,14 @@ the harbour teaches the American memory of 7 December rather than the day.
 Nothing in that chapter moves. No source this project could open gives a track
 for any of those forces, so the chapter carries places and hours and no routes.
 
+## Two strips, one story
+
+The campaign strip has a beat at every moment, on both branches, including the
+raid itself (`04a`, `05`) and 8–10 December (`07`). The zoom-ins retell those
+hours closer up (`04`, `05a`, `20`) and never stand in for the main strip: a
+beat with a `focus` is invisible until the reader opens that map.
+`scripts/content-prose.test.ts` holds the coverage.
+
 ## Pace bands (ADR 0020)
 
 This is the first pack to exercise `pack.json#pace`, and the way it does so is

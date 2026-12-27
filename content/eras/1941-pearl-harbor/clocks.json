@@ -2,10 +2,10 @@
   {
     "id": "1941-pearl-harbor:clock-the-operational-clock",
     "title": "The operational clock",
-    "subtitle": "Sixteen days at sea, run to the order",
+    "subtitle": "From the Kurils to Oahu, by the order's timetable",
     "origin": "1941-11-25T21:00:00Z",
     "dayLabel": "S+",
-    "assumption": "The Hawaii operation order is a timetable of positions. It names the day of departure and the speed to sail at, a standby point in the middle of the North Pacific, an approaching point south of it, the hour to turn south and the speed to turn south at, and two launching positions given as distances due north of the aiming point with an hour against each.[^japanese-monograph-97]\n\nWhat this clock is for is the comparison with the other one. Almost nothing on it slipped. The striking force sailed on the day it was ordered to sail, was where it was supposed to be on the evening of the 3rd, turned south at the hour it was told to, and launched from the distance and at the minute the order set — which the American accounts confirm from the other side, because 0130 on X Day in Tokyo is 0600 in Honolulu, and 0600 in Honolulu is when the American air force history says the take-off was ordered.[^craven-cate-aaf-1]\n\nThe days here are counted from the sortie and are whole days; the hour of each milestone is in its note, because that is where the interest is.",
+    "assumption": "The Hawaii operation order set out a timetable of positions. It named the day of departure and the sailing speed, a standby point in the middle of the North Pacific, an approaching point south-east of it, the hour and speed of the turn south, and two launching positions with an hour against each.[^japanese-monograph-97]\n\nThe American accounts allow part of it to be checked. The order gives 0130 on X Day, Tokyo time, for the first launch, which was 0600 in Honolulu. That is when the American air force history says the take-off was ordered.[^craven-cate-aaf-1]\n\nDays are counted from the departure. The hour of each milestone is given in its note.",
     "milestones": [
       {
         "id": "sortie",
@@ -20,7 +20,7 @@
         "label": "The standby point, 42°N",
         "plannedDay": 7,
         "actualAt": "1941-12-03T09:00:00Z",
-        "note": "The evening of 3 December. The order gives the longitude twice and differently — 165°W in one place and 170°W in another — and the pack takes 170°W and marks the waypoint low."
+        "note": "The evening of 3 December. The order gives the longitude as 165°W in one place and 170°W in another. The map uses 170°W and marks the position as uncertain."
       },
       {
         "id": "turn-south",
@@ -48,13 +48,13 @@
         "label": "Withdraws north at twenty-four knots",
         "plannedDay": 12,
         "actualAt": "1941-12-07T22:45:00Z",
-        "note": "The order says the force withdraws once the second wave has been launched. It did."
+        "note": "The order directed the force to withdraw once the second wave had been launched. Nagumo turned away after recovering his aircraft."
       },
       {
         "id": "assembly-point",
         "label": "Home, by way of the assembly point at 30°N 165°E",
         "plannedDay": 27,
-        "note": "X+15 Day, which is outside this pack's window; the clock shows it as not reached because the campaign ends first, not because the force failed to reach it."
+        "note": "Planned for X+15 Day, after the period shown here."
       }
     ],
     "sources": [
@@ -75,7 +75,7 @@
     "subtitle": "A negotiation with a delivery time",
     "origin": "1941-11-26T00:00:00Z",
     "dayLabel": "D+",
-    "assumption": "The other clock in this pack is a set of documents, and it is running eleven days behind the first one before it starts: the striking force was already at sea on 26 November when the Secretary of State handed the Japanese ambassador the American outline.[^peace-and-war-1943]\n\nWhat makes it a clock rather than a sequence is its last instruction. Tokyo told its embassy to deliver the memorandum breaking off the negotiations at one o'clock in the afternoon, Washington time. One o'clock in Washington was half past seven in Honolulu — twenty-five minutes before the first bomb. The embassy could not decode and type the document in time. The ambassador asked for one o'clock, put it back to a quarter to two, arrived at five past and was received at twenty past, and by then the attack was fifty-five minutes old.[^peace-and-war-1943]\n\nAn eighty-minute slip is not something a clock counting whole days can draw, so this card carries it in the notes rather than in the gauge. The instants are the true ones and the arithmetic is on them: Hawaii kept a standard time ten and a half hours behind Greenwich in 1941, and Washington five.",
+    "assumption": "The diplomatic timetable is recorded in documents. By the time the Secretary of State handed the Japanese ambassador the American outline on 26 November, the striking force was already at sea.[^peace-and-war-1943]\n\nTokyo later told its embassy to deliver the memorandum breaking off the negotiations at one o'clock in the afternoon of 7 December, Washington time. That was half past seven in Honolulu, twenty-five minutes before the first bomb. The embassy could not decode and type the document in time. The ambassador postponed his one o'clock appointment to a quarter to two, arrived at five past and was received at twenty past. The attack was then fifty-five minutes old.[^peace-and-war-1943]\n\nThe milestones are counted in whole days, so the eighty-minute delay is given in the notes. Hawaii's standard time in 1941 was ten and a half hours behind Greenwich, and Washington's was five.",
     "milestones": [
       {
         "id": "outline",
@@ -83,14 +83,14 @@
         "plannedDay": 0,
         "actualAt": "1941-11-26T21:00:00Z",
         "place": "place:washington-dc",
-        "note": "The document carries the date and no hour; the instant is nominal. The striking force had sailed the day before."
+        "note": "The document carries the date and no hour, so the time shown is nominal. The striking force had sailed the day before, Washington time."
       },
       {
         "id": "emperor",
         "label": "Roosevelt writes to the Emperor",
         "actualAt": "1941-12-06T17:00:00Z",
         "place": "place:washington-dc",
-        "note": "6 December. The striking force was a day and a half from its launching point. Date documented, hour nominal."
+        "note": "6 December. The striking force was about a day from its launching point. The date is documented; the hour shown is nominal."
       },
       {
         "id": "one-oclock",
@@ -98,7 +98,7 @@
         "plannedDay": 11,
         "actualAt": "1941-12-07T18:00:00Z",
         "place": "place:washington-dc",
-        "note": "0730 in Honolulu. Twenty-five minutes of margin, if the embassy had managed it."
+        "note": "0730 in Honolulu, twenty-five minutes before the first bomb."
       },
       {
         "id": "first-bomb",

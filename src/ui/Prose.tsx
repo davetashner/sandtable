@@ -6,22 +6,24 @@
  * instead of navigating. Written as a real anchor with a working `href`, so a
  * reader can copy it, open it in a new tab, or middle-click it; a plain click
  * is intercepted and becomes a card change, which keeps the clock, branch and
- * zoom-in exactly where they were.
+ * zoom-in exactly where they were. A battle is the exception: it has no card,
+ * so a link to one enters its zoom-in through the `focus` slot instead.
  *
  * Raw HTML is never enabled (react-markdown escapes it) — the entity link is
  * ordinary Markdown link syntax, so authors need no HTML and the escaping
  * behaviour is unchanged.
  */
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import Markdown, { defaultUrlTransform, type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useViewState, useViewStateControls } from '../engine/ClockContext.js';
 import { entityKind, isEntityHref } from '../engine/entity-links.js';
 import { formatViewState } from '../engine/url-state.js';
+import { IsBattleContext } from './battle-context.js';
 import './prose.css';
 
 export interface EntityLinkProps {
-  /** The entity id to open as a card. */
+  /** The entity id to open: a zoom-in for a battle, a card for anything else. */
   id: string;
   /** Accessible name, when the children are not text (a portrait). */
   label?: string | undefined;
@@ -30,25 +32,32 @@ export interface EntityLinkProps {
 }
 
 /**
- * A link to an entity's card. Falls back to plain navigation when no URL
- * binding is present (a static render or a test without a provider).
+ * A link to an entity's card, or to a battle's zoom-in. Falls back to plain
+ * navigation when no URL binding is present (a static render or a test without
+ * a provider).
  */
 export function EntityLink({ id, label, className, children }: EntityLinkProps) {
   const controls = useViewStateControls();
   const slots = useViewState();
-  const href = formatViewState({ ...slots, card: id });
+  const battle = useContext(IsBattleContext)(id);
+  // Entering a battle closes any open card, which would otherwise cover it.
+  const { card: _card, pick: _pick, ...uncarded } = slots;
+  const href = formatViewState(battle ? { ...uncarded, focus: id } : { ...slots, card: id });
   return (
     <a
       className={className ? `entity-link ${className}` : 'entity-link'}
-      data-kind={entityKind(id)}
+      data-kind={battle ? 'battle' : entityKind(id)}
       data-entity={id}
-      href={href || `?card=${id}`}
+      href={href}
       {...(label ? { 'aria-label': label } : {})}
       onClick={(e) => {
         // Let the browser handle new-tab, download and modified clicks.
         if (!controls || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
-        controls.setCard(id);
+        if (battle) {
+          controls.setCard(undefined);
+          controls.setFocus(id);
+        } else controls.setCard(id);
       }}
     >
       {children}

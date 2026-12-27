@@ -12,8 +12,8 @@
       "zoom": 10
     },
     "place": "place:pearl-harbor",
-    "summary": "Six hours over one island, from the take-off north of it to the last aircraft turning away. Nothing on this map moves except the two strike waves, which are on their campaign tracks: the fighting was done by aircraft against ships that were tied up and aircraft that were parked.\n\nWhat the map shows instead are the places — the moorings along Ford Island where the battle line lay, the two Army airfields whose aircraft were drawn up in rows, the naval air station on the windward side, and the radar set on the north shore that saw the first wave coming an hour out and was told not to worry.",
-    "outcome": "Eight battleships, three light cruisers and three destroyers sunk or put out of action in under two hours; 92 naval aircraft destroyed and 31 damaged; 96 Army aircraft lost; 2,403 dead and 1,178 wounded. Japanese losses: about fifty aircraft and five midget submarines. The fuel tank farms, the repair yard and the submarine base were not touched, and the three carriers were at sea.",
+    "summary": "The raid on Oahu, from the first wave's launch north of the island to the withdrawal of the last aircraft. The Pacific Fleet's battleships were moored beside Ford Island, and many of the Army's aircraft were parked on their airfields.\n\nThe map marks the moorings, the airfields at Hickam and Wheeler, the naval air station at Kaneohe Bay, and the radar station on the north shore that detected the first wave nearly an hour before it struck. The two attack waves follow their planned launch times and their recorded arrivals over the island.",
+    "outcome": "Eight battleships, three light cruisers and three destroyers sunk or put out of action in under two hours; 92 naval aircraft destroyed and 31 damaged; 96 Army aircraft lost; 2,403 dead and 1,178 wounded. Japanese losses: about fifty aircraft and five midget submarines. The fuel tank farms, the repair shops and the submarine base were not attacked, though the floating dry dock YFD-2 was sunk, and the three carriers were at sea.",
     "participants": [
       "1941-pearl-harbor:strike-first-wave",
       "1941-pearl-harbor:strike-second-wave",
@@ -36,17 +36,21 @@
     "sources": [
       {
         "source": "source:craven-cate-aaf-1",
-        "note": "ch. 6 — the radar plot at 0702, the first aircraft over the island at 0755, the second attack at 0840, and the battleships: “The *Arizona*, *California*, and *West Virginia* had been sunk, the *Oklahoma* capsized, the *Nevada* severely damaged, and three others damaged.” The other three are not named there and are not named here"
+        "note": "ch. 6 — the radar plot at 0702, the first aircraft over the island at 0755, the second attack at 0840, and the battleships: “The *Arizona*, *California*, and *West Virginia* had been sunk, the *Oklahoma* capsized, the *Nevada* severely damaged, and three others damaged.”"
       },
       {
         "source": "source:morton-1962",
         "note": "ch. VI — the totals in the outcome above, all quoted from the same passage"
+      },
+      {
+        "source": "source:building-bases-1947",
+        "note": "ch. 22 — YFD-2 among the sunken or grounded vessels raised and repaired"
       }
     ]
   },
   {
     "id": "1941-pearl-harbor:the-other-openings",
-    "title": "The rest of the day",
+    "title": "The wider offensive",
     "timeRange": {
       "start": "1941-12-07T16:00:00Z",
       "end": "1941-12-10T18:00:00Z"
@@ -56,8 +60,8 @@
       "center": [130, 12],
       "zoom": 3
     },
-    "summary": "The other half of 7 December, which happened on 8 December. West of the date line the calendar had already turned, so Malaya, Hong Kong, Guam, Wake and the Philippines were all attacked on “the 8th” while Hawaii was still living through the 7th — and the landings in Malaya went in before the first bomb fell on Oahu.\n\nThis chapter exists because a pack that shows only the harbour teaches the American memory of the day rather than the day. Nothing moves on this map either: the pack could not open a source giving a track for any of these forces, so what is here is a set of places and the hours at which each of them was attacked.",
-    "outcome": "Within about seventy-two hours: a beachhead in Malaya, the Far East Air Force destroyed on the ground in the Philippines, Kai Tak bombed, Guam surrendered, Wake under daily attack, and two British capital ships on the bottom off Kuantan.",
+    "summary": "Japan attacked across South-East Asia and the western Pacific within about a day of the raid on Oahu. West of the date line it was already 8 December when troops landed in Thailand and Malaya and bombers struck Hong Kong, Guam, Wake and the Philippines.\n\nThe map shows the places attacked and the times recorded for them. Where only a date or a part of the day is known, the event is drawn as a span.",
+    "outcome": "Within about seventy-two hours Japan had a beachhead in Malaya, the Far East Air Force had lost half its B-17s, Guam had surrendered, Wake was under attack, and two British capital ships had been sunk off Kuantan.",
     "links": {
       "places": [
         "place:kota-bharu",
@@ -93,13 +97,13 @@
       },
       {
         "source": "source:hough-ludwig-shaw-1958",
-        "note": "chs. II and III — Guam and Wake"
+        "note": "Part II, ch. 2 (Guam) and Part III, ch. 2 (Wake)"
       }
     ]
   },
   {
     "id": "1941-pearl-harbor:the-six-months",
-    "title": "The six months Yamamoto asked for",
+    "title": "Six months to Midway",
     "timeRange": {
       "start": "1941-12-11T00:00:00Z",
       "end": "1942-06-21T00:00:00Z"
@@ -110,11 +114,11 @@
       "center": [175, 15],
       "zoom": 2.2
     },
-    "summary": "An epilogue, on its own clock, outside the campaign. Yamamoto's estimate was that he could run wild in the Pacific for six months or a year and had no confidence in what came after; the Hawaii operation was a bet on buying that time.\n\nThe six months are counted from December 1941. They ended, almost to the week, at Midway.\n\nThe clock runs two weeks past the battle, to 19–20 June 1942: the rescue of Hiryū's engineering force from an open boat by the seaplane tender Ballard, and the prisoners' landing at Midway — the last event this pack carries.",
+    "summary": "Yamamoto had estimated that he could run wild for six months or a year and had no confidence in what came after. The Hawaii operation was intended to buy that time, and Japan used it to conquer much of South-East Asia and the western Pacific. In June 1942 four of the carriers that had attacked Pearl Harbor were lost at Midway.\n\nThe epilogue continues to 19–20 June, when the seaplane tender Ballard rescued survivors of Hiryū's engineering force from an open boat and landed them at Midway as prisoners.",
     "sources": [
       {
         "source": "source:agawa-1979",
-        "note": "the Yamamoto estimate, from the standard Japanese life of him in translation. Not read at page level from this environment; no pages are given and nothing is quoted"
+        "note": "the Yamamoto estimate, paraphrased from the standard Japanese biography in translation"
       },
       {
         "source": "source:morton-1962",
@@ -122,7 +126,7 @@
       },
       {
         "source": "source:nhc-midway-rescue",
-        "note": "the two-week coda on the clock: the PBY sighting on 14 June, Ballard directed to the boat on the 19th, and the landing at Midway — quoted on the source entry"
+        "note": "the PBY sighting on 14 June, Ballard directed to the boat on the 19th, and the landing at Midway"
       }
     ]
   }

@@ -4,9 +4,9 @@
     "from": "1941-pearl-harbor:event-hull-note",
     "to": "1941-pearl-harbor:event-striking-force-sails",
     "relation": "other",
-    "claim": "The usual telling has the American outline of 26 November provoke the sortie. **It cannot have done, and the arrow on this link points the wrong way on purpose.** The striking force left Hitokappu Bay at 0600 on 26 November, Tokyo time — which is still the afternoon of 25 November in Washington, hours before the outline was handed over. The decision had been taken, the force assembled and the sailing ordered while the conversations were still going on.\n\nWhat the American outline did was not start this operation. It arrived to find one already at sea.",
+    "claim": "The American outline of 26 November has often been described as the cause of the fleet's departure. The dates do not allow it. The striking force left Hitokappu Bay at 0600 on 26 November, Tokyo time, when it was still the afternoon of 25 November in Washington. The outline was handed over the next day.\n\nThe force had been assembled and ordered to sail while the conversations were still going on.",
     "confidence": "high",
-    "historiography": "That the note was read in Tokyo as an ultimatum is not disputed; whether it was one, and whether a different American paper that week would have changed anything, is argued about still. The dates are the part that is not arguable, and they are what this link is for.",
+    "historiography": "The outline was read in Tokyo as an ultimatum. Whether it was one, and whether a different American paper that week would have changed anything, is still debated. The order of the two events is not in dispute.",
     "evidence": [
       {
         "source": "source:japanese-monograph-97",
@@ -24,9 +24,9 @@
     "from": "1941-pearl-harbor:event-memorandum-delivered",
     "to": "1941-pearl-harbor:event-first-wave-attacks",
     "relation": "other",
-    "claim": "Tokyo ordered its embassy to break off the negotiations at one o'clock, Washington time, and the first wave was over Oahu at 0755, Honolulu time. Those two instants are twenty-five minutes apart, and the second one came first only because the embassy was late.\n\nThe margin the plan allowed was less than half an hour on a document that had to be decoded and typed in a foreign capital. Whatever was intended by it, the effect of the delay was that the attack was delivered without notice of any kind — which is the phrase the American declaration of war rests on.",
+    "claim": "Tokyo ordered its embassy to break off the negotiations at one o'clock, Washington time. The first wave was over Oahu twenty-five minutes after that hour, at 0755 in Honolulu. The embassy was late, and the bombs fell first.\n\nThe plan allowed less than half an hour between the message and the attack, for a document that had to be decoded and typed at the embassy. The delay meant that the attack came without any notice.",
     "confidence": "high",
-    "historiography": "Whether the one o'clock instruction was meant to give notice or to give the appearance of it is a question about intentions in Tokyo that this pack cannot answer from anything it has read. What is documented is the instruction, the ambassador's own statement that he did not know why one o'clock, and the times.",
+    "historiography": "Whether the one o'clock instruction was meant to give notice, or only the appearance of it, is a question about intentions in Tokyo that these documents do not settle. They record the instruction, the ambassador's statement that he did not know why one o'clock had been chosen, and the times.",
     "evidence": [
       {
         "source": "source:peace-and-war-1943",
@@ -43,9 +43,9 @@
     "from": "1941-pearl-harbor:event-nagumo-turns-away",
     "to": "1941-pearl-harbor:the-six-months",
     "relation": "shaped",
-    "claim": "The base survived the day it was attacked. The fuel, the dry docks and the submarine pens were untouched, which meant that Pearl Harbor went on being a fleet base two thousand miles forward of California — the thing the whole of the next six months was run from.\n\nThis is the weakest-looking and most consequential claim in the pack, and it is marked contested because the argument about it is unresolved: one school holds that the surviving installations were the difference between a war fought from Hawaii and a war fought from the west coast, and another holds that the fuel was neither as vulnerable nor as decisive as that, and that a third strike was never on the table to begin with.",
+    "claim": "The fuel tanks, repair shops and submarine base at Pearl Harbor were not attacked. The floating dry dock YFD-2 was sunk and had to be raised and repaired, but enough docking and repair capacity survived for the harbour to go on working as a fleet base more than two thousand miles west of California. The Pacific Fleet fought the next six months from it.\n\nHow much the surviving installations mattered is contested. One school holds that they allowed the war to be fought from Hawaii instead of the American west coast. Another holds that the fuel was less vulnerable and less decisive than that, and that a third strike was never planned.",
     "confidence": "contested",
-    "historiography": "See the historiography card. Two of its four positions could only be reached at second hand from this environment, and the card says which.",
+    "historiography": "The [historiography card](1941-pearl-harbor:historiography-the-third-wave) sets out the competing arguments.",
     "evidence": [
       {
         "source": "source:japanese-monograph-97",
@@ -54,11 +54,11 @@
       },
       {
         "source": "source:building-bases-1947",
-        "note": "ch. 22 — the fuel installations, and the underground project that was not yet usable"
+        "note": "ch. 22 — the fuel installations, the underground project that was not yet usable, and the salvage of YFD-2"
       },
       {
         "source": "source:parshall-2010",
-        "note": "the case that the third-strike proposal is postwar; read through source:combinedfleet"
+        "note": "the case that the third-strike proposal is postwar, as Parshall restates it on combinedfleet.com"
       }
     ]
   }

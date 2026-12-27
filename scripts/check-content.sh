@@ -13,35 +13,63 @@ fail=0
 note() { printf '  %s\n' "$*"; }
 bad()  { printf '  ✗ %s\n' "$*"; fail=1; }
 
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# Sections 1, 2, 4 and 6 hand every file to one jq rather than starting a jq per
+# file per field. There are hundreds of files, and on a loaded machine starting
+# ~1,800 processes took longer than the gate's 120 s allowance for the step.
+
+# Run one jq filter over every manifest of a name and report each line it
+# prints. The output goes through a file, not a process substitution, so that a
+# jq that dies stops the script instead of reading as "no problems".
+check_manifests() {
+  local root=$1 manifest=$2 filter=$3 problem
+  [ -d "$root" ] || return 0
+  find "$root" -name "$manifest" -exec jq -r "$filter" {} + > "$tmp/problems"
+  while IFS= read -r problem; do bad "$problem"; done < "$tmp/problems"
+}
+
 echo "1) JSON parses"
-while IFS= read -r f; do
-  if ! jq empty "$f" 2>/dev/null; then bad "invalid JSON: $f"; fi
-done < <(find content -name '*.json' -print)
+# `--rawfile` keeps each file a separate string. Passed as plain inputs, jq
+# would parse them as one stream and could not say which file was broken.
+json_args=()
+while IFS= read -r f; do json_args+=(--rawfile "$f" "$f"); done < <(find content -name '*.json' -print)
+if [ "${#json_args[@]}" -gt 0 ]; then
+  jq -nr "${json_args[@]}" '
+    $ARGS.named | to_entries[]
+    | select(.value | try (fromjson | false) catch true) | .key' > "$tmp/invalid"
+  while IFS= read -r f; do bad "invalid JSON: $f"; done < "$tmp/invalid"
+fi
 
 echo "2) media manifests"
-while IFS= read -r m; do
-  # required, non-empty
-  for key in '.id' '.file' '.caption' '.credit' '.original.licence' '.colorization.status' '.content_policy'; do
-    v=$(jq -r "$key // empty" "$m")
-    if [ -z "$v" ]; then bad "$m: missing $key"; fi
-  done
-  # archive record: archive_url or an explicit archive description
-  if [ "$(jq -r '.original.archive_url // empty' "$m")" = "" ] && [ "$(jq -r '.original.archive // empty' "$m")" = "" ]; then
-    bad "$m: no archive record (original.archive_url or original.archive)"
-  fi
-  # policy flags
-  if jq -e '[.original.licence, .colorization.status, .colorization.licence, ."$comment"] | map(tostring) | join(" ") | test("BLOCKED|UNVERIFIED|UNKNOWN|HOLD"; "i")' "$m" >/dev/null; then
-    bad "$m: manifest is flagged BLOCKED/UNVERIFIED/UNKNOWN/HOLD — resolve before merging"
-  fi
-  # colorized images must say so in the caption
-  if [ "$(jq -r '.colorized' "$m")" = "true" ] && ! jq -e '.caption | test("colori[sz]ed"; "i")' "$m" >/dev/null; then
-    bad "$m: colorized=true but caption does not say so"
-  fi
-  # Bundesarchiv images must carry the attribution string
-  if jq -e '(.original.archive // "") | test("^Bundesarchiv")' "$m" >/dev/null && ! jq -e '.credit | test("Bundesarchiv, Bild")' "$m" >/dev/null; then
-    bad "$m: Bundesarchiv image without the required 'Bundesarchiv, Bild …' credit string"
-  fi
-done < <(find content/shared/media -name 'media.json' -print)
+# shellcheck disable=SC2016 # a jq program, not shell expansions
+check_manifests content/shared/media media.json '
+  def blank: (. // "") == "";
+  (
+    # required, non-empty
+    (if .id | blank then "missing .id" else empty end),
+    (if .file | blank then "missing .file" else empty end),
+    (if .caption | blank then "missing .caption" else empty end),
+    (if .credit | blank then "missing .credit" else empty end),
+    (if .original.licence | blank then "missing .original.licence" else empty end),
+    (if .colorization.status | blank then "missing .colorization.status" else empty end),
+    (if .content_policy | blank then "missing .content_policy" else empty end),
+    # archive record: archive_url or an explicit archive description
+    (if (.original.archive_url | blank) and (.original.archive | blank)
+     then "no archive record (original.archive_url or original.archive)" else empty end),
+    # policy flags
+    (if [.original.licence, .colorization.status, .colorization.licence, ."$comment"]
+        | map(tostring) | join(" ") | test("BLOCKED|UNVERIFIED|UNKNOWN|HOLD"; "i")
+     then "manifest is flagged BLOCKED/UNVERIFIED/UNKNOWN/HOLD — resolve before merging" else empty end),
+    # colorized images must say so in the caption
+    (if (.colorized | tostring) == "true" and (.caption | tostring | test("colori[sz]ed"; "i") | not)
+     then "colorized=true but caption does not say so" else empty end),
+    # Bundesarchiv images must carry the attribution string
+    (if (.original.archive | tostring | test("^Bundesarchiv"))
+        and (.credit | tostring | test("Bundesarchiv, Bild") | not)
+     then "Bundesarchiv image without the required \u0027Bundesarchiv, Bild …\u0027 credit string" else empty end)
+  ) | input_filename + ": " + .'
 
 echo "3) no tracked image binaries"
 if git ls-files -z -- 'content/**/*.png' 'content/**/*.jpg' 'content/**/*.jpeg' 'content/**/*.webp' 'content/**/*.avif' 'content/**/*.tif' 'content/**/*.tiff' | grep -qz .; then
@@ -50,21 +78,27 @@ if git ls-files -z -- 'content/**/*.png' 'content/**/*.jpg' 'content/**/*.jpeg' 
 fi
 
 echo "4) score cues"
-while IFS= read -r m; do
-  for key in '.id' '.title' '.file' '.duration' '.credit' '.provenance.tool' '.provenance.licence'; do
-    v=$(jq -r "$key // empty" "$m")
-    if [ -z "$v" ]; then bad "$m: missing $key"; fi
-  done
-  # Presence, not truth. `.loop // empty` treats `false` as absent, so the
-  # first cue authored with "loop": false would be rejected for missing the
-  # field it just declared (`sand-pmz.30`). Every cue today is `loop: true`,
-  # which is why nothing caught it.
-  if ! jq -e 'has("loop")' "$m" >/dev/null; then bad "$m: missing .loop"; fi
-  # Same bar as the imagery policy: no placeholders in a shipped manifest.
-  if jq -e '[.provenance.licence, .provenance.tool, ."$comment"] | map(tostring) | join(" ") | test("BLOCKED|UNVERIFIED|UNKNOWN|HOLD|TODO|TBD"; "i")' "$m" >/dev/null; then
-    bad "$m: cue is flagged BLOCKED/UNVERIFIED/UNKNOWN/HOLD/TODO — resolve before merging"
-  fi
-done < <(find content/shared/audio -name 'cue.json' -print 2>/dev/null)
+# `.loop` is asked for by presence, not truth. `.loop // empty` treats `false`
+# as absent, so the first cue authored with "loop": false would be rejected for
+# missing the field it just declared (`sand-pmz.30`). Every cue today is
+# `loop: true`, which is why nothing caught it.
+# shellcheck disable=SC2016 # a jq program, not shell expansions
+check_manifests content/shared/audio cue.json '
+  def blank: (. // "") == "";
+  (
+    (if .id | blank then "missing .id" else empty end),
+    (if .title | blank then "missing .title" else empty end),
+    (if .file | blank then "missing .file" else empty end),
+    (if .duration | blank then "missing .duration" else empty end),
+    (if .credit | blank then "missing .credit" else empty end),
+    (if .provenance.tool | blank then "missing .provenance.tool" else empty end),
+    (if .provenance.licence | blank then "missing .provenance.licence" else empty end),
+    (if has("loop") then empty else "missing .loop" end),
+    # Same bar as the imagery policy: no placeholders in a shipped manifest.
+    (if [.provenance.licence, .provenance.tool, ."$comment"]
+        | map(tostring) | join(" ") | test("BLOCKED|UNVERIFIED|UNKNOWN|HOLD|TODO|TBD"; "i")
+     then "cue is flagged BLOCKED/UNVERIFIED/UNKNOWN/HOLD/TODO — resolve before merging" else empty end)
+  ) | input_filename + ": " + .'
 
 echo "5) no tracked audio binaries"
 if git ls-files -z -- 'content/**/*.wav' 'content/**/*.aif' 'content/**/*.aiff' 'content/**/*.flac' 'content/**/*.mp3' 'content/**/*.m4a' 'content/**/*.opus' 'content/**/*.ogg' | grep -qz .; then
@@ -83,16 +117,13 @@ echo "6) generated indexes cover their manifests"
 # Both pipelines answer this themselves with `-- --check`, but this script also
 # runs in the `lint` job, which has no node_modules; the same question in jq
 # costs nothing and asks it in both places.
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
-
 # kind, manifest root, manifest name, index, the command that rebuilds it, and
 # optionally a file of ids allowed to be missing while a known gap is closed.
 check_index() {
   local kind=$1 root=$2 manifest=$3 index=$4 rebuild=$5 backlog=${6:-}
   [ -d "$root" ] || return 0
   if [ ! -f "$index" ]; then bad "$index is missing — run: $rebuild"; return; fi
-  find "$root" -name "$manifest" -exec jq -r '.id' {} \; | sort > "$tmp/$kind.manifests"
+  find "$root" -name "$manifest" -exec jq -r '.id' {} + | sort > "$tmp/$kind.manifests"
   jq -r '.entries[].id' "$index" | sort > "$tmp/$kind.index"
   if [ -n "$backlog" ]; then
     { grep -Ev '^[[:space:]]*(#|$)' "$backlog" || true; } | sort > "$tmp/$kind.backlog"
