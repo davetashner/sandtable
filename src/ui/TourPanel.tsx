@@ -39,6 +39,8 @@ export interface TourPanelProps {
    * that both are on screen when the sheet is down.
    */
   compact?: boolean;
+  /** The step read aloud (sand-vys.15); rendered by the caller. */
+  player?: ReactNode;
   /** The open card, rendered by the caller. */
   card?: ReactNode;
   /** Its id, which says whether the step opened it or the reader did. */
@@ -67,6 +69,7 @@ export interface TourPanelProps {
 
 export function TourPanel({
   compact = false,
+  player,
   card,
   cardId,
   tour,
@@ -165,6 +168,7 @@ export function TourPanel({
           {compact && primary}
         </div>
       </header>
+      {player}
       <div className="tour__scroll" ref={scroll}>
         <div className="tour__narration">
           <Prose>{narration}</Prose>

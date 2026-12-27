@@ -377,7 +377,8 @@ casualties`), each a point `value` or a `low`–`high` range with its own
 - **Tour** (`tours.json`) — the lean-back path through a pack: ordered
   `steps`, each a complete description of the view — `at` (and `playUntil`,
   `speed` or `hold`), optional `camera`, `focus`, `branch` and `card` — with
-  footnoted `narration`. Absent fields mean the default, so a deep link
+  footnoted `narration`, and an optional `narrationCue` naming a recording of
+  it. Absent fields mean the default, so a deep link
   (`?tour=…&step=…`) rebuilds the whole view; the engine applies the step, the
   panel narrates it, and any interaction the tour did not initiate stops the
   autoplay (`sand-1l0.14`). Playback runs at one hour per second and **stops
@@ -389,7 +390,8 @@ casualties`), each a point `value` or a `low`–`high` range with its own
   `dateLabel`, `from`/`to`, `branch`, `focus` (a Battle), an optional `camera`
   for where the map goes when a reader steps to it (absent: a frame round the
   places, events and battles it links), pull quote, hero
-  `media`, links and required `sources`. The body is Markdown; footnote
+  `media`, an optional `narration` (a `cue:` id with `role: "narration"`, a
+  recording of the beat), links and required `sources`. The body is Markdown; footnote
   references `[^herwig-2009]` must name one of the beat's sources by slug.
 - **Person / Place / Source / Media** — shared registries. Places carry
   period and modern names; Sources are books, chapters, articles, official
@@ -444,7 +446,9 @@ option, campaign routes using battle-level formations, plate sets outside two
 to four pictures or with the same picture or the same label twice, and the
 imagery policy on media manifests (flagged BLOCKED/UNVERIFIED/UNKNOWN/HOLD,
 colorized without saying so, Bundesarchiv without the credit string, no
-archive record), and a media `used_by` entry naming an id that does not exist.
+archive record), a beat or tour step narrated by a cue that is not narration,
+a score entry that names one that is, a narration cue that loops or does not
+say whose voice it is, and a media `used_by` entry naming an id that does not exist.
 
 That last one was a warning until the registry was swept clean of the
 placements that predated it (`sand-y0u.24`). Nothing renders from `used_by` —

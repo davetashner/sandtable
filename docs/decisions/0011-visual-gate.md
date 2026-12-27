@@ -583,3 +583,17 @@ contacted.
 Verified both ways: with the sprite stub in place the walk reports "nothing but
 Google Fonts", and with it disabled it reports 204 requests to
 `protomaps.github.io` and exits 3.
+
+## Amendment — 2026-12-27: one state no URL can reach (`sand-vys.15`)
+
+The walk's two viewports sit either side of the tablet layout, and its scenes
+are URLs. The narration player fell through both gaps: no pack has a recording
+yet, so no URL shows a player, and at tablet width its rows pushed the dossier's
+stepper and cast over the "Meanwhile" filter with every cell green.
+
+`walkNarrated` (`scripts/lib/visual-scenes.mjs`) adds one load to the gate. It
+lends every beat a cue on the pack's way to the page and measures the dossier at
+700, 768 and 1024px and in a short desktop window, at rest and with the player's
+error message showing. It adds one defect kind, `overlap`: a row of the dossier
+that runs past the dossier. It is structural, and nothing is on the baseline for
+it. If no player appears, the cell is a dead scene rather than a pass.

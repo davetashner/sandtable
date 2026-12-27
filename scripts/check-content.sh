@@ -94,6 +94,10 @@ check_manifests content/shared/audio cue.json '
     (if .provenance.tool | blank then "missing .provenance.tool" else empty end),
     (if .provenance.licence | blank then "missing .provenance.licence" else empty end),
     (if has("loop") then empty else "missing .loop" end),
+    (if .role == "narration" and (.provenance.voice | blank or (tostring | test("^\\s*$")))
+     then "missing .provenance.voice" else empty end),
+    (if .provenance.voice // "" | tostring | test("\\b(BLOCKED|UNVERIFIED|UNKNOWN|HOLD|TODO|TBD)\\b"; "i")
+     then ".provenance.voice is a placeholder — say whose voice it is" else empty end),
     # Same bar as the imagery policy: no placeholders in a shipped manifest.
     (if [.provenance.licence, .provenance.tool, ."$comment"]
         | map(tostring) | join(" ") | test("BLOCKED|UNVERIFIED|UNKNOWN|HOLD|TODO|TBD"; "i")

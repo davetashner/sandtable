@@ -48,7 +48,8 @@ app.
 4. **The map** — **what is on the map** (one stop; `Enter` opens the roster),
    then the canvas, then its two zoom buttons and the attribution.
 5. **The cast** — one stop per portrait, in pack order.
-6. **The dossier** — the beat's picture (opens full size), its credit, the
+6. **The dossier** — where the beat has a recording, its narration player
+   (play, position, speed, auto-advance; `sand-vys.15`), then the beat's picture (opens full size), its credit, the
    names in the prose, the footnote references and their backrefs, the
    Related chips, then **Previous** and **Next** beat (`sand-vys.4`).
 7. **The Meanwhile filter** — one toggle per science field.
@@ -123,8 +124,10 @@ canvas focusable and gives it the arrows to pan and `+`/`-` to zoom. Before this
 pass, tabbing to the map and pressing `→` moved the clock and not the camera —
 the map had a keyboard interface that nothing could reach. A surface now
 declares that it handles its own keys with `data-owns-keys`; a text field is
-assumed to. The map is the only declarer, and its canvas carries a name that
-says which keys drive it, because MapLibre gives it `tabindex` and nothing else.
+assumed to. The map's canvas carries a name that says which keys drive it,
+because MapLibre gives it `tabindex` and nothing else. The timeline's marker and
+band rows declare it for their arrows, and the narration player (`sand-vys.15`)
+for `Space`, which presses its buttons instead of starting the clock.
 
 ### Where focus goes, and comes back
 

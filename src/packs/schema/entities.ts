@@ -1202,6 +1202,9 @@ export const BeatFrontMatter = z
       .strict()
       .optional(),
     media: Id.optional().describe('Hero image'),
+    narration: Id.optional().describe(
+      'cue:<slug> of a `role: "narration"` recording of this beat, offered in the dossier header and never autoplayed (ADR 0008)',
+    ),
     diagram: z
       .object({
         file: Slug.describe("Stem of an SVG in the pack's diagrams/ directory"),
@@ -1269,6 +1272,9 @@ export const TourStep = z
     id: Slug.describe('Unique within the tour; the URL carries it as ?step=<id>'),
     title: z.string().min(1),
     narration: Markdown.describe('A few sentences, footnoted [^slug] to the tour’s sources'),
+    narrationCue: Id.optional().describe(
+      'cue:<slug> of a `role: "narration"` recording of `narration`, offered in the tour panel and never autoplayed (ADR 0008)',
+    ),
     at: IsoTime.describe('Where the clock stands when the step opens'),
     playUntil: IsoTime.optional().describe(
       'Play the clock from `at` to here, then advance; absent: hold at `at`',
@@ -1418,7 +1424,8 @@ export type PlateSet = z.infer<typeof PlateSet>;
 // ----------------------------------------------------------------------- Cue
 
 /**
- * A piece of the background score (sand-1l0.34). One manifest per cue, in
+ * A piece of the background score (sand-1l0.34), or a recorded reading of a
+ * beat or tour step (sand-vys.15). One manifest per cue, in
  * content/shared/audio/<slug>/cue.json, with the master beside it as a
  * git-ignored staging copy — the same arrangement as media.json and for the
  * same reason (decision 0004; the binaries live in the assets bucket).
@@ -1440,8 +1447,10 @@ export const Cue = z.looseObject({
   /**
    * cue = stage music, one at a time, crossfaded on a stage change.
    * bed = an overlay that fades in *under* whatever cue is playing.
+   * narration = a voice reading a beat or a tour step aloud, played only when
+   * the reader asks; the other two duck under it.
    */
-  role: z.enum(['cue', 'bed']).default('cue'),
+  role: z.enum(['cue', 'bed', 'narration']).default('cue'),
   /** Seconds, from the master; the pipeline fills it and warns on drift. */
   duration: z.number().positive(),
   /** True when the tail joins the head cleanly enough to repeat. */
@@ -1464,6 +1473,13 @@ export const Cue = z.looseObject({
     tool: z.string().min(1).describe('Suno, a performer, a library…'),
     model: z.string().optional(),
     prompt: z.string().optional(),
+    voice: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        'Whose voice is heard, whether it is read or cloned, and on whose consent; required of narration',
+      ),
     excludes: z.string().optional(),
     generatedAt: z.string().optional(),
     licence: z.string().min(1),

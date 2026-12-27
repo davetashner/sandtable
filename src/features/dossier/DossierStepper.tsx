@@ -1,12 +1,10 @@
-import { useCallback, useEffect } from 'react';
-import { useClockControls, useViewStateControls } from '../../engine/ClockContext.js';
+import { useEffect } from 'react';
 import { takesText } from '../../engine/shortcuts.js';
 import { useBeatPosition } from '../../engine/useActiveBeat.js';
-import type { NarrativeBeat } from '../../packs/schema/index.js';
 import { packIndex, seed } from '../../packs/seed.js';
 import { BeatStepper } from '../../ui/BeatStepper.js';
-import { useFramingActions } from '../framing/framing-context.js';
 import { useBranch, useFocus } from '../view/view.js';
+import { useStepToBeat } from './useStepToBeat.js';
 
 /**
  * Steps the story a beat at a time, from the foot of the dossier or with `[`
@@ -19,20 +17,9 @@ import { useBranch, useFocus } from '../view/view.js';
 export function DossierStepper({ hidden }: { hidden: boolean }) {
   const branch = useBranch();
   const focus = useFocus();
-  const clock = useClockControls();
-  const controls = useViewStateControls();
   const position = useBeatPosition(seed.beats, branch.id, focus?.id, packIndex.spans.beats);
   const { previous, next } = position;
-  const { frameBeat } = useFramingActions();
-
-  const step = useCallback(
-    (beat: NarrativeBeat) => {
-      controls?.setCard(undefined);
-      clock.seek(packIndex.spans.beats.get(beat.id)!.from);
-      frameBeat(beat);
-    },
-    [clock, controls, frameBeat],
-  );
+  const step = useStepToBeat();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

@@ -76,7 +76,7 @@ import { chromium } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
-import { LAUNCH_ARGS, newTimings, rollUp, walk } from './lib/visual-scenes.mjs';
+import { LAUNCH_ARGS, newTimings, rollUp, walk, walkNarrated } from './lib/visual-scenes.mjs';
 
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(`--${name}`);
@@ -104,6 +104,9 @@ const SEVERITY = {
   'clipped-y': 'structural',
   // An element crosses the right edge of the viewport.
   'overflows-right': 'structural',
+  // A row of the dossier runs past the dossier, over whatever is under it. Only
+  // `walkNarrated` looks for it, and it is never deliberate.
+  overlap: 'structural',
   // Under the 24×24px target floor. Fatal since sand-pmz.4, and only because
   // that bead wrote the rule down first: 24×24px with the two inline cases
   // WCAG names by name allowed on the baseline in writing
@@ -200,6 +203,10 @@ const report = await walk(browser, {
   shots: SHOTS,
   timings,
 });
+Object.assign(
+  report,
+  await walkNarrated(browser, { base, stub: true, leaks, fontHealth, shots: SHOTS }),
+);
 await browser.close();
 await server?.close();
 

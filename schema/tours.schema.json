@@ -40,6 +40,11 @@
               "minLength": 1,
               "description": "A few sentences, footnoted [^slug] to the tour’s sources"
             },
+            "narrationCue": {
+              "description": "cue:<slug> of a `role: \"narration\"` recording of `narration`, offered in the tour panel and never autoplayed (ADR 0008)",
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9._/-]*$"
+            },
             "at": {
               "type": "string",
               "format": "date-time",

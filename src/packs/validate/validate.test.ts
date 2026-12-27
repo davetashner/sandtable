@@ -253,6 +253,105 @@ describe('validateContent', () => {
     expect(report.content.packs[0]?.beats[0]?.body).toBe('Body text.[^herwig-2009]');
   });
 
+  describe('narration', () => {
+    const cue = (over: Record<string, unknown> = {}): RawFile => ({
+      path: 'shared/audio/read-aloud/cue.json',
+      data: {
+        id: 'cue:read-aloud',
+        title: 'Read aloud',
+        file: 'read-aloud.wav',
+        role: 'narration',
+        duration: 90,
+        loop: false,
+        provenance: { tool: 'Microphone', voice: 'A reader, recorded', licence: 'CC BY 4.0' },
+        credit: 'Read by a reader.',
+        ...over,
+      },
+    });
+    const withBeatCue = (file: RawFile) => {
+      const raw = fixture();
+      raw.shared.audio = [file];
+      const beat = raw.packs[0]!.beats[0]!;
+      beat.data = (beat.data as string).replace(/^---\n/, '---\nnarration: cue:read-aloud\n');
+      return raw;
+    };
+
+    it('lets a beat name a narration cue', () => {
+      const report = validateContent(withBeatCue(cue()));
+      expect(messages(report)).toEqual([]);
+      expect(report.content.packs[0]?.beats.some((b) => b.narration === 'cue:read-aloud')).toBe(
+        true,
+      );
+    });
+
+    it('refuses music as narration, and narration as music', () => {
+      expect(messages(validateContent(withBeatCue(cue({ role: 'cue' }))))).toEqual([
+        expect.stringContaining('has role "cue", expected "narration"'),
+      ]);
+      const raw = withBeatCue(cue());
+      raw.packs[0]!.collections['score.json'] = {
+        path: 'eras/1914-test/score.json',
+        data: [{ opening: true, cue: 'cue:read-aloud' }],
+      };
+      expect(messages(validateContent(raw))).toEqual([
+        expect.stringContaining('is narration, which the score cannot play'),
+      ]);
+    });
+
+    it('refuses a missing cue, a loop, and a voice nobody is named for', () => {
+      const missing = withBeatCue(cue({ id: 'cue:another' }));
+      expect(messages(validateContent(missing))).toEqual([
+        expect.stringContaining('narration cue:read-aloud does not exist'),
+      ]);
+      const bad = cue({ loop: true, provenance: { tool: 'Microphone', licence: 'CC BY 4.0' } });
+      expect(messages(validateContent(withBeatCue(bad)))).toEqual([
+        expect.stringContaining('narration must not loop'),
+        expect.stringContaining('provenance.voice'),
+      ]);
+    });
+
+    const voiced = (voice: string) =>
+      messages(
+        validateContent(
+          withBeatCue(cue({ provenance: { tool: 'Microphone', voice, licence: 'CC BY 4.0' } })),
+        ),
+      );
+
+    it.each([
+      '',
+      ' ',
+      ' \t\n',
+      '\u00a0',
+      '\u200b',
+      '-',
+      '???',
+      'N/A',
+      'none',
+      'TBA',
+      'Placeholder',
+    ])('refuses %j as the name of a voice', (voice) => {
+      expect(voiced(voice)).toContainEqual(expect.stringContaining('provenance.voice'));
+    });
+
+    it.each([
+      'TBD',
+      'tbd',
+      'UNKNOWN',
+      'Unknown reader',
+      'TODO: ask',
+      'A reader, consent UNVERIFIED',
+    ])('refuses the placeholder %j as a voice', (voice) => {
+      expect(voiced(voice)).toEqual([expect.stringContaining('cue is flagged')]);
+    });
+
+    it.each(['Nadia, read, with consent', 'Зоя, read by herself', 'The rights holder, cloned'])(
+      'accepts %j as a voice',
+      (voice) => {
+        expect(voiced(voice)).toEqual([]);
+      },
+    );
+  });
+
   it('checks the opening sequence: the claim card resolves, footnotes cite its own sources, camera inside the region', () => {
     const raw = fixture();
     const pack = raw.packs[0]!.pack.data as Record<string, unknown>;

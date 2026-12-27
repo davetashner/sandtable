@@ -1,0 +1,84 @@
+/* The narration player, in the dossier's head and the tour's — tokens only. */
+
+.narration {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.narration__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.narration__button {
+  min-height: var(--target-min);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--panel-2);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.narration__button:hover {
+  border-color: var(--brass-dim);
+}
+
+.narration__button--play,
+.narration__button[aria-pressed='true'] {
+  color: var(--brass);
+  border-color: var(--brass-dim);
+}
+
+/* As wide as its longer label, so the scrub bar does not jump on a press. */
+.narration__button--play {
+  min-width: 5.5rem;
+}
+
+.narration__scrub {
+  flex: 1 1 5rem;
+  min-width: 0;
+  height: var(--target-min);
+  margin: 0;
+  accent-color: var(--brass);
+  cursor: pointer;
+}
+
+.narration__time {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.narration__credit {
+  flex: 1 1 8rem;
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.narration__status {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.narration__status:empty {
+  position: absolute;
+}
+
+/* A lowered sheet has room for the beat's title and nothing else — unless a
+   voice is speaking, when the way to stop it matters more. */
+.sheet[data-detent='peek'] .narration:not([data-playing]) {
+  display: none;
+}

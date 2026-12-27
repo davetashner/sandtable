@@ -105,6 +105,11 @@
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9._/-]*$"
     },
+    "narration": {
+      "description": "cue:<slug> of a `role: \"narration\"` recording of this beat, offered in the dossier header and never autoplayed (ADR 0008)",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9._/-]*$"
+    },
     "diagram": {
       "description": "A concept schematic inlined above the prose (sand-1l0.33). Inlined, not an <img>, because the drawings are built from the design tokens and have to follow the theme; the claims they make are the beat's, and cite the beat's sources",
       "type": "object",

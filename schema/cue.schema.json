@@ -29,7 +29,8 @@
       "type": "string",
       "enum": [
         "cue",
-        "bed"
+        "bed",
+        "narration"
       ]
     },
     "duration": {
@@ -73,6 +74,11 @@
         },
         "prompt": {
           "type": "string"
+        },
+        "voice": {
+          "description": "Whose voice is heard, whether it is read or cloned, and on whose consent; required of narration",
+          "type": "string",
+          "minLength": 1
         },
         "excludes": {
           "type": "string"

@@ -14,8 +14,10 @@ import {
   OPUS_KBPS,
   AAC_KBPS,
   TARGET_LUFS,
+  NARRATION_LUFS,
   loudnormFilter,
   sourcesFor,
+  targetLufsFor,
   type LoudnormMeasurement,
 } from './audio-pipeline.js';
 import { Cue } from '../src/packs/schema/index.js';
@@ -28,9 +30,23 @@ const measured: LoudnormMeasurement = {
   target_offset: '-0.31',
 };
 
+describe('targetLufsFor', () => {
+  it('puts the score at -20 LUFS and a narrating voice 4 dB above it', () => {
+    expect(targetLufsFor('cue')).toBe(-20);
+    expect(targetLufsFor('bed')).toBe(-20);
+    expect(targetLufsFor('narration')).toBe(-16);
+  });
+});
+
 describe('loudnormFilter', () => {
+  it('normalises to the target it is given', () => {
+    expect(loudnormFilter(measured, 0, targetLufsFor('cue'))).toMatch(/^loudnorm=I=-20:/);
+    expect(loudnormFilter(measured, -9, targetLufsFor('bed'))).toMatch(/^loudnorm=I=-20:/);
+    expect(loudnormFilter(measured, 0, NARRATION_LUFS)).toMatch(/^loudnorm=I=-16:/);
+  });
+
   it('feeds the first pass measurements back in, and stays linear', () => {
-    const f = loudnormFilter(measured, 0);
+    const f = loudnormFilter(measured, 0, TARGET_LUFS);
     expect(f).toContain(`I=${TARGET_LUFS}`);
     expect(f).toContain('measured_I=-14.38');
     expect(f).toContain('measured_TP=-0.20');
@@ -42,11 +58,11 @@ describe('loudnormFilter', () => {
   });
 
   it('adds no volume stage when the cue takes no trim', () => {
-    expect(loudnormFilter(measured, 0)).not.toContain('volume=');
+    expect(loudnormFilter(measured, 0, TARGET_LUFS)).not.toContain('volume=');
   });
 
   it('appends the trim after loudnorm, so a bed sits under its cue', () => {
-    const f = loudnormFilter(measured, -9);
+    const f = loudnormFilter(measured, -9, TARGET_LUFS);
     expect(f).toMatch(/loudnorm=.*,volume=-9dB$/);
   });
 });
@@ -105,8 +121,10 @@ describe('the cues in the tree', () => {
         index.entries.some((e) => e.id === c.id),
         `${c.id} missing from index`,
       ).toBe(true);
+      const e = index.entries.find((x) => x.id === c.id);
+      if (e?.loudness) expect(e.loudness.targetLufs).toBe(targetLufsFor(c.role) + (c.mixDb ?? 0));
     }
-    // Whatever came in, everything should leave at the same loudness.
+    // Whatever came in, everything should leave at its role's loudness.
     for (const e of index.entries) {
       if (!e.loudness) continue;
       expect(Math.abs(e.loudness.outputLufs - e.loudness.targetLufs)).toBeLessThanOrEqual(1.5);

@@ -18,6 +18,7 @@ import { sideToken } from '../engine/layers/colors.js';
 import { subordinatesOf } from '../engine/formations.js';
 import { seed } from '../packs/seed.js';
 import { countCitations, EVIDENCE_ORDER } from '../engine/bibliography.js';
+import { cueById } from '../packs/audio-index.js';
 import { mediaById, portraitFor } from '../packs/media-index.js';
 import type { ScienceField } from '../packs/schema/index.js';
 import { tourMinutes } from '../engine/tour.js';
@@ -52,6 +53,7 @@ import { MapObjects, type MapObject } from '../ui/MapObjects.js';
 import { MediaFigure } from '../ui/MediaFigure.js';
 import { MediaLightbox } from '../ui/MediaLightbox.js';
 import { MeanwhileFilter } from '../ui/MeanwhileFilter.js';
+import { NarrationPlayer } from '../ui/NarrationPlayer.js';
 import { OpeningSequence } from '../ui/OpeningSequence.js';
 import { PersonCardView } from '../ui/PersonCardView.js';
 import { PlateSet, plateItems } from '../ui/PlateSet.js';
@@ -527,6 +529,19 @@ function MapObjectsSpecimen() {
   );
 }
 
+/** No pack has a recording yet, so a score cue stands in for one. */
+function NarrationPlayerSpecimen() {
+  const [auto, setAuto] = useState(true);
+  const cue = cueById(only(seed.score, 'score entry').cue ?? '');
+  if (!cue) throw new Error('gallery: the first score entry names no cue');
+  return (
+    <DossierSurface>
+      <NarrationPlayer entry={cue} autoAdvance={auto} onSetAutoAdvance={setAuto} />
+      <NarrationPlayer entry={cue} />
+    </DossierSurface>
+  );
+}
+
 // ------------------------------------------------------------------ registry
 
 export interface Specimen {
@@ -713,6 +728,14 @@ export const SECTIONS: GallerySection[] = [
             ))}
           </DossierSurface>
         ),
+      },
+      {
+        id: 'narration-player',
+        title: 'Narration player',
+        note: 'Never starts itself (ADR 0008). In the dossier with its own auto-advance, and in a tour, where the tour has one.',
+        covers: ['NarrationPlayer'],
+        column: true,
+        render: () => <NarrationPlayerSpecimen />,
       },
       {
         id: 'card-back',

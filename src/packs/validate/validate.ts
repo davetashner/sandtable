@@ -187,6 +187,8 @@ class Ctx {
   readonly errors: Problem[] = [];
   readonly warnings: Problem[] = [];
   readonly index = new Map<string, IndexEntry>();
+  /** What each audio cue is for, so narration and music cannot be swapped. */
+  readonly cueRoles = new Map<string, CueT['role']>();
   /** Every source id anything cites, so the registry can be checked for rot. */
   readonly cited = new Set<string>();
   /** Shared entities reached from each pack directory (`sand-shn.15`). */
@@ -399,6 +401,7 @@ function parseShared(ctx: Ctx, raw: RawContent): ParsedContent['shared'] {
     const c = parseWith(ctx, Cue, f, 'cue.json');
     if (!c) continue;
     ctx.register(c.id, { kind: 'cue', path: f.path });
+    ctx.cueRoles.set(c.id, c.role);
     shared.audio.push(c);
   }
   return shared;
@@ -1274,6 +1277,8 @@ function checkTour(ctx: Ctx, s: PackState, path: string, tr: Tour) {
     }
     checkBranchRef(ctx, s, path, tr.id, step.branch, true);
     if (step.card) ctx.ref(path, tr.id, step.card, CARD_KINDS, `${where}: card`);
+    if (step.narrationCue)
+      checkNarrationRef(ctx, path, tr.id, step.narrationCue, `${where}: narrationCue`);
     checkFootnotes(ctx, path, tr.id, step.narration, tr.sources, `${where} narration`);
     if (previous && t(step.at) < t(previous))
       ctx.warn(path, `${where}: at runs backwards from the previous step`, tr.id);
@@ -1432,6 +1437,7 @@ function checkBeat(ctx: Ctx, s: PackState, b: NarrativeBeat, asides: Map<string,
       b.id,
     );
   if (b.media) ctx.ref(path, b.id, b.media, ['media'], 'media');
+  if (b.narration) checkNarrationRef(ctx, path, b.id, b.narration, 'narration');
   if (b.diagram) checkDiagram(ctx, s, path, b.id, b.diagram);
   checkLinks(ctx, path, b.id, b.links);
   checkCitations(ctx, path, b.id, b.sources, true);
@@ -1607,7 +1613,11 @@ function checkScore(ctx: Ctx, s: PackState, path: string) {
   let opening = 0;
   entries.forEach((e, i) => {
     const where = `score[${i}]`;
-    if (e.cue) ctx.ref(path, s.pack.id, e.cue, ['cue'], `${where}: cue`);
+    if (e.cue) {
+      ctx.ref(path, s.pack.id, e.cue, ['cue'], `${where}: cue`);
+      if (ctx.cueRoles.get(e.cue) === 'narration')
+        ctx.error(path, `${where}: cue ${e.cue} is narration, which the score cannot play`);
+    }
     if (e.focus) ctx.ref(path, s.pack.id, e.focus, ['battle'], `${where}: focus`);
     if (e.branch) checkBranchRef(ctx, s, path, s.pack.id, e.branch, true);
     if (e.from && e.to) {
@@ -1632,10 +1642,25 @@ function checkScore(ctx: Ctx, s: PackState, path: string) {
     ctx.warn(path, 'no score entry covers the start of the campaign');
 }
 
+/** A beat or tour step may only be read aloud by a cue recorded as narration. */
+function checkNarrationRef(ctx: Ctx, path: string, owner: string, id: string, what: string) {
+  if (!ctx.ref(path, owner, id, ['cue'], what)) return;
+  const role = ctx.cueRoles.get(id);
+  if (role !== 'narration')
+    ctx.error(path, `${what} ${id} has role "${role}", expected "narration"`, owner);
+}
+
+/**
+ * Whether `provenance.voice` says anything: not blank, not punctuation, not a
+ * stock non-answer. The flag words checkCue looks for are refused there.
+ */
+const namesAVoice = (voice = '') =>
+  /\p{L}/u.test(voice) && !/^\W*(n\W?a|none|tba|tbc|placeholder)\W*$/i.test(voice);
+
 function checkCue(ctx: Ctx, c: CueT, path: string) {
   // The same bar the imagery policy sets: a manifest still carrying a
   // placeholder is not ready to ship, whoever or whatever made the sound.
-  const flagged = [c.provenance.licence, c.provenance.tool, c.$comment]
+  const flagged = [c.provenance.licence, c.provenance.tool, c.provenance.voice, c.$comment]
     .filter((x): x is string => typeof x === 'string')
     .join(' ');
   if (/\b(BLOCKED|UNVERIFIED|UNKNOWN|HOLD|TODO|TBD)\b/i.test(flagged))
@@ -1649,6 +1674,12 @@ function checkCue(ctx: Ctx, c: CueT, path: string) {
     ctx.warn(path, 'generated audio without provenance.prompt — record what produced it', c.id);
   if (c.role === 'bed' && (c.mixDb === undefined || c.mixDb >= 0))
     ctx.warn(path, 'a bed should carry a negative mixDb so it sits under the cue it joins', c.id);
+  if (c.role === 'narration') {
+    if (c.loop) ctx.error(path, 'narration must not loop', c.id);
+    // Whose voice it is, and on whose consent, is what a listener is owed.
+    if (!namesAVoice(c.provenance.voice))
+      ctx.error(path, 'narration needs provenance.voice — whose voice, read or cloned', c.id);
+  }
   // Softer than the media rule above, deliberately: no audio invariant depends
   // on a cue's `used_by` the way one picture per beat depends on media's, and
   // the cue registry is still being built. Promote it when it has one.

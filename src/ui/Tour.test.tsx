@@ -127,6 +127,13 @@ describe('TourPanel as the whole of the dossier (sand-vys.5)', () => {
     expect(scroll).not.toContainElement(screen.getByRole('button', { name: 'Exit tour' }));
   });
 
+  it('keeps the narration player out of the scroll, where its pause button stays put', () => {
+    panel({ player: <button type="button">Listen</button> });
+    const listen = screen.getByRole('button', { name: 'Listen' });
+    expect(document.querySelector('.tour')).toContainElement(listen);
+    expect(document.querySelector<HTMLElement>('.tour__scroll')).not.toContainElement(listen);
+  });
+
   it('puts Continue in the head beside the title on a phone, once', () => {
     panel({ compact: true, waiting: true, onContinue: vi.fn() });
     const go = screen.getByRole('button', { name: /^Continue/ });

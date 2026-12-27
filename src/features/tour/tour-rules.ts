@@ -111,11 +111,21 @@ export function useStopPlayback(m: TourMachine): void {
 /**
  * Leaving a break on a dwell scaled to the reading rather than on a click —
  * the lean-back half of the choice in `autoAdvance` (sand-1l0.28). A reader who
- * has taken the wheel turns it off and nothing here ever arms.
+ * has taken the wheel turns it off and nothing here ever arms. Nor does it at
+ * the end of a step that is still being read aloud (sand-vys.15), even if the
+ * recording is buffering and nothing can be heard; the breaks inside the step
+ * go on as usual, so the map moves under the voice.
  */
-export function useDwellTimer(m: TourMachine, autoAdvance: boolean, advance: () => void): void {
+export function useDwellTimer(
+  m: TourMachine,
+  autoAdvance: boolean,
+  reading: boolean,
+  advance: () => void,
+): void {
   const { pos, stops, state } = m;
+  const held = reading && stops[state.stopIndex]?.kind === 'step-end';
   useEffect(() => {
+    if (held) return;
     if (!state.waiting || !state.running || !autoAdvance || !pos || state.armed !== pos.key) return;
     const id = window.setTimeout(advance, dwellForStop(pos.step, stops[state.stopIndex]));
     return () => window.clearTimeout(id);
@@ -127,6 +137,7 @@ export function useDwellTimer(m: TourMachine, autoAdvance: boolean, advance: () 
     state.armed,
     stops,
     state.stopIndex,
+    held,
     advance,
   ]);
 }

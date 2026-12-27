@@ -8,7 +8,8 @@
  *   1. validates the manifest against the Cue schema,
  *   2. reads the master's real duration and channels with ffprobe, and warns
  *      when the manifest disagrees,
- *   3. normalises loudness to a common target with two-pass EBU R128
+ *   3. normalises loudness to its role's target (-20 LUFS for the score, -16
+ *      for narration) with two-pass EBU R128
  *      loudnorm and `linear=true`, so cues are matched by *gain* and keep
  *      their dynamics — background music that has been compressed to hit a
  *      number is worse than background music that is slightly quiet,
@@ -39,10 +40,18 @@ export const INDEX_FILE = join(AUDIO_ROOT, 'index.json');
 export const DERIVED_DIR = '.derived';
 
 /**
- * Integrated loudness every cue is normalised to. Well below streaming's
+ * Integrated loudness the score is normalised to. Well below streaming's
  * -14 LUFS: this is music to read over, not music to listen to.
  */
 export const TARGET_LUFS = -20;
+/** Narration is the thing being listened to, so it sits 4 dB above the score. */
+export const NARRATION_LUFS = -16;
+
+/** The loudness a cue is normalised to, before its own `mixDb` trim. */
+export function targetLufsFor(role: CueT['role']): number {
+  return role === 'narration' ? NARRATION_LUFS : TARGET_LUFS;
+}
+
 /** True-peak ceiling, leaving room for the encoder. */
 export const TARGET_TP = -1.5;
 /** Loudness range passed to loudnorm; generous, so it stays a gain change. */
@@ -73,11 +82,11 @@ export interface AudioIndexEntry {
   dir: string;
   title: string;
   letter?: string;
-  role: 'cue' | 'bed';
+  role: CueT['role'];
   /** Seconds. */
   duration: number;
   loop: boolean;
-  /** Gain trim relative to the common target, in dB. */
+  /** Gain trim relative to the role's target, in dB. */
   mixDb: number;
   sources: AudioSource[];
   credit: string;
@@ -161,14 +170,14 @@ export interface LoudnormMeasurement {
 }
 
 /** Pass one: measure. loudnorm prints its JSON report at the end of stderr. */
-export function measureLoudness(file: string): LoudnormMeasurement {
+export function measureLoudness(file: string, targetLufs: number): LoudnormMeasurement {
   const stderr = runCapturingStderr([
     '-hide_banner',
     '-nostats',
     '-i',
     file,
     '-af',
-    `loudnorm=I=${TARGET_LUFS}:TP=${TARGET_TP}:LRA=${TARGET_LRA}:print_format=json`,
+    `loudnorm=I=${targetLufs}:TP=${TARGET_TP}:LRA=${TARGET_LRA}:print_format=json`,
     '-f',
     'null',
     '-',
@@ -203,9 +212,9 @@ export function integratedLoudness(file: string): number {
  * loudnorm applies one gain rather than riding the level, and the per-cue trim
  * after it so a bed can sit under a cue.
  */
-export function loudnormFilter(m: LoudnormMeasurement, mixDb: number): string {
+export function loudnormFilter(m: LoudnormMeasurement, mixDb: number, targetLufs: number): string {
   const base =
-    `loudnorm=I=${TARGET_LUFS}:TP=${TARGET_TP}:LRA=${TARGET_LRA}` +
+    `loudnorm=I=${targetLufs}:TP=${TARGET_TP}:LRA=${TARGET_LRA}` +
     `:measured_I=${m.input_i}:measured_TP=${m.input_tp}` +
     `:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}` +
     `:offset=${m.target_offset}:linear=true:print_format=summary`;
@@ -275,8 +284,9 @@ async function buildOne(
 
   const outDir = join(dir, DERIVED_DIR);
   mkdirSync(outDir, { recursive: true });
-  const measured = measureLoudness(master);
-  const filter = loudnormFilter(measured, mixDb);
+  const target = targetLufsFor(c.role);
+  const measured = measureLoudness(master, target);
+  const filter = loudnormFilter(measured, mixDb, target);
 
   const opus = join(outDir, `${stem}.opus`);
   runCapturingStderr([
@@ -330,7 +340,7 @@ async function buildOne(
   entry.loudness = {
     inputLufs,
     outputLufs: Number.isFinite(outputLufs) ? Number(outputLufs.toFixed(1)) : inputLufs,
-    targetLufs: TARGET_LUFS + mixDb,
+    targetLufs: target + mixDb,
   };
   const drift = Math.abs(entry.loudness.outputLufs - entry.loudness.targetLufs);
   if (Number.isFinite(outputLufs) && drift > 1.5) {
