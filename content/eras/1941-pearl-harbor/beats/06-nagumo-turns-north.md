@@ -1,7 +1,7 @@
 ---
 id: 1941-pearl-harbor:beat-nagumo-turns-north
 title: 'Nagumo turns north'
-dateLabel: '7 December 1941, early afternoon'
+dateLabel: '7 December 1941, afternoon, Honolulu time'
 from: 1941-12-07T22:00:00Z
 to: 1941-12-08T05:00:00Z
 branch: 1941-pearl-harbor:historical
@@ -9,30 +9,30 @@ links:
   events:
     [
       '1941-pearl-harbor:event-nagumo-turns-away',
-      '1941-pearl-harbor:event-united-states-declares-war',
+      '1941-pearl-harbor:event-wake-attacked',
+      '1941-pearl-harbor:event-clark-field',
     ]
-  people: ['person:nagumo-chuichi', 'person:roosevelt-franklin']
+  people: ['person:nagumo-chuichi']
+  places: ['place:pearl-harbor', 'place:wake-island', 'place:clark-field']
   formations:
     ['1941-pearl-harbor:kido-butai', '1941-pearl-harbor:us-carriers']
   documents: ['1941-pearl-harbor:document-operation-order']
   historiography: ['1941-pearl-harbor:historiography-the-third-wave']
 sources:
   - source: source:japanese-monograph-97
-    pages: '13'
+    pages: 13, 14
   - source: source:morton-1962
     note: ch. VI
-  - source: source:peace-and-war-1943
-    note: docs. 267 and 268
+  - source: source:hough-ludwig-shaw-1958
+    note: Part III, ch. 2 — the aircraft sighted at 1150
+  - source: source:morton-1953
+    note: ch. 5
 ---
 
-With the last aircraft back aboard, the [striking force](1941-pearl-harbor:kido-butai) turned north and increased speed. The order had said it would: *after the launching of the second attack units is completed, the task force will withdraw northward at a speed of about 24 knots*.[^japanese-monograph-97]
+Around midday, with the last aircraft back aboard, the [striking force](1941-pearl-harbor:kido-butai) turned away from Oahu. The order had provided for this: *after the launching of the second attack units is completed, the task force will withdraw northward at a speed of about 24 knots*. It allowed repeated attacks if the destruction of American land-based air strength went well, but it scheduled no third wave and named no attack on the base's oil or workshops.[^japanese-monograph-97]
 
-That sentence is the whole of the operational case for what [Nagumo](person:nagumo-chuichi) did, and it is usually left out of the argument about it. There was no third wave in the plan. What the plan allowed was repeated attacks if the destruction of enemy air strength went favourably — a contingency about air superiority, written for a force whose aircrew had been trained and briefed to sink ships.[^japanese-monograph-97] Nothing in it is about fuel tanks, dry docks or submarine pens, and nothing in the Imperial Navy's thirty years of doctrine had taught anybody aboard to think about them.
+[Nagumo](person:nagumo-chuichi) also faced a danger he could not measure. The three [American carriers](1941-pearl-harbor:us-carriers) had not been in port, and he did not know where they were.[^morton-1962]
 
-He also did not know where three American aircraft carriers were.[^morton-1962] They had been at sea that morning; they were still at sea that afternoon; and a carrier admiral who stays inside strike range of an enemy he cannot find, in order to attack shore installations he was not sent to attack, is running a different operation from the one he was given.
+He left behind a damaged fleet and a working base. The fuel tanks, repair shops and submarine base at [Pearl Harbor](place:pearl-harbor) had not been attacked. Whether he should have [struck a third time](1941-pearl-harbor:decision-1941-12-07-the-third-strike) became one of the most disputed questions of the Pacific war. Historians disagree about what another strike could have achieved, and about whether anyone [proposed one](1941-pearl-harbor:historiography-the-third-wave) that afternoon.
 
-So the base survived the day it was attacked. The tank farms, the repair shops and the submarine pens were not touched, and [Pearl Harbor](place:pearl-harbor) went on being a fleet base two thousand miles west of California instead of a lagoon with wrecks in it.
-
-Whether that was Nagumo's great mistake is the most argued-over question of 7 December, and this pack does not settle it. It gives you the [branch](1941-pearl-harbor:decision-1941-12-07-the-third-strike) to play, labelled hypothetical, and a [card](1941-pearl-harbor:historiography-the-third-wave) that names four positions and says which two of them this project could only reach at second hand. Read the card before you decide; the honest state of the argument is part of the argument.
-
-The next day [Roosevelt](person:roosevelt-franklin) went to Congress, and a joint resolution declared that a state of war existed between the United States and the Empire of Japan.[^peace-and-war-1943] It had taken a little over twenty-four hours to turn a country that had spent two years arguing about whether to fight into one that was fighting, and the striking force was by then a day's steaming away to the north-west.
+As the carriers steamed north, the offensive continued on the other side of the date line, where it was already 8 December. Bombers struck [Wake](place:wake-island) shortly before noon, local time.[^hough-ludwig-shaw-1958] At 1215 in the Philippines another formation appeared over [Clark Field](place:clark-field), where American fighters had just finished refuelling.[^morton-1953]

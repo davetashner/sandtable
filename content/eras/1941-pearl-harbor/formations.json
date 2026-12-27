@@ -53,7 +53,7 @@
       {
         "source": "source:japanese-monograph-97",
         "pages": "13, 15–16",
-        "note": "the plan's first wave: 50 level bombers with 800 kg armour-piercing bombs, 40 torpedo bombers, 54 dive bombers and 43 fighters, launched 230 nautical miles due north of point Z at 0130 hours X Day (Tokyo time)"
+        "note": "the plan's first wave: 50 level bombers with 800 kg armour-piercing bombs, 40 torpedo bombers, 54 dive bombers and 45 fighters, launched 230 nautical miles due north of point Z at 0130 hours X Day (Tokyo time)"
       },
       {
         "source": "source:ussbs-interrogations",
@@ -90,7 +90,7 @@
       "sources": [
         {
           "source": "source:morton-1962",
-          "note": "ch. VI — “Except for the richest prize, the three carriers and their escort, the entire Pacific Fleet was in port.” No page is written here; see the pack README"
+          "note": "ch. VI — “Except for the richest prize, the three carriers and their escort, the entire Pacific Fleet was in port.”"
         }
       ]
     },
@@ -110,7 +110,7 @@
     "sources": [
       {
         "source": "source:morton-1962",
-        "note": "ch. VI — the carriers and their escorts were the one part of the Pacific Fleet not in port, and “the three carriers had escaped the attack and were available for limited missions”. This pack gives them no position and no track: it holds no source it can open that says where they were on the morning of 7 December, and would rather show nothing than draw a guess"
+        "note": "ch. VI — the carriers and their escorts were the one part of the Pacific Fleet not in port, and “the three carriers had escaped the attack and were available for limited missions”. Their positions that morning are not given in the accounts used here, so they are not drawn on the map"
       }
     ]
   },
@@ -164,7 +164,7 @@
     "sources": [
       {
         "source": "source:morton-1962",
-        "note": "ch. VI. The pack draws no route for Force Z: no source it could open gives the sortie's track or the hour of the sinking, only the day"
+        "note": "ch. VI. The account gives the day of the sinking without the ships' track or the hour, so no route is drawn"
       }
     ]
   }

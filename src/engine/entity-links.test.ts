@@ -6,6 +6,9 @@ describe('isEntityHref', () => {
     expect(isEntityHref('person:joffre-joseph')).toBe(true);
     expect(isEntityHref('place:liege')).toBe(true);
     expect(isEntityHref('1914:document-hentsch-first-army-minute-1914-09-09')).toBe(true);
+    // Every era after 1914 prefixes its ids with the pack's whole id.
+    expect(isEntityHref('1941-pearl-harbor:oahu')).toBe(true);
+    expect(isEntityHref('1917-russian-revolution:document-order-no-1')).toBe(true);
   });
 
   it('rejects URLs, in-page anchors and paths', () => {
@@ -26,6 +29,7 @@ describe('entityKind', () => {
     expect(entityKind('place:liege')).toBe('place');
     expect(entityKind('1914:document-x')).toBe('document');
     expect(entityKind('1914:tech-railways-mobilization')).toBe('tech');
+    expect(entityKind('1941-pearl-harbor:historiography-the-third-wave')).toBe('historiography');
     expect(entityKind('not an id')).toBe('entity');
   });
 });

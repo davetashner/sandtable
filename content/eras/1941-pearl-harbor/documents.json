@@ -28,7 +28,7 @@
     "kind": "memorandum",
     "language": "en",
     "excerpt": "The Government of Japan, prompted by a genuine desire to come to an amicable understanding with the Government of the United States …\n\nThe Japanese Government regrets to have to notify hereby the American Government that in view of the attitude of the American Government it cannot but consider that it is impossible to reach an agreement through further negotiations.",
-    "translation": "The document was handed over in English; this is the text as the Department of State printed it. Note what the last paragraph does not say: it breaks off the negotiations and it does not declare war, and it arrived fifty-five minutes after the first bomb.",
+    "translation": "The document was handed over in English; this is the text as the Department of State printed it. The last paragraph breaks off the negotiations and does not declare war. It was delivered fifty-five minutes after the first bomb.",
     "archive": "Printed in *Peace and War: United States Foreign Policy, 1931–1941* (GPO, 1943), doc. 265, inside the Secretary of State's memorandum of the conversation",
     "links": {
       "people": ["person:hull-cordell", "person:nomura-kichisaburo"],
@@ -50,7 +50,7 @@
     "kind": "order",
     "language": "en",
     "excerpt": "… the entire force (except the Midway Bombardment Unit) in accordance with special orders will depart as a group from Hitokappu Bay at a speed of 12-14 knots.\n\n… depart with utmost secrecy from Hitokappu Bay on 26 November … advance to the standby point (42 N, 170 W) …\n\nAround 0700 hours, X-1 Day the Task Force will turn southward at high speed (approximately 24 knots) … advance on a course of 180 degrees from 0700 hours X-1 Day at an increased speed of 24 knots.\n\n… 230 nautical miles due north of Z point at 0130 hours X Day … 200 nautical miles due north of Z point at 0245 hours …\n\nAfter the launching of the second attack units is completed, the task force will withdraw northward at a speed of about 24 knots.",
-    "translation": "The order is in English because that is the language it survives in: the original was destroyed and this text is a postwar reconstruction, made in English by the officers who had held the appointments. It is quoted here for four things and no more — the departure and its speed, the two named points, the two launch positions and hours, and the withdrawal. Everything the pack says about what the operation was supposed to do rests on these lines, and everything it says about what happened rests on other sources.",
+    "translation": "The original order was destroyed. This text is a postwar reconstruction, made in English by officers who had held the appointments. The excerpt covers the departure and its speed, the named points, the two launch positions and hours, and the withdrawal. It is evidence of what the operation was meant to do.",
     "archive": "Japanese Monograph No. 97, prepared by the Japanese Research Division, Military History Section, Headquarters, Army Forces Far East; HyperWar transcription at ibiblio.org",
     "links": {
       "formations": ["1941-pearl-harbor:kido-butai"],
@@ -65,7 +65,7 @@
       {
         "source": "source:japanese-monograph-97",
         "pages": "7, 11, 13, 21",
-        "note": "the lines quoted, in order. **This is not the text of an order.** The series' own introduction says most originals were lost or destroyed and that orders and plans “have been reconstructed from memory and therefore are not textually identical with the originals”. It is cited the way a memoir is cited — for what a commander said the plan was — and the pack says so wherever it leans on it. The document also contradicts itself about the standby point, giving 165°W on p. 7 and 170°W on p. 21"
+        "note": "the lines quoted, in order. The series' own introduction says that most originals were lost or destroyed and that orders and plans “have been reconstructed from memory and therefore are not textually identical with the originals”. The document contradicts itself about the standby point, giving 165°W on p. 7 and 170°W on p. 21"
       }
     ]
   },
@@ -77,7 +77,7 @@
     "kind": "report",
     "language": "en",
     "excerpt": "DL357/A16-3(5)\nSerial #055\n\nU.S.S. SELFRIDGE\nJanuary 15, 1942\n\nFrom: Commanding Officer.\nTo: Commander in Chief, United States Fleet.\nSubject: Action in Pearl Harbor, T.H., 7 December 1941, report of.\n\nThis vessel participated in the defense of Pearl Harbor and the ships based therein during the air raid of 7 December 1941.\n\nBerth occupied was X-0 on heading approximately north-east, outboard and starboard side to U.S.S. Case, Reid, Tucker, Cummings and Whitney.\n\nNine officers and ninety-nine percent of the crew were on board.\n\nApproximately four minutes before morning colors the Officer of the Deck witnessed the launching of a torpedo against the U.S.S. Raleigh by a Japanese plane. Almost simultaneously came a report from the signal bridge that the Naval Air Station was on fire. The Officer of the Deck sounded the alarm for general quarters, set condition afirm and directed the engineering department to light off boilers and make preparations to get underway.\n\nAt about 0758 Selfridge .50 caliber machine guns were firing on Japanese planes, shortly followed by the 1.1\" machine guns.\n\n850 rounds of 1.1\" and 2340 rounds of .50 caliber were expended during the action. There were no personnel casualties.\n\nThe performance of the ship's equipment was excellent, as was that of the crew. At no time during the raid was there a lull in firing caused by an interruption of ammunition supply. Men not engaged at the guns broke out and clipped ammunition in a most efficient and expeditious manner. The conduct of no one officer or man can be considered outstanding because the conduct, cooperation, coolness and morale of the crew as a fighting unit was superb.\n\n[signed] W. CRAIG.",
-    "archive": "NARA, as Enclosure (E) to the CINCPAC action report, Serial 0479 of 15 February 1942 (per the Naval History and Heritage Command). Read here in the HyperWar transcription at ibiblio.org; history.navy.mil's own copy fails TLS verification from this environment.",
+    "archive": "NARA, as Enclosure (E) to the CINCPAC action report, Serial 0479 of 15 February 1942 (per the Naval History and Heritage Command). Text from the HyperWar transcription at ibiblio.org.",
     "links": {
       "battles": ["1941-pearl-harbor:oahu"],
       "events": ["1941-pearl-harbor:event-first-wave-attacks"]
@@ -85,7 +85,7 @@
     "sources": [
       {
         "source": "source:selfridge-action-report-1942",
-        "note": "the whole of the report; the excerpt is a selection and the paragraphs it does not print are marked by the breaks between those it does. The transcription drops the numbered-paragraph markers the NHHC copy carries, so none are shown. Verified by fetch on 2026-08-28 — see content/receipts/1941-pearl-harbor.json"
+        "note": "the ship's report; the excerpt is a selection, and the breaks between paragraphs mark what is omitted. The transcription drops the numbered-paragraph markers of the original, so none are shown"
       }
     ]
   }

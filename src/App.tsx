@@ -60,6 +60,7 @@ import { TourLauncher, TourPanel } from './ui/TourPanel.js';
 import { OpeningSequence } from './ui/OpeningSequence.js';
 import { useMediaQuery, usePhone } from './engine/useMediaQuery.js';
 import { BottomSheet } from './ui/BottomSheet.js';
+import { IsBattleContext } from './ui/battle-context.js';
 import { BranchToggle } from './ui/BranchToggle.js';
 import { ScorePlayer } from './ui/ScorePlayer.js';
 import { CommanderToggle } from './ui/CommanderToggle.js';
@@ -1167,7 +1168,9 @@ function DecisionPauser() {
   const clock = useClockControls();
   const branch = useBranch();
   const focus = useFocus();
-  const { card } = useViewState();
+  // The card on screen, not the URL's slot: a link to a place fills the slot
+  // with an id no card view answers to, and nothing is open to interrupt.
+  const cardOpen = useCard() !== undefined;
   const controls = useViewStateControls();
   // A guided tour opens the decisions it wants, in its own order (sand-1l0.14).
   const touring = useTour().pos !== undefined;
@@ -1176,13 +1179,14 @@ function DecisionPauser() {
   useEffect(() => {
     const prev = before.current;
     before.current = now;
-    if (touring || !clock.get().playing || branch.kind !== 'historical' || focus || card) return;
+    if (touring || !clock.get().playing || branch.kind !== 'historical' || focus || cardOpen)
+      return;
     const hit = decisionCrossed(seed.decisions, prev, now, seen.current);
     if (!hit) return;
     seen.current.add(hit.id);
     clock.pause();
     controls?.setCard(hit.id);
-  }, [now, clock, branch.kind, focus, card, controls, touring]);
+  }, [now, clock, branch.kind, focus, cardOpen, controls, touring]);
   return null;
 }
 
@@ -1715,6 +1719,8 @@ function AppShell() {
   );
 }
 
+const isBattle = (id: string) => resolveFocus(seed.battles, id) !== undefined;
+
 export function App() {
   return (
     <ClockProvider range={RANGE} pack={seed.id}>
@@ -1722,7 +1728,9 @@ export function App() {
         <MeanwhileProvider>
           <CommandersProvider>
             <OpeningProvider>
-              <AppShell />
+              <IsBattleContext.Provider value={isBattle}>
+                <AppShell />
+              </IsBattleContext.Provider>
             </OpeningProvider>
           </CommandersProvider>
         </MeanwhileProvider>
