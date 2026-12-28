@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-frontiers-0824
-title: 'The retreat begins; Namur falls'
+title: 'The first days of the retreat'
 dateLabel: '24–25 August 1914 (zoom-in)'
 from: 1914-08-24T00:00:00Z
 to: 1914-08-26T00:00:00Z
@@ -23,6 +23,8 @@ sources:
   - source: source:herwig-2009
 ---
 
-The BEF falls back past Maubeuge — [Sir John French](person:french-john) will not be shut up in a fortress as Bazaine was at Metz — and the Forest of Mormal splits it: [Haig](person:haig-douglas)'s I Corps passes east of the forest, Smith-Dorrien's II Corps west, and by the night of the 25th they are out of touch. At Landrecies Haig's headquarters is attacked in the dark and the confusion persuades I Corps to keep going.[^edmonds-1922] [^hastings-2013]
+On 24 August the British fell back past the fortress of Maubeuge. [Sir John French](person:french-john) would not take shelter inside it, remembering how Marshal Bazaine had been shut up in Metz in 1870. South of Maubeuge the Forest of Mormal split his army in two. [Haig](person:haig-douglas)'s I Corps passed to the east of it and [Smith-Dorrien](person:smith-dorrien-horace)'s II Corps to the west, and by the night of the 25th they were out of touch. At Landrecies that night Haig's headquarters was attacked in the dark, and the confusion persuaded him to keep his corps moving south.[^edmonds-1922] [^hastings-2013]
 
-Namur's last forts fall on the 25th, four days after the first shell; the Guard Reserve Corps that took them entrains the next morning — for East Prussia. The 4th Division, just landed, reaches Le Cateau in time for what comes next.[^herwig-2009] [^edmonds-1922]
+The last forts of Namur fell on the 25th, four days after the bombardment had begun. One of the corps that took them, the Guard Reserve, boarded trains the next morning for East Prussia.[^herwig-2009]
+
+The British 4th Division had just landed in France. It reached Le Cateau in time to join the II Corps, with [Kluck](person:kluck-alexander-von)'s army close behind.[^edmonds-1922]

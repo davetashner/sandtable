@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-marne-0909
-title: '9 September: the right wing retreats'
+title: "The German right wing's retreat"
 dateLabel: '9 September 1914 (zoom-in)'
 from: 1914-09-09T00:00:00Z
 to: 1914-09-10T00:00:00Z
@@ -30,6 +30,8 @@ sources:
   - source: source:tuchman-1962
 ---
 
-The British cross the Marne at Charly and Nanteuil-sur-Marne in the morning — at La Ferté-sous-Jouarre the bridges are down and the III Corps needs another day — and German airmen report their columns north of the river. [Bülow](person:bulow-karl-von) orders the 2nd Army back towards Dormans and Épernay.[^edmonds-1922] [^herwig-2009]
+On the morning of 9 September the British crossed the Marne at Charly and Nanteuil-sur-Marne. At La Ferté-sous-Jouarre the bridges were down, and the III Corps needed another day. German airmen reported the British columns north of the river, and [Bülow](person:bulow-karl-von) ordered the 2nd Army back towards Dormans and Épernay.[^edmonds-1922] [^herwig-2009]
 
-[Hentsch](person:hentsch-richard) drives west through the 2nd Army's retreating right and reaches [Kluck](person:kluck-alexander-von)'s headquarters at Mareuil-sur-Ourcq late in the morning. Kluck, whose IX Corps is at that moment about to turn Maunoury's left at Nanteuil, is told that the 2nd Army is retreating and that the 1st must fall back to the Aisne. He obeys. Whether Hentsch held the authority to order a retreat, whether Bülow had already decided, and whether the 1st Army could have won on the Ourcq before the gap undid it, have been argued since 1914; the army's own inquiry in 1917 found Hentsch had acted within his instructions.[^herwig-2009] [^tuchman-1962]
+[Hentsch](person:hentsch-richard) drove west through the retreating right wing of the 2nd Army and reached [Kluck](person:kluck-alexander-von)'s headquarters at Mareuil-sur-Ourcq late in the morning. Kluck's IX Corps was at that moment about to turn Maunoury's left at Nanteuil. Hentsch told Kluck's staff that the 2nd Army was retreating and that the 1st must fall back to the Aisne, and Kluck obeyed.
+
+Three questions about that morning have been argued since 1914: whether Hentsch had the authority to order a retreat, whether Bülow had already made it unavoidable, and whether the 1st Army could have won on the Ourcq before the gap undid it. The German army held its own inquiry in 1917 and found that Hentsch had acted within his instructions.[^herwig-2009] [^tuchman-1962]

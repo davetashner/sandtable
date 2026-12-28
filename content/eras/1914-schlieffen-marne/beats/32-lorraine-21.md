@@ -16,6 +16,6 @@ sources:
   - source: source:herwig-2009
 ---
 
-The Bavarians follow up across the Seille and the Meurthe; Lunéville falls on the 22nd. [Castelnau](person:castelnau-edouard-de), who has lost a son in the fighting, considers giving up Nancy itself and is held to the Grand Couronné by [Joffre](person:joffre-joseph); the XVIII Corps is already entraining at Nancy for the left, where the real crisis is breaking. Within three days the 1st and 2nd Armies are back where they started, minus their offensive.[^afgg-1-1] [^herwig-2009]
+The Bavarians followed the retreating French across the Seille and the Meurthe, and Lunéville fell on 22 August. [Castelnau](person:castelnau-edouard-de), who had lost a son in the fighting, considered giving up Nancy as well. [Joffre](person:joffre-joseph) held him to the Grand Couronné, the ridge of wooded hills that covered the city from the east. Joffre was also taking troops away from him: the XVIII Corps was already boarding trains at Nancy for the other end of the front, where the German right wing was coming through Belgium. Within three days the 1st and 2nd Armies were back where they had started.[^afgg-1-1] [^herwig-2009]
 
-Seen from Luxembourg the victory looked complete; seen from the map, the French left wing had been pushed back towards its own fortresses and reserves — the opposite of what the plan needed.[^herwig-2009]
+At the German high command the victory looked complete. On the map it was less useful. [Rupprecht](person:rupprecht-of-bavaria) had pushed the French back towards their own fortresses and railways, when the German plan had needed them drawn forward into Lorraine and held there.[^herwig-2009]

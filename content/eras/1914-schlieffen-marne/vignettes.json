@@ -122,7 +122,7 @@
   },
   {
     "id": "1914:vignette-hentsch-drive",
-    "title": "Hentsch arrives at Kluck's headquarters",
+    "title": "Hentsch at Kluck's headquarters",
     "at": "1914-09-09T11:30:00Z",
     "place": "place:mareuil-sur-ourcq",
     "voice": "Lieutenant-Colonel Richard Hentsch, OHL",
@@ -236,7 +236,7 @@
   },
   {
     "id": "1914:vignette-castelnau-nancy",
-    "title": "Castelnau is told he may give up Nancy",
+    "title": "Castelnau's question about Nancy",
     "at": "1914-09-06T21:00:00Z",
     "lngLat": [6.184, 48.692],
     "voice": "Édouard de Castelnau, 2nd Army",

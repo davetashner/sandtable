@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-guise-0828
-title: 'Joffre orders Lanrezac to turn'
+title: "Joffre's order to Lanrezac"
 dateLabel: '28 August 1914 (zoom-in)'
 from: 1914-08-28T00:00:00Z
 to: 1914-08-29T00:00:00Z
@@ -18,6 +18,8 @@ sources:
   - source: source:edmonds-1922
 ---
 
-Three days into the Great Retreat [Joffre](person:joffre-joseph) needs time: the new 6th Army is detraining at Amiens, the BEF has fought at Le Cateau and is falling back, and the German right wing is pressing. On 28 August he drives to [Lanrezac](person:lanrezac-charles)'s headquarters at Marle and orders the 5th Army to turn and strike west towards Saint-Quentin, into the Germans pursuing the British.[^afgg-1-1] [^herwig-2009]
+Three days into the Great Retreat, [Joffre](person:joffre-joseph) needed time. The new 6th Army was still leaving its trains at Amiens, the British were falling back from Le Cateau, and the German right wing was close behind them. On 28 August he drove to [Lanrezac](person:lanrezac-charles)'s headquarters at Marle and ordered the 5th Army to stop, turn west and strike towards Saint-Quentin, into the flank of the Germans pursuing the British.[^afgg-1-1] [^herwig-2009]
 
-Lanrezac, who can see Bülow's 2nd Army on his right flank and not on his front, argues and obeys. [Haig](person:haig-douglas) offers his I Corps for the attack; [Sir John French](person:french-john), determined to get the BEF out of the line, forbids it. The 5th Army will fight alone, with its back to a retreat.[^edmonds-1922] [^herwig-2009]
+Lanrezac objected. Bülow's 2nd Army lay to the north, and an attack to the west would leave it on his right flank. He argued and then obeyed.
+
+[Haig](person:haig-douglas) offered to support the attack with the British I Corps. [Sir John French](person:french-john), who was determined to take his army out of the line, forbade it. The 5th Army would have to fight alone, in the middle of a retreat.[^edmonds-1922] [^herwig-2009]

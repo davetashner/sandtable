@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-belgium-0827
-title: 'Masked: what Antwerp and Maubeuge cost the wheel'
+title: 'What Antwerp and Maubeuge cost the right wing'
 dateLabel: '27 August – 8 September 1914 (zoom-in)'
 from: 1914-08-27T00:00:00Z
 to: 1914-09-09T00:00:00Z
@@ -40,8 +40,8 @@ sources:
   - source: source:reichsarchiv-weltkrieg-1
 ---
 
-For the fortnight that decides the campaign, Belgium holds what the plan could not spare. The IX Reserve Corps, released from Schleswig once a British landing on the North Sea coast was ruled out, detrains at Brussels on the 28th and takes over part of the line facing Antwerp; only when the Marine Division and Landwehr brigades come up at the beginning of September is it free to march, and it reaches the Ourcq on 9 September — the last day. The III Reserve Corps never leaves the Antwerp front.[^herwig-2009] [^edmonds-1925] [^reichsarchiv-weltkrieg-1]
+In the two weeks before the Marne, Antwerp and Maubeuge held German troops that the right wing needed. The IX Reserve Corps had been kept in Schleswig until a British landing on the North Sea coast was ruled out. It reached Brussels by train on 28 August and took over part of the line facing Antwerp. Early in September the Marine Division and Landwehr brigades came up to replace it. It reached the Ourcq on 9 September, the day the retreat began. The III Reserve Corps never left the Antwerp front.[^herwig-2009] [^edmonds-1925] [^reichsarchiv-weltkrieg-1]
 
-At Maubeuge the siege guns open on the 29th. The forts are old and under-gunned and the garrison is mostly reservists and Territorials, and it holds for nine days of bombardment — longer than Liège, three times longer than Namur. [Fournier](person:fournier-joseph) surrenders on the 7th: some forty thousand men and four hundred guns by the British count, 32,700 prisoners by Herwig's, 45,000 by Lodier's. He is court-martialled for it, like the other governors who capitulated, and acquitted in 1920.[^herwig-2009] [^edmonds-1922] [^tyng-1935]
+At Maubeuge the siege guns opened on 29 August. The forts were old and under-gunned, and most of the garrison were reservists and Territorials, but they held through nine days of bombardment. [Fournier](person:fournier-joseph) surrendered on 7 September. The British official history counted some forty thousand men and four hundred guns. Herwig gives 32,700 prisoners and Lodier 45,000. Fournier was court-martialled, like the other governors who had capitulated, and was acquitted in 1920.[^herwig-2009] [^edmonds-1922] [^tyng-1935]
 
-The arithmetic is the lesson: three corps north of the Sambre on the day [Kluck](person:kluck-alexander-von) turns inside Paris, two of them still there on the day Maunoury finds his flank. The plan had needed them on the outer wing; the right wing marched on without them.[^herwig-2009]
+Three German corps were still north of the Sambre when [Kluck](person:kluck-alexander-von) turned south-east past Paris at the end of August. Two of them were still there when Maunoury struck his flank on 5 September.[^herwig-2009]

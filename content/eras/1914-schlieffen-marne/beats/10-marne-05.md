@@ -20,6 +20,8 @@ sources:
   - source: source:afgg-1-1
 ---
 
-[Kluck](person:kluck-alexander-von)'s army is across the Marne and marching south-east after the British, its right flank towards Paris covered by a single corps, Gronau's IV Reserve, strung out north-east of Meaux. [Gallieni](person:gallieni-joseph)'s aviators have been reporting the German columns crossing the front of the capital for two days.[^herwig-2009]
+By 5 September [Kluck](person:kluck-alexander-von)'s 1st Army was across the Marne and marching south-east after the British. A single corps, Gronau's IV Reserve, covered its right flank towards Paris, strung out north-east of Meaux. For two days [Gallieni](person:gallieni-joseph)'s airmen had been reporting German columns crossing the front of the capital.[^herwig-2009]
 
-At midday [Maunoury](person:maunoury-michel-joseph)'s 6th Army, moving east out of the Paris entrenched camp a day earlier than Joffre intended, runs into that flank guard around Monthyon and Saint-Soupplets. Gronau attacks the leading French reserve divisions, holds them through the afternoon, and in the night falls back behind the Thérouanne — and reports.[^herwig-2009] [^afgg-1-1] By ten that evening Kluck has ordered the II Corps back north across the Marne. The battle he is about to fight is not the one he was marching towards.[^herwig-2009]
+At midday [Maunoury](person:maunoury-michel-joseph)'s 6th Army, moving east from the entrenched camp of Paris a day earlier than Joffre had intended, ran into that flank guard around Monthyon and Saint-Soupplets. Gronau attacked the leading French reserve divisions and held them through the afternoon. After dark he fell back behind the Thérouanne, a small river running down to the Marne, and reported what he had met.[^herwig-2009] [^afgg-1-1]
+
+By ten that evening Kluck had ordered the II Corps to turn round and march back north across the Marne. It was the first of four corps he would move to the Ourcq over the next three days, each of them taken from the front that faced the British and the French 5th Army.[^herwig-2009]
