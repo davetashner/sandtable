@@ -148,6 +148,15 @@ describe('glossaryFor', () => {
     expect(glossaryFor('Monsoon, bef')).toEqual({});
     expect(glossaryFor('the BEF at Épinal')).toHaveProperty('Épinal');
   });
+
+  it('knows a ship with or without its macron, and an aircraft in the plural', () => {
+    expect(glossaryFor("Hiryū, and carrier Hiryu's engineers")).toEqual({
+      Hiryu: 'Heer-yoo',
+      Hiryū: 'Heer-yoo',
+    });
+    expect(glossaryFor('a flight of B-17s')).toEqual({ 'B-17s': 'B seventeens' });
+    expect(glossaryFor('the dry dock YFD-2')).toMatchObject({ 'YFD-2': 'Wye-Eff-Dee two' });
+  });
 });
 
 describe('exportProject', () => {
@@ -437,6 +446,12 @@ describe('importProject', () => {
   beforeEach(() => {
     root = temp();
     cpSync(join('content/eras', ERA), join(root, 'eras', ERA), { recursive: true });
+    // The real beats name their recordings; these start without, so wiring shows.
+    const beats = join(root, 'eras', ERA, 'beats');
+    for (const n of readdirSync(beats)) {
+      const text = readFileSync(join(beats, n), 'utf8');
+      writeFileSync(join(beats, n), text.replace(/^narration:.*\n/m, ''));
+    }
     from = join(root, 'project');
     exportProject({ era: ERA, out: from, root });
     voicesDir = join(root, 'voices');

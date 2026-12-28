@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-23",
+  "generatedAt": "2026-12-28",
   "base": "/assets/audio/",
   "entries": [
     {
@@ -136,6 +136,409 @@
         "inputLufs": -16.45,
         "outputLufs": -20,
         "targetLufs": -20
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-0755",
+      "dir": "narration-1941-pearl-harbor-0755",
+      "title": "The first wave over Oahu",
+      "role": "narration",
+      "duration": 76.93,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-0755/.derived/narration-1941-pearl-harbor-0755-ceb57e92.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1277244
+        },
+        {
+          "src": "narration-1941-pearl-harbor-0755/.derived/narration-1941-pearl-harbor-0755-ceb57e92.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1225095
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.74,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-hypothetical-the-third-strike",
+      "dir": "narration-1941-pearl-harbor-hypothetical-the-third-strike",
+      "title": "Hypothetical: a third strike on the base",
+      "role": "narration",
+      "duration": 90.99,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-hypothetical-the-third-strike/.derived/narration-1941-pearl-harbor-hypothetical-the-third-strike-245a8579.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1492397
+        },
+        {
+          "src": "narration-1941-pearl-harbor-hypothetical-the-third-strike/.derived/narration-1941-pearl-harbor-hypothetical-the-third-strike-245a8579.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1442552
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.47,
+        "outputLufs": -16.1,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-nagumo-turns-north",
+      "dir": "narration-1941-pearl-harbor-nagumo-turns-north",
+      "title": "Nagumo turns north",
+      "role": "narration",
+      "duration": 68.49,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-nagumo-turns-north/.derived/narration-1941-pearl-harbor-nagumo-turns-north-6ccf31f0.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1141589
+        },
+        {
+          "src": "narration-1941-pearl-harbor-nagumo-turns-north/.derived/narration-1941-pearl-harbor-nagumo-turns-north-6ccf31f0.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1087737
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.9,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-one-oclock-in-washington",
+      "dir": "narration-1941-pearl-harbor-one-oclock-in-washington",
+      "title": "One o'clock in Washington",
+      "role": "narration",
+      "duration": 85.17,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-one-oclock-in-washington/.derived/narration-1941-pearl-harbor-one-oclock-in-washington-e59eba1c.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1414656
+        },
+        {
+          "src": "narration-1941-pearl-harbor-one-oclock-in-washington/.derived/narration-1941-pearl-harbor-one-oclock-in-washington-e59eba1c.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1352502
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.89,
+        "outputLufs": -16.3,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-second-wave-over-oahu",
+      "dir": "narration-1941-pearl-harbor-second-wave-over-oahu",
+      "title": "Doris Miller and the second wave",
+      "role": "narration",
+      "duration": 74.97,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-second-wave-over-oahu/.derived/narration-1941-pearl-harbor-second-wave-over-oahu-a8afe1b6.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1248870
+        },
+        {
+          "src": "narration-1941-pearl-harbor-second-wave-over-oahu/.derived/narration-1941-pearl-harbor-second-wave-over-oahu-a8afe1b6.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1194034
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.7,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-the-attack-on-pearl-harbor",
+      "dir": "narration-1941-pearl-harbor-the-attack-on-pearl-harbor",
+      "title": "The attack on Pearl Harbor",
+      "role": "narration",
+      "duration": 79.2,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-the-attack-on-pearl-harbor/.derived/narration-1941-pearl-harbor-the-attack-on-pearl-harbor-3f5f4a48.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1328663
+        },
+        {
+          "src": "narration-1941-pearl-harbor-the-attack-on-pearl-harbor/.derived/narration-1941-pearl-harbor-the-attack-on-pearl-harbor-3f5f4a48.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1258427
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.79,
+        "outputLufs": -16.3,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-the-boat-from-hiryu",
+      "dir": "narration-1941-pearl-harbor-the-boat-from-hiryu",
+      "title": "The boat from Hiryū",
+      "role": "narration",
+      "duration": 69.21,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-the-boat-from-hiryu/.derived/narration-1941-pearl-harbor-the-boat-from-hiryu-de7e1009.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1160105
+        },
+        {
+          "src": "narration-1941-pearl-harbor-the-boat-from-hiryu/.derived/narration-1941-pearl-harbor-the-boat-from-hiryu-de7e1009.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1103091
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.71,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-the-northern-route",
+      "dir": "narration-1941-pearl-harbor-the-northern-route",
+      "title": "The northern route",
+      "role": "narration",
+      "duration": 71.89,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-the-northern-route/.derived/narration-1941-pearl-harbor-the-northern-route-c8a213d3.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1203214
+        },
+        {
+          "src": "narration-1941-pearl-harbor-the-northern-route/.derived/narration-1941-pearl-harbor-the-northern-route-c8a213d3.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1144557
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.59,
+        "outputLufs": -16.1,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-the-rest-of-the-day",
+      "dir": "narration-1941-pearl-harbor-the-rest-of-the-day",
+      "title": "From Malaya to Wake",
+      "role": "narration",
+      "duration": 74.21,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-the-rest-of-the-day/.derived/narration-1941-pearl-harbor-the-rest-of-the-day-4657a4da.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1238961
+        },
+        {
+          "src": "narration-1941-pearl-harbor-the-rest-of-the-day/.derived/narration-1941-pearl-harbor-the-rest-of-the-day-4657a4da.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1177680
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.64,
+        "outputLufs": -16.1,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-the-run-in",
+      "dir": "narration-1941-pearl-harbor-the-run-in",
+      "title": "The run south to Oahu",
+      "role": "narration",
+      "duration": 75.16,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-the-run-in/.derived/narration-1941-pearl-harbor-the-run-in-1d9ebc2a.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1233345
+        },
+        {
+          "src": "narration-1941-pearl-harbor-the-run-in/.derived/narration-1941-pearl-harbor-the-run-in-1d9ebc2a.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1194319
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.51,
+        "outputLufs": -16.1,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-the-six-months",
+      "dir": "narration-1941-pearl-harbor-the-six-months",
+      "title": "Six months to Midway",
+      "role": "narration",
+      "duration": 80.11,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-the-six-months/.derived/narration-1941-pearl-harbor-the-six-months-c4f1f27b.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1349312
+        },
+        {
+          "src": "narration-1941-pearl-harbor-the-six-months/.derived/narration-1941-pearl-harbor-the-six-months-c4f1f27b.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1276393
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.64,
+        "outputLufs": -16.1,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-the-two-clocks",
+      "dir": "narration-1941-pearl-harbor-the-two-clocks",
+      "title": "The fleet sails before the American note",
+      "role": "narration",
+      "duration": 78.13,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-the-two-clocks/.derived/narration-1941-pearl-harbor-the-two-clocks-2efdc12f.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1306168
+        },
+        {
+          "src": "narration-1941-pearl-harbor-the-two-clocks/.derived/narration-1941-pearl-harbor-the-two-clocks-2efdc12f.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1242294
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.76,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1941-pearl-harbor-war-across-the-pacific",
+      "dir": "narration-1941-pearl-harbor-war-across-the-pacific",
+      "title": "War across the Pacific",
+      "role": "narration",
+      "duration": 71,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-war-across-the-pacific/.derived/narration-1941-pearl-harbor-war-across-the-pacific-313c77e9.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1206554
+        },
+        {
+          "src": "narration-1941-pearl-harbor-war-across-the-pacific/.derived/narration-1941-pearl-harbor-war-across-the-pacific-313c77e9.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1128960
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.79,
+        "outputLufs": -16.2,
+        "targetLufs": -16
       }
     },
     {

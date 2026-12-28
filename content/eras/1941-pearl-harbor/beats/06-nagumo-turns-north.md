@@ -5,6 +5,7 @@ dateLabel: '7 December 1941, afternoon, Honolulu time'
 from: 1941-12-07T22:00:00Z
 to: 1941-12-08T05:00:00Z
 branch: 1941-pearl-harbor:historical
+narration: cue:narration-1941-pearl-harbor-nagumo-turns-north
 links:
   events:
     [

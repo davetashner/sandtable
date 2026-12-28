@@ -16,6 +16,12 @@ export const NARRATION_GLOSSARY: Readonly<Record<string, string>> = {
   PBY: 'P B Y',
   YFD: 'Y F D',
 
+  // Aircraft and hull numbers
+  'B-17': 'B seventeen',
+  'B-17s': 'B seventeens',
+  'P-40': 'P forty',
+  'YFD-2': 'Wye-Eff-Dee two',
+
   // The Pacific
   Agana: 'Ah-gahn-yah',
   Akagi: 'Ah-kah-ghee',
@@ -23,15 +29,19 @@ export const NARRATION_GLOSSARY: Readonly<Record<string, string>> = {
   Fuchida: 'Foo-chee-dah',
   Hickam: 'Hick-um',
   Hiryū: 'Heer-yoo',
+  Hiryu: 'Heer-yoo',
   Hitokappu: 'Hee-toe-kahp-poo',
   Iba: 'Ee-bah',
   Isoroku: 'Ee-so-roh-koo',
   Kaga: 'Kah-gah',
   Kaneohe: 'Kah-nay-oh-hay',
   Kichisaburō: 'Kee-chee-sah-boo-roh',
+  'Kido Butai': 'Kee-doh Boo-tye',
+  Kimmel: 'Kim-ul',
   'Kota Bharu': 'Koh-tah Bah-roo',
   Kuantan: 'Kwahn-tahn',
   Kurils: 'Koo-rills',
+  Kurusu: 'Koo-roo-soo',
   Mitsuo: 'Meet-soo-oh',
   Nagumo: 'Nah-goo-moh',
   Nimitz: 'Nim-its',
@@ -39,9 +49,15 @@ export const NARRATION_GLOSSARY: Readonly<Record<string, string>> = {
   Oahu: 'Oh-ah-hoo',
   Opana: 'Oh-pah-nah',
   Patani: 'Pah-tah-nee',
+  Shokaku: 'Show-kah-koo',
+  Shōkaku: 'Show-kah-koo',
   Singora: 'Sing-gor-ah',
   Sōryū: 'Sor-yoo',
+  Soryu: 'Sor-yoo',
+  Togo: 'Toh-goh',
+  Tōgō: 'Toh-goh',
   Yamamoto: 'Yah-mah-moh-toh',
+  Zuikaku: 'Zoo-ee-kah-koo',
 
   // The Western Front
   Aisne: 'Ain',

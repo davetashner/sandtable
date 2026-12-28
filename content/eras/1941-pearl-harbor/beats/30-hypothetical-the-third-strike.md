@@ -5,6 +5,7 @@ dateLabel: 'Hypothetical — from the afternoon of 7 December 1941'
 from: 1941-12-07T22:00:00Z
 to: 1941-12-10T20:00:00Z
 branch: 1941-pearl-harbor:third-wave
+narration: cue:narration-1941-pearl-harbor-hypothetical-the-third-strike
 links:
   formations:
     ['1941-pearl-harbor:kido-butai', '1941-pearl-harbor:us-carriers']

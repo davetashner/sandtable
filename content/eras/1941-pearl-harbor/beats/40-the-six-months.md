@@ -6,6 +6,7 @@ from: 1941-12-11T00:00:00Z
 to: 1942-06-07T00:00:00Z
 focus: 1941-pearl-harbor:the-six-months
 media: media:person/tashner-john-charles-jr/portrait-chief-colorized
+narration: cue:narration-1941-pearl-harbor-the-six-months
 links:
   people:
     [

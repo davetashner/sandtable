@@ -5,6 +5,7 @@ dateLabel: '7 December 1941, later that morning, Honolulu time'
 from: 1941-12-07T19:00:00Z
 to: 1941-12-07T22:00:00Z
 focus: 1941-pearl-harbor:oahu
+narration: cue:narration-1941-pearl-harbor-second-wave-over-oahu
 links:
   events:
     [
