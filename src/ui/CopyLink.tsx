@@ -102,6 +102,7 @@ export function CopyLink({ href, write, what = 'link' }: CopyLinkProps) {
       <button
         type="button"
         className="copy-link__button"
+        data-copied={state === 'copied' || undefined}
         // The name says what the control does; the outcome goes to the live
         // region below, so the button is not renamed under a screen reader
         // between one press and the next (the same reasoning as the score).
@@ -110,7 +111,7 @@ export function CopyLink({ href, write, what = 'link' }: CopyLinkProps) {
         onClick={() => void copy()}
       >
         <span aria-hidden="true" className="copy-link__glyph">
-          ⧉
+          {state === 'copied' ? '✓' : '⧉'}
         </span>
         <span aria-hidden="true" className="copy-link__label">
           {state === 'copied' ? words.done : words.idle}

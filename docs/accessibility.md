@@ -39,7 +39,9 @@ app.
 ### The whole of it, in order
 
 1. **Sandtable** — the wordmark, back to the top of the pack.
-2. **Header switches** — score · copy link · commanders · play the story ·
+2. **Header switches** — score (and, while it is on, what it is playing:
+   `Enter` opens the full title or the reason for a silence, `Escape` closes it)
+   · copy link · commanders · play the story ·
    the three branch options (a radio group: arrows move within it).
 3. **The chapter index** — one control that says how much the pack holds.
    `Enter` opens the list, `Escape` closes it and puts the keyboard back on the
@@ -132,10 +134,20 @@ for `Space`, which presses its buttons instead of starting the clock.
 ### Where focus goes, and comes back
 
 - **The chapter index** → enter a level and the breadcrumb's new level takes
-  focus; `Escape` returns it to the control that opened the list. Entering the
+  focus; choose a campaign beat, or press `Escape`, and it returns to the
+  control that opened the list. Entering the
   same level from a timeline glyph or a beat chip leaves the keyboard where the
   reader put it, which is why the trail only catches it when the index was the
   way in.
+- **A marker cluster's list and the detailed gauges** → choosing an item closes
+  the panel it was in, so focus returns to the `+N` pill or the _Gauges_ toggle
+  that opened it, as `Escape` does. Left on nothing, the next arrow would move
+  the clock rather than the markers (`sand-vys.6`).
+- **Leaving a floating panel** → moving focus outside the chapter index, a
+  marker cluster list, the detailed gauges, the score readout or the map's
+  roster — or opening another floating panel — closes it without dragging the
+  keyboard back, so focus never lands behind an expanded overlay and two
+  popovers never overlap (`sand-vys.6`).
 - **The full-size picture** is a native `<dialog>` opened with `showModal()`, so
   the trap, `Escape`, the inert background and the return to the trigger are the
   platform's rather than ours.

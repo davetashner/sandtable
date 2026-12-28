@@ -68,7 +68,7 @@
   background: var(--panel-2);
   color: var(--muted);
   font-family: var(--font-body);
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   cursor: pointer;
 }
 

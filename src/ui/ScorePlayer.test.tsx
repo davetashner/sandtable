@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, act } from '@testing-library/react';
 import { ClockProvider } from '../engine/ClockContext.js';
@@ -96,6 +97,45 @@ describe('<ScorePlayer>', () => {
     const status = screen.getByRole('status');
     expect(status).toHaveTextContent('Silent here');
     expect(status).toHaveTextContent(WHY);
+  });
+
+  // The header hides its controls' labels, and once hid these with them. The
+  // test setup loads no CSS, so this one puts the real stylesheets on the page.
+  it('keeps the cue, the silence and its reason on screen in the header', () => {
+    const style = document.createElement('style');
+    style.textContent = ['src/styles/global.css', 'src/ui/score.css']
+      .map((path) => readFileSync(path, 'utf8'))
+      .join('\n');
+    document.head.append(style);
+    try {
+      window.localStorage.setItem('sandtable:score', '1');
+      const { container } = setup('1914-08-22T09:00:00Z');
+      container.classList.add('app__utility');
+      /** Shown, and not in a box clipped out of sight. */
+      const onScreen = (text: string) =>
+        screen.getAllByText(text).filter((el) => {
+          for (let at: Element | null = el; at; at = at.parentElement) {
+            const css = getComputedStyle(at);
+            if (css.display === 'none' || css.visibility === 'hidden') return false;
+            if (css.width === '1px' || css.clipPath.startsWith('inset')) return false;
+          }
+          return true;
+        });
+
+      expect(onScreen('Silent here')).toHaveLength(1);
+      expect(onScreen(WHY)).toHaveLength(0);
+      const readout = screen.getByRole('button', { name: /Silent here/ });
+      expect(readout).toHaveAttribute('aria-expanded', 'false');
+      fireEvent.click(readout);
+      expect(readout).toHaveAttribute('aria-expanded', 'true');
+      expect(onScreen(WHY)).toHaveLength(1);
+
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(onScreen(WHY)).toHaveLength(0);
+      expect(readout).toHaveFocus();
+    } finally {
+      style.remove();
+    }
   });
 
   it('gives no reason for a silence the pack gives none for', () => {

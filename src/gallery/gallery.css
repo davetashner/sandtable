@@ -53,8 +53,8 @@
   border-radius: var(--radius-pill);
   padding: 5px 12px;
   font-family: var(--font-body);
-  font-size: 12.5px;
-  line-height: 1.2;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
   cursor: pointer;
   white-space: nowrap;
 }

@@ -176,11 +176,19 @@
   background: color-mix(in srgb, var(--muted) 55%, transparent);
 }
 
-/* Phone: the timeline strip is deliberately minimal and the dossier sheet
-   sits over the space below it — the gauges wait for the stacked layouts;
-   the timetable cards stay reachable from the ◇/markers and deep links. */
+/* On phones, stack the bar under the title and readout instead of hiding the
+   gauges, so the expanded Instruments drawer stays readable at 390px
+   (sand-vys.6). */
 @media (max-width: 699.98px) {
-  .clocks {
-    display: none;
+  .clocks__gauge,
+  .clocks__gauge--human {
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+  }
+
+  .clocks__bars,
+  .human-line__text {
+    grid-column: 1 / -1;
+    order: 3;
   }
 }

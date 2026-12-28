@@ -1,27 +1,19 @@
 /**
- * The pack's index of chapters and zoom-ins (sand-neh.7, ADR 0013).
+ * The pack's index of campaign beats, chapters and zoom-ins (ADR 0013,
+ * amended by sand-vys.6 to open as a floating overlay popover without shifting
+ * the map).
  *
- * It was a row of chips labelled "Zoom in:" — eleven of them, wrapping to
- * three rows above the map, and calling a chapter a zoom-in on the way past.
- * It is a table of contents, so it behaves like one: closed it is a single
- * control that says how much the pack holds, open it is one orderly list in
- * campaign order, and every entry is named for what it actually is — the
- * engine's own answer (`isChapter`), never a second hard-coded string.
- *
- * Lives in the focus breadcrumb row, which is the shell chrome ADR 0006
- * allows; entering an entry is `setFocus`, so the `focus` slot in the URL
- * stays the source of truth and deep links are unaffected (ADR 0009).
- *
- * It prints dates now (`sand-neh.23`). ADR 0013 shipped without them because
- * two of the pack's chapters sit in a window that is not when they happened
- * and nothing in the data said so; ADR 0015's `window` says it, so the index
- * can date the levels whose windows are real and say something else — not
- * nothing — for the ones that are placed.
+ * Closed, it is a single pill in the compact header bar. Open, it floats over
+ * the workspace — listing the main campaign beats (when provided) alongside
+ * the pack's battle zoom-ins and chapters in campaign order, each dated by
+ * what its window means (ADR 0015). Escape or an outside click dismisses it
+ * and returns focus to the toggle.
  */
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useId, useMemo, useRef, useState } from 'react';
 import { battleRange, isChapter } from '../engine/focus.js';
 import { labelSpan } from '../engine/ticks.js';
 import type { Battle } from '../packs/schema/index.js';
+import { useDismiss } from './useDismiss.js';
 import './chapter-index.css';
 
 /** What a battle is called, from what it carries. Shared with the trail. */
@@ -32,31 +24,30 @@ export const kindLabel = (b: Battle): string => (isChapter(b) ? 'Chapter' : 'Zoo
 const openLabel = (b: Battle): string =>
   isChapter(b) ? `Open the chapter ${b.title}` : `Zoom in to ${b.title}`;
 
-/**
- * The words a `placed` level shows where every other level shows a date.
- *
- * A `placed` window is where a chapter sits on the campaign strip, not when it
- * happened (ADR 0015), so printing it would be printing a date the pack knows
- * to be false — which is the whole reason ADR 0013 printed none at all. The
- * blank that leaves is worse than it looks: in a column where ten of twelve
- * entries carry a date, an empty one reads as data that failed to load rather
- * than as a silence anybody chose. So the slot says why it is empty, and where
- * the answer is: the chapter's own beats, each of which carries its real date.
- */
 const PLACED = 'dates inside';
 
 /** What an entry shows for "when": a real span, or why there isn't one. */
 const whenLabel = (b: Battle): string =>
   b.window === 'placed' ? PLACED : labelSpan(battleRange(b));
 
+/**
+ * A counterfactual beat's own words often say "Hypothetical" already — every
+ * `dateLabel` opens with it, and one title does. The entry says it once.
+ */
+const beatWhen = (b: ChapterBeat): string =>
+  b.hypothetical ? b.dateLabel.replace(/^hypothetical\s*[—–:·-]\s*/i, '') : b.dateLabel;
+
+const needsHypotheticalLabel = (b: ChapterBeat): boolean =>
+  b.hypothetical === true && !/^hypothetical\b/i.test(b.title);
+
 const plural = (n: number, word: string) => `${n} ${n === 1 ? word : `${word}s`}`;
 
 /**
  * What the closed control says. A pack of one kind is named by that kind; a
- * pack of both — which 1914 is, five chapters and six zoom-ins — has to name
- * both, and the count is the part that tells you there is something here.
+ * pack of both names both. A pack with only campaign beats names those.
  */
-function summaryLabel(battles: Battle[]): string {
+function summaryLabel(battles: Battle[], beatCount: number): string {
+  if (battles.length === 0) return plural(beatCount, 'chapter');
   const chapters = battles.filter(isChapter).length;
   const zoomIns = battles.length - chapters;
   if (!zoomIns) return plural(chapters, 'chapter');
@@ -64,87 +55,141 @@ function summaryLabel(battles: Battle[]): string {
   return `${battles.length} chapters and zoom-ins`;
 }
 
+export interface ChapterBeat {
+  id: string;
+  title: string;
+  dateLabel: string;
+  hypothetical?: boolean;
+}
+
 export interface ChapterIndexProps {
   battles: Battle[];
   onEnter: (battleId: string) => void;
+  /** Main campaign beats for the active branch; listed above battles when provided. */
+  beats?: ChapterBeat[] | undefined;
+  /** Currently active beat id, highlighted in the campaign list. */
+  activeBeatId?: string | undefined;
+  /** Jump to a main campaign beat. */
+  onSelectBeat?: ((beatId: string) => void) | undefined;
   /** Open on mount. The app starts closed; the gallery shows the list. */
   defaultOpen?: boolean;
 }
 
-export function ChapterIndex({ battles, onEnter, defaultOpen = false }: ChapterIndexProps) {
+export function ChapterIndex({
+  battles,
+  onEnter,
+  beats = [],
+  activeBeatId,
+  onSelectBeat,
+  defaultOpen = false,
+}: ChapterIndexProps) {
   const [open, setOpen] = useState(defaultOpen);
+  const root = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  // The list unmounts when it closes, so the keyboard has to be put back on
-  // the control that closed it rather than dropped on the document.
-  const close = () => {
+  const panelId = useId();
+
+  const close = useCallback((returnFocus = false) => {
     setOpen(false);
-    toggle.current?.focus();
-  };
-  // The index reads in the order the campaign ran, not the order the pack file
-  // happens to list them (sand-neh.12). The sort is stable, so the two
-  // backstory chapters — which share the clamped window at the start of the
-  // pack — keep the pack's order: the origins of the plan, then the crisis
-  // that set it off.
+    if (returnFocus) toggle.current?.focus();
+  }, []);
+
+  useDismiss(open, close, root);
+
   const ordered = useMemo(
     () =>
       [...battles].sort((a, b) => Date.parse(a.timeRange.start) - Date.parse(b.timeRange.start)),
     [battles],
   );
-  if (battles.length === 0) return null;
+
+  const hasBeats = beats.length > 0 && onSelectBeat !== undefined;
+  if (battles.length === 0 && !hasBeats) return null;
+
   return (
-    <>
+    <div className="chapter-index" ref={root}>
       <button
         type="button"
         ref={toggle}
         className="chapter-index__toggle"
         aria-expanded={open}
-        aria-controls="chapter-index"
+        aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((v) => !v)}
-        title="The chapters and zoom-ins this pack carries"
+        title="Campaign chapters, battles and zoom-ins"
       >
         <span aria-hidden="true" className="chapter-index__caret">
           {open ? '▾' : '▸'}
         </span>
-        {summaryLabel(battles)}
+        {summaryLabel(battles, beats.length)}
       </button>
       {open && (
-        <ul
-          id="chapter-index"
-          className="chapter-index__list"
-          aria-label="Chapters and zoom-ins"
-          // Escape closes the index the way it closes every other disclosure,
-          // from wherever the keyboard has reached inside it.
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') close();
-          }}
-        >
-          {ordered.map((b) => (
-            <li key={b.id}>
-              <button
-                type="button"
-                className="chapter-index__entry"
-                aria-label={`${openLabel(b)}, ${whenLabel(b)}`}
-                title={b.summary}
-                onClick={() => {
-                  setOpen(false);
-                  onEnter(b.id);
-                }}
-              >
-                <span className="chapter-index__title">{b.title}</span>
-                {/* The kind and the when read as one eyebrow under the title.
-                    On one line beside it the longest span — "18 Aug – 14 Sep
-                    1914" — takes half the column and shreds the long titles
-                    into four lines; under it, both are whole. */}
-                <span aria-hidden="true" className="chapter-index__meta">
-                  <span className="chapter-index__kind">{kindLabel(b)}</span>
-                  <span className="chapter-index__sep">·</span>
-                  <span className="chapter-index__when">{whenLabel(b)}</span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div id={panelId} className="chapter-index__panel">
+          {hasBeats && (
+            <div className="chapter-index__section">
+              <p className="chapter-index__heading">Campaign beats</p>
+              <ul className="chapter-index__list" aria-label="Campaign beats">
+                {beats.map((b) => {
+                  const active = b.id === activeBeatId;
+                  return (
+                    <li key={b.id}>
+                      <button
+                        type="button"
+                        className="chapter-index__entry"
+                        data-active={active || undefined}
+                        aria-current={active ? 'step' : undefined}
+                        aria-label={`Go to ${needsHypotheticalLabel(b) ? 'Hypothetical · ' : ''}${b.title}, ${beatWhen(b)}`}
+                        onClick={() => {
+                          close(true);
+                          onSelectBeat(b.id);
+                        }}
+                      >
+                        <span className="chapter-index__title">{b.title}</span>
+                        <span aria-hidden="true" className="chapter-index__meta">
+                          {needsHypotheticalLabel(b) && (
+                            <>
+                              <span className="chapter-index__kind">Hypothetical</span>
+                              <span className="chapter-index__sep">·</span>
+                            </>
+                          )}
+                          <span className="chapter-index__when">{beatWhen(b)}</span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+          {ordered.length > 0 && (
+            <div className="chapter-index__section">
+              {hasBeats && <p className="chapter-index__heading">Chapters and zoom-ins</p>}
+              <ul className="chapter-index__list" aria-label="Chapters and zoom-ins">
+                {ordered.map((b) => (
+                  <li key={b.id}>
+                    <button
+                      type="button"
+                      className="chapter-index__entry"
+                      aria-label={`${openLabel(b)}, ${whenLabel(b)}`}
+                      title={b.summary}
+                      onClick={() => {
+                        // Entering a level takes this whole control away; the
+                        // breadcrumb then moves focus on to the level's name.
+                        close(true);
+                        onEnter(b.id);
+                      }}
+                    >
+                      <span className="chapter-index__title">{b.title}</span>
+                      <span aria-hidden="true" className="chapter-index__meta">
+                        <span className="chapter-index__kind">{kindLabel(b)}</span>
+                        <span className="chapter-index__sep">·</span>
+                        <span className="chapter-index__when">{whenLabel(b)}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       )}
-    </>
+    </div>
   );
 }

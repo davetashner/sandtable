@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { Battle } from '../packs/schema/index.js';
+import { Breadcrumb } from './Breadcrumb.js';
 import { ChapterIndex } from './ChapterIndex.js';
 
 /** Only the fields the index reads. Routes of its own make it a zoom-in. */
@@ -138,5 +140,127 @@ describe('<ChapterIndex>', () => {
     fireEvent.keyDown(screen.getByRole('list'), { key: 'Escape' });
     expect(screen.queryByRole('list')).toBeNull();
     expect(toggle).toHaveFocus();
+  });
+
+  it('lists main campaign beats alongside battles and jumps to a beat on click', () => {
+    const onSelectBeat = vi.fn();
+    render(
+      <ChapterIndex
+        battles={battles}
+        beats={[
+          { id: 'beat-1', title: 'Mobilization', dateLabel: '2–4 August 1914' },
+          { id: 'beat-2', title: 'The frontier battles', dateLabel: '20–24 August 1914' },
+        ]}
+        activeBeatId="beat-1"
+        onSelectBeat={onSelectBeat}
+        onEnter={() => {}}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: '6 chapters and zoom-ins' }));
+    const mob = screen.getByRole('button', { name: 'Go to Mobilization, 2–4 August 1914' });
+    expect(mob).toHaveAttribute('aria-current', 'step');
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Go to The frontier battles, 20–24 August 1914' }),
+    );
+    expect(onSelectBeat).toHaveBeenCalledWith('beat-2');
+    expect(screen.queryByRole('list')).toBeNull();
+  });
+
+  it('gives the keyboard back to the control after a beat is chosen', () => {
+    const onSelectBeat = vi.fn();
+    render(
+      <ChapterIndex
+        battles={battles}
+        beats={[{ id: 'beat-1', title: 'Mobilization', dateLabel: '2–4 August 1914' }]}
+        onSelectBeat={onSelectBeat}
+        onEnter={() => {}}
+      />,
+    );
+    const toggle = screen.getByRole('button', { name: '6 chapters and zoom-ins' });
+    fireEvent.click(toggle);
+    const entry = screen.getByRole('button', { name: /^Go to Mobilization/ });
+    entry.focus();
+    fireEvent.click(entry);
+    expect(onSelectBeat).toHaveBeenCalledWith('beat-1');
+    expect(toggle).toHaveFocus();
+  });
+
+  it('moves the keyboard to the level it entered, whose arrival removes the control', () => {
+    function Harness() {
+      const [focus, setFocus] = useState<Battle>();
+      return (
+        <Breadcrumb
+          campaignTitle="Campaign"
+          battles={battles}
+          focus={focus}
+          onEnter={(id) => setFocus(battles.find((b) => b.id === id))}
+          onExit={() => setFocus(undefined)}
+        />
+      );
+    }
+    render(<Harness />);
+    fireEvent.click(screen.getByRole('button', { expanded: false }));
+    const entry = screen.getByRole('button', { name: /^Zoom in to Liège,/ });
+    entry.focus();
+    fireEvent.click(entry);
+    expect(screen.getByText('Liège')).toHaveFocus();
+  });
+
+  it('says "Hypothetical" once per counterfactual beat, whatever its own words say', () => {
+    render(
+      <ChapterIndex
+        battles={[]}
+        beats={[
+          {
+            id: 'a',
+            title: 'The wide wheel',
+            dateLabel: 'Hypothetical — late August 1914',
+            hypothetical: true,
+          },
+          {
+            id: 'b',
+            title: 'Hypothetical: a third strike on the base',
+            dateLabel: 'Hypothetical — from the afternoon of 7 December 1941',
+            hypothetical: true,
+          },
+        ]}
+        onSelectBeat={() => {}}
+        onEnter={() => {}}
+        defaultOpen
+      />,
+    );
+    const wheel = screen.getByRole('button', {
+      name: 'Go to Hypothetical · The wide wheel, late August 1914',
+    });
+    const strike = screen.getByRole('button', {
+      name: 'Go to Hypothetical: a third strike on the base, from the afternoon of 7 December 1941',
+    });
+    for (const entry of [wheel, strike])
+      expect(entry.textContent.match(/hypothetical/gi)).toHaveLength(1);
+  });
+
+  it('dismisses on an outside pointer click', () => {
+    open();
+    expect(screen.getByRole('list')).toBeInTheDocument();
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole('list')).toBeNull();
+  });
+
+  it('closes when focus leaves the popover without dragging focus back', () => {
+    render(
+      <div>
+        <ChapterIndex battles={battles} onEnter={() => {}} />
+        <button type="button">After index</button>
+      </div>,
+    );
+    const toggle = screen.getByRole('button', { name: '6 chapters and zoom-ins' });
+    act(() => toggle.focus());
+    fireEvent.click(toggle);
+    expect(screen.getByRole('list')).toBeInTheDocument();
+
+    const after = screen.getByRole('button', { name: 'After index' });
+    act(() => after.focus());
+    expect(screen.queryByRole('list')).toBeNull();
+    expect(after).toHaveFocus();
   });
 });

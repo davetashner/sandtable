@@ -2,22 +2,36 @@
 
 .timeline {
   display: grid;
-  gap: 10px;
+  gap: 6px;
   outline: none;
 }
 
 .timeline__head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px 16px;
   flex-wrap: wrap;
+}
+
+.timeline__head-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+/* Meanwhile filter docked inside the timeline bar (sand-vys.6). */
+.timeline__head-tools .meanwhile {
+  padding-top: 0;
 }
 
 .timeline__now {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
   min-width: 0;
 }
@@ -25,14 +39,14 @@
 .timeline__counter {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 22px;
+  font-size: var(--fs-xl);
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
 
 .timeline__date {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -40,11 +54,11 @@
 /* The chapter the clock is in, named in full — the only place the app names
    it on the timeline now (sand-neh.28), so it reads at body size. */
 .timeline__phase {
-  font-size: var(--fs-md);
+  font-size: var(--fs-sm);
   color: var(--ink);
   padding: 2px 8px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--panel-2);
 }
 
@@ -64,11 +78,11 @@
   border: 1px solid var(--line);
   background: var(--panel-2);
   color: var(--ink);
-  border-radius: 8px;
-  min-width: 34px;
-  height: 30px;
-  padding: 0 9px;
-  font-size: 12px;
+  border-radius: var(--radius-sm);
+  min-width: 32px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: var(--fs-xs);
   line-height: 1;
   cursor: pointer;
 }
@@ -78,9 +92,9 @@
 }
 
 .timeline__button--play {
-  min-width: 44px;
+  min-width: 40px;
   color: var(--brass);
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 .timeline__button--play[aria-pressed='true'] {
@@ -94,48 +108,32 @@
   border: 1px solid var(--line);
   background: var(--panel-2);
   color: var(--ink);
-  border-radius: 8px;
-  height: 30px;
+  border-radius: var(--radius-sm);
+  height: 28px;
   padding: 0 10px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   cursor: pointer;
 }
 
 /* ---- track ---- */
 
-/* The track is four stacked rows, and after sand-pmz.4 they do not share
-   pixels: two 24px targets cannot live in the same band, because whichever is
-   later in the DOM takes the overlap. Chapters 0–26, which is a row of buttons
-   as of sand-vys.4 · markers 28–52 · scrubber 54–78 (its 4px rail at 64, where
-   the progress fill sits) · ticks from 72. */
+/* Four non-overlapping rows: chapters 0–26 · markers 28–52 · scrubber 54–78
+   (rail at 64) · ticks from 72. */
 .timeline__track {
   position: relative;
-  height: 100px;
-  margin-top: 4px;
+  height: 94px;
+  margin-top: 2px;
 }
 
 .timeline__phases {
   position: absolute;
   inset: 0 0 auto 0;
   height: var(--target-min);
-  /* `cqw` below is a hundredth of this row, so a button and the band inside it
-     can both be measured against the strip. */
   container-type: inline-size;
   isolation: isolate;
 }
 
-/* A band is a chapter's span on the clock (sand-neh.28). It carried its title
-   until the measurements said what that cost: width here is proportional to a
-   chapter's *duration*, and duration has nothing to do with the length of its
-   name, so 14 of 16 labels ellipsed away. The full title of the chapter the
-   clock is in is printed two rows above, in `.timeline__phase`; the whole list
-   is the chapter index (ADR 0013); and `title` names the band on hover.
-
-   The button is the target and the fill is the band (sand-vys.4). The button is
-   never narrower than the floor: it is centred on a band too short to fill it,
-   and held inside the strip at either end. `--at` and `--width` are the band's
-   own, set by `layBands` in Timeline.tsx. */
 .timeline__band {
   --left: clamp(
     0px,
@@ -155,21 +153,17 @@
   cursor: pointer;
 }
 
-/* Above every button in the row, not only its own: where two buttons overlap,
-   what is clicked is the band under the pointer. */
 .timeline__band-fill {
   position: absolute;
   z-index: 1;
-  top: 2px;
-  bottom: 2px;
+  top: 3px;
+  bottom: 3px;
   left: calc(var(--at) - var(--left));
   width: var(--width);
   border-left: 1px solid var(--line);
   background: color-mix(in srgb, var(--brass) 10%, transparent);
 }
 
-/* Drawn wider than its time when it has to be (`layBands`), so it goes over the
-   start of the long band after it. */
 .timeline__band[data-brief] .timeline__band-fill {
   z-index: 2;
 }
@@ -190,7 +184,6 @@
   background: color-mix(in srgb, var(--brass) 40%, transparent);
 }
 
-/* The ring clears the neighbouring bands while the keyboard is here. */
 .timeline__band:focus-visible {
   z-index: 3;
 }
@@ -199,7 +192,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 72px;
+  top: 70px;
   height: 24px;
   pointer-events: none;
 }
@@ -219,7 +212,7 @@
 
 .timeline__tick-label {
   position: absolute;
-  top: 11px;
+  top: 10px;
   left: 0;
   transform: translateX(-50%);
   font-family: var(--font-mono);
@@ -228,9 +221,6 @@
   white-space: nowrap;
 }
 
-/* The first and last labels align to their edge rather than centring on it;
-   half a date hanging off the end of the strip is a horizontal scrollbar on
-   the whole page (ADR 0011's audit reads it as page-h-overflow). */
 .timeline__tick[data-edge='start'] .timeline__tick-label {
   transform: none;
 }
@@ -243,15 +233,10 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 28px;
+  top: 26px;
   height: 24px;
 }
 
-/* A 24px square centred on the instant (sand-pmz.4). It used to be as wide
-   as its label — 90px of invisible, opacity-0 text that still took clicks, so
-   two markers a fortnight apart on a campaign strip had overlapping targets
-   and the dot you aimed at was 9px of it. The label is out of flow now and
-   takes no pointer events, so what you can hit is exactly what you can see. */
 .timeline__marker {
   position: absolute;
   top: 0;
@@ -300,10 +285,149 @@
   opacity: 1;
 }
 
+/* Numbered cluster pill (+N) for overlapping markers (sand-vys.6). */
+.timeline__cluster {
+  width: auto;
+  min-width: var(--target-min);
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--brass-dim);
+  border-radius: var(--radius-pill);
+  background: var(--panel-2);
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.timeline__cluster:hover,
+.timeline__cluster[aria-expanded='true'] {
+  border-color: var(--brass);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.timeline__cluster[data-past] {
+  border-color: var(--brass);
+}
+
+.timeline__cluster-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline__cluster-popover {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: clamp(0px, calc(var(--cluster-x, 50%) - 150px), calc(100% - 300px));
+  z-index: 35;
+  width: min(300px, 100%);
+  max-height: min(48dvh, 320px);
+  overflow-y: auto;
+  padding: var(--space-2);
+  border: 1px solid var(--brass);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.timeline__cluster-head {
+  margin: 0 0 var(--space-1);
+  padding: 0 4px var(--space-1);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.timeline__cluster-close,
+.instruments__close {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel-2);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.timeline__cluster-close:hover,
+.instruments__close:hover {
+  border-color: var(--brass);
+}
+
+.timeline__cluster-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.timeline__cluster-item {
+  appearance: none;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+  text-align: left;
+  cursor: pointer;
+}
+
+.timeline__cluster-item:hover {
+  background: var(--panel-2);
+  color: var(--brass);
+}
+
+.timeline__cluster-glyph {
+  font-size: var(--fs-xs);
+  color: var(--brass);
+  text-align: center;
+}
+
+.timeline__cluster-item[data-kind='science'] .timeline__cluster-glyph {
+  color: var(--french);
+}
+
+.timeline__cluster-title {
+  min-width: 0;
+}
+
+.timeline__cluster-date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .timeline__progress {
   position: absolute;
   left: 0;
-  top: 64px;
+  top: 62px;
   height: 4px;
   background: var(--brass);
   border-radius: 2px;
@@ -314,10 +438,8 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 54px;
+  top: 52px;
   width: 100%;
-  /* 24px, not 20: the scrubber is the control the whole strip is for, and it
-     was the one under the target floor (sand-pmz.4). The rail stays 4px. */
   height: 24px;
   margin: 0;
   appearance: none;
@@ -359,13 +481,13 @@
 
 @media (max-width: 640px) {
   .timeline__counter {
-    font-size: 18px;
+    font-size: var(--fs-lg);
   }
 }
 
 /* card glyphs (ADR 0006): tech ⚙, science ✦, document ▢, decision ◇, battle ◆ */
 .timeline__marker-glyph {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 12px;
   color: var(--brass);
   background: var(--panel);
@@ -379,7 +501,7 @@
 
 .timeline__marker[data-kind='decision'] .timeline__marker-glyph {
   color: var(--brass);
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 .timeline__marker:not([data-past]) .timeline__marker-glyph {
@@ -399,16 +521,13 @@
   }
 
   .timeline__counter {
-    font-size: 16px;
+    font-size: var(--fs-lg);
   }
 
   .timeline__date {
     font-size: var(--fs-xs);
   }
 
-  /* The stripe is drawn narrower on a phone, inside a row that keeps the
-     target floor. Rows: chapters 0–26, drawn 7–19 · markers 27–51 · scrubber
-     53–81, rail at 65 · ticks from 69. */
   .timeline__band-fill {
     top: 7px;
     bottom: 7px;
@@ -439,5 +558,11 @@
 
   .timeline__marker-label {
     display: none;
+  }
+
+  .timeline__cluster-popover {
+    left: 0;
+    right: 0;
+    width: auto;
   }
 }

@@ -10,6 +10,9 @@ vi.mock('./engine/map/MapView.js', () => ({
 }));
 
 const { App } = await import('./App.tsx');
+const { loadCardViews } = await import('./features/dossier/dossier-card-loader.js');
+// Fetched when idle in the app; here already, so a card opens in the render that asks.
+await loadCardViews();
 const { seed } = await import('./packs/seed.js');
 
 const open = (search: string) => {

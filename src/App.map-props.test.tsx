@@ -12,6 +12,9 @@ vi.mock('./ui/MapSurface.js', () => ({
 }));
 
 const { App } = await import('./App.tsx');
+const { loadCardViews } = await import('./features/dossier/dossier-card-loader.js');
+// Fetched when idle in the app; here already, so a card opens in the render that asks.
+await loadCardViews();
 
 it('hands the map the pack’s sides, which colour the commanders and name the roster', async () => {
   window.history.replaceState(null, '', '/?t=1914-09-01T00:00:00Z');

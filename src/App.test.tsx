@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { parseViewState } from './engine/url-state.js';
 
 // MapLibre needs WebGL; the map surface has its own tests (src/engine/map).
@@ -8,6 +8,35 @@ vi.mock('./engine/map/MapView.js', () => ({
 }));
 
 const { App } = await import('./App.tsx');
+const { loadCardViews } = await import('./features/dossier/dossier-card-loader.js');
+// Fetched when idle in the app; here already, so a card opens in the render that asks.
+await loadCardViews();
+
+/** Find a timeline marker directly, or open whichever cluster pill holds it. */
+function findTimelineMarker(pattern: RegExp | string): HTMLElement {
+  const name = typeof pattern === 'string' ? `Open ${pattern}` : pattern;
+  const direct = screen.queryByRole('button', { name });
+  if (direct) return direct;
+  const match =
+    typeof pattern === 'string'
+      ? (title: string) => title.includes(pattern)
+      : (title: string) =>
+          title.split(' · ').some((item) => pattern.test(`Open ${item}`) || pattern.test(item));
+  const host = [...document.querySelectorAll<HTMLButtonElement>('.timeline__cluster')].find((c) =>
+    match(c.title),
+  );
+  if (!host) throw new Error(`No timeline marker or cluster found for ${String(pattern)}`);
+  fireEvent.click(host);
+  return screen.getByRole('button', { name });
+}
+
+/** Whether any solo marker or cluster pill currently carries a marker title. */
+function hasTimelineMarker(title: string): boolean {
+  if (screen.queryByRole('button', { name: new RegExp(title) })) return true;
+  return [...document.querySelectorAll<HTMLButtonElement>('.timeline__cluster')].some((c) =>
+    c.title.includes(title),
+  );
+}
 
 describe('App shell', () => {
   it('renders the title and the three surfaces', async () => {
@@ -78,9 +107,7 @@ describe('App shell', () => {
     expect(window.location.search).not.toContain('card=');
     expect(screen.getByRole('heading', { level: 2, name: /Liège holds/ })).toBeInTheDocument();
     // the ⚙ glyph on the timeline opens the railways card and seeks to its moment
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Open Railways and the mobilization timetable' }),
-    );
+    fireEvent.click(findTimelineMarker('Railways and the mobilization timetable'));
     expect(window.location.search).toContain('card=1914:tech-railways-mobilization');
     expect(screen.getByText('Day 0')).toBeInTheDocument(); // 2 Aug 1914 = pack start
   }, 15000);
@@ -136,13 +163,7 @@ describe('App shell', () => {
   it('opens a decision point from its ◇ glyph, records the pick in the URL and reveals the verdict', async () => {
     window.history.replaceState(null, '', '/?t=1914-08-20T00:00:00Z');
     render(<App />);
-    fireEvent.click(
-      await screen.findByRole(
-        'button',
-        { name: 'Open Two corps for East Prussia?' },
-        { timeout: 8000 },
-      ),
-    );
+    fireEvent.click(findTimelineMarker('Two corps for East Prussia?'));
     expect(window.location.search).toContain('card=1914:decision-1914-08-25-two-corps-east');
     expect(screen.getByText('Decision point ◇')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Keep every corps on the right wing/ }));
@@ -180,7 +201,9 @@ describe('App shell', () => {
   it('names the campaign, and the zoom-in, in the header and the tab', () => {
     window.history.replaceState(null, '', '/?t=1914-09-01T00:00:00Z');
     const { unmount } = render(<App />);
-    expect(screen.getByText('Operational study · 2 Aug – 25 Nov 1914')).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Focus' })).toHaveTextContent(
+      'The Schlieffen Plan and the march to the Marne',
+    );
     expect(document.title).toBe('The Schlieffen Plan and the march to the Marne · Sandtable');
     unmount();
     window.history.replaceState(null, '', '/?focus=1914:marne');
@@ -188,6 +211,24 @@ describe('App shell', () => {
     expect(document.title).toBe(
       'First Battle of the Marne · The Schlieffen Plan and the march to the Marne · Sandtable',
     );
+  });
+
+  it('jumps to a campaign beat from the floating chapter index and toggles light/dark theme', () => {
+    window.history.replaceState(null, '', '/?t=1914-08-04T06:00:00Z');
+    document.documentElement.removeAttribute('data-theme');
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: '13 chapters and zoom-ins' }));
+    const beatsList = screen.getByRole('list', { name: 'Campaign beats' });
+    fireEvent.click(within(beatsList).getByRole('button', { name: /^Go to Liège holds/ }));
+    expect(screen.getByRole('heading', { level: 2, name: /Liège holds/ })).toBeInTheDocument();
+
+    const themeBtn = screen.getByRole('button', { name: 'Dark theme' });
+    fireEvent.click(themeBtn);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    fireEvent.click(themeBtn);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    document.documentElement.removeAttribute('data-theme');
   });
 
   it('shows the plan-vs-reality gauges under the timeline and opens the timetable card', async () => {
@@ -471,13 +512,9 @@ describe('App shell', () => {
         'false',
       );
       // the hidden field's glyphs really are off the timeline
-      expect(
-        screen.queryByRole('button', { name: /Open The eclipse that did not test relativity/ }),
-      ).not.toBeInTheDocument();
+      expect(hasTimelineMarker('The eclipse that did not test relativity')).toBe(false);
       // ideas & culture was never switched off, so its glyph is still there
-      expect(
-        screen.getByRole('button', { name: /Open The Manifesto of the Ninety-Three/ }),
-      ).toBeInTheDocument();
+      expect(findTimelineMarker(/Open The Manifesto of the Ninety-Three/)).toBeInTheDocument();
     });
 
     it('keeps "Meanwhile" cards from outside the campaign off the strip, but reachable', () => {
@@ -506,17 +543,11 @@ describe('App shell', () => {
       expect(
         screen.getByText(/1 January 1915/, { selector: '.timeline__date' }),
       ).toBeInTheDocument();
-      expect(
-        screen.getByRole('button', { name: /Open Noether's theorem, 1918/ }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole('button', { name: /Open The eclipse of 29 May 1919/ }),
-      ).toBeInTheDocument();
+      expect(findTimelineMarker(/Open Noether's theorem, 1918/)).toBeInTheDocument();
+      expect(findTimelineMarker(/Open The eclipse of 29 May 1919/)).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Mathematics' })).toBeInTheDocument();
       // and the campaign's own cards are not on this strip
-      expect(
-        screen.queryByRole('button', { name: /Open The Manifesto of the Ninety-Three/ }),
-      ).not.toBeInTheDocument();
+      expect(hasTimelineMarker('The Manifesto of the Ninety-Three')).toBe(false);
       // leaving does not park the reader on the last day of the campaign
       fireEvent.click(screen.getByRole('button', { name: 'Back to the campaign' }));
       expect(window.location.search).not.toContain('focus=');
@@ -547,9 +578,7 @@ describe('App shell', () => {
       expect(window.location.search).toContain('layers=-commanders');
       fireEvent.click(screen.getByRole('button', { name: 'Physics' }));
       expect(window.location.search).toContain('layers=-commanders,-meanwhile.physics');
-      expect(
-        screen.queryByRole('button', { name: /Open The eclipse that did not test relativity/ }),
-      ).not.toBeInTheDocument();
+      expect(hasTimelineMarker('The eclipse that did not test relativity')).toBe(false);
       fireEvent.click(screen.getByRole('button', { name: 'Commanders on the map' }));
       fireEvent.click(screen.getByRole('button', { name: 'Physics' }));
       expect(window.location.search).not.toContain('layers=');
@@ -594,5 +623,58 @@ describe('App shell', () => {
     // still where the tour left us
     expect(window.location.search).toContain('focus=1914:marne');
     expect(screen.getByRole('button', { name: /^Play the story/ })).toBeInTheDocument();
+  });
+
+  it('preserves authored date precision for partial and out-of-range documents in timeline clusters', () => {
+    window.history.replaceState(null, '', '/?t=1914-08-04T06:00:00Z');
+    render(<App />);
+    const schlieffenBtn = findTimelineMarker(/^Open Schlieffen's memorandum/);
+    const schlieffenDate = schlieffenBtn.querySelector('.timeline__cluster-date')?.textContent;
+    expect(schlieffenDate).toBe('Dec 1905');
+
+    const blankChequeBtn = screen.getByRole('button', { name: /^Open The 'blank cheque'/ });
+    const blankChequeDate = blankChequeBtn.querySelector('.timeline__cluster-date')?.textContent;
+    expect(blankChequeDate).toBe('6 Jul 1914');
+  });
+
+  it('closes the expanded Instruments drawer when focus moves behind it and prevents overlapping popovers', () => {
+    window.history.replaceState(null, '', '/?t=1914-08-24T12:00:00Z');
+    render(<App />);
+
+    const gauges = screen.getByRole('button', { name: /Gauges/ });
+    const chapterToggle = screen.getByRole('button', { name: '13 chapters and zoom-ins' });
+    const cluster = document.querySelector<HTMLButtonElement>('.timeline__cluster');
+    expect(cluster).not.toBeNull();
+
+    // 1. Expand Instruments drawer, then move keyboard focus behind it onto a timeline cluster.
+    act(() => gauges.focus());
+    fireEvent.click(gauges);
+    expect(screen.getByRole('region', { name: 'Detailed instruments' })).toBeInTheDocument();
+
+    act(() => cluster!.focus());
+    expect(screen.queryByRole('region', { name: 'Detailed instruments' })).toBeNull();
+    expect(gauges).toHaveAttribute('aria-expanded', 'false');
+    expect(cluster).toHaveFocus();
+
+    // 2. Opening the cluster popover leaves only that popover open.
+    fireEvent.click(cluster!);
+    expect(document.querySelector('.timeline__cluster-popover')).not.toBeNull();
+    expect(screen.queryByRole('region', { name: 'Detailed instruments' })).toBeNull();
+
+    // 3. Activating Gauges directly (without pointerdown/focus) dismisses the cluster popover.
+    fireEvent.click(gauges);
+    expect(screen.getByRole('region', { name: 'Detailed instruments' })).toBeInTheDocument();
+    expect(document.querySelector('.timeline__cluster-popover')).toBeNull();
+
+    // 4. Activating ChapterIndex directly dismisses the Instruments drawer so popovers never overlap.
+    fireEvent.click(chapterToggle);
+    expect(document.querySelector('.chapter-index__panel')).not.toBeNull();
+    expect(screen.queryByRole('region', { name: 'Detailed instruments' })).toBeNull();
+    expect(gauges).toHaveAttribute('aria-expanded', 'false');
+
+    // 5. Moving focus from ChapterIndex back to Gauges dismisses ChapterIndex without chasing focus.
+    act(() => gauges.focus());
+    expect(document.querySelector('.chapter-index__panel')).toBeNull();
+    expect(gauges).toHaveFocus();
   });
 });

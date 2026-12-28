@@ -18,6 +18,9 @@ vi.mock('./packs/seed.js', async (original) => {
 });
 
 const { App } = await import('./App.tsx');
+const { loadCardViews } = await import('./features/dossier/dossier-card-loader.js');
+// Fetched when idle in the app; here already, so a card opens in the render that asks.
+await loadCardViews();
 const { seed } = await import('./packs/seed.js');
 
 it('begins at the first chapter, on the map and in the dossier', async () => {

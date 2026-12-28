@@ -5,6 +5,7 @@
  * ?card=<id>.
  */
 /* eslint-disable react-refresh/only-export-components -- card view + its field table live together */
+import { MONTHS_LONG } from '../engine/ticks.js';
 import type { ScienceCard, ScienceField, Source } from '../packs/schema/index.js';
 import { Card } from './Card.js';
 import { linksToChips, type EntityLabeller } from './TechCardView.js';
@@ -24,22 +25,8 @@ export const SCIENCE_FIELDS = Object.keys(SCIENCE_FIELD_LABEL) as ScienceField[]
 export function whenLabel(when: string): string {
   const [date] = when.split('T');
   const parts = (date ?? '').split('-').map(Number);
-  const months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
-  if (parts.length === 3) return `${parts[2]} ${months[parts[1]! - 1]} ${parts[0]}`;
-  if (parts.length === 2) return `${months[parts[1]! - 1]} ${parts[0]}`;
+  if (parts.length === 3) return `${parts[2]} ${MONTHS_LONG[parts[1]! - 1]} ${parts[0]}`;
+  if (parts.length === 2) return `${MONTHS_LONG[parts[1]! - 1]} ${parts[0]}`;
   return String(parts[0]);
 }
 

@@ -7,13 +7,20 @@
    it — a mode of the map surface, not a fourth panel (ADR 0006), which is why
    nothing here survives losing focus. */
 
+/* Positioned cleanly below the top-left SideKey + FollowStory overlay using
+   the overlay's live measured height (`--map-key-height`, synced by MapObjects)
+   with `--target-min` as the collapsed fallback, so the keyboard roster never
+   overlaps the map's colour key even when the key is expanded (sand-vys.6). */
 .map-objects {
+  --map-objects-top: calc(
+    var(--space-4) + var(--map-key-height, var(--target-min)) + var(--space-3)
+  );
   position: absolute;
-  top: var(--space-2);
-  left: var(--space-2);
-  z-index: 2;
-  max-width: calc(100% - var(--space-4));
-  max-height: calc(100% - var(--space-4));
+  top: var(--map-objects-top);
+  left: var(--space-4);
+  z-index: 3;
+  max-width: calc(100% - var(--space-5));
+  max-height: calc(100% - var(--map-objects-top) - var(--space-4));
   display: flex;
   flex-direction: column;
   align-items: flex-start;

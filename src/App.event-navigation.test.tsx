@@ -23,6 +23,9 @@ vi.mock('virtual:sandtable-pack', async () => {
 vi.mock('./ui/MapSurface.js', () => ({ default: () => null }));
 
 const { App } = await import('./App.js');
+const { loadCardViews } = await import('./features/dossier/dossier-card-loader.js');
+// Fetched when idle in the app; here already, so a card opens in the render that asks.
+await loadCardViews();
 const { packIndex, seed } = await import('./packs/seed.js');
 
 const slot = (name: string) => new URLSearchParams(window.location.search).get(name);

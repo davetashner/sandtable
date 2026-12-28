@@ -10,7 +10,8 @@ the clock and the URL, and hands a component its props.
   `useCard`, and `useLabeller` for naming and opening an entity by id.
 - `map/` — the map section, the key over it and the commanders switch.
 - `dossier/` — the panel, its card for whatever family is open and the way back
-  through linked ones, the chips, the cast, and stepping from beat to beat.
+  through linked ones, the chips, the cast, and stepping from beat to beat. The
+  card views are fetched when idle (`dossier-card-loader.ts`), not at boot.
 - `timeline/` — the strip, its gauges, and the "Meanwhile" science layer.
 - `highlight/` — what the map rings: the entity pointed at in the dossier, else
   the open card. Anything that names an entity carries `data-entity`, and one

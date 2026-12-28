@@ -60,6 +60,7 @@
 }
 
 .sheet__body {
+  position: relative;
   min-height: 0;
   overflow: auto;
   padding: 0 14px 14px;
