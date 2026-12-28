@@ -6,6 +6,7 @@ from: 1914-10-31T00:00:00Z
 to: 1914-11-12T00:00:00Z
 branch: 1914:historical
 media: media:person/falkenhayn-erich/portrait-colorized
+narration: cue:narration-1914-schlieffen-marne-gheluvelt
 links:
   events: ['1914:event-gheluvelt', '1914:event-nonne-bosschen', '1914:event-first-ypres']
   battles: ['1914:ypres']

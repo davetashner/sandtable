@@ -144,18 +144,18 @@ describe('every beat in the tree', () => {
 
 describe('glossaryFor', () => {
   it('takes whole words only, and an initialism only in capitals', () => {
-    expect(glossaryFor("Oahu's Nagumo")).toEqual({ Nagumo: 'Nah-goo-moh', Oahu: 'Oh-ah-hoo' });
+    expect(glossaryFor("Agana's Chūichi")).toEqual({ Agana: 'Aganya', Chūichi: 'Chuichi' });
     expect(glossaryFor('Monsoon, bef')).toEqual({});
     expect(glossaryFor('the BEF at Épinal')).toHaveProperty('Épinal');
   });
 
-  it('knows a ship with or without its macron, and an aircraft in the plural', () => {
-    expect(glossaryFor("Hiryū, and carrier Hiryu's engineers")).toEqual({
-      Hiryu: 'Heer-yoo',
-      Hiryū: 'Heer-yoo',
+  it('normalizes macrons to plain ASCII, and knows an aircraft in the plural', () => {
+    expect(glossaryFor("Hiryū, and carrier Shōkaku's air group")).toEqual({
+      Hiryū: 'Hiryu',
+      Shōkaku: 'Shokaku',
     });
     expect(glossaryFor('a flight of B-17s')).toEqual({ 'B-17s': 'B seventeens' });
-    expect(glossaryFor('the dry dock YFD-2')).toMatchObject({ 'YFD-2': 'Wye-Eff-Dee two' });
+    expect(glossaryFor('the dry dock YFD-2')).toMatchObject({ 'YFD-2': 'Wye Eff Dee two' });
   });
 });
 
@@ -185,7 +185,7 @@ describe('exportProject', () => {
         dave: { custom_voice: 'dave', voice_prompt: expect.stringMatching(/\S/) as string },
       },
     });
-    expect(readJson(out, 'glossary.json')).toHaveProperty('Nagumo');
+    expect(readJson(out, 'glossary.json')).toHaveProperty('Chūichi');
   });
 
   it('writes a chapter per beat with sequential turns in the cast voice', () => {
@@ -255,13 +255,13 @@ describe('exportProject', () => {
       const edited = chapterOf(out, 'ch01');
       edited.turns[1]!.retake = 3;
       writeFileSync(path, JSON.stringify(edited));
-      writeFileSync(join(out, 'glossary.json'), '{"Nagumo":"Nah-GOO-mo"}');
+      writeFileSync(join(out, 'glossary.json'), '{"Chūichi":"Chooichi"}');
       const report = exportProject({ era: ERA, out, root });
       expect(report.written).toEqual([]);
       expect(chapterOf(out, 'ch01')).toEqual(edited);
       expect(readJson(out, 'glossary.json')).toMatchObject({
-        Nagumo: 'Nah-GOO-mo',
-        Oahu: 'Oh-ah-hoo',
+        Chūichi: 'Chooichi',
+        Agana: 'Aganya',
       });
     });
 

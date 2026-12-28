@@ -18,6 +18,7 @@ import {
   UPLOAD_FILTERS,
   carryEncode,
   loudnormFilter,
+  selectAwsProfile,
   sourcesFor,
   targetLufsFor,
   type AudioIndexEntry,
@@ -118,6 +119,22 @@ describe('UPLOAD_FILTERS', () => {
   it('uploads derivatives only, since a narration master can be an .m4a too', () => {
     const included = UPLOAD_FILTERS.filter((_, i) => UPLOAD_FILTERS[i - 1] === '--include');
     expect(included).toEqual([`*/${DERIVED_DIR}/*.opus`, `*/${DERIVED_DIR}/*.m4a`]);
+  });
+});
+
+describe('selectAwsProfile', () => {
+  it('honours an explicit AWS_PROFILE override first', () => {
+    expect(selectAwsProfile('custom-profile', ['sandtable-deployer', 'default'])).toBe(
+      'custom-profile',
+    );
+  });
+
+  it('prefers sandtable-deployer when configured, else falls back to default or ambient credentials', () => {
+    expect(selectAwsProfile(undefined, ['default', 'sandtable-deployer'])).toBe(
+      'sandtable-deployer',
+    );
+    expect(selectAwsProfile(undefined, ['default'])).toBe('default');
+    expect(selectAwsProfile(undefined, [])).toBeUndefined();
   });
 });
 

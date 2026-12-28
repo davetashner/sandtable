@@ -58,7 +58,31 @@ export const TARGET_TP = -1.5;
 export const TARGET_LRA = 14;
 
 const BUCKET = process.env['ASSETS_BUCKET'] ?? 'sandtable-assets-205074708100';
-const PROFILE = process.env['AWS_PROFILE'] ?? 'sandtable-deployer';
+export function selectAwsProfile(
+  envProfile: string | undefined,
+  configuredProfiles: Iterable<string>,
+): string | undefined {
+  const explicit = envProfile?.trim();
+  if (explicit) return explicit;
+  const profiles = new Set(configuredProfiles);
+  if (profiles.has('sandtable-deployer')) return 'sandtable-deployer';
+  if (profiles.has('default')) return 'default';
+  return undefined;
+}
+
+function resolveAwsProfile(): string | undefined {
+  const explicit = process.env['AWS_PROFILE']?.trim();
+  if (explicit) return explicit;
+  const res = spawnSync('aws', ['configure', 'list-profiles'], { encoding: 'utf8' });
+  const configured =
+    res.status === 0 && res.stdout
+      ? res.stdout
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : [];
+  return selectAwsProfile(undefined, configured);
+}
 
 export interface AudioSource {
   /** Path under /assets/audio/, e.g. forty-days/.derived/forty-days.opus */
@@ -433,7 +457,13 @@ async function main() {
   for (const w of allWarnings) console.log(`  ! ${w}`);
 
   if (args.has('--upload')) {
-    console.log(`→ aws s3 sync ${AUDIO_ROOT} s3://${BUCKET}/audio (derivatives only)`);
+    const profile = resolveAwsProfile();
+    console.log(
+      `→ aws s3 sync ${AUDIO_ROOT} s3://${BUCKET}/audio (derivatives only${profile ? `, profile=${profile}` : ''})`,
+    );
+    const env = { ...process.env };
+    if (profile) env['AWS_PROFILE'] = profile;
+    else delete env['AWS_PROFILE'];
     execFileSync(
       'aws',
       [
@@ -446,7 +476,7 @@ async function main() {
         'public, max-age=31536000, immutable',
         '--only-show-errors',
       ],
-      { stdio: 'inherit', env: { ...process.env, AWS_PROFILE: PROFILE } },
+      { stdio: 'inherit', env },
     );
     console.log('uploaded');
   }

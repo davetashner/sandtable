@@ -6,6 +6,7 @@ from: 1914-11-12T00:00:00Z
 to: 1914-11-25T00:00:00Z
 branch: 1914:historical
 media: media:scene/1914-ausflug-nach-paris/railway-wagon-august-1914-colorized
+narration: cue:narration-1914-schlieffen-marne-the-line
 links:
   events: ['1914:event-continuous-front', '1914:event-first-ypres']
   tech: ['1914:tech-firepower-1914', '1914:tech-railways-mobilization']

@@ -6,6 +6,7 @@ from: 1914-09-02T00:00:00Z
 to: 1914-09-10T00:00:00Z
 branch: 1914:historical
 media: media:scene/1914-marne-german-infantry/german-infantry-marne-colorized
+narration: cue:narration-1914-schlieffen-marne-marne
 links:
   casualties: ['1914:casualties-marne']
   tech: ['1914:tech-aerial-reconnaissance']

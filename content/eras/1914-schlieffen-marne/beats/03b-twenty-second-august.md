@@ -4,6 +4,7 @@ title: '22 August: the bloodiest day'
 dateLabel: 22 August 1914
 from: 1914-08-22T00:00:00Z
 to: 1914-08-23T00:00:00Z
+narration: cue:narration-1914-schlieffen-marne-twenty-second-august
 links:
   casualties: ['1914:casualties-22-august']
   events: ['1914:event-battle-of-the-frontiers']
