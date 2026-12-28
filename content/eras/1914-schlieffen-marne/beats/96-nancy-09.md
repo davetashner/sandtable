@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-nancy-0909
-title: 'The forest is empty'
+title: 'The withdrawal from Nancy'
 dateLabel: '9–12 September 1914 (chapter)'
 from: 1914-09-09T00:00:00Z
 to: 1914-09-13T00:00:00Z
@@ -18,8 +18,8 @@ sources:
   - source: source:doughty-2005
 ---
 
-On 9 September sixty-seven heavy shells fall on the centre of Nancy and kill eight civilians. The city takes it as the beginning of a siege. It is the opposite: the guns are firing to cover a withdrawal that has already started.[^afgg-1-1]
+On 9 September sixty-seven heavy shells fell on the centre of Nancy and killed eight civilians. The city took it for the beginning of a siege. In fact the guns were covering a German withdrawal that had already begun.[^afgg-1-1]
 
-On the 11th and 12th the German 6th Army goes back behind the Seille, and French patrols push east into a forest that is empty. The front stops there. Apart from a few kilometres it will not move again until 1918 — the first stretch of the continuous line that is about to run from Switzerland to the sea.[^tyng-1935]
+On the 11th and 12th the 6th Army went back behind the river Seille, and French patrols pushing east found the forest of Champenoux empty. The front settled there. Apart from a few kilometres it did not move again until 1918. It became one of the first fixed stretches of the line that would soon run from Switzerland to the sea.[^tyng-1935]
 
-The Grand Couronné is not a famous battle and it did not decide anything by itself. What it did was refuse to move. Every counterfactual in which the German plan works needs the French left to give way or to stay stuck out in Lorraine where it began; instead the French pivot held its ground while lending corps to the decision elsewhere, and the German pivot spent September attacking it. A plan is a bet about time, and part of what the German bet needed was that the enemy would keep obliging. Here, at the hinge, he stopped.[^herwig-2009] [^doughty-2005]
+The Grand Couronné is less well known than the Marne, but the two battles depended on each other. The German plan needed the French right either to collapse or to stay deep in Lorraine. [Castelnau](person:castelnau-edouard-de)'s army had come back, held its ridge, and still released troops for the fighting in the west. The German armies opposite had spent the first part of September attacking it.[^herwig-2009] [^doughty-2005]

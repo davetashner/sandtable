@@ -22,6 +22,8 @@ sources:
   - source: source:afgg-1-1
 ---
 
-[Lanrezac](person:lanrezac-charles) has got what he asked for: Joffre let the 5th Army move north into the angle where the Sambre meets the Meuse, with Namur at its point and the BEF coming up on its left. It is the right place to meet the German right wing and the worst place to be caught in it — two river lines, a fortress about to be bombarded, and [Hausen](person:hausen-max-von)'s 3rd Army closing on the Meuse behind its right.[^herwig-2009] [^afgg-1-1]
+[Lanrezac](person:lanrezac-charles) had warned for days that the main German attack was coming through Belgium, and Joffre had at last let him take the French 5th Army north to meet it. By 20 August it stood in the angle where the river Sambre joins the Meuse. The fortress of Namur was at its point, and the British were coming up on its left.
 
-On the afternoon of 21 August [Bülow](person:bulow-karl-von)'s X Corps and the Guard force the Sambre at Tamines and Auvelais; Lanrezac's X Corps counter-attacks in the old style and is cut down. The siege guns from Liège are already shelling Namur. The BEF is a day's march away.[^herwig-2009]
+The position faced the German right wing squarely, and it could also become a trap. Bülow's 2nd Army was approaching the Sambre from the north. [Hausen](person:hausen-max-von)'s 3rd Army was closing on the Meuse from the east, behind Lanrezac's right.[^herwig-2009] [^afgg-1-1]
+
+On the afternoon of 21 August [Bülow](person:bulow-karl-von)'s X Corps and the Prussian Guard forced the Sambre at Tamines and Auvelais. The French X Corps counter-attacked in the old style and was cut down. The siege guns from Liège were already shelling Namur, and [Sir John French](person:french-john)'s British force was still a day's march away.[^herwig-2009]

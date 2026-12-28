@@ -22,8 +22,8 @@ sources:
   - source: source:doughty-2005
 ---
 
-The German 6th Army attacks the whole position at one o'clock on 4 September — the same afternoon on which the wireless intercepts and the aircraft reports of Kluck's turn south-east are being read at Paris and at Joffre's headquarters. Two battles are about to be fought at the same hour, two hundred kilometres apart, and only one of them is the one the plan wanted.[^herwig-2009]
+At one o'clock on 4 September the German 6th Army attacked the whole position in front of Nancy. That same afternoon, in Paris and at [Joffre](person:joffre-joseph)'s headquarters, staff officers were studying intercepted wireless messages and airmen's reports of Kluck's turn to the south-east. Within two days the Battle of the Marne had begun, some two hundred kilometres to the west.[^herwig-2009]
 
-The weight falls on the forest of Champenoux and the Amance plateau. On 6 September more than three thousand heavy shells fall on Amance in eight hours; the infantry that follows does not take it. This is the largest concentration of German artillery anywhere in Lorraine, and it is firing at a hill.[^afgg-1-1]
+[Rupprecht](person:rupprecht-of-bavaria) put his main weight against the forest of Champenoux and the Amance plateau, north-east of the city. On 6 September more than three thousand heavy shells fell on Amance in eight hours. It was the heaviest concentration of German artillery anywhere in Lorraine. The infantry who followed it did not take the plateau.[^afgg-1-1]
 
-The point is not that the attack fails — attacks on entrenched heights usually did. The point is where the guns are. Since the middle of August the German 6th and 7th Armies have been the strongest force in the German army west of the Rhine, and in the week the campaign is decided they are in Lorraine, attacking fortifications the plan had meant to walk around, against an army that keeps sending corps away from the fight to somewhere else.[^doughty-2005]
+The German 6th and 7th Armies had been a powerful force in Lorraine since the middle of August. In the week that decided the campaign they were still there, attacking the kind of fortified ground the German plan had meant to walk around. [Castelnau](person:castelnau-edouard-de), facing them, had been sending corps away to fight somewhere else.[^doughty-2005]

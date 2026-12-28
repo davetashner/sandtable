@@ -2,7 +2,7 @@
   {
     "id": "1914:tour-the-campaign",
     "title": "The campaign, end to end",
-    "summary": "A guided pass over the whole of 1914 in the West: the timetable, Liège, the Frontiers, the retreat, the wheel inside Paris, the Marne, and the line that followed. It stops at the four decisions the campaign turned on, and shows the counterfactual once.",
+    "summary": "A guided tour of the 1914 campaign in the West, from the invasion of Belgium to the battle of the Marne and the first trenches. It stops at four German decisions that shaped the outcome, and once to follow the wider march round Paris that Schlieffen had imagined.",
     "sources": [
       {
         "source": "source:herwig-2009"
@@ -45,29 +45,29 @@
       {
         "id": "a-bet-about-time",
         "title": "A plan is a bet about time",
-        "narration": "Germany went to war in the West with a plan that was really a timetable: beat France in about six weeks, then turn east before Russia was ready.[^herwig-2009] Everything you are about to watch is that bet being settled — not by one decision, but by distance, railways, Belgian forts and the choices of the other side.[^strachan-2001]\n\nWhat the plan actually was is itself contested: an operational plan Moltke inherited and diluted, or a memorandum turned into a legend after the war.[^zuber-2002] Historians still defend both readings.",
+        "narration": "In August 1914 Germany went to war in the West with a plan built around a timetable. Its armies were to beat France in about six weeks, then turn east before Russia was ready to fight.[^herwig-2009] Over the next six weeks Belgian forts, broken railways, tired feet and the decisions of the other side all pulled the campaign away from that schedule.[^strachan-2001]\n\nHistorians still disagree about the plan itself. Some describe an operational plan that Moltke inherited and weakened. Others describe a staff memorandum that was turned into a legend after the war.[^zuber-2002]",
         "at": "1914-08-02T00:00:00Z"
       },
       {
         "id": "the-two-clocks",
         "title": "Two clocks start together",
-        "narration": "On 4 August the German armies cross into Belgium and the campaign clock starts. Beside it runs the plan's own clock — the days the timetable expected to need — and the Russian mobilization it was racing.[^mombauer-2001]\n\nSeven armies deployed in the West, one in the East: the whole bet in one number.[^herwig-2009] Watch the gauge under the timeline as the days pass; the gap between the two clocks is the story.",
+        "narration": "On 4 August German troops crossed into Belgium, at the top of the map. Seven German armies had been sent to the West and only one to the East, so everything depended on winning here first.[^herwig-2009]\n\nFrom that morning two clocks were running. One measured the days the German staff had allowed for each stage of the march. The other measured how long Russia needed to mobilize.[^mombauer-2001] As the days pass, watch the gauge under the timeline. It shows how far the armies had fallen behind the plan.",
         "at": "1914-08-04T00:00:00Z",
         "playUntil": "1914-08-07T00:00:00Z",
         "card": "1914:clock-plan-timetable"
       },
       {
         "id": "liege",
-        "title": "Liège: eleven days the plan did not have",
-        "narration": "The road west runs through Liège, and Liège is a ring of twelve forts. The city falls on 7 August; the forts hold until 16 August, and only super-heavy siege artillery ends them.[^herwig-2009]\n\nThe delay is smaller than the legend and larger than the timetable could afford — and every day of it is a day the French and British get to concentrate.[^strachan-2001]",
+        "title": "Liège: eleven days on the Meuse",
+        "narration": "The road west ran through Liège, where twelve forts stood in a ring around the city and its bridges over the Meuse. Watch the German brigades close on the ring from the east. The city fell on 7 August, but the forts around it held out until the 16th, when super-heavy siege guns finished them.[^herwig-2009]\n\nHow much time the Germans lost here is disputed, and it was probably less than the legend claims. While the forts held, the French and British armies went on assembling.[^strachan-2001]",
         "at": "1914-08-05T00:00:00Z",
         "playUntil": "1914-08-10T00:00:00Z",
         "focus": "1914:liege"
       },
       {
         "id": "lorraine",
-        "title": "Plan XVII walks into the trap",
-        "narration": "While the wheel swings through Belgium, the French attack where the plan wanted them to: east, into Lorraine. On 20 August the offensive breaks at Morhange and Sarrebourg.[^afgg-1-1]\n\nThe German success here is a problem for Germany. Rupprecht's counter-attack pulls strength toward the hinge and hands the French an army they can move somewhere else.[^herwig-2009]",
+        "title": "Lorraine: Plan XVII fails",
+        "narration": "While the German right wing prepared to march through Belgium, the French attacked at the other end of the front. Watch their 1st and 2nd Armies push north-east into Lorraine, towards Morhange and Sarrebourg. On 20 August the Germans struck back along the whole line and drove them out in a day.[^afgg-1-1]\n\nThe victory brought Germany a new difficulty. Crown Prince Rupprecht's counter-attack kept strong German forces in Lorraine, far from the right wing. It also pushed the French back towards their own railways, and Joffre could now move troops from there to the west.[^herwig-2009]",
         "at": "1914-08-18T00:00:00Z",
         "playUntil": "1914-08-22T00:00:00Z",
         "focus": "1914:lorraine"
@@ -75,14 +75,14 @@
       {
         "id": "twenty-second-august",
         "title": "22 August",
-        "narration": "The bloodiest day in French history: on this single day, in the Ardennes and on the Sambre, roughly 27,000 French soldiers are killed.[^steg-2013] It is not a battle anyone planned — armies collide in fog and standing corn.\n\nThe figures are estimates, some firmer than others.",
+        "narration": "Two days later, on 22 August, French and German armies ran into each other in the fog and standing corn of the Ardennes, in the middle of the map. To the north-west, on the river Sambre, another battle was already under way.\n\nAround 27,000 French soldiers were killed that day, more than on any other day in the history of France.[^steg-2013] The number was reconstructed long afterwards from the army's own records. Some of the other figures for these battles are much less certain.",
         "at": "1914-08-22T12:00:00Z",
         "card": "1914:casualties-22-august"
       },
       {
         "id": "charleroi-mons",
         "title": "Charleroi, Mons, and the order to fall back",
-        "narration": "On the Sambre and at Mons the French Fifth Army and the British Expeditionary Force meet the right wing head-on, and both give ground.[^edmonds-1922] Joffre orders a general retreat rather than a stand.\n\nThe wing is winning every encounter and still not catching anyone. That is the shape of the next fortnight.[^tyng-1935]",
+        "narration": "On 23 August the German right wing met the Allied left. Watch Kluck's 1st Army come down from the north on the British at Mons, while Bülow's 2nd Army pressed the French 5th Army back from the Sambre at Charleroi. To the east, Hausen's 3rd Army was crossing the Meuse behind the French flank. Both Allied armies had to give ground.[^edmonds-1922]\n\nOver the next two days a general retreat began. The Germans had won every encounter, but the armies they had beaten were still in the field and still moving south ahead of them.[^tyng-1935]",
         "at": "1914-08-23T00:00:00Z",
         "playUntil": "1914-08-26T00:00:00Z",
         "focus": "1914:frontiers-north"
@@ -90,28 +90,28 @@
       {
         "id": "two-corps-east",
         "title": "Decision: two corps for East Prussia",
-        "narration": "25 August. With Russian armies in East Prussia, Moltke detaches the Guard Reserve Corps and XI Corps from the decisive wing and entrains them east.[^reichsarchiv-weltkrieg-1]\n\nThey arrive too late for Tannenberg and are absent at the Marne — the clearest single case of the timetable being paid for twice.[^mombauer-2001] Read the options, then let the tour move on.",
+        "narration": "On 25 August two Russian armies were inside East Prussia, more than a thousand kilometres to the east. In Belgium the campaign seemed almost won. Moltke took two corps from the right wing, the Guard Reserve and the XI, and ordered them onto trains for the East.[^reichsarchiv-weltkrieg-1]\n\nThey arrived after the battle of Tannenberg had been fought, and they were missing from the Marne.[^mombauer-2001] The card sets out the choices Moltke had that day.",
         "at": "1914-08-25T12:00:00Z",
         "card": "1914:decision-1914-08-25-two-corps-east"
       },
       {
         "id": "the-wing-bleeds",
-        "title": "Where the right wing bleeds",
-        "narration": "East Prussia is not the only debt. Antwerp has to be masked, Namur and Maubeuge besieged, lines of communication guarded — each takes corps out of the wheel.[^herwig-2009]\n\nThe ledger beside the clock counts what leaves. By the Marne the outer wing is markedly weaker than the plan assumed.[^strachan-2001]",
+        "title": "The right wing grows weaker",
+        "narration": "East Prussia was only one of the demands on the right wing. Look north to Antwerp, where a corps had stayed behind to watch the Belgian army. Then look at Maubeuge, on the French frontier, where another was besieging the fortress. Troops were also needed to guard the roads and railways between them.[^herwig-2009]\n\nThe tally counts the corps as they left. By the time the right wing reached the Marne it was much weaker than the plan had assumed.[^strachan-2001]",
         "at": "1914-08-27T00:00:00Z",
         "card": "1914:tally-right-wing"
       },
       {
         "id": "rail-and-feet",
         "title": "Rail against feet",
-        "narration": "The Germans advance at the speed of boots and horses while their railheads crawl forward behind blown Belgian tunnels and bridges. The French fall back onto their own intact network — and Joffre uses it, moving whole corps west by train to build a new army near Paris.[^herwig-2009]\n\nThe gauge reads the gap between an army and its railhead. Beyond a few marches, supply stops being a line on a map.[^strachan-2001]",
+        "narration": "By the end of August the German 1st Army had marched for nearly two weeks across Belgium and northern France. Its supplies came by rail as far as the tracks had been repaired, and the Belgians had blown up tunnels and bridges behind them. Horse-drawn wagons had to cover the rest, and that distance grew every day.\n\nThe French were falling back onto railways that still worked. Joffre used them to bring whole corps from Lorraine, on the right of the map, to build a new army near Paris on the left.[^herwig-2009] The gauge shows how far Kluck's army had marched beyond its railhead.[^strachan-2001]",
         "at": "1914-08-30T00:00:00Z",
         "card": "1914:supply-de-1"
       },
       {
         "id": "the-wheel",
         "title": "Decision: wheel inside Paris",
-        "narration": "30–31 August. Kluck turns his First Army south-east, inside Paris rather than around it, to keep contact with Bülow and finish the French Fifth Army.[^kluck-1920]\n\nIt is defensible on the information he had — and it exposes his flank to a city he has stopped watching.[^tyng-1935]",
+        "narration": "On 30 and 31 August Kluck was north of Paris, at the outer edge of the German advance. Here he turned his 1st Army to the south-east. The new course would carry it across the Oise and the Marne, past the eastern side of the city, and keep it close to Bülow's army as they pursued the French 5th.[^kluck-1920]\n\nOn the information Kluck had, it was a reasonable decision. It also left his right flank open to Paris, where a new French army was assembling.[^tyng-1935]",
         "at": "1914-08-30T18:00:00Z",
         "camera": {
           "center": [2.95, 49.35],
@@ -121,8 +121,8 @@
       },
       {
         "id": "the-other-story",
-        "title": "The other story: if the wheel had stayed wide",
-        "narration": "Here is the counterfactual, labelled as one. Schlieffen's concept branch keeps the weight on the outer wing and swings west of Paris — the sweep the memorandum described.[^zuber-2002]\n\nWatch the tokens take the wider arc, then ask the feasibility checklist what would have had to be true: more corps, more supply, more days than the marching had left.[^herwig-2009]",
+        "title": "What if the wheel had stayed wide?",
+        "narration": "This part of the tour did not happen. It follows the idea in Schlieffen's memorandum of 1905, which kept the strongest possible force on the outer wing and sent it round the western side of Paris.[^zuber-2002]\n\nWatch the German columns take the wider arc, and compare it with the turn Kluck really made. The longer march would have needed more corps, more supplies and more days than the German army had in 1914.[^herwig-2009]",
         "at": "1914-08-30T18:00:00Z",
         "playUntil": "1914-09-03T00:00:00Z",
         "branch": "1914:schlieffen-concept"
@@ -130,14 +130,14 @@
       {
         "id": "facing-paris",
         "title": "Decision: halt and face Paris",
-        "narration": "Back on the historical branch. On 4 September the German command finally sees the threat gathering out of Paris and orders the right wing to turn and face it.[^reichsarchiv-weltkrieg-1]\n\nThe order is right and late: turning First Army to meet Maunoury opens a gap between it and Bülow.[^tyng-1935]",
+        "narration": "The tour now returns to what happened. By 4 September Kluck's army was across the Marne, east of Paris, and the German high command had finally recognised the threat from the city on its flank. That evening it ordered the right wing to halt and turn to face Paris.[^reichsarchiv-weltkrieg-1]\n\nThe order came late. When Kluck did turn back to meet the French 6th Army, he opened a gap between his own army and Bülow's.[^tyng-1935]",
         "at": "1914-09-04T20:00:00Z",
         "card": "1914:decision-1914-09-04-halt-facing-paris"
       },
       {
         "id": "the-marne",
         "title": "The gap, and the Marne",
-        "narration": "5 September: the French Sixth Army strikes east out of Paris toward the Ourcq, and Kluck feeds his corps back north-west to meet it.[^gallieni-1920] The gap between the two German armies widens to some fifty kilometres, and the BEF and the French Fifth Army walk into it.[^edmonds-1922]\n\nNo one is being destroyed here. Something simpler is happening: the plan is running out of time.",
+        "narration": "On 5 September the French 6th Army marched east out of Paris towards the river Ourcq and struck Kluck's flank guard.[^gallieni-1920] Watch Kluck pull his corps back to the north-west, across the Marne, to meet it. Then look at the space they left behind them. Between his army and Bülow's a gap opened some thirty kilometres wide, and the British and the French 5th Army advanced into it from the south.[^edmonds-1922]\n\nFor four days the two sides fought along the whole line from the Ourcq to Verdun. Neither German army had been destroyed, but the gap between them could not be closed.",
         "at": "1914-09-05T00:00:00Z",
         "playUntil": "1914-09-09T00:00:00Z",
         "focus": "1914:marne"
@@ -145,7 +145,7 @@
       {
         "id": "hentsch",
         "title": "Decision: authorize the retreat",
-        "narration": "9 September, late morning. Lieutenant-Colonel Hentsch arrives at First Army headquarters with the authority of a supreme command 200 kilometres away, and the German right wing is ordered back.[^kluck-1920]\n\nWhat exactly he was empowered to do has been argued over ever since — the army that lost wanted a reason, and a staff officer made a convenient one.[^herwig-2009]",
+        "narration": "Late in the morning of 9 September Lieutenant-Colonel Hentsch reached Kluck's headquarters, north of the Marne. He had been sent by the high command in Luxembourg, two hundred kilometres away. The British were across the river and Bülow's army was already retreating. Hentsch told Kluck's staff that the 1st Army must go back too.[^kluck-1920]\n\nWhat he had been authorised to order has been argued about ever since. After the war many German officers blamed him for a defeat that had several causes.[^herwig-2009]",
         "at": "1914-09-09T11:30:00Z",
         "focus": "1914:marne",
         "card": "1914:decision-1914-09-09-hentsch-retreat"
@@ -153,7 +153,7 @@
       {
         "id": "the-line",
         "title": "The line that stayed",
-        "narration": "The Germans fall back to the Aisne heights and dig in; the attacks that follow fail, and both sides begin reaching north for an open flank that is closing.[^edmonds-1922]\n\nThe bet is settled. The war of movement ends in a line of trenches, and the plan's six weeks become four years.[^strachan-2001]",
+        "narration": "The Germans fell back north to the Aisne and dug in on the heights above the river. Watch the front settle there. The Allied attacks that followed failed, and both sides began to send troops north in search of an open flank.[^edmonds-1922]\n\nBy the end of November the trenches ran from the North Sea to Switzerland. The German plan had allowed about six weeks to defeat France. The war in the West lasted more than four years.[^strachan-2001]",
         "at": "1914-09-12T00:00:00Z",
         "playUntil": "1914-09-16T00:00:00Z"
       }

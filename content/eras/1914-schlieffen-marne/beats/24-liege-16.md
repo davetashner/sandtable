@@ -17,6 +17,8 @@ sources:
   - source: source:strachan-2001
 ---
 
-Hollogne and Flémalle, the last two forts on the left bank, surrender on the morning of 16 August. The road and the railway through Liège are open; the 1st and 2nd Armies, which have been detraining on the Rhine and closing up behind the ring, begin their march on the 18th.[^herwig-2009]
+Hollogne and Flémalle, the last two forts on the left bank, surrendered on the morning of 16 August. The road and the railway through Liège were open. The German 1st and 2nd Armies had been leaving their trains along the Rhine and closing up behind the ring, and on the 18th they began their march into Belgium.[^herwig-2009]
 
-Whether the twelve days cost the timetable anything is argued. The popular account — the 'heroic Belgian delay' — credits Liège with two or three days; Herwig points out that the armies were not due to march before the 18th in any case, and that what the fortress really cost was the coup de main's casualties and the railway, blown behind the retreating Belgians. What it gave the Allies was a story; what it gave the Germans was proof that the heavy howitzers worked — Namur, Maubeuge and Antwerp would learn the same lesson in turn.[^herwig-2009] [^strachan-2001]
+Historians disagree about whether the defence cost the Germans any time. The popular account, which became the story of the 'heroic Belgian delay', credits Liège with two or three days. Herwig points out that the two armies were not due to march before the 18th in any case. In his view the price of Liège was the casualties of the failed night assault, and the railway that the retreating Belgians had blown up behind them.
+
+The siege gave the Allies an early story of resistance. It also showed the German command that its heavy howitzers could destroy a modern fortress, and the same guns were sent on to Namur, Maubeuge and Antwerp.[^herwig-2009] [^strachan-2001]

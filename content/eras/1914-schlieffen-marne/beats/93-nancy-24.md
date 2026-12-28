@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-nancy-0824
-title: 'The hinge'
+title: 'The hinge at Nancy'
 dateLabel: '24 August – 3 September 1914 (chapter)'
 from: 1914-08-24T00:00:00Z
 to: 1914-09-04T00:00:00Z
@@ -23,8 +23,8 @@ sources:
   - source: source:herwig-2009
 ---
 
-A wheel needs a pivot. The German plan turned its right wing through Belgium about a fixed left, and the fixed left rested on the ground in front of Nancy — which meant that everything the right wing did depended on nobody pushing the pivot in.
+The German right wing wheeled through Belgium around a fixed left, and that left rested on the ground in front of Nancy. If the French could push it in, the whole movement would be in danger.
 
-[Castelnau](person:castelnau-edouard-de)'s 2nd Army comes back onto the Grand Couronné, the ridge of wooded hills east and north of Nancy, in the last week of August, beaten at Morhange and no longer capable of attacking anything. There it digs. The position is good — heights, forest, the Moselle behind the left, the fortress of Toul behind the right — and Castelnau's orders from [Joffre](person:joffre-joseph) are to cover Nancy, which is not quite the same as holding it.[^afgg-1-1]
+In the last week of August [Castelnau](person:castelnau-edouard-de)'s 2nd Army came back to the Grand Couronné, the ridge of wooded hills east and north of the city. It had been beaten at Morhange and was in no state to attack, so it dug in. The position was strong, with heights and forest in front, the Moselle behind its left and the fortress of Toul behind its right. [Joffre](person:joffre-joseph)'s orders were to cover Nancy, which left open how long Castelnau should try to hold it.[^afgg-1-1]
 
-What makes the next three weeks remarkable is what he does while holding. XVIII Corps has already been taken from him and railed to the Sambre; on 24 August IX Corps entrains for the 4th Army; XX Corps loses [Foch](person:foch-ferdinand), who goes west to form the army that will fight at Saint-Gond, and passes to [Balfourier](person:balfourier-maurice). Castelnau is holding the hinge of the whole French line while his army is being taken apart to feed the manoeuvre in the west — the same trains, the same timetable, running the other way from the German plan's.[^doughty-2005] [^herwig-2009]
+Castelnau had to hold the ridge while Joffre took troops away from him. The XVIII Corps had already gone by rail to the Sambre. On 24 August the IX Corps boarded trains for the 4th Army. [Foch](person:foch-ferdinand) left the XX Corps to command a new army that would fight at Saint-Gond, and [Balfourier](person:balfourier-maurice) replaced him. The trains that left Nancy were carrying the strength of the French right to the threatened left, faster than the German right wing could march.[^doughty-2005] [^herwig-2009]
