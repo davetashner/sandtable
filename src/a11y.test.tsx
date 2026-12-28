@@ -32,6 +32,9 @@ vi.mock('./engine/map/MapView.js', () => ({
 }));
 
 const { App } = await import('./App.tsx');
+const { loadCardViews } = await import('./features/dossier/dossier-card-loader.js');
+// Fetched when idle in the app; here already, so a card opens in the render that asks.
+await loadCardViews();
 
 /**
  * Rules jsdom cannot answer honestly, switched off rather than left to report

@@ -8,27 +8,22 @@
  * Home/End jump · , and . slower/faster.
  *
  * The markers row and the chapter bands are the exceptions, and they declare it
- * (sand-pmz.12, sand-vys.4): each is one button per item, about fifty of them in
- * the markers' case, so each is a roving `tabindex` — one tab stop, the arrows to
- * move within it — and taking the arrows means taking them off the transport for
- * as long as focus is in the row.
- *
- * The parts below are each one row of the strip and one rule — the phase
- * bands, the date axis, the transport, the markers row — plus the two hooks
- * that are rules with no row of their own: the speed ladder and the keyboard.
- * `Timeline` itself is the frame that holds them, and it does not follow the
- * clock: each part subscribes to what it draws, so a playing clock moves the
- * date, the progress bar and the scrubber and leaves the fifty markers, the
- * axis and the transport alone until something about them changes.
+ * (sand-pmz.12, sand-vys.4): each is a roving `tabindex` — one tab stop, the
+ * arrows to move within it. Markers within ~24 px horizontal proximity collapse
+ * into a numbered cluster pill (`+N`) that opens an accessible popover list
+ * (ADR 0006, sand-vys.6).
  */
 import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
+  useState,
   type CSSProperties,
   type KeyboardEvent,
+  type ReactNode,
   type RefObject,
 } from 'react';
 import {
@@ -51,7 +46,18 @@ import { usePhone } from '../engine/useMediaQuery.js';
 import { labelNow, ticksFor } from '../engine/ticks.js';
 import { declaresOwnKeys, ownsKeys, OWNS_KEYS } from '../engine/shortcuts.js';
 import { useRoving } from '../engine/roving.js';
+import {
+  clusterMarkers,
+  formatMarkerDate,
+  MARKER_GLYPH,
+  type MarkerKind,
+  type MarkerSlot,
+  type TimelineMarker,
+} from './timeline-markers.js';
+import { useDismiss } from './useDismiss.js';
 import './timeline.css';
+
+export { MARKER_GLYPH, type MarkerKind, type TimelineMarker };
 
 export interface TimelinePhase {
   id: string;
@@ -64,27 +70,6 @@ export interface TimelinePhase {
   hypothetical?: boolean;
 }
 
-export type MarkerKind = 'event' | 'battle' | 'decision' | 'tech' | 'science' | 'document';
-
-export interface TimelineMarker {
-  id: string;
-  title: string;
-  /** Epoch ms. */
-  at: number;
-  /** Glyph family (ADR 0006): ▲ event · ◆ battle · ◇ decision · ⚙ tech · ✦ science · ▢ document. */
-  kind?: MarkerKind;
-}
-
-// eslint-disable-next-line react-refresh/only-export-components -- glyph table belongs with the strip
-export const MARKER_GLYPH: Record<MarkerKind, string> = {
-  event: '▲',
-  battle: '◆',
-  decision: '◇',
-  tech: '⚙',
-  science: '✦',
-  document: '▢',
-};
-
 /** Where an instant sits on the strip, as a CSS percentage. */
 type Position = (t: number) => string;
 
@@ -94,10 +79,12 @@ type Steps = ReturnType<typeof stepFor>;
 export interface TimelineProps {
   /** Phase bands (narrative beats) for the active branch. */
   phases?: TimelinePhase[];
-  /** Major events shown as ticks with titles. */
+  /** Major events and card glyphs shown along the track. */
   markers?: TimelineMarker[];
   /** Heading shown at the left of the strip, e.g. the pack title. */
   title?: string;
+  /** Inline filter control docked in the timeline bar (e.g. `MeanwhileFilter`). */
+  filter?: ReactNode;
   /** Listen for shortcuts on window as well as on the strip (default true). */
   globalShortcuts?: boolean;
   /** Called when a marker is clicked (after the clock seeks to it). */
@@ -110,6 +97,7 @@ export function Timeline({
   phases = [],
   markers = [],
   title,
+  filter,
   globalShortcuts = true,
   onSelectMarker,
   onSelectPhase,
@@ -131,7 +119,10 @@ export function Timeline({
     <div className="timeline" ref={stripRef} onKeyDown={onKey} data-playing={playing || undefined}>
       <div className="timeline__head">
         <NowReadout phases={phases} />
-        <Transport steps={steps} speeds={speeds} />
+        <div className="timeline__head-tools">
+          {filter}
+          <Transport steps={steps} speeds={speeds} />
+        </div>
       </div>
 
       <div className="timeline__track">
@@ -140,10 +131,10 @@ export function Timeline({
         <Progress pct={pct} />
         {/* Before the markers, not after them: the rows no longer overlap, so
             nothing paints over anything, and a keyboard reader reaches the
-            control the strip is for without tabbing past fifty events to get
-            to it (sand-pmz.4). */}
+            control the strip is for without tabbing past events to get to it
+            (sand-pmz.4). */}
         <Scrubber title={title} />
-        <MarkerRow markers={markers} pct={pct} onSelect={onSelectMarker} />
+        <MarkerRow markers={markers} range={range} onSelect={onSelectMarker} />
       </div>
     </div>
   );
@@ -151,10 +142,6 @@ export function Timeline({
 
 /**
  * The phase the clock is standing in, which is also the one band drawn active.
- *
- * A phase holds `now` up to but not including its end, so two touching phases
- * cannot both be active — except at the very end of the range, where the clock
- * can sit on `range.end` for good and would otherwise be in no phase at all.
  */
 function activePhaseAt(phases: TimelinePhase[], now: number, range: ClockRange) {
   return phases.find(
@@ -275,18 +262,11 @@ const BRIEF_PX = 6;
 
 /**
  * Where each band is drawn, as CSS lengths measured against the row (`cqw`).
- *
- * To scale, with one exception. Pearl Harbor's morning, Washington's afternoon
- * and the days either side are three bands inside five pixels of a phone, so a
- * brief band has a least width and starts no nearer than that to the brief band
- * before it. On a desktop strip the real positions are already further apart
- * and nothing moves.
  */
 function layBands(phases: TimelinePhase[], range: ClockRange) {
   const percent = (t: number) =>
     ((Math.min(range.end, Math.max(range.start, t)) - range.start) / (range.end - range.start)) *
     100;
-  /** The starts of the unbroken run of brief bands before this one. */
   let run: number[] = [];
   return phases.map((p) => {
     const from = percent(p.from);
@@ -310,12 +290,6 @@ function layBands(phases: TimelinePhase[], range: ClockRange) {
 /**
  * The narrative beats as bands along the top of the strip, each a button that
  * goes to the start of its beat (sand-vys.4).
- *
- * A band is as wide as its beat is long, and a day in a five-month campaign is a
- * few pixels. So the button and the band are two boxes: the button keeps the
- * 24px target floor whatever the beat's length, and the band inside it is drawn
- * to scale. Neighbouring buttons may overlap; `timeline.css` puts every band
- * above every button, so a click on a band always means that band.
  */
 function PhaseBands({
   phases,
@@ -374,9 +348,6 @@ function PhaseBands({
 
 /** The date axis. */
 function TickRow({ range, pct }: { range: ClockRange; pct: Position }) {
-  // The date labels read at the type floor like everything else (ADR 0010);
-  // twelve of them at 11.5px collide on a 330px strip, so a phone gets half
-  // as many rather than half-size type (sand-pmz.4).
   const phone = usePhone();
   const ticks = useMemo(() => ticksFor(range, phone ? 6 : 12), [range, phone]);
   return (
@@ -386,11 +357,6 @@ function TickRow({ range, pct }: { range: ClockRange; pct: Position }) {
           key={t.at}
           className={`timeline__tick${t.major ? ' timeline__tick--major' : ''}`}
           style={{ left: pct(t.at) }}
-          // A label is centred on its tick, so one sitting exactly on an
-          // edge hangs half of itself off the strip and gives the page a
-          // horizontal scrollbar. That happens whenever a range ends on a
-          // round step — a two-day chapter window, a seven-day zoom-in —
-          // so the edge labels align inwards instead of centring.
           data-edge={t.at <= range.start ? 'start' : t.at >= range.end ? 'end' : undefined}
         >
           {t.major && <span className="timeline__tick-label">{t.label}</span>}
@@ -400,77 +366,209 @@ function TickRow({ range, pct }: { range: ClockRange; pct: Position }) {
   );
 }
 
+/** Describe a cluster of markers for screen readers. */
+function clusterAriaLabel(slot: MarkerSlot): string {
+  const lead = slot.markers
+    .slice(0, 2)
+    .map((m) => m.title)
+    .join(', ');
+  const more = slot.markers.length > 2 ? `, and ${slot.markers.length - 2} more` : '';
+  return `${slot.markers.length} timeline items: ${lead}${more}`;
+}
+
 /**
- * One button per event, and one tab stop for all of them (sand-pmz.12): the
- * row owns ←/→ while the keyboard is inside it, which is what `data-owns-keys`
- * keeps the transport's hands off.
- *
- * The glyph families are ADR 0006's: an event is a plain dot, and everything
- * that opens a card carries its family's mark.
+ * One tab stop for the markers row (sand-pmz.12): markers within ~24 px
+ * horizontal proximity group into a numbered cluster pill (`+N`) that opens an
+ * accessible popover list (ADR 0006, sand-vys.6).
  */
 function MarkerRow({
   markers,
-  pct,
+  range,
   onSelect,
 }: {
   markers: TimelineMarker[];
-  pct: Position;
+  range: ClockRange;
   onSelect: ((marker: TimelineMarker) => void) | undefined;
 }) {
   const clock = useClockControls();
-  // The latest marker instant the clock has reached. It stands in for `now`
-  // everywhere in the row — a marker is past this exactly when it is past the
-  // clock — and it changes only when the clock passes a marker.
+  const phone = usePhone();
+  const fallbackWidth = phone ? 350 : 1200;
+  const [measuredWidth, setMeasuredWidth] = useState(0);
+  const [openClusterId, setOpenClusterId] = useState<string | null>(null);
+  const popoverId = useId();
+  const rowRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const update = (w: number) => {
+      if (w > 0) setMeasuredWidth(w);
+    };
+    update(el.getBoundingClientRect().width || el.clientWidth);
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver((entries) =>
+      update(entries[0]?.contentRect.width || el.clientWidth),
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const width = measuredWidth > 0 ? measuredWidth : fallbackWidth;
+  const slots = useMemo(() => clusterMarkers(markers, range, width), [markers, range, width]);
+  const openSlot = useMemo(
+    () => slots.find((s) => s.id === openClusterId && s.markers.length > 1),
+    [slots, openClusterId],
+  );
+
+  const closePopover = useCallback((returnFocus = false) => {
+    setOpenClusterId(null);
+    if (returnFocus) triggerRef.current?.focus();
+  }, []);
+  useDismiss(openSlot !== undefined, closePopover, [triggerRef, popoverRef]);
+
   const reached = useClockSelector((s) =>
     markers.reduce((at, m) => (m.at <= s.now && m.at > at ? m.at : at), -Infinity),
   );
-  // Where Tab lands in the row before the reader has moved: the last event the
-  // clock has passed, so entering the row puts them at "now" rather than at the
-  // outbreak of the war.
   const entry = useMemo(() => {
     let i = 0;
-    for (let k = 0; k < markers.length; k++) if (markers[k]!.at <= reached) i = k;
+    for (let k = 0; k < slots.length; k++) {
+      if (slots[k]!.markers.some((m) => m.at <= reached)) i = k;
+    }
     return i;
-  }, [markers, reached]);
-  const roving = useRoving<HTMLDivElement>(markers.length, { orientation: 'horizontal', entry });
+  }, [slots, reached]);
+  const roving = useRoving<HTMLDivElement>(slots.length, { orientation: 'horizontal', entry });
+
+  const setGroupRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      rowRef.current = node;
+      roving.ref.current = node;
+    },
+    [roving.ref],
+  );
+
   return (
     <div
       className="timeline__markers"
       role="group"
       aria-label="Events — walk them with the arrow keys"
-      ref={roving.ref}
-      onKeyDown={roving.onKeyDown}
+      ref={setGroupRef}
+      onKeyDown={(e) => {
+        // Keep roving arrows off the popover list so normal navigation works inside it.
+        if (e.target instanceof Element && e.target.closest('.timeline__cluster-popover')) return;
+        roving.onKeyDown(e);
+      }}
       {...{ [OWNS_KEYS]: '' }}
     >
-      {markers.map((m, i) => {
-        const kind = m.kind ?? 'event';
+      {slots.map((slot, i) => {
+        if (slot.markers.length === 1) {
+          const m = slot.markers[0]!;
+          const kind = m.kind ?? 'event';
+          return (
+            <button
+              type="button"
+              key={slot.id}
+              {...roving.itemProps(i)}
+              className="timeline__marker"
+              data-kind={kind}
+              data-past={m.at <= reached || undefined}
+              style={{ left: `${slot.pct}%` }}
+              onClick={() => {
+                setOpenClusterId(null);
+                clock.seek(m.at);
+                onSelect?.(m);
+              }}
+              title={m.title}
+              aria-label={`${kind === 'event' ? 'Jump to' : 'Open'} ${m.title}`}
+            >
+              {kind === 'event' ? (
+                <span className="timeline__marker-dot" />
+              ) : (
+                <span className="timeline__marker-glyph" aria-hidden="true">
+                  {MARKER_GLYPH[kind]}
+                </span>
+              )}
+              <span className="timeline__marker-label">{m.title}</span>
+            </button>
+          );
+        }
+
+        const isOpen = openSlot?.id === slot.id;
         return (
           <button
             type="button"
-            key={m.id}
+            key={slot.id}
             {...roving.itemProps(i)}
-            className="timeline__marker"
-            data-kind={kind}
-            data-past={m.at <= reached || undefined}
-            style={{ left: pct(m.at) }}
-            onClick={() => {
-              clock.seek(m.at);
-              onSelect?.(m);
+            ref={isOpen ? triggerRef : undefined}
+            className="timeline__marker timeline__cluster"
+            data-past={slot.markers.some((m) => m.at <= reached) || undefined}
+            aria-expanded={isOpen}
+            aria-controls={isOpen ? popoverId : undefined}
+            style={{ left: `${slot.pct}%` }}
+            onClick={(e) => {
+              triggerRef.current = e.currentTarget;
+              setOpenClusterId((prev) => (prev === slot.id ? null : slot.id));
             }}
-            title={m.title}
-            aria-label={`${kind === 'event' ? 'Jump to' : 'Open'} ${m.title}`}
+            title={slot.markers.map((m) => m.title).join(' · ')}
+            aria-label={clusterAriaLabel(slot)}
           >
-            {kind === 'event' ? (
-              <span className="timeline__marker-dot" />
-            ) : (
-              <span className="timeline__marker-glyph" aria-hidden="true">
-                {MARKER_GLYPH[kind]}
-              </span>
-            )}
-            <span className="timeline__marker-label">{m.title}</span>
+            <span className="timeline__cluster-count">+{slot.markers.length}</span>
           </button>
         );
       })}
+
+      {openSlot && (
+        <div
+          id={popoverId}
+          ref={popoverRef}
+          className="timeline__cluster-popover"
+          role="region"
+          aria-label={`${openSlot.markers.length} timeline items`}
+          style={{ '--cluster-x': `${openSlot.pct}%` } as CSSProperties}
+        >
+          <p className="timeline__cluster-head">
+            <span>{openSlot.markers.length} items</span>
+            <button
+              type="button"
+              className="timeline__cluster-close"
+              onClick={() => closePopover(true)}
+              aria-label="Close cluster list"
+            >
+              ✕
+            </button>
+          </p>
+          <ul className="timeline__cluster-list">
+            {openSlot.markers.map((m) => {
+              const kind = m.kind ?? 'event';
+              return (
+                <li key={m.id}>
+                  <button
+                    type="button"
+                    className="timeline__cluster-item"
+                    data-kind={kind}
+                    data-past={m.at <= reached || undefined}
+                    aria-label={`${kind === 'event' ? 'Jump to' : 'Open'} ${m.title}`}
+                    onClick={() => {
+                      // The item unmounts with the list: hand focus back to
+                      // the pill first, or the arrows fall through to the clock.
+                      closePopover(true);
+                      clock.seek(m.at);
+                      onSelect?.(m);
+                    }}
+                  >
+                    <span className="timeline__cluster-glyph" aria-hidden="true">
+                      {MARKER_GLYPH[kind]}
+                    </span>
+                    <span className="timeline__cluster-title">{m.title}</span>
+                    <span className="timeline__cluster-date">{formatMarkerDate(m, range)}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
@@ -482,12 +580,6 @@ interface SpeedLadder {
   change: (dir: 1 | -1) => void;
 }
 
-/**
- * The speeds this range offers, and stepping along them with , and .
- *
- * A tour step, or a speed carried in from a wider range, can sit off the
- * ladder. Show it rather than mislabelling what is actually running.
- */
 function useSpeedLadder(range: ClockRange): SpeedLadder {
   const speed = useClockSpeed();
   const clock = useClockControls();
@@ -513,13 +605,6 @@ function useSpeedLadder(range: ClockRange): SpeedLadder {
   return { options, change };
 }
 
-/**
- * The transport's keyboard, in both of the places it listens.
- *
- * On the strip it is an ordinary `onKeyDown`; on `window` it is the same
- * handler with two exemptions in front of it, because the arrows are scarce.
- * Returns the handler for the strip.
- */
 function useTransportKeys({
   steps,
   speeds,
@@ -538,10 +623,6 @@ function useTransportKeys({
   const onKey = useCallback(
     (e: KeyboardEvent | globalThis.KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-      // A row inside the strip that took its own keys — the markers
-      // (sand-pmz.12). `declaresOwnKeys` rather than `ownsKeys` on purpose:
-      // the scrubber is an `<input>` and would own its keys by that rule,
-      // and ←/→ on the scrubber are the clock's step, not the range's.
       if (declaresOwnKeys(e.target)) return;
       const big = e.shiftKey;
       switch (e.key) {
@@ -578,9 +659,8 @@ function useTransportKeys({
   useEffect(() => {
     if (!globalShortcuts) return;
     const handler = (e: globalThis.KeyboardEvent) => {
-      // A text field, or a surface with keys of its own — the map (sand-pmz.4).
       if (ownsKeys(e.target)) return;
-      if (e.target instanceof Node && strip.current?.contains(e.target)) return; // handled by onKeyDown
+      if (e.target instanceof Node && strip.current?.contains(e.target)) return;
       onKey(e);
     };
     window.addEventListener('keydown', handler);

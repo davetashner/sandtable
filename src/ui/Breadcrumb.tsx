@@ -1,23 +1,11 @@
 /**
- * Focus breadcrumb: "Campaign › First Battle of the Marne" with a way back,
- * plus the index of everything the pack can be focused on. Lives above the
- * map; the zoom-in mechanism itself is in src/engine/focus.ts and the App's
- * FocusController. The trail names the level you are on for what it is — a
- * chapter or a zoom-in, from the engine, not a fixed word (sand-neh.7).
- *
- * The trail also catches the keyboard when a level is entered from the index
- * (sand-pmz.4.2). Choosing a chapter closes the index, and closing it unmounts
- * the button that was pressed, which left focus on `<body>`: a reader who had
- * tabbed into the list was returned to the top of the document with no way of
- * knowing anything had happened. The level that was just entered takes focus
- * instead — it is the one thing on screen that answers "where am I now" — and
- * only when the index was the way in, so opening the same level from a
- * timeline glyph or a beat chip still leaves the keyboard where the reader
- * put it.
+ * Focus breadcrumb: campaign title (or "Campaign › Battle" with exit ✕ when
+ * inside a zoom-in) paired with the floating chapter index popover. Sits
+ * inline in the single compact header bar (sand-vys.6).
  */
 import { useEffect, useRef } from 'react';
 import type { Battle } from '../packs/schema/index.js';
-import { ChapterIndex, kindLabel } from './ChapterIndex.js';
+import { ChapterIndex, kindLabel, type ChapterBeat } from './ChapterIndex.js';
 import './breadcrumb.css';
 
 export interface BreadcrumbProps {
@@ -26,9 +14,24 @@ export interface BreadcrumbProps {
   focus: Battle | undefined;
   onEnter: (battleId: string) => void;
   onExit: () => void;
+  /** Main campaign beats for the active branch, shown in the chapter popover. */
+  beats?: ChapterBeat[] | undefined;
+  /** Active beat id for highlighting inside the popover. */
+  activeBeatId?: string | undefined;
+  /** Jump to a main campaign beat from the popover. */
+  onSelectBeat?: ((beatId: string) => void) | undefined;
 }
 
-export function Breadcrumb({ campaignTitle, battles, focus, onEnter, onExit }: BreadcrumbProps) {
+export function Breadcrumb({
+  campaignTitle,
+  battles,
+  focus,
+  onEnter,
+  onExit,
+  beats,
+  activeBeatId,
+  onSelectBeat,
+}: BreadcrumbProps) {
   const level = useRef<HTMLSpanElement>(null);
   const fromIndex = useRef(false);
   useEffect(() => {
@@ -76,6 +79,9 @@ export function Breadcrumb({ campaignTitle, battles, focus, onEnter, onExit }: B
       {!focus && (
         <ChapterIndex
           battles={battles}
+          beats={beats}
+          activeBeatId={activeBeatId}
+          onSelectBeat={onSelectBeat}
           onEnter={(id) => {
             fromIndex.current = true;
             onEnter(id);

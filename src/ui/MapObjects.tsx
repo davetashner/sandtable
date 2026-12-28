@@ -20,8 +20,9 @@
  * a reader who never presses `Tab` never sees it, and one who does sees where
  * they are. It renders nothing when the map is empty.
  */
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useRoving } from '../engine/roving.js';
+import { useDismiss } from './useDismiss.js';
 import './map-objects.css';
 
 export interface MapObject {
@@ -49,9 +50,35 @@ export interface MapObjectsProps {
 
 export function MapObjects({ objects, when, defaultOpen = false }: MapObjectsProps) {
   const [open, setOpen] = useState(defaultOpen);
+  const rootRef = useRef<HTMLDivElement>(null);
   const enterRef = useRef<HTMLButtonElement>(null);
   const roving = useRoving<HTMLUListElement>(objects.length, { orientation: 'both' });
   const { focusAt, index } = roving;
+  const hasObjects = objects.length > 0;
+
+  // Track the live height of the top-left SideKey + FollowStory overlay so the
+  // keyboard roster always sits below it, even when the key expands or wraps
+  // onto two rows (sand-vys.6).
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const overlay = root?.closest('.surface--map')?.querySelector<HTMLElement>('.map-overlay--key');
+    if (!root || !overlay) return;
+    const syncKeyHeight = () => {
+      const h = Math.ceil(overlay.getBoundingClientRect().height || overlay.offsetHeight);
+      if (h > 0) root.style.setProperty('--map-key-height', `${h}px`);
+    };
+    syncKeyHeight();
+    overlay.addEventListener('toggle', syncKeyHeight, true);
+    if (typeof ResizeObserver === 'undefined') {
+      return () => overlay.removeEventListener('toggle', syncKeyHeight, true);
+    }
+    const observer = new ResizeObserver(syncKeyHeight);
+    observer.observe(overlay);
+    return () => {
+      observer.disconnect();
+      overlay.removeEventListener('toggle', syncKeyHeight, true);
+    };
+  }, [hasObjects, open]);
 
   // Opening the roster puts the keyboard on the first object. Closing it with
   // `Escape` puts the keyboard back on the control that opened it; closing it
@@ -59,6 +86,12 @@ export function MapObjects({ objects, when, defaultOpen = false }: MapObjectsPro
   // else and dragging them back is a trap rather than a courtesy.
   const returning = useRef(false);
   const wasOpen = useRef(open);
+  const close = useCallback((returnFocus = false) => {
+    returning.current = returnFocus;
+    setOpen(false);
+  }, []);
+  useDismiss(open, close, rootRef);
+
   useEffect(() => {
     if (open && !wasOpen.current) focusAt(index);
     if (!open && wasOpen.current && returning.current) enterRef.current?.focus();
@@ -66,11 +99,11 @@ export function MapObjects({ objects, when, defaultOpen = false }: MapObjectsPro
     wasOpen.current = open;
   }, [open, focusAt, index]);
 
-  if (objects.length === 0) return null;
+  if (!hasObjects) return null;
 
   if (!open) {
     return (
-      <div className="map-objects">
+      <div ref={rootRef} className="map-objects">
         <button
           type="button"
           ref={enterRef}
@@ -86,13 +119,8 @@ export function MapObjects({ objects, when, defaultOpen = false }: MapObjectsPro
 
   return (
     <div
+      ref={rootRef}
       className="map-objects map-objects--open"
-      onKeyDown={(e: KeyboardEvent) => {
-        if (e.key !== 'Escape') return;
-        e.preventDefault();
-        returning.current = true;
-        setOpen(false);
-      }}
       onBlur={(e) => {
         // Tabbing off the end leaves the mode rather than leaving a panel open
         // over the map behind the reader.

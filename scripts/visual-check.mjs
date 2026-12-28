@@ -76,7 +76,14 @@ import { chromium } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
-import { LAUNCH_ARGS, newTimings, rollUp, walk, walkNarrated } from './lib/visual-scenes.mjs';
+import {
+  auditInteractiveStates,
+  LAUNCH_ARGS,
+  newTimings,
+  rollUp,
+  walk,
+  walkNarrated,
+} from './lib/visual-scenes.mjs';
 
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(`--${name}`);
@@ -102,11 +109,27 @@ const SEVERITY = {
   // review's eight findings were this shape (ADR 0011).
   'clipped-x': 'structural',
   'clipped-y': 'structural',
-  // An element crosses the right edge of the viewport.
+  // An element crosses the left or right edge of the viewport.
+  'overflows-left': 'structural',
   'overflows-right': 'structural',
   // A row of the dossier runs past the dossier, over whatever is under it. Only
   // `walkNarrated` looks for it, and it is never deliberate.
   overlap: 'structural',
+  // Adjacent timeline markers or cluster pills overlap in rendered bounding boxes,
+  // or extend past the horizontal bounds of the timeline track (sand-vys.6).
+  'marker-overlap': 'structural',
+  'marker-overflow': 'structural',
+  // Text in a chapter popover entry ran past the entry, over its neighbour
+  // (sand-vys.6).
+  'entry-overflow': 'structural',
+  // An interactive popover failed to open when toggled.
+  'popover-missing': 'structural',
+  // Two interactive overlays (e.g. expanded SideKey and keyboard MapObjects)
+  // overlapped on screen (sand-vys.6).
+  'panel-overlap': 'structural',
+  // Expanded disclosure content overflowed the 100dvh shell instead of
+  // scrolling internally (sand-vys.6).
+  'shell-overflow': 'structural',
   // Under the 24×24px target floor. Fatal since sand-pmz.4, and only because
   // that bead wrote the rule down first: 24×24px with the two inline cases
   // WCAG names by name allowed on the baseline in writing
@@ -206,6 +229,14 @@ const report = await walk(browser, {
 Object.assign(
   report,
   await walkNarrated(browser, { base, stub: true, leaks, fontHealth, shots: SHOTS }),
+  await auditInteractiveStates(browser, {
+    base,
+    stub: true,
+    leaks,
+    fontHealth,
+    settleMs: SETTLE,
+    shots: SHOTS,
+  }),
 );
 await browser.close();
 await server?.close();

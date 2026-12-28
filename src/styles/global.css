@@ -36,8 +36,8 @@ body {
   min-height: 100vh;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 28px 24px;
-  gap: 16px;
+  padding: 8px 16px 12px;
+  gap: 10px;
 }
 
 /* A grid item's `min-width: auto` is its min-content width, so one wide,
@@ -49,27 +49,75 @@ body {
 }
 
 .app__header {
-  padding-top: 22px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 6px 10px;
   flex-wrap: wrap;
+  min-height: 40px;
 }
 
-.app__header-text {
+.app__header-lead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
-/* Tour launcher + branch toggle sit together at the end of the header. */
+.app__brand-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.app__header-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+  flex: none;
+}
+
+/* Branch toggle, primary tour CTA, and compact utility cluster. */
 .app__header-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
   justify-content: flex-end;
   min-width: 0;
   max-width: 100%;
+}
+
+.app__utility {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+/* Compact icon pills in the header utility cluster — full accessible names
+   remain on `aria-label` and live regions, while standalone specimens in the
+   gallery and citation copy buttons keep their text labels. The score's label
+   hidden here is only its "off": while it is on, `.score__now` names the cue or
+   the silence, and has to stay on screen (ADR 0008). */
+.app__utility .score__label,
+.app__utility .commanders__label,
+.app__utility .copy-link__label,
+.app__utility .theme-toggle__label {
+  display: none;
+}
+
+.app__utility .score__toggle,
+.app__utility .commanders__toggle,
+.app__utility .copy-link__button,
+.app__utility .theme-toggle {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0 7px;
+  justify-content: center;
+  gap: 0;
 }
 
 .eyebrow {
@@ -81,15 +129,16 @@ body {
   color: var(--brass);
 }
 
-/* Brand wordmark (sand-neh.6): the tray mark + SANDTABLE lockup, one image
-   per theme; the light one carries the accessible name, the dark one is
-   decorative. Height tracks the old h1 size. */
+/* Brand wordmark (sand-neh.6): compact lockup for the single header bar. */
 .brand {
+  margin: 0;
   line-height: 0;
 }
 
 .brand__link {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
   line-height: 0;
   text-decoration: none;
   opacity: 1;
@@ -108,7 +157,7 @@ body {
 
 .brand__wordmark {
   display: block;
-  height: clamp(30px, 3.6vw, 42px);
+  height: 20px;
   width: auto;
   max-width: 100%;
 }
@@ -139,7 +188,7 @@ h1 {
   margin: 2px 0 4px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(24px, 3.2vw, 34px);
+  font-size: var(--fs-3xl);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -148,39 +197,85 @@ h1 {
   margin: 0;
   max-width: 60ch;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 
 .app__main {
   display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 16px;
-  min-height: 420px;
+  grid-template-columns: minmax(0, 1fr) clamp(360px, 30vw, 440px);
+  gap: 12px;
+  min-height: 0;
 }
 
-/* ≥1100: the dossier never outgrows the viewport — long cards (person
-   profiles, documents) scroll inside it instead of stretching the map row. */
+/* ≥1100: map and dossier side by side. A window too short to hold every
+   surface scrolls the page, and the dossier keeps the height its rows need;
+   the narration player's come on top of the beat's 280px (sand-vys.15). */
 @media (min-width: 1100px) {
+  .app__main[data-focus] {
+    grid-template-columns: minmax(0, 1fr) clamp(380px, 34vw, 460px);
+  }
+
   .surface--dossier {
     max-height: max(calc(100vh - 32px), var(--dossier-floor, 0px));
   }
 
-  /* The narration player's rows come on top of the beat's 280px, and a short
-     window has no room for both; the page scrolls instead (sand-vys.15). */
   .surface--dossier:has(.narration) {
     --dossier-floor: 700px;
   }
 }
 
-/* 700–1100: map full width, dossier beneath (collapsible), timeline below */
+/* The header is one row where its longest contents fit, and two below that:
+   squeezed onto one, the campaign's title broke into six lines and the chapter
+   index sat on the branch toggle (sand-vys.6). */
+@media (min-width: 1440px) {
+  .app__header {
+    flex-wrap: nowrap;
+  }
+
+  .app__header-controls {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+
+  /* The score's readout, there while it is on, is one thing more than fits. */
+  .app__header:has(.score__readout) {
+    flex-wrap: wrap;
+  }
+
+  .app__header:has(.score__readout) .app__header-controls {
+    margin-left: auto;
+  }
+}
+
+/* ≥1100 and tall enough: lock the entire workspace cleanly to 100dvh with no
+   outer-page scroll (sand-vys.6). Header, map, dossier, timeline and live
+   Instruments strip all fit above the fold; the map gives up its floor, and
+   long beats and cards scroll inside the dossier. */
+@media (min-width: 1100px) and (min-height: 700px) {
+  .app {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .app__main .surface--map,
+  .surface--map .mapview {
+    min-height: 0;
+  }
+
+  .surface--dossier {
+    height: 100%;
+    max-height: none;
+  }
+}
+
+/* 700–1100: map full width, dossier beneath, timeline below */
 @media (max-width: 1099.98px) {
   .app__main {
     grid-template-columns: 1fr;
   }
 
-  /* The floor is what the panel needs to give the beat its 280px with the
-     stepper and the cast under it; below that they ran over the filter
-     (sand-vys.4). */
   .surface--dossier {
     --dossier-floor: 480px;
     max-height: max(46vh, var(--dossier-floor));
@@ -192,9 +287,6 @@ h1 {
     --dossier-floor: 600px;
   }
 
-  /* A card is much longer than a beat — a portrait alone is taller than 46vh
-     leaves. Give it room while one is open, so the bio is on screen rather
-     than behind a scroll the reader cannot see (sand-neh.9). */
   .surface--dossier[data-card] {
     max-height: max(72vh, var(--dossier-floor));
   }
@@ -203,13 +295,26 @@ h1 {
 /* phone: full-bleed map, compact timeline strip, dossier as a bottom sheet */
 @media (max-width: 699.98px) {
   .app {
-    padding: 0 10px 124px;
-    gap: 10px;
+    padding: 8px 10px 124px;
+    gap: 8px;
   }
 
   .app__header {
-    padding-top: 10px;
-    align-items: center;
+    gap: 6px;
+  }
+
+  .app__header-lead {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  .app__header-sep {
+    display: none;
+  }
+
+  .app__header-controls {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .lede {
@@ -217,7 +322,7 @@ h1 {
   }
 
   h1 {
-    font-size: 20px;
+    font-size: var(--fs-xl);
   }
 
   .app__main {
@@ -225,7 +330,7 @@ h1 {
   }
 
   .surface--map {
-    min-height: 56vh;
+    min-height: 52vh;
   }
 
   .surface--timeline {
@@ -238,13 +343,13 @@ h1 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 16px 17px;
+  padding: 14px 16px;
 }
 
 .surface--map {
   background: var(--sea);
   padding: 0;
-  min-height: 480px;
+  min-height: 420px;
   display: grid;
   /* The containing block for what is laid over it: the key to the sides and
      the follow switch (ADR 0006, as amended). */
@@ -277,37 +382,14 @@ h1 {
   gap: var(--space-2);
 }
 
-/* A zoom-in collapses the map's information density but not its footprint, so
-   the reading rail takes the difference back while one is open (sand-neh.27). */
-@media (min-width: 1100px) {
-  .app__main[data-focus] {
-    grid-template-columns: 1fr 420px;
-  }
-}
-
-.surface__label {
-  margin: 0 0 8px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--track-eyebrow);
-  text-transform: uppercase;
-  color: var(--brass);
-}
-
 .surface__hint {
   margin: 0;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
 .surface__hint--loading {
   padding: 16px 17px;
-}
-
-.surface__hint code {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink);
 }
 
 :focus-visible {
@@ -329,11 +411,11 @@ h1 {
 }
 
 .surface--dossier {
+  position: relative;
   display: grid;
-  /* The dossier takes what is left and scrolls inside it; the "Meanwhile"
-     filter under it keeps its own height. */
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
   min-height: 0;
+  overflow-y: auto;
 }
 
 /* Listens for the entity under the pointer and takes no part in the layout
@@ -343,7 +425,7 @@ h1 {
 }
 
 .surface--timeline {
-  padding: 14px 17px 10px;
+  padding: 10px 14px 8px;
 }
 
 /* The link into the atlas of eras (sand-shn.1). Quiet: the campaign in front
@@ -351,7 +433,7 @@ h1 {
 .app__atlas-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   min-height: var(--target-min);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
@@ -361,6 +443,7 @@ h1 {
   text-decoration: underline;
   text-decoration-color: var(--brass-dim);
   text-underline-offset: 3px;
+  white-space: nowrap;
 }
 
 .app__atlas-link::after {

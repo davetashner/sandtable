@@ -25,6 +25,8 @@ vi.mock('virtual:sandtable-pack', async () => {
 vi.mock('../src/engine/map/MapView.js', () => ({ MapView: () => null }));
 
 const { App } = await import('../src/App.tsx');
+const { loadCardViews } = await import('../src/features/dossier/dossier-card-loader.js');
+await loadCardViews();
 const { seed } = await import('../src/packs/seed.js');
 const { Prose } = await import('../src/ui/Prose.js');
 

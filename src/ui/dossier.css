@@ -14,6 +14,14 @@
   height: 100%;
 }
 
+/* Inside the desktop/tablet surface, let the dossier scroll internally whenever
+   an expanded disclosure (branch summary or cast) plus the 280px reading-pane
+   floor exceeds the 100dvh slot, so `.app` never clips it (sand-vys.6). */
+.surface--dossier .dossier {
+  position: relative;
+  overflow-y: auto;
+}
+
 .dossier__head {
   display: grid;
   gap: 6px;
@@ -44,14 +52,15 @@
   margin: 0;
   padding: 6px 10px;
   border: 1px dashed var(--brass);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--brass) 10%, transparent);
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
 }
 
 .dossier__beat,
 .dossier__empty {
+  position: relative;
   min-height: 0;
   overflow: auto;
   padding-right: 4px;
@@ -81,7 +90,7 @@
 .dossier__date {
   margin: 0 0 2px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--brass);
 }
 
@@ -89,8 +98,8 @@
   margin: 0 0 10px;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 21px;
-  line-height: 1.2;
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -110,7 +119,7 @@
   background: var(--panel-2);
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 15px;
+  font-size: var(--fs-md);
 }
 
 .dossier__pull footer {
@@ -122,8 +131,8 @@
 }
 
 .dossier__body {
-  font-size: 14.5px;
-  line-height: 1.55;
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
 }
 
 .dossier__body p {
@@ -138,105 +147,10 @@
   color: var(--brass);
 }
 
-/* footnote references */
-.dossier__body sup a {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  text-decoration: none;
-  padding: 0 2px;
-}
-
-/* footnotes section from remark-gfm */
-.dossier__body .footnotes {
-  margin-top: 14px;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.dossier__body .footnotes h2 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.dossier__body .footnotes ol {
-  margin: 0;
-  padding-left: 18px;
-}
-
-.dossier__body .footnotes li {
-  margin-bottom: 4px;
-}
-
-.dossier__body .footnotes li p {
-  margin: 0;
-  display: inline;
-}
-
-.dossier__body .dossier__also {
-  color: var(--muted);
-  font-size: 12px;
-}
-
 .dossier__hint {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--muted);
-}
-
-.dossier__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--muted);
-}
-
-.dossier__side {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  /* One height for both shapes, so a legend of buttons and swatches still
-     reads as one row — and 24px is the tap-target floor the visual gate
-     holds every control to (docs/accessibility.md). */
-  min-height: var(--target-min);
-}
-
-/* A side the pack answers for: the entry opens that army's card (sand-y0u.29).
-   It is a button and looks like the text beside it, plus the underline that
-   says it goes somewhere; the focus ring is global.css's one brass set. */
-.dossier__side--open {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  letter-spacing: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.dossier__side--open:hover {
-  color: var(--ink);
-  text-decoration-color: var(--brass);
-}
-
-.dossier__swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1px solid var(--panel);
-  box-shadow: 0 0 0 1px var(--line);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -275,11 +189,15 @@
 }
 
 .dossier__about-body {
+  position: relative;
   margin-top: 8px;
-  padding: 0 2px 8px;
+  padding: 0 4px 8px 2px;
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
+  max-height: min(32dvh, 240px);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
 }
 
 .dossier__about-body h3 {
@@ -316,13 +234,6 @@
 
 .dossier__feasibility li[data-met] .dossier__check {
   color: var(--french);
-}
-
-/* the key to the map's approximate positions (sand-23b.4) */
-.dossier__swatch--approx {
-  background: transparent;
-  border: 1px dashed var(--muted);
-  box-shadow: none;
 }
 
 /* The cast, collapsed (sand-neh.26). Twenty-one identical portraits were the

@@ -85,4 +85,41 @@ describe('MapObjects', () => {
       screen.getByRole('button', { name: /what is on the map/i }),
     );
   });
+
+  it('tracks the expanded SideKey overlay height via --map-key-height', () => {
+    let overlayHeight = 28;
+    const { container } = render(
+      <section className="surface surface--map">
+        <div className="map-overlay map-overlay--key">
+          <details className="side-key">
+            <summary>Key</summary>
+            <div>Legend</div>
+          </details>
+        </div>
+        <MapObjects objects={three} when="23 August 1914" />
+      </section>,
+    );
+    const overlay = container.querySelector<HTMLElement>('.map-overlay--key')!;
+    const details = container.querySelector<HTMLDetailsElement>('.side-key')!;
+    const roster = container.querySelector<HTMLElement>('.map-objects')!;
+    Object.defineProperty(overlay, 'getBoundingClientRect', {
+      configurable: true,
+      value: () => ({
+        top: 16,
+        left: 16,
+        bottom: 16 + overlayHeight,
+        right: 320,
+        width: 304,
+        height: overlayHeight,
+        x: 16,
+        y: 16,
+        toJSON: () => {},
+      }),
+    });
+
+    overlayHeight = 132;
+    details.open = true;
+    details.dispatchEvent(new Event('toggle'));
+    expect(roster.style.getPropertyValue('--map-key-height')).toBe('132px');
+  });
 });

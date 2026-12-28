@@ -1,6 +1,7 @@
 /* Card frame — tokens only. */
 
 .card {
+  position: relative;
   min-height: 0;
   overflow: auto;
   /* The same "more below" fade the beat has. The padding is exactly as deep as
@@ -93,11 +94,12 @@
 }
 
 .card__body p:first-child {
-  font-size: 15.5px;
+  font-size: var(--fs-md);
   color: var(--ink);
 }
 
-.card__body sup a {
+.card__body sup a,
+.dossier__body sup a {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   text-decoration: none;
@@ -129,16 +131,16 @@
   color: var(--muted);
 }
 
-/* footnotes section from remark-gfm (bios) */
-.card__body .footnotes {
+/* footnotes section from remark-gfm (bios and narrative beats) */
+:is(.card__body, .dossier__body) .footnotes {
   margin-top: 14px;
   padding-top: 8px;
   border-top: 1px solid var(--line);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 
-.card__body .footnotes h2 {
+:is(.card__body, .dossier__body) .footnotes h2 {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -147,19 +149,19 @@
   white-space: nowrap;
 }
 
-.card__body .footnotes ol {
+:is(.card__body, .dossier__body) .footnotes ol {
   margin: 0;
   padding-left: 18px;
 }
 
-.card__body .footnotes li {
+:is(.card__body, .dossier__body) .footnotes li {
   margin-bottom: 4px;
 }
 
-.card__body .footnotes li p {
+:is(.card__body, .dossier__body) .footnotes li p {
   margin: 0;
   display: inline;
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 .card__chips {
@@ -262,7 +264,7 @@
   border-left: 3px solid var(--brass);
   background: var(--panel-2);
   font-family: var(--font-display);
-  font-size: 15.5px;
+  font-size: var(--fs-md);
   line-height: 1.5;
 }
 
@@ -353,6 +355,16 @@
 
 .card__chip[data-kind='causal']::before {
   content: '⟶';
+  font-family: var(--font-mono);
+  color: var(--brass);
+  margin-right: 5px;
+}
+
+/* The chip that takes a reader to a dispute from the entity it is about.
+   The scales, because the card weighs rather than decides. Here and not in
+   `historiography.css`: a beat shows the chip before that sheet is fetched. */
+.card__chip[data-kind='historiography']::before {
+  content: '⚖';
   font-family: var(--font-mono);
   color: var(--brass);
   margin-right: 5px;

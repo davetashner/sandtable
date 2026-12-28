@@ -1,24 +1,26 @@
-/* The chapter/zoom-in index (ADR 0013) — tokens only.
+/* The chapter/zoom-in index (ADR 0013, sand-vys.6) — tokens only.
 
-   Closed, it is one pill at the end of the breadcrumb row, cut from the same
-   cloth as the header's on/off controls. Open, the list takes a wrapped line
-   of its own across the full width of the row, so it reads down a page rather
-   than sideways past the edge — the same shape on a phone as on a desktop. */
+   Closed, it is one pill in the header. Open, it floats as an overlay popover
+   above the map without shifting any surface. */
+
+.chapter-index {
+  position: relative;
+  flex: none;
+}
 
 .chapter-index__toggle {
   appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: 28px;
-  padding: 6px 12px;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  padding: 4px 9px;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: var(--panel-2);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--fs-xs);
-  letter-spacing: var(--track-eyebrow);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -38,22 +40,50 @@
   line-height: 1;
 }
 
-/* `flex-basis: 100%` puts the list on its own line of the breadcrumb's flex
-   row; the columns fill as the screen allows and collapse to one on a phone.
-   The track is wide enough that a battle's title takes at most two lines —
-   narrower columns fit more of them but shred the long ones into three. The
-   title has the whole track to itself now that the kind has moved under it
-   with the date, so the same 280px holds more of it than it did. */
-.chapter-index__list {
-  flex-basis: 100%;
-  width: 100%;
-  margin: 0;
-  padding: var(--space-2) 0 0;
+.chapter-index__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(70dvh, 520px);
+  overflow-y: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.chapter-index__section {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.chapter-index__section + .chapter-index__section {
+  padding-top: var(--space-3);
   border-top: 1px solid var(--line);
+}
+
+.chapter-index__heading {
+  margin: 0;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.chapter-index__list {
+  margin: 0;
+  padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 2px var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2px var(--space-3);
 }
 
 .chapter-index__entry {
@@ -63,9 +93,9 @@
   align-items: flex-start;
   gap: 2px;
   width: 100%;
-  min-height: 28px;
-  padding: 4px 8px;
-  border: 0;
+  min-height: var(--target-min);
+  padding: 5px 8px;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: none;
   color: var(--ink);
@@ -81,36 +111,76 @@
   color: var(--brass);
 }
 
+.chapter-index__entry[data-active] {
+  background: var(--panel-2);
+  border-color: var(--brass-dim);
+}
+
 .chapter-index__title {
   min-width: 0;
 }
 
-/* The eyebrow under the title: what the level is, and when it was. Both are
-   one mono line at the type floor (ADR 0010), muted against the title above.
-   `nowrap` because a span broken across two lines stops being one date. */
+/* Running text rather than a flex row, so a dual-calendar date (1917) wraps
+   within its own entry instead of running over the next column. */
 .chapter-index__meta {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-1);
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   letter-spacing: var(--track-eyebrow);
   color: var(--muted);
-  white-space: nowrap;
 }
 
-/* The label follows from the entity: a routeless battle is a chapter, one
-   that brings its own routes is a zoom-in (src/engine/focus.ts). */
+.chapter-index__sep {
+  margin-inline: var(--space-1);
+}
+
 .chapter-index__kind {
+  white-space: nowrap;
   text-transform: uppercase;
 }
 
-/* Left in the reader's case: "5–12 Sep 1914" is a date, not an eyebrow, and
-   a `placed` chapter's "dates inside" is a sentence about where they are. */
 .chapter-index__when {
   text-transform: none;
 }
 
-.chapter-index__entry:hover .chapter-index__meta {
+.chapter-index__entry:hover .chapter-index__meta,
+.chapter-index__entry[data-active] .chapter-index__meta {
   color: var(--brass);
+}
+
+/* Below 1440px the header is two rows and the trigger sits after the brand and
+   the whole breadcrumb, so anchoring to the trigger's left edge can push a
+   560px panel past the right edge of the viewport. Constrain the panel to the
+   viewport inset instead (sand-vys.6). */
+@media (max-width: 1439.98px) {
+  .chapter-index__panel {
+    position: fixed;
+    top: auto;
+    inset-inline: 16px;
+    width: auto;
+    max-width: 560px;
+    margin: 6px auto 0;
+    max-height: min(68dvh, 520px);
+  }
+}
+
+/* On phone widths tighten the inset and stack entries into a single column. */
+@media (max-width: 699.98px) {
+  .chapter-index__panel {
+    inset-inline: 10px;
+    max-width: none;
+    max-height: 68dvh;
+  }
+
+  .chapter-index__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Inside a contained gallery frame, keep the floating popover within the frame. */
+.specimen__frame[data-contained] .chapter-index__panel {
+  max-width: calc(100% - 32px);
+  max-height: 430px;
 }

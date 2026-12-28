@@ -14,15 +14,16 @@
   border: 0;
   background: transparent;
   color: var(--muted);
-  border-radius: 999px;
-  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  min-height: var(--target-min);
+  padding: 4px 10px;
   font-family: var(--font-body);
-  font-size: 12.5px;
-  line-height: 1.2;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   white-space: nowrap;
 }
 
@@ -48,12 +49,13 @@
 .branch-toggle__mark {
   display: inline-grid;
   place-items: center;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
   border: 1px dashed var(--brass);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: var(--fs-xs);
+  line-height: 1;
   color: var(--brass);
 }
 
@@ -104,6 +106,6 @@
 
   .branch-toggle__option {
     padding: 7px 10px;
-    font-size: 11.5px;
+    font-size: var(--fs-xs);
   }
 }

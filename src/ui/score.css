@@ -2,6 +2,7 @@
    controls and borrows the branch toggle's pill so the row reads as one set. */
 
 .score {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -14,12 +15,12 @@
   gap: 7px;
   padding: 5px 12px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--panel-2);
   color: var(--muted);
   font-family: var(--font-body);
-  font-size: 12.5px;
-  line-height: 1.2;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
   cursor: pointer;
 }
 
@@ -33,7 +34,7 @@
 }
 
 .score__glyph {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1;
   /* Off reads as off at a glance, not only in the label. */
   opacity: 0.45;
@@ -44,43 +45,87 @@
 }
 
 .score__label {
-  font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  max-width: 16ch;
+}
+
+/* What the score is doing, beside the switch for as long as it is on. */
+.score__readout {
+  position: relative;
+}
+
+.score__now {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--target-min);
+  padding: 3px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--brass);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-tight);
+  cursor: pointer;
+}
+
+.score__now:hover {
+  color: var(--ink);
+}
+
+.score__now-label {
+  max-width: 12ch;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* The 22 August silence explains itself rather than looking like a fault. */
-/* Visually the status lives in the button; the live region carries it for
-   screen readers, and only the 22 August note is shown as text. */
-.score__status {
-  margin: 0;
+.score__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  width: 280px;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
 }
 
-.score__status-text {
+.score__cue {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.score__note {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* The readout is the visible half; this is the live region. */
+.score__status {
   position: absolute;
   width: 1px;
   height: 1px;
+  margin: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
 }
 
-.score__note {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  line-height: 1.35;
-  color: var(--muted);
-  max-width: 22ch;
-}
-
-@media (max-width: 640px) {
-  .score__label {
-    max-width: 10ch;
-  }
-  .score__note {
-    display: none;
+/* On a phone the switch can sit anywhere in its row, so the panel takes the
+   page's width instead of hanging off it. */
+@media (max-width: 699.98px) {
+  .score__panel {
+    position: fixed;
+    top: auto;
+    inset-inline: 10px;
+    width: auto;
+    margin-top: 6px;
   }
 }

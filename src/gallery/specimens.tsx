@@ -46,7 +46,9 @@ import { PreviousCardContext } from '../ui/card-trail-context.js';
 import { Dossier } from '../ui/Dossier.js';
 import { FollowToggle } from '../ui/FollowToggle.js';
 import { FormationCardView } from '../ui/FormationCardView.js';
+import { GaugePill } from '../ui/GaugePill.js';
 import { HumanCostLine } from '../ui/HumanCostLine.js';
+import { InstrumentsStrip } from '../ui/InstrumentsStrip.js';
 import { MediaCredit } from '../ui/MediaCredit.js';
 import { HistoriographyCardView } from '../ui/HistoriographyCardView.js';
 import { MapObjects, type MapObject } from '../ui/MapObjects.js';
@@ -262,16 +264,21 @@ const phases: TimelinePhase[] = seed.beats
 const markers: TimelineMarker[] = [
   ...seed.events
     .filter((e) => e.significance === 'major' && !e.branch)
-    .map((e) => ({
-      id: e.id,
-      title: e.title,
-      at: Date.parse(e.at ?? e.timeRange!.start),
-      kind: 'event' as const,
-    })),
+    .map((e) => {
+      const when = e.at ?? e.timeRange!.start;
+      return {
+        id: e.id,
+        title: e.title,
+        at: Date.parse(when),
+        when,
+        kind: 'event' as const,
+      };
+    }),
   ...seed.decisions.map((d) => ({
     id: d.id,
     title: d.title,
     at: Date.parse(d.at),
+    when: d.at,
     kind: 'decision' as const,
   })),
   ...seed.tech
@@ -280,18 +287,21 @@ const markers: TimelineMarker[] = [
       id: t.id,
       title: t.title,
       at: Date.parse(t.introduced.at!),
+      when: t.introduced.at!,
       kind: 'tech' as const,
     })),
   ...seed.science.map((s) => ({
     id: s.id,
     title: s.title,
     at: Date.parse(s.at),
+    when: s.at,
     kind: 'science' as const,
   })),
   ...seed.documents.map((d) => ({
     id: d.id,
     title: d.title,
     at: Date.parse(d.date),
+    when: d.date,
     kind: 'document' as const,
   })),
 ];
@@ -625,7 +635,7 @@ export const SECTIONS: GallerySection[] = [
       {
         id: 'score-player',
         title: 'Score player',
-        note: 'Off by default (ADR 0008). The note line is the cue that would play.',
+        note: 'Off by default (ADR 0008). Turned on, it names the cue, or the silence, and opens to say why.',
         covers: ['ScorePlayer'],
         render: () => <ScorePlayer score={seed.score} />,
       },
@@ -649,10 +659,10 @@ export const SECTIONS: GallerySection[] = [
         id: 'chapter-index',
         title: 'Chapter index — open',
         note:
-          'The pack in campaign order, each entry named for what it is (ADR 0013) and dated by ' +
-          'what its window means (ADR 0015). The two backstory chapters say "dates inside" — ' +
-          'their window is where they sit on the strip, not when they happened (sand-neh.23).',
+          'Floating overlay popover in campaign order, each entry named for what it is (ADR 0013) ' +
+          'and dated by what its window means (ADR 0015).',
         covers: ['ChapterIndex'],
+        contained: true,
         render: () => <ChapterIndexSpecimen />,
       },
       {
@@ -1239,7 +1249,7 @@ export const SECTIONS: GallerySection[] = [
       {
         id: 'timeline',
         title: 'Timeline',
-        note: 'Phase bands, marker glyphs by family, the day counter and the transport. Space plays it when the strip has focus.',
+        note: 'Phase bands, clustered marker pills (+N) and card glyphs, inline Meanwhile filter, and the transport.',
         covers: ['Timeline'],
         render: () => (
           <footer className="surface surface--timeline">
@@ -1247,9 +1257,34 @@ export const SECTIONS: GallerySection[] = [
               title={pack.title}
               phases={phases}
               markers={markers}
+              filter={<MeanwhileFilterSpecimen />}
               globalShortcuts={false}
             />
           </footer>
+        ),
+      },
+      {
+        id: 'instruments-strip',
+        title: 'Live instruments strip',
+        note: 'All seven gauges collapsed into one clickable pill row with an expandable bar-gauge drawer (sand-vys.6).',
+        covers: ['InstrumentsStrip', 'GaugePill'],
+        render: () => (
+          <div className="surface surface--timeline">
+            <InstrumentsStrip
+              clocks={seed.clocks}
+              tallies={seed.tallies}
+              supply={{ lines: seed.supply, routes: seed.routes, label }}
+              casualties={{ records: seed.casualties, sides }}
+            />
+            <div className="gallery__row" style={{ marginTop: 8 }}>
+              <GaugePill
+                label="Sample pill"
+                readout="M+15 · 2 d behind"
+                tone="behind"
+                ariaLabel="Sample pill: M+15, 2 days behind"
+              />
+            </div>
+          </div>
         ),
       },
       {

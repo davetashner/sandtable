@@ -12,7 +12,7 @@
  *   - a narrating voice comes first: the score drops 10 dB while one speaks.
  *   - nothing is signalled by audio alone: the control names the cue in text.
  */
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { useClockSelector, useViewState } from '../engine/ClockContext.js';
 import { sameFields } from '../engine/equality.js';
 import { createMixer, dbToGain, type Mixer } from '../engine/mixer.js';
@@ -21,6 +21,7 @@ import { bedFor, cueFor, type ScoreState } from '../engine/score.js';
 import { cueById } from '../packs/audio-index.js';
 import type { ScoreEntry } from '../packs/schema/index.js';
 import { play, playableSrc } from './audio-element.js';
+import { useDismiss } from './useDismiss.js';
 import './score.css';
 
 /** Long enough to be inaudible as a change, short enough to keep up. */
@@ -199,6 +200,47 @@ function useBed(
   );
 }
 
+/**
+ * What the score is doing, on screen for as long as it is on (ADR 0008: nothing
+ * is signalled by audio alone). The cue's name, or that the silence is meant,
+ * is always in view; pressing it gives the name in full and the pack's reason
+ * for a silence, which is a sentence too long for the header.
+ */
+function ScoreReadout({ label, note }: { label: string; note: string | undefined }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useId();
+  const close = useCallback((returnFocus?: boolean) => {
+    setOpen(false);
+    if (returnFocus) trigger.current?.focus();
+  }, []);
+  useDismiss(open, close, root);
+
+  return (
+    <div className="score__readout" ref={root}>
+      <button
+        ref={trigger}
+        type="button"
+        className="score__now"
+        aria-label={`Now in the score: ${label}`}
+        aria-expanded={open}
+        aria-controls={open ? panel : undefined}
+        onClick={() => setOpen((was) => !was)}
+      >
+        <span className="score__now-label">{label}</span>
+        <span aria-hidden="true">{open ? '▴' : '▾'}</span>
+      </button>
+      {open ? (
+        <div className="score__panel" id={panel}>
+          <p className="score__cue">{label}</p>
+          {note ? <p className="score__note">{note}</p> : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export interface ScorePlayerProps {
   score: ScoreEntry[];
   /** True while the opening sequence is on screen. */
@@ -257,6 +299,7 @@ export function ScorePlayer({ score, opening, vignette }: ScorePlayerProps) {
       : nowPlaying
         ? nowPlaying.title
         : 'Score on';
+  const note = enabled && verdict.silent ? verdict.entry?.note : undefined;
 
   return (
     <div className="score">
@@ -279,17 +322,17 @@ export function ScorePlayer({ score, opening, vignette }: ScorePlayerProps) {
         <span aria-hidden="true" className="score__glyph">
           ♪
         </span>
-        <span aria-hidden="true" className="score__label">
-          {label}
-        </span>
+        {enabled ? null : (
+          <span aria-hidden="true" className="score__label">
+            {label}
+          </span>
+        )}
       </button>
-      {/* Whatever the score is doing is also readable — and announced, so it
-          is not carried by sound alone (ADR 0008). */}
+      {enabled ? <ScoreReadout label={label} note={note} /> : null}
+      {/* The readout shows what the score is doing; this announces it. */}
       <p className="score__status" role="status">
-        <span className="score__status-text">{label}</span>
-        {enabled && verdict.silent && verdict.entry?.note ? (
-          <span className="score__note">{verdict.entry.note}</span>
-        ) : null}
+        <span>{label}</span>
+        {note ? <span> {note}</span> : null}
       </p>
       {/* Two elements, so a cue can come up while the last one goes down. */}
       <audio ref={a} preload="none" />

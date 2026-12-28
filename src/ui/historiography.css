@@ -72,12 +72,3 @@
 .hgraphy__aside--unread > :last-child {
   margin-bottom: 0;
 }
-
-/* The chip that gets a reader here from the entity the dispute is about.
-   The scales, because the card weighs rather than decides. */
-.card__chip[data-kind='historiography']::before {
-  content: '⚖';
-  font-family: var(--font-mono);
-  color: var(--brass);
-  margin-right: 5px;
-}

@@ -146,6 +146,33 @@ export const AUDIT = () => {
       );
     }
   }
+  // Timeline markers & cluster pills: check actual rendered bounding rectangles
+  // for non-overlap and track-edge containment (sand-vys.6).
+  for (const row of document.querySelectorAll('.timeline__markers')) {
+    const rowRect = row.getBoundingClientRect();
+    if (rowRect.width === 0 || rowRect.height === 0) continue;
+    const buttons = [...row.querySelectorAll(':scope > .timeline__marker')]
+      .map((el) => ({ el, rect: el.getBoundingClientRect() }))
+      .filter((item) => item.rect.width > 0 && item.rect.height > 0)
+      .sort((a, b) => a.rect.left - b.rect.left);
+    for (let i = 0; i < buttons.length; i++) {
+      const { el, rect } = buttons[i];
+      if (rect.left < rowRect.left - 1 || rect.right > rowRect.right + 1) {
+        add(
+          'marker-overflow',
+          'button.timeline__marker',
+          `[${Math.round(rect.left)},${Math.round(rect.right)}] outside [${Math.round(rowRect.left)},${Math.round(rowRect.right)}]`,
+        );
+      }
+      if (i > 0 && rect.left < buttons[i - 1].rect.right - 0.5) {
+        add(
+          'marker-overlap',
+          'button.timeline__marker',
+          `${(buttons[i - 1].rect.right - rect.left).toFixed(1)}px overlap between "${buttons[i - 1].el.textContent.trim()}" and "${el.textContent.trim()}"`,
+        );
+      }
+    }
+  }
   return problems;
 };
 
@@ -484,14 +511,14 @@ async function walkFaithful(browser, vpName, viewport, scheme, opts) {
 /**
  * Wait for the resize to have finished travelling.
  *
- * `page.setViewportSize` moves the shell immediately; MapLibre
- * resizes its canvas from a `ResizeObserver`, on a frame that — on a
- * machine running two of these at once — arrives whenever it arrives. The
- * condition below is what "arrived" means: every canvas is the width of the
- * element it sits in. It is polled on animation frames, so it is answered by
- * the same clock the observer is on, and it is bounded: on timeout the walk
- * audits anyway, and whatever the audit then sees is reported rather than
- * hidden.
+ * `page.setViewportSize` moves the shell immediately; MapLibre resizes its
+ * canvas from a `ResizeObserver`, on a frame that — on a machine running two
+ * of these at once — arrives whenever it arrives. The condition below is what
+ * "arrived" means: every canvas matches its container's width and
+ * `.mapview__canvas` height, and `.mapview__canvas` has no transient scroll
+ * overflow. It is polled on animation frames, so it is answered by the same
+ * clock the observer is on, and it is bounded: on timeout the walk audits
+ * anyway, and whatever the audit then sees is reported rather than hidden.
  *
  * ADR 0011 recorded an earlier attempt at this that waited on the *container*
  * and failed, because the container had already resized and the canvas had
@@ -503,7 +530,13 @@ async function settleResize(page) {
       () =>
         [...document.querySelectorAll('canvas')].every((c) => {
           const p = c.parentElement;
-          return !p || Math.abs(c.clientWidth - p.clientWidth) <= 1;
+          // A window can change height alone (sand-vys.6). The canvas's own
+          // parent has no height to compare; the map's container does.
+          const map = c.closest('.mapview__canvas');
+          if (p && Math.abs(c.clientWidth - p.clientWidth) > 1) return false;
+          if (!map) return true;
+          if (Math.abs(c.clientHeight - map.clientHeight) > 1) return false;
+          return map.scrollWidth <= map.clientWidth + 1 && map.scrollHeight <= map.clientHeight + 1;
         }),
       undefined,
       { timeout: 15000, polling: 'raf' },
@@ -623,24 +656,69 @@ async function walkMatrix(browser, scenes, unordered, opts) {
 
 /**
  * The sizes at which the narrated dossier has least room: each side of the
- * 700px and 1100px breakpoints, and a desktop window that is short.
+ * 700px and 1100px breakpoints, a desktop window too short for the locked
+ * shell, and the shortest one that gets it.
  */
 const NARRATED_VIEWPORTS = [
   ['tablet-narrow', { width: 700, height: 900 }],
   ['tablet', { width: 768, height: 1024 }],
   ['tablet-landscape', { width: 1024, height: 768 }],
   ['desktop-short', { width: 1100, height: 600 }],
+  ['desktop-locked', { width: 1100, height: 700 }],
 ];
 
-/** Runs in the page. The dossier's rows that run past the box they are laid out in. */
+/**
+ * Runs in the page. The dossier's rows that run past the box they are laid out
+ * in. Where the page scrolls the dossier is given room for every row, so the
+ * box is its own height. Where the shell is locked to 100dvh the dossier
+ * scrolls instead (sand-vys.6), so there the box is what it can scroll to —
+ * provided it does scroll, and no row lies over the next one.
+ */
 const DOSSIER_OVERRUN = () => {
   const dossier = document.querySelector('.surface--dossier .dossier');
   if (!dossier) throw new Error('no dossier on the page');
-  const limit = dossier.getBoundingClientRect().bottom;
-  return [...dossier.children].flatMap((el) => {
-    const over = Math.round(el.getBoundingClientRect().bottom - limit);
-    return over > 1
-      ? [{ kind: 'overlap', el: `.${el.classList[0]}`, detail: `${over}px past the dossier` }]
+  const box = dossier.getBoundingClientRect();
+  const locked = getComputedStyle(document.querySelector('.app')).overflowY === 'hidden';
+  const scrolls = locked && /^(auto|scroll)$/.test(getComputedStyle(dossier).overflowY);
+  const limit = scrolls ? box.top - dossier.scrollTop + dossier.scrollHeight : box.bottom;
+  const rows = [...dossier.children];
+  const found = rows.flatMap((el, i) => {
+    const { bottom } = el.getBoundingClientRect();
+    const over = Math.round(bottom - limit);
+    const next = rows[i + 1]?.getBoundingClientRect();
+    const onto = next ? Math.round(bottom - next.top) : 0;
+    const name = `.${el.classList[0]}`;
+    return [
+      ...(over > 1 ? [{ kind: 'overlap', el: name, detail: `${over}px past the dossier` }] : []),
+      ...(onto > 1 ? [{ kind: 'overlap', el: name, detail: `${onto}px over the row below` }] : []),
+    ];
+  });
+  // The scroller is only an answer while it is inside the locked shell itself.
+  const outside = Math.round(box.bottom - window.innerHeight);
+  if (scrolls && outside > 1)
+    found.push({ kind: 'overlap', el: '.dossier', detail: `${outside}px below the window` });
+  return found;
+};
+
+/**
+ * Runs in the page. The parts of the shell that must never lie over each other
+ * (sand-vys.6): the two halves of the header, and the map and the timeline.
+ * None of it is a clip or an overflow, so `AUDIT` cannot see it.
+ */
+const SHELL_COLLISIONS = () => {
+  const pairs = [
+    ['.chapter-index__toggle', '.app__header-controls'],
+    ['.crumbs__trail', '.chapter-index__toggle'],
+    ['.mapview', '.surface--timeline'],
+    ['.surface--dossier', '.surface--timeline'],
+  ];
+  return pairs.flatMap(([a, b]) => {
+    const [ra, rb] = [a, b].map((s) => document.querySelector(s)?.getBoundingClientRect());
+    if (!ra || !rb) return [];
+    const x = Math.round(Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left));
+    const y = Math.round(Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top));
+    return x > 1 && y > 1
+      ? [{ kind: 'panel-overlap', el: a, detail: `${x}×${y}px over ${b}` }]
       : [];
   });
 };
@@ -689,6 +767,7 @@ export async function walkNarrated(browser, { base, stub, leaks, fontHealth, sho
         const problems = [
           ...(await page.evaluate(AUDIT)),
           ...(await page.evaluate(DOSSIER_OVERRUN)),
+          ...(await page.evaluate(SHELL_COLLISIONS)),
         ];
         if (shots) await page.screenshot({ path: `${shots}/${key}.png` });
         out[key] = record(errs, problems, stub, await page.evaluate(PROBE));
@@ -788,6 +867,370 @@ function shard(items, n) {
   const piles = Array.from({ length: Math.max(1, n) }, () => []);
   items.forEach((item, i) => piles[i % piles.length].push(item));
   return piles.filter((p) => p.length);
+}
+
+/**
+ * Tablet and responsive interactive layout check (`sand-vys.6`): opens the
+ * chapter popover at tablet (700–1099px), desktop and phone widths and checks
+ * actual rendered bounding rectangles for both the popover (including every
+ * entry) and the clustered timeline markers.
+ */
+export const INTERACTIVE_VIEWPORTS = [
+  ['phone-390', { width: 390, height: 844 }],
+  ['tablet-700', { width: 700, height: 900 }],
+  ['tablet-768', { width: 768, height: 1024 }],
+  ['tablet-900', { width: 900, height: 900 }],
+  ['tablet-1099', { width: 1099, height: 900 }],
+  ['desktop-1100', { width: 1100, height: 900 }],
+  ['desktop-1280', { width: 1280, height: 800 }],
+  ['desktop-1440', { width: 1440, height: 900 }],
+];
+
+/**
+ * The chapter popovers to open: `[scene, query, viewports]`, every viewport
+ * when the last is left out. 1914 is walked at each width. The other three
+ * hold the longest entries: 1917's dual-calendar dates, and the counterfactual
+ * branches, whose beats carry a "Hypothetical" label beside the date.
+ */
+const POPOVER_TEXT_VIEWPORTS = ['phone-390', 'desktop-1100', 'desktop-1440'];
+const CHAPTER_INDEX_SCENES = [
+  ['chapter-index-open', `?t=${T20}`],
+  [
+    'chapter-index-1917',
+    '?pack=1917-russian-revolution&t=1917-03-12T12:00:00Z',
+    POPOVER_TEXT_VIEWPORTS,
+  ],
+  [
+    'chapter-index-counterfactual-1914',
+    '?branch=1914:schlieffen-success&t=1914-08-25T12:00:00Z',
+    POPOVER_TEXT_VIEWPORTS,
+  ],
+  [
+    'chapter-index-counterfactual-1941',
+    '?pack=1941-pearl-harbor&branch=1941-pearl-harbor:third-wave&t=1941-12-07T18:00:00Z',
+    POPOVER_TEXT_VIEWPORTS,
+  ],
+];
+
+export async function auditInteractiveStates(browser, opts = {}) {
+  const {
+    base = 'http://localhost:4174',
+    stub = false,
+    leaks = null,
+    fontHealth = null,
+    settleMs = 1200,
+    shots = null,
+    viewports = INTERACTIVE_VIEWPORTS,
+  } = opts;
+  const out = {};
+  const [[, firstViewport]] = viewports;
+  const { ctx, page, errs } = await newContext(
+    browser,
+    firstViewport,
+    'light',
+    stub,
+    base,
+    leaks,
+    fontHealth,
+  );
+  try {
+    for (const [scene, qs, only] of CHAPTER_INDEX_SCENES) {
+      const sizes = only ? viewports.filter(([name]) => only.includes(name)) : viewports;
+      errs.length = 0;
+      await open(page, base, scene, qs);
+      await page.waitForTimeout(settleMs);
+      for (const [vpName, viewport] of sizes) {
+        const key = `${scene}__${vpName}__light`;
+        errs.length = 0;
+        try {
+          await page.setViewportSize(viewport);
+          await settleResize(page);
+          const toggle = page.locator('.chapter-index__toggle');
+          await toggle.click();
+          await page.locator('.chapter-index__panel').waitFor({ state: 'visible', timeout: 5000 });
+          await page.evaluate(
+            () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+          );
+          const problems = await page.evaluate(AUDIT);
+          const popoverProblems = await page.evaluate(() => {
+            const outProblems = [];
+            const panel = document.querySelector('.chapter-index__panel');
+            if (!panel) {
+              outProblems.push({
+                kind: 'popover-missing',
+                el: 'div.chapter-index__panel',
+                detail: 'chapter index panel did not render after clicking toggle',
+              });
+              return outProblems;
+            }
+            const pr = panel.getBoundingClientRect();
+            if (pr.left < -1) {
+              outProblems.push({
+                kind: 'overflows-left',
+                el: 'div.chapter-index__panel',
+                detail: `left=${Math.round(pr.left)} vw=${window.innerWidth}`,
+              });
+            }
+            if (pr.right > window.innerWidth + 1) {
+              outProblems.push({
+                kind: 'overflows-right',
+                el: 'div.chapter-index__panel',
+                detail: `right=${Math.round(pr.right)} vw=${window.innerWidth}`,
+              });
+            }
+            for (const entry of panel.querySelectorAll('.chapter-index__entry')) {
+              const er = entry.getBoundingClientRect();
+              if (er.width === 0 || er.height === 0) continue;
+              if (er.left < -1) {
+                outProblems.push({
+                  kind: 'overflows-left',
+                  el: 'button.chapter-index__entry',
+                  detail: `left=${Math.round(er.left)} vw=${window.innerWidth}`,
+                });
+                break;
+              }
+              if (er.right > window.innerWidth + 1) {
+                outProblems.push({
+                  kind: 'overflows-right',
+                  el: 'button.chapter-index__entry',
+                  detail: `right=${Math.round(er.right)} vw=${window.innerWidth}`,
+                });
+                break;
+              }
+            }
+            // Text may stay inside the window and still run out of its own entry,
+            // over the next column. A line of text has no box of its own to
+            // compare, so measure the rendered lines.
+            for (const entry of panel.querySelectorAll('.chapter-index__entry')) {
+              const er = entry.getBoundingClientRect();
+              const text = document.createRange();
+              text.selectNodeContents(entry);
+              const right = Math.max(...[...text.getClientRects()].map((r) => r.right));
+              if (right > er.right + 1) {
+                outProblems.push({
+                  kind: 'entry-overflow',
+                  el: 'button.chapter-index__entry',
+                  detail: `${Math.round(right - er.right)}px past "${entry.textContent.trim().slice(0, 40)}"`,
+                });
+                break;
+              }
+            }
+            return outProblems;
+          });
+          // At phone width the dossier is a sheet over the page on purpose.
+          if (viewport.width >= 700)
+            popoverProblems.push(...(await page.evaluate(SHELL_COLLISIONS)));
+          for (const p of popoverProblems) {
+            if (!problems.some((x) => x.kind === p.kind && x.el === p.el)) problems.push(p);
+          }
+          const probe = await page.evaluate(PROBE);
+          if (shots) await page.screenshot({ path: `${shots}/${key}.png` });
+          out[key] = record(errs, problems, stub, probe);
+          await toggle.click();
+          await page.locator('.chapter-index__panel').waitFor({ state: 'hidden', timeout: 5000 });
+        } catch (e) {
+          out[key] = { error: String(e).slice(0, 300) };
+        }
+      }
+    }
+
+    // Desktop interactive regressions (sand-vys.6):
+    // 1. Expanding the 1914 "What success required" branch disclosure must
+    //    scroll internally without clipping inside the 100dvh desktop shell.
+    // 2. Opening the SideKey and tabbing into / opening MapObjects must not
+    //    produce overlapping panels.
+    const desktopChecks = [
+      ['desktop-1280x800', { width: 1280, height: 800 }],
+      ['desktop-1440x900', { width: 1440, height: 900 }],
+    ];
+
+    // 1. Expanded "What success required" branch disclosure at 1280×800 and 1440×900.
+    errs.length = 0;
+    await open(
+      page,
+      base,
+      'branch-disclosure-open',
+      '?branch=1914:schlieffen-success&t=1914-08-25T12:00:00Z',
+    );
+    await page.waitForTimeout(settleMs);
+    for (const [vpName, viewport] of desktopChecks) {
+      const key = `branch-disclosure-open__${vpName}__light`;
+      errs.length = 0;
+      try {
+        await page.setViewportSize(viewport);
+        await settleResize(page);
+        const about = page.locator('.dossier__about');
+        await about.waitFor({ state: 'visible', timeout: 5000 });
+        const isOpen = await about.evaluate((el) => el.hasAttribute('open'));
+        if (!isOpen) await page.locator('.dossier__badge').click();
+        await page.locator('.dossier__about-body').waitFor({ state: 'visible', timeout: 5000 });
+        await page.evaluate(
+          () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+        );
+        const problems = await page.evaluate(AUDIT);
+        const disclosureProblems = await page.evaluate(() => {
+          const found = [];
+          const app = document.querySelector('.app');
+          if (app && app.scrollHeight > app.clientHeight + 2) {
+            found.push({
+              kind: 'shell-overflow',
+              el: 'div.app',
+              detail: `${app.scrollHeight}>${app.clientHeight} with expanded branch disclosure`,
+            });
+          }
+          const aboutBody = document.querySelector('.dossier__about-body');
+          if (!aboutBody) {
+            found.push({
+              kind: 'popover-missing',
+              el: 'div.dossier__about-body',
+              detail: 'expanded branch disclosure body not rendered',
+            });
+          } else {
+            const cs = getComputedStyle(aboutBody);
+            const scrollable = cs.overflowY === 'auto' || cs.overflowY === 'scroll';
+            if (!scrollable || aboutBody.scrollHeight <= aboutBody.clientHeight) {
+              found.push({
+                kind: 'shell-overflow',
+                el: 'div.dossier__about-body',
+                detail: `overflowY=${cs.overflowY} scroll=${aboutBody.scrollHeight} client=${aboutBody.clientHeight}`,
+              });
+            }
+          }
+          const dossier = document.querySelector('.dossier');
+          const beat = document.querySelector('.dossier__beat');
+          if (dossier && beat) {
+            const cs = getComputedStyle(dossier);
+            const canScroll = cs.overflowY === 'auto' || cs.overflowY === 'scroll';
+            const br = beat.getBoundingClientRect();
+            if (!canScroll && dossier.scrollHeight > dossier.clientHeight + 2) {
+              found.push({
+                kind: 'shell-overflow',
+                el: 'aside.dossier',
+                detail: `dossier overflows without scrolling (${dossier.scrollHeight}>${dossier.clientHeight})`,
+              });
+            }
+            if (br.height < 279) {
+              found.push({
+                kind: 'shell-overflow',
+                el: 'article.dossier__beat',
+                detail: `reading pane starved to ${Math.round(br.height)}px (<280px)`,
+              });
+            }
+          }
+          return found;
+        });
+        for (const p of disclosureProblems) {
+          if (!problems.some((x) => x.kind === p.kind && x.el === p.el)) problems.push(p);
+        }
+        const probe = await page.evaluate(PROBE);
+        if (shots) await page.screenshot({ path: `${shots}/${key}.png` });
+        out[key] = record(errs, problems, stub, probe);
+      } catch (e) {
+        out[key] = { error: String(e).slice(0, 300) };
+      }
+    }
+
+    // 2. Expanded SideKey + MapObjects keyboard roster at 1280×800 and 1440×900.
+    errs.length = 0;
+    await open(page, base, 'side-key-map-objects', `?t=${T20}`);
+    await page.waitForTimeout(settleMs);
+    for (const [vpName, viewport] of desktopChecks) {
+      const key = `side-key-map-objects__${vpName}__light`;
+      errs.length = 0;
+      try {
+        await page.setViewportSize(viewport);
+        await settleResize(page);
+        const sideKey = page.locator('.side-key');
+        await sideKey.waitFor({ state: 'visible', timeout: 5000 });
+        const keyOpen = await sideKey.evaluate((el) => el.hasAttribute('open'));
+        if (!keyOpen) await page.locator('.side-key__summary').click();
+        await page.locator('.side-key__body').waitFor({ state: 'visible', timeout: 5000 });
+        await page.evaluate(
+          () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+        );
+        const enter = page.locator('.map-objects__enter');
+        await enter.focus();
+        await page.evaluate(
+          () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+        );
+        const enterOverlap = await page.evaluate(() => {
+          const found = [];
+          const keyEl = document.querySelector('.map-overlay--key');
+          const enterEl = document.querySelector('.map-objects__enter');
+          if (!keyEl || !enterEl) {
+            found.push({
+              kind: 'popover-missing',
+              el: 'button.map-objects__enter',
+              detail: 'SideKey or MapObjects entry button missing',
+            });
+            return found;
+          }
+          const kr = keyEl.getBoundingClientRect();
+          const er = enterEl.getBoundingClientRect();
+          if (er.top < kr.bottom - 0.5 && er.left < kr.right - 0.5 && er.right > kr.left + 0.5) {
+            found.push({
+              kind: 'panel-overlap',
+              el: 'button.map-objects__enter',
+              detail: `enter top=${Math.round(er.top)} overlaps expanded key bottom=${Math.round(kr.bottom)}`,
+            });
+          }
+          return found;
+        });
+        await enter.click();
+        await page.locator('.map-objects__panel').waitFor({ state: 'visible', timeout: 5000 });
+        await page.evaluate(
+          () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+        );
+        const problems = await page.evaluate(AUDIT);
+        const panelProblems = await page.evaluate(() => {
+          const found = [];
+          const keyEl = document.querySelector('.map-overlay--key');
+          const panelEl = document.querySelector('.map-objects__panel');
+          const mapEl = document.querySelector('.mapview');
+          if (!keyEl || !panelEl || !mapEl) {
+            found.push({
+              kind: 'popover-missing',
+              el: 'div.map-objects__panel',
+              detail: 'expanded SideKey or MapObjects panel did not render',
+            });
+            return found;
+          }
+          const kr = keyEl.getBoundingClientRect();
+          const pr = panelEl.getBoundingClientRect();
+          const mr = mapEl.getBoundingClientRect();
+          if (pr.top < kr.bottom - 0.5 && pr.left < kr.right - 0.5 && pr.right > kr.left + 0.5) {
+            found.push({
+              kind: 'panel-overlap',
+              el: 'div.map-objects__panel',
+              detail: `roster top=${Math.round(pr.top)} overlaps expanded key bottom=${Math.round(kr.bottom)}`,
+            });
+          }
+          if (pr.bottom > mr.bottom + 1) {
+            found.push({
+              kind: 'clipped-y',
+              el: 'div.map-objects__panel',
+              detail: `roster bottom=${Math.round(pr.bottom)} exceeds map bottom=${Math.round(mr.bottom)}`,
+            });
+          }
+          return found;
+        });
+        for (const p of [...enterOverlap, ...panelProblems]) {
+          if (!problems.some((x) => x.kind === p.kind && x.el === p.el)) problems.push(p);
+        }
+        const probe = await page.evaluate(PROBE);
+        if (shots) await page.screenshot({ path: `${shots}/${key}.png` });
+        out[key] = record(errs, problems, stub, probe);
+        // Close MapObjects before the next viewport pass.
+        await page.keyboard.press('Escape');
+        await page.locator('.map-objects__panel').waitFor({ state: 'hidden', timeout: 5000 });
+      } catch (e) {
+        out[key] = { error: String(e).slice(0, 300) };
+      }
+    }
+  } finally {
+    await ctx.close();
+  }
+  return out;
 }
 
 /** Roll a report up by defect and element — one line per thing to fix. */

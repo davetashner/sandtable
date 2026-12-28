@@ -41,8 +41,21 @@ const STEPS: Step[] = [
   { unit: 'year', n: 10, approx: 10 * 365 * DAY },
 ];
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const MONTHS_LONG = [
+export const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+] as const;
+export const MONTHS_LONG = [
   'January',
   'February',
   'March',
@@ -55,7 +68,7 @@ const MONTHS_LONG = [
   'October',
   'November',
   'December',
-];
+] as const;
 
 const pad = (n: number) => String(n).padStart(2, '0');
 

@@ -2,6 +2,7 @@
    beside it (sand-shn.3). Tokens only. */
 
 .copy-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -26,6 +27,11 @@
 .copy-link__button:hover {
   color: var(--ink);
   border-color: var(--brass-dim);
+}
+
+.copy-link__button[data-copied] {
+  color: var(--brass);
+  border-color: var(--brass);
 }
 
 .copy-link__glyph {

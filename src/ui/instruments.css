@@ -1,0 +1,178 @@
+/* Live Instruments strip and compact GaugePill (sand-vys.6). Tokens only. */
+
+.instruments {
+  position: relative;
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.instruments__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.instruments__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.instruments__list > li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gauge-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: var(--target-min);
+  max-width: 100%;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--panel-2);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-tight);
+  text-align: left;
+  cursor: pointer;
+}
+
+.gauge-pill:hover:not(:disabled) {
+  border-color: var(--brass-dim);
+  background: var(--panel);
+}
+
+.gauge-pill:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.gauge-pill[data-selected] {
+  border-color: var(--brass);
+  background: var(--panel);
+}
+
+.gauge-pill__label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.gauge-pill__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.gauge-pill[data-tone='behind'] .gauge-pill__value {
+  color: var(--accent-red);
+}
+
+.gauge-pill[data-tone='ahead'] .gauge-pill__value {
+  color: var(--brass);
+}
+
+.instruments__expand {
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.instruments__expand:hover {
+  border-color: var(--brass-dim);
+}
+
+.instruments__expand[aria-expanded='true'] {
+  border-color: var(--brass);
+  background: var(--panel-2);
+}
+
+/* On desktop, the expanded bar-and-needle gauges float cleanly above the
+   timeline footer so 100dvh stays locked and the map never shifts. */
+.instruments__detail {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: min(55dvh, 420px);
+  overflow-y: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.instruments__detail .clocks:first-of-type {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+}
+
+.instruments__detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.instruments__detail-title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+@media (max-width: 699.98px) {
+  .instruments__bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .instruments__expand {
+    align-self: flex-start;
+  }
+
+  /* On phone the page scrolls vertically above the sheet, so opening the
+     detailed gauges inline avoids overlapping the bottom sheet or map. */
+  .instruments__detail {
+    position: static;
+    margin-top: var(--space-2);
+    max-height: none;
+    box-shadow: none;
+    background: var(--panel-2);
+  }
+}
+
+.specimen__frame[data-contained] .instruments__detail {
+  max-height: 360px;
+}

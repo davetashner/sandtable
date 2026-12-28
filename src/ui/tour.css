@@ -22,6 +22,7 @@
 /* The one thing that scrolls. The fade at its foot is the affordance, because
    the bar is invisible at rest (sand-neh.26). */
 .tour__scroll {
+  position: relative;
   --tour-fade: var(--space-5);
   flex: 1 1 auto;
   min-height: 0;
@@ -253,17 +254,19 @@
 .tour-launch {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: 6px 12px;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: var(--track-eyebrow);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--panel);
   background: var(--brass);
   border: 1px solid var(--brass);
   border-radius: var(--radius-pill);
   cursor: pointer;
+  white-space: nowrap;
   transition: filter var(--dur-fast) var(--ease-out);
 }
 

@@ -2,13 +2,10 @@ import { useMemo } from 'react';
 import { useViewState, useViewStateControls } from '../../engine/ClockContext.js';
 import { spanOf } from '../../engine/spans.js';
 import { packIndex, seed } from '../../packs/seed.js';
-import { ClockGauges } from '../../ui/ClockGauges.js';
-import { HumanCostLine } from '../../ui/HumanCostLine.js';
-import { SupplyGauges } from '../../ui/SupplyGauges.js';
-import { TallyGauges } from '../../ui/TallyGauges.js';
+import { InstrumentsStrip } from '../../ui/InstrumentsStrip.js';
+import { MeanwhileFilter } from '../../ui/MeanwhileFilter.js';
 import { Timeline, type TimelineMarker, type TimelinePhase } from '../../ui/Timeline.js';
-import { useFramingActions } from '../framing/framing-context.js';
-import { useTour } from '../tour/tour-context.js';
+import { useGoToBeat } from '../focus/useGoToBeat.js';
 import { stripRange, useBranch, useFocus } from '../view/view.js';
 import { onTheStrip, useMeanwhileContext } from './meanwhile.js';
 
@@ -34,18 +31,21 @@ export function TimelineSurface() {
   );
   const controls = useViewStateControls();
   const { card: viewCard } = useViewState();
-  const { frameBeat } = useFramingActions();
-  const tour = useTour();
+  const goToBeat = useGoToBeat();
   const markers = useMemo<TimelineMarker[]>(() => {
     const events: TimelineMarker[] = (focus ? (focus.events ?? []) : seed.events)
       .filter((e) => e.significance === 'major' && (!e.branch || e.branch === branch.id))
-      .map((e) => ({
-        id: e.id,
-        title: e.title,
-        // A battle's own events are not in the campaign's index.
-        at: spanOf(packIndex.spans.events, e.id, e.at ?? e.timeRange!.start).from,
-        kind: 'event' as const,
-      }));
+      .map((e) => {
+        const when = e.at ?? e.timeRange!.start;
+        return {
+          id: e.id,
+          title: e.title,
+          // A battle's own events are not in the campaign's index.
+          at: spanOf(packIndex.spans.events, e.id, when).from,
+          when,
+          kind: 'event' as const,
+        };
+      });
     const tech: TimelineMarker[] = focus
       ? []
       : seed.tech
@@ -54,6 +54,7 @@ export function TimelineSurface() {
             id: t.id,
             title: t.title,
             at: packIndex.spans.tech.get(t.id)!.from,
+            when: t.introduced.at!,
             kind: 'tech' as const,
           }));
     // The one marker family that is not suppressed inside a focus. The others
@@ -66,6 +67,7 @@ export function TimelineSurface() {
         id: c.id,
         title: c.title,
         at: packIndex.spans.science.get(c.id)!.from,
+        when: c.at,
         kind: 'science' as const,
       }));
     const documents: TimelineMarker[] = focus
@@ -74,6 +76,7 @@ export function TimelineSurface() {
           id: d.id,
           title: d.title,
           at: packIndex.spans.documents.get(d.id)!.from,
+          when: d.date,
           kind: 'document' as const,
         }));
     const decisions: TimelineMarker[] = focus
@@ -82,24 +85,43 @@ export function TimelineSurface() {
           id: d.id,
           title: d.title,
           at: packIndex.spans.decisions.get(d.id)!.from,
+          when: d.at,
           kind: 'decision' as const,
         }));
     return [...events, ...decisions, ...tech, ...science, ...documents];
   }, [branch, focus, meanwhile.active]);
+
+  const supply = useMemo(
+    () => ({
+      lines: seed.supply,
+      routes: seed.routes,
+      label: (id: string) => packIndex.formations.get(id)?.short,
+    }),
+    [],
+  );
+  const casualties = useMemo(
+    () => ({
+      records: seed.casualties,
+      spans: packIndex.spans.casualties,
+      sides: seed.pack.sides,
+    }),
+    [],
+  );
+
   return (
     <footer className="surface surface--timeline" aria-label="Timeline">
       <Timeline
         title={focus ? focus.title : seed.pack.title}
         phases={phases}
         markers={markers}
-        // The chapter opens in the dossier, so a card in front of it goes, and
-        // so does a tour, which would otherwise be there in the chapter's place.
-        onSelectPhase={(p) => {
-          if (tour.pos) tour.exit();
-          controls?.setCard(undefined);
-          const beat = packIndex.beats.get(p.id);
-          if (beat) frameBeat(beat);
-        }}
+        filter={
+          <MeanwhileFilter
+            available={meanwhile.available}
+            active={meanwhile.active}
+            onToggle={meanwhile.toggle}
+          />
+        }
+        onSelectPhase={(p) => goToBeat(p.id)}
         onSelectMarker={(m) => {
           if (
             m.kind === 'tech' ||
@@ -111,32 +133,14 @@ export function TimelineSurface() {
         }}
       />
       {!focus && (
-        <>
-          <ClockGauges
-            clocks={seed.clocks}
-            selected={viewCard}
-            onSelect={(id) => controls?.setCard(viewCard === id ? undefined : id)}
-          />
-          <TallyGauges
-            tallies={seed.tallies}
-            selected={viewCard}
-            onSelect={(id) => controls?.setCard(viewCard === id ? undefined : id)}
-          />
-          <SupplyGauges
-            lines={seed.supply}
-            routes={seed.routes}
-            label={(id) => packIndex.formations.get(id)?.short}
-            selected={viewCard}
-            onSelect={(id) => controls?.setCard(viewCard === id ? undefined : id)}
-          />
-          <HumanCostLine
-            records={seed.casualties}
-            spans={packIndex.spans.casualties}
-            sides={seed.pack.sides}
-            selected={viewCard}
-            onSelect={(id) => controls?.setCard(viewCard === id ? undefined : id)}
-          />
-        </>
+        <InstrumentsStrip
+          clocks={seed.clocks}
+          tallies={seed.tallies}
+          supply={supply}
+          casualties={casualties}
+          selected={viewCard}
+          onSelect={(id) => controls?.setCard(viewCard === id ? undefined : id)}
+        />
       )}
     </footer>
   );
