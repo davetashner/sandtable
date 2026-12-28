@@ -746,8 +746,11 @@ export async function walkNarrated(browser, { base, stub, leaks, fontHealth, sho
     const response = await route.fetch();
     const json = await response.json();
     const cue = json.shared?.audio.entries.find((e) => e.sources.length > 0)?.id;
-    for (const beat of json.beats ?? [])
-      beat.text = beat.text.replace(/^---\n/, `---\nnarration: ${cue}\n`);
+    for (const beat of json.beats ?? []) {
+      if (!/^narration:/m.test(beat.text)) {
+        beat.text = beat.text.replace(/^---\n/, `---\nnarration: ${cue}\n`);
+      }
+    }
     await route.fulfill({ response, json });
   });
   try {
