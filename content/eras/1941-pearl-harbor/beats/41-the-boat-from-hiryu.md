@@ -6,6 +6,7 @@ from: 1942-06-07T00:00:00Z
 to: 1942-06-21T00:00:00Z
 focus: 1941-pearl-harbor:the-six-months
 media: media:scene/1942-midway-hiryu-survivors-ballard/hiryu-survivors-ballard-1942-06
+narration: cue:narration-1941-pearl-harbor-the-boat-from-hiryu
 links:
   people: ['person:tashner-john-charles-jr']
   places: ['place:midway', 'place:pearl-harbor']

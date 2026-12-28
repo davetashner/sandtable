@@ -4,6 +4,7 @@ title: One o'clock in Washington
 dateLabel: '7 December 1941, early afternoon, Washington time'
 from: 1941-12-07T19:00:00Z
 to: 1941-12-07T22:00:00Z
+narration: cue:narration-1941-pearl-harbor-one-oclock-in-washington
 links:
   events:
     [

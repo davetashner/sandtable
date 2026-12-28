@@ -4,6 +4,7 @@ title: The attack on Pearl Harbor
 dateLabel: '7 December 1941, morning, Honolulu time'
 from: 1941-12-07T17:20:00Z
 to: 1941-12-07T19:00:00Z
+narration: cue:narration-1941-pearl-harbor-the-attack-on-pearl-harbor
 links:
   events:
     [

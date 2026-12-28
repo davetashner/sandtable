@@ -5,6 +5,7 @@ dateLabel: '7–10 December 1941'
 from: 1941-12-07T16:00:00Z
 to: 1941-12-10T18:00:00Z
 focus: 1941-pearl-harbor:the-other-openings
+narration: cue:narration-1941-pearl-harbor-the-rest-of-the-day
 links:
   events:
     [

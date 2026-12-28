@@ -5,6 +5,7 @@ dateLabel: '8–10 December 1941'
 from: 1941-12-08T05:00:00Z
 to: 1941-12-10T20:00:00Z
 branch: 1941-pearl-harbor:historical
+narration: cue:narration-1941-pearl-harbor-war-across-the-pacific
 links:
   events:
     [

@@ -1,0 +1,18 @@
+{
+  "id": "cue:narration-1941-pearl-harbor-the-two-clocks",
+  "title": "The fleet sails before the American note",
+  "file": "narration-1941-pearl-harbor-the-two-clocks-2efdc12f.m4a",
+  "role": "narration",
+  "duration": 78.13,
+  "loop": false,
+  "provenance": {
+    "tool": "Audio Studio",
+    "model": "VoxCPM2",
+    "prompt": "The prose of 1941-pearl-harbor:beat-the-two-clocks, read as printed. Direction: measured documentary narration, unhurried and clear.",
+    "voice": "Dave Tashner, cloned by VoxCPM2 from reference recordings Dave made, with the consent of Dave as owner of the voice",
+    "generatedAt": "2026-12-28",
+    "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software."
+  },
+  "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+  "used_by": ["1941-pearl-harbor:beat-the-two-clocks"]
+}

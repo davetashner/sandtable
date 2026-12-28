@@ -4,6 +4,7 @@ title: The northern route
 dateLabel: '27 November – 6 December 1941'
 from: 1941-11-27T00:00:00Z
 to: 1941-12-06T22:00:00Z
+narration: cue:narration-1941-pearl-harbor-the-northern-route
 links:
   formations:
     ['1941-pearl-harbor:kido-butai', '1941-pearl-harbor:supply-force']

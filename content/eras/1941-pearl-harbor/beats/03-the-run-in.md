@@ -4,6 +4,7 @@ title: The run south to Oahu
 dateLabel: '6–7 December 1941'
 from: 1941-12-06T22:00:00Z
 to: 1941-12-07T17:20:00Z
+narration: cue:narration-1941-pearl-harbor-the-run-in
 links:
   formations:
     [

@@ -4,6 +4,7 @@ title: The fleet sails before the American note
 dateLabel: '25–26 November 1941'
 from: 1941-11-25T12:00:00Z
 to: 1941-11-27T00:00:00Z
+narration: cue:narration-1941-pearl-harbor-the-two-clocks
 links:
   events:
     [

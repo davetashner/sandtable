@@ -1,0 +1,18 @@
+{
+  "id": "cue:narration-1941-pearl-harbor-war-across-the-pacific",
+  "title": "War across the Pacific",
+  "file": "narration-1941-pearl-harbor-war-across-the-pacific-313c77e9.m4a",
+  "role": "narration",
+  "duration": 71,
+  "loop": false,
+  "provenance": {
+    "tool": "Audio Studio",
+    "model": "VoxCPM2",
+    "prompt": "The prose of 1941-pearl-harbor:beat-war-across-the-pacific, read as printed. Direction: measured documentary narration, unhurried and clear.",
+    "voice": "Dave Tashner, cloned by VoxCPM2 from reference recordings Dave made, with the consent of Dave as owner of the voice",
+    "generatedAt": "2026-12-28",
+    "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software."
+  },
+  "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+  "used_by": ["1941-pearl-harbor:beat-war-across-the-pacific"]
+}
