@@ -6,6 +6,7 @@ from: 1914-10-10T00:00:00Z
 to: 1914-10-16T00:00:00Z
 branch: 1914:historical
 media: media:person/french-john/portrait-colorized
+narration: cue:narration-1914-schlieffen-marne-armies-change-ends
 links:
   events: ['1914:event-bef-moves-north', '1914:event-lille-occupied', '1914:event-antwerp-falls']
   formations: ['1914:bef', '1914:belgian-field-army', '1914:army-de-6']

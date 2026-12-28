@@ -4,6 +4,7 @@ title: Liège holds — for eleven days
 dateLabel: 5–16 August 1914
 from: 1914-08-09T00:00:00Z
 to: 1914-08-16T00:00:00Z
+narration: cue:narration-1914-schlieffen-marne-liege
 links:
   tech: ['1914:tech-heavy-siege-artillery']
   events: ['1914:event-siege-of-liege']

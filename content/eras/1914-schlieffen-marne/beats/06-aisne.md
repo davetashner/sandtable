@@ -5,6 +5,7 @@ dateLabel: 9–16 September 1914
 from: 1914-09-10T00:00:00Z
 to: 1914-09-16T00:00:00Z
 branch: 1914:historical
+narration: cue:narration-1914-schlieffen-marne-aisne
 links:
   events: ['1914:event-retreat-to-the-aisne']
   people: ['person:moltke-helmuth-von-younger']

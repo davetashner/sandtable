@@ -6,6 +6,7 @@ from: 1914-09-28T00:00:00Z
 to: 1914-10-10T00:00:00Z
 branch: 1914:historical
 media: media:person/churchill-winston/portrait-c1914-colorized
+narration: cue:narration-1914-schlieffen-marne-reaching-north
 links:
   events:
     [

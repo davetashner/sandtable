@@ -139,6 +139,502 @@
       }
     },
     {
+      "id": "cue:narration-1914-schlieffen-marne-aisne",
+      "dir": "narration-1914-schlieffen-marne-aisne",
+      "title": "Retreat to the Aisne",
+      "role": "narration",
+      "duration": 46.66,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-aisne/.derived/narration-1914-schlieffen-marne-aisne-2940bf30.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 779346
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-aisne/.derived/narration-1914-schlieffen-marne-aisne-2940bf30.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 740748
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.72,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-aisne-entrenchment",
+      "dir": "narration-1914-schlieffen-marne-aisne-entrenchment",
+      "title": "Digging in on the Aisne",
+      "role": "narration",
+      "duration": 56,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-aisne-entrenchment/.derived/narration-1914-schlieffen-marne-aisne-entrenchment-dba54da4.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 934758
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-aisne-entrenchment/.derived/narration-1914-schlieffen-marne-aisne-entrenchment-dba54da4.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 890029
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.7,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-armies-change-ends",
+      "dir": "narration-1914-schlieffen-marne-armies-change-ends",
+      "title": "The move to Flanders",
+      "role": "narration",
+      "duration": 54.42,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-armies-change-ends/.derived/narration-1914-schlieffen-marne-armies-change-ends-6794117c.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 895236
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-armies-change-ends/.derived/narration-1914-schlieffen-marne-armies-change-ends-6794117c.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 865212
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.76,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-frontiers",
+      "dir": "narration-1914-schlieffen-marne-frontiers",
+      "title": "The Battle of the Frontiers",
+      "role": "narration",
+      "duration": 79.38,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-frontiers/.derived/narration-1914-schlieffen-marne-frontiers-cb3262c7.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1339354
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-frontiers/.derived/narration-1914-schlieffen-marne-frontiers-cb3262c7.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1264654
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.66,
+        "outputLufs": -16.1,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-gheluvelt",
+      "dir": "narration-1914-schlieffen-marne-gheluvelt",
+      "title": "Gheluvelt and the end of the old army",
+      "role": "narration",
+      "duration": 57.51,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-gheluvelt/.derived/narration-1914-schlieffen-marne-gheluvelt-fb8981d7.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 961754
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-gheluvelt/.derived/narration-1914-schlieffen-marne-gheluvelt-fb8981d7.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 917417
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.66,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-great-retreat",
+      "dir": "narration-1914-schlieffen-marne-great-retreat",
+      "title": "The Great Retreat and Kluck's turn east of Paris",
+      "role": "narration",
+      "duration": 74.92,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-great-retreat/.derived/narration-1914-schlieffen-marne-great-retreat-ea803ca2.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1249753
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-great-retreat/.derived/narration-1914-schlieffen-marne-great-retreat-ea803ca2.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1188023
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.84,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-last-corner-of-belgium",
+      "dir": "narration-1914-schlieffen-marne-last-corner-of-belgium",
+      "title": "The last corner of Belgium",
+      "role": "narration",
+      "duration": 50.85,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-last-corner-of-belgium/.derived/narration-1914-schlieffen-marne-last-corner-of-belgium-f5a99562.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 846931
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-last-corner-of-belgium/.derived/narration-1914-schlieffen-marne-last-corner-of-belgium-f5a99562.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 808539
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.79,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-liege",
+      "dir": "narration-1914-schlieffen-marne-liege",
+      "title": "Liège holds — for eleven days",
+      "role": "narration",
+      "duration": 61.34,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-liege/.derived/narration-1914-schlieffen-marne-liege-ab3716c7.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1031565
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-liege/.derived/narration-1914-schlieffen-marne-liege-ab3716c7.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 978927
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.78,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-marne",
+      "dir": "narration-1914-schlieffen-marne-marne",
+      "title": "The Battle of the Marne",
+      "role": "narration",
+      "duration": 66.73,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-marne/.derived/narration-1914-schlieffen-marne-marne-528d4632.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1101906
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-marne/.derived/narration-1914-schlieffen-marne-marne-528d4632.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1062741
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.86,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-mobilization",
+      "dir": "narration-1914-schlieffen-marne-mobilization",
+      "title": "Mobilization and the march into Belgium",
+      "role": "narration",
+      "duration": 53.59,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-mobilization/.derived/narration-1914-schlieffen-marne-mobilization-0f79910d.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 893762
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-mobilization/.derived/narration-1914-schlieffen-marne-mobilization-0f79910d.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 853004
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.66,
+        "outputLufs": -16.1,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-reaching-north",
+      "dir": "narration-1914-schlieffen-marne-reaching-north",
+      "title": "The Race to the Sea",
+      "role": "narration",
+      "duration": 54.21,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-reaching-north/.derived/narration-1914-schlieffen-marne-reaching-north-4c607b57.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 914377
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-reaching-north/.derived/narration-1914-schlieffen-marne-reaching-north-4c607b57.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 860935
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.64,
+        "outputLufs": -16.1,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-sambre-mons-retreat",
+      "dir": "narration-1914-schlieffen-marne-sambre-mons-retreat",
+      "title": "Charleroi, Mons, and the order to fall back",
+      "role": "narration",
+      "duration": 60.74,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-sambre-mons-retreat/.derived/narration-1914-schlieffen-marne-sambre-mons-retreat-d5f22a53.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1016485
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-sambre-mons-retreat/.derived/narration-1914-schlieffen-marne-sambre-mons-retreat-d5f22a53.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 964228
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.59,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-the-line",
+      "dir": "narration-1914-schlieffen-marne-the-line",
+      "title": "Seven hundred kilometres without a flank",
+      "role": "narration",
+      "duration": 63.44,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-the-line/.derived/narration-1914-schlieffen-marne-the-line-a7a4f262.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1049116
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-the-line/.derived/narration-1914-schlieffen-marne-the-line-a7a4f262.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1011063
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.53,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-the-sea-let-in",
+      "dir": "narration-1914-schlieffen-marne-the-sea-let-in",
+      "title": "The sea let in",
+      "role": "narration",
+      "duration": 57.41,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-the-sea-let-in/.derived/narration-1914-schlieffen-marne-the-sea-let-in-c1278fa7.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 953289
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-the-sea-let-in/.derived/narration-1914-schlieffen-marne-the-sea-let-in-c1278fa7.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 916103
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.7,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-twenty-second-august",
+      "dir": "narration-1914-schlieffen-marne-twenty-second-august",
+      "title": "22 August: the bloodiest day",
+      "role": "narration",
+      "duration": 75.09,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-twenty-second-august/.derived/narration-1914-schlieffen-marne-twenty-second-august-d9bd00d6.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1241846
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-twenty-second-august/.derived/narration-1914-schlieffen-marne-twenty-second-august-d9bd00d6.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1191945
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.91,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1914-schlieffen-marne-ultimatum-to-belgium",
+      "dir": "narration-1914-schlieffen-marne-ultimatum-to-belgium",
+      "title": "The ultimatum to Belgium",
+      "role": "narration",
+      "duration": 53.93,
+      "loop": false,
+      "mixDb": 0,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-ultimatum-to-belgium/.derived/narration-1914-schlieffen-marne-ultimatum-to-belgium-d7fafd55.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 908004
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-ultimatum-to-belgium/.derived/narration-1914-schlieffen-marne-ultimatum-to-belgium-d7fafd55.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 860276
+        }
+      ],
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.79,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
       "id": "cue:narration-1941-pearl-harbor-0755",
       "dir": "narration-1941-pearl-harbor-0755",
       "title": "The first wave over Oahu",

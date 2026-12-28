@@ -1,6 +1,6 @@
 /**
- * A beat or a tour step read aloud, in the app (sand-vys.15). No pack has a
- * recording yet, so the tests lend the 1914 pack one.
+ * A beat or a tour step read aloud, in the app (sand-vys.15). Each test sets up
+ * its own fixture cues on the 1914 main strip and restores the pack afterward.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
@@ -23,9 +23,15 @@ const { App } = await import('./App.tsx');
 const { seed } = await import('./packs/seed.js');
 
 const RUN = seed.beats.filter((b) => !b.focus && (!b.branch || b.branch === '1914:historical'));
-const [first, second] = [RUN[0]!, RUN[1]!];
+const [first, second, third] = [RUN[0]!, RUN[1]!, RUN[2]!];
 const tour = seed.tours[0]!;
 const [opening, following] = [tour.steps[0]!, tour.steps[1]!];
+const initial = {
+  first: first.narration,
+  second: second.narration,
+  third: third.narration,
+  opening: opening.narrationCue,
+};
 
 const play = vi.fn(function (this: HTMLMediaElement) {
   this.dispatchEvent(new Event('play'));
@@ -36,6 +42,7 @@ beforeEach(() => {
   window.sessionStorage.clear();
   first.narration = 'cue:read-first';
   second.narration = 'cue:read-second';
+  delete third.narration;
   opening.narrationCue = 'cue:read-step';
   play.mockClear();
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(play);
@@ -47,9 +54,14 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
-  delete first.narration;
-  delete second.narration;
-  delete opening.narrationCue;
+  if (initial.first) first.narration = initial.first;
+  else delete first.narration;
+  if (initial.second) second.narration = initial.second;
+  else delete second.narration;
+  if (initial.third) third.narration = initial.third;
+  else delete third.narration;
+  if (initial.opening) opening.narrationCue = initial.opening;
+  else delete opening.narrationCue;
   vi.useRealTimers();
   vi.restoreAllMocks();
 });

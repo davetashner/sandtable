@@ -4,6 +4,7 @@ title: 'Mobilization and the march into Belgium'
 dateLabel: 4–9 August 1914
 from: 1914-08-04T00:00:00Z
 to: 1914-08-09T00:00:00Z
+narration: cue:narration-1914-schlieffen-marne-mobilization
 links:
   documents:
     [

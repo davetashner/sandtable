@@ -5,6 +5,7 @@ dateLabel: 16–22 October 1914
 from: 1914-10-16T00:00:00Z
 to: 1914-10-22T00:00:00Z
 branch: 1914:historical
+narration: cue:narration-1914-schlieffen-marne-last-corner-of-belgium
 links:
   events: ['1914:event-battle-of-the-yser', '1914:event-first-ypres']
   battles: ['1914:ypres']

@@ -5,6 +5,7 @@ dateLabel: 14–21 August 1914
 from: 1914-08-16T00:00:00Z
 to: 1914-08-22T00:00:00Z
 media: media:scene/1914-french-infantry-manoeuvres/french-infantry-charge-1913-colorized
+narration: cue:narration-1914-schlieffen-marne-frontiers
 links:
   tech: ['1914:tech-firepower-1914']
   science: ['1914:science-freundlich-eclipse', '1914:science-moseley-enlists']

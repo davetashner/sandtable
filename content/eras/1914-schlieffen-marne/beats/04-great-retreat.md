@@ -5,6 +5,7 @@ dateLabel: 25 August – 2 September 1914
 from: 1914-08-25T00:00:00Z
 to: 1914-09-02T00:00:00Z
 branch: 1914:historical
+narration: cue:narration-1914-schlieffen-marne-great-retreat
 links:
   casualties: ['1914:casualties-le-cateau', '1914:casualties-august-france']
   documents:

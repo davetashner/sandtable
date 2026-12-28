@@ -8,6 +8,7 @@ branch: 1914:historical
 pullQuote:
   text: "Westwards Langemarck young regiments rushed forward under the song 'Deutschland, Deutschland über alles', advancing against the first line of the enemy and taking it."
   attribution: German Supreme Command communiqué, 11 November 1914
+narration: cue:narration-1914-schlieffen-marne-the-sea-let-in
 links:
   events: ['1914:event-yser-inundation', '1914:event-battle-of-the-yser', '1914:event-first-ypres']
   battles: ['1914:ypres']

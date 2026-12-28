@@ -4,6 +4,7 @@ title: 'The ultimatum to Belgium'
 dateLabel: 2–4 August 1914
 from: 1914-08-02T00:00:00Z
 to: 1914-08-04T00:00:00Z
+narration: cue:narration-1914-schlieffen-marne-ultimatum-to-belgium
 links:
   documents:
     [

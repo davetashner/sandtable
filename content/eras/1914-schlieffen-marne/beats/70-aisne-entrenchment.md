@@ -5,6 +5,7 @@ dateLabel: 16–28 September 1914
 from: 1914-09-16T00:00:00Z
 to: 1914-09-28T00:00:00Z
 branch: 1914:historical
+narration: cue:narration-1914-schlieffen-marne-aisne-entrenchment
 links:
   events: ['1914:event-entrenchment-on-the-aisne', '1914:event-race-to-the-sea']
   formations: ['1914:corps-de-vii-res', '1914:army-de-1', '1914:bef']
