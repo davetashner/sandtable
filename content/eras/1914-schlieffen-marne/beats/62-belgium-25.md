@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-belgium-0825
-title: 'The first sortie; Louvain burns; Maubeuge invested'
+title: 'The first sortie and the burning of Louvain'
 dateLabel: '25–27 August 1914 (zoom-in)'
 from: 1914-08-25T00:00:00Z
 to: 1914-08-27T00:00:00Z
@@ -40,8 +40,8 @@ sources:
   - source: source:tyng-1935
 ---
 
-On the 25th, with the French and British fighting on the Sambre and the canal, the King sends four divisions out of Malines towards Hofstade, Elewijt and the Louvain railway, to hold in the north whatever German strength can be held. The III Reserve Corps holds them; the news comes that the Allies are retreating; the army is back behind the forts by the evening of the 26th and Malines is shelled for its trouble. The tally does not move — but the corps that has already left the wheel cannot now come back to it.[^edmonds-1925] [^strachan-2001]
+On 25 August, with the French and British in retreat from the Sambre and Mons, [King Albert](person:albert-i-of-belgium) sent four divisions out of the Antwerp lines towards Hofstade, Elewijt and the Louvain railway. The aim was to keep German troops in the north. The III Reserve Corps held them, and news came that the Allies were falling back. By the evening of the 26th the army was behind its forts again and Malines had been shelled. The sortie did tie the III Reserve Corps to Antwerp.[^edmonds-1925] [^strachan-2001]
 
-That dusk, in Louvain, troops falling back from the sortie front run into others arriving by the Liège road; shots are fired in the dark and the garrison concludes that the town has risen. Over three days 248 inhabitants are killed, the university library with its manuscripts and some 1,100 buildings are burned, and the population is driven out. Horne and Kramer find no rising: a panic, and a doctrine that expected one. It is Louvain, with Dinant, that the neutral press prints, and that the Manifesto of the 93 will deny in October.[^horne-kramer-2001]
+At dusk on the 25th, in Louvain, German troops falling back from the fighting met others arriving by the Liège road. Shots were fired in the dark, and the garrison concluded that the townspeople had risen. Over three days its soldiers killed 248 inhabitants, burned some 1,100 buildings and the university library with its manuscripts, and drove out the population. Horne and Kramer found no evidence of a rising. The burning of Louvain filled the newspapers of neutral countries, and in October ninety-three German scholars and artists signed a manifesto denying it.[^horne-kramer-2001]
 
-The same afternoon, forty kilometres south of Mons, [Zwehl](person:zwehl-hans-von)'s VII Reserve Corps closes round Maubeuge, which the BEF has just declined to be shut into. A second corps leaves the ledger.[^herwig-2009] [^tyng-1935]
+The same afternoon, south of Mons, [Zwehl](person:zwehl-hans-von)'s VII Reserve Corps closed round the French fortress of Maubeuge. It was the second corps the right wing had left behind.[^herwig-2009] [^tyng-1935]

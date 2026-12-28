@@ -1,6 +1,6 @@
 ---
 id: 1914:beat-liege-0806
-title: 'The night assault fails; Ludendorff on the heights'
+title: 'The night assault'
 dateLabel: '6 August 1914 (zoom-in)'
 from: 1914-08-06T00:00:00Z
 to: 1914-08-07T00:00:00Z
@@ -18,6 +18,8 @@ sources:
   - source: source:strachan-2001
 ---
 
-In the dark of 5/6 August five brigades go at the gaps between the forts and are cut down — at Rabosée in the north, at Retinne, on the Ourthe in the south — by the 3rd Division in its trenches and the forts' guns. Only the 14th Brigade, its commander Wussow killed in the first minutes, gets through between Fléron and Évegnée; [Ludendorff](person:ludendorff-erich), riding with it as OHL's observer, takes command and brings it onto the heights above the city by morning.[^herwig-2009] [^tuchman-1962]
+On the night of 5 August five German brigades tried to push through the gaps between the forts in the dark. At Rabosée in the north, at Retinne in the east and along the Ourthe in the south, they were cut down by the entrenched 3rd Division and the guns of the forts.
 
-[Leman](person:leman-gerard), whose headquarters a German patrol has reached, draws the conclusion: the intervals cannot be held once the enemy is inside them. He sends the 3rd Division away to the field army on the Gette and moves into Fort Loncin. From now on the forts fight alone.[^herwig-2009] [^strachan-2001]
+Only the 14th Brigade got through, between Fléron and Évegnée. Its commander, Wussow, was killed in the first minutes. [Erich Ludendorff](person:ludendorff-erich), a staff officer riding with the brigade as an observer for the high command, took over and had it on the heights above the city by morning.[^herwig-2009] [^tuchman-1962]
+
+A German patrol had reached [Leman](person:leman-gerard)'s own headquarters. With the enemy inside the ring, he judged that the gaps between the forts could no longer be held. He sent the 3rd Division away to join the field army on the river Gette and moved into Fort Loncin himself. From then on the forts fought alone.[^herwig-2009] [^strachan-2001]

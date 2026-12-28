@@ -1,6 +1,6 @@
 ---
 id: 1915:beat-second-ypres
-title: 'A yellow-green cloud, and a four-mile hole'
+title: 'Chlorine at Ypres'
 dateLabel: '22 April – 25 May 1915'
 from: 1915-04-22T17:00:00Z
 to: 1915-05-25T00:00:00Z
@@ -11,10 +11,14 @@ sources:
     note: Second Ypres — the dates, the ground given up and the shortened salient
   - source: source:haber-1986
     note: the chlorine release of 22 April and the sector it was released against
+  - source: source:heller-1984
+    note: the two French divisions, the four-mile gap, why the advance stopped, and the first masks
 ---
 
-At five in the afternoon on 22 April the wind is right, and 168 tonnes of chlorine are released from cylinders dug into the German parapet north of Ypres.[^haber-1986] The cloud drifts over the French 87th Territorial and 45th Algerian divisions and they break, leaving a gap six kilometres wide with nothing behind it.
+At about five in the afternoon on 22 April the wind was right, and the Germans opened the cylinders north of Ypres.[^haber-1986] A yellow-green cloud drifted over two French divisions, the 87th Territorial and the 45th Algerian. The men had no protection against it. They broke, and a gap about six kilometres wide opened in the Allied line.
 
-Nobody exploits it. The Germans have treated the gas as an experiment rather than an opportunity and have no reserves to push through; Canadian and British battalions close the flank overnight, urinating on handkerchiefs to breathe.
+The German infantry advanced about seven kilometres into the gap and stopped. They had almost no protection themselves, and after seeing what the cloud had done they were unwilling to follow it closely. Ahead of them French and Canadian troops were already improvising a new line.[^heller-1984]
 
-By the time the fighting stops a month later the salient has been pulled back to within three kilometres of Ypres — the only change 1915 makes to the line in Flanders that the map can show at all.[^1914-1918-online-ypres] The weapon stays. Within four months both sides have it.
+The fighting continued for another month. When it ended on 25 May the Germans held the ridges, and the British had pulled the salient back to within three kilometres of Ypres. It was a larger change than the attack at Neuve-Chapelle had made, but the town was still in Allied hands and the front was still continuous.[^1914-1918-online-ypres]
+
+The first simple defence, pads of cotton held over the mouth and nose, reached the troops in early May. A chemically treated flannel hood followed later in the year.[^heller-1984] Both sides went on using gas until the end of the war, and both went on improving the masks that protected men against it.

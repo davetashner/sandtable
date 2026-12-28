@@ -1,11 +1,11 @@
 {
   "id": "1915:pack",
   "idPrefix": "1915",
-  "title": "1915: the year of failed breakthroughs",
-  "subtitle": "Gas at Ypres, and a line that would not move",
-  "summary": "The war of movement ended in November 1914 with seven hundred kilometres of trench and no open flank. 1915 is the year both sides spent finding out what that meant: Neuve-Chapelle, chlorine at Ypres, Artois, Loos, Champagne — a quarter of a million casualties for ground that barely shows on the map. The lesson of the year is the shape of the line at the end of it.",
+  "title": "1915: the spring of failed breakthroughs",
+  "subtitle": "Neuve-Chapelle and the first gas attack at Ypres",
+  "summary": "The war of movement in the West ended in November 1914 with seven hundred kilometres of trenches and no open flank. In the spring of 1915 both sides tried to break through them. The British attacked at Neuve-Chapelle in March, after a short and very heavy bombardment. The Germans released chlorine gas at Ypres in April. Each attack opened a gap in the line, and each time the defenders closed it.",
   "arc": "western-front",
-  "timeRange": { "start": "1915-01-01T00:00:00Z", "end": "1915-12-31T00:00:00Z" },
+  "timeRange": { "start": "1915-03-10T00:00:00Z", "end": "1915-05-25T00:00:00Z" },
   "region": [1.5, 47.0, 8.5, 51.6],
   "borderYear": 1914,
   "tiles": "central-europe-z10",
@@ -22,22 +22,28 @@
       "id": "1915:historical",
       "title": "What happened",
       "kind": "historical",
-      "summary": "The year as it was fought: four offensives, the first gas cloud, and a front line that ends December within a few kilometres of where it started.",
+      "summary": "Spring 1915 as it was fought: the British attack at Neuve-Chapelle, the German wait for the wind, and a month of fighting at Ypres that began with the first large chlorine attack.",
       "sources": [{ "source": "source:stevenson-2004" }, { "source": "source:doughty-2005" }]
     }
   ],
   "defaultBranch": "1915:historical",
   "status": "seed",
   "opening": {
-    "eyebrow": "The Western Front, one year in",
-    "headline": ["1915.", "There is no open flank left to turn."],
-    "lede": "By November 1914 the trenches ran unbroken for seven hundred kilometres. Through 1915 the armies attacked along that line at Neuve-Chapelle, Ypres, Artois, Loos and Champagne, and in December it stood within a few kilometres of where the year had found it.[^stevenson-2004]",
+    "eyebrow": "The Western Front, the first spring",
+    "headline": ["Spring 1915.", "There was no open flank left to turn."],
+    "lede": "By November 1914 the trenches ran unbroken for seven hundred kilometres, from the North Sea to Switzerland. In March 1915 the British tried to break through them with artillery at Neuve-Chapelle. In April the Germans tried with chlorine gas at Ypres. By the end of May the front in Flanders had moved by a few kilometres.[^stevenson-2004]",
     "camera": { "center": [3.4, 50.2], "zoom": 6.6 },
-    "sources": [{ "source": "source:stevenson-2004", "note": "the year in the round" }]
+    "sources": [
+      { "source": "source:stevenson-2004", "note": "the Western Front in the spring of 1915" }
+    ]
   },
   "sources": [
-    { "source": "source:stevenson-2004", "note": "the year in the round" },
-    { "source": "source:doughty-2005", "note": "the French offensives in Artois and Champagne" },
-    { "source": "source:1914-1918-online-ypres", "note": "Second Ypres and the gas" }
+    { "source": "source:stevenson-2004", "note": "the Western Front in the spring of 1915" },
+    { "source": "source:doughty-2005", "note": "Neuve-Chapelle and the French winter offensives" },
+    { "source": "source:1914-1918-online-ypres", "note": "Second Ypres and the gas" },
+    {
+      "source": "source:heller-1984",
+      "note": "the preparation of the chlorine attack and its results"
+    }
   ]
 }

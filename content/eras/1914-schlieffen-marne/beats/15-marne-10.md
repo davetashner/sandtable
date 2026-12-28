@@ -16,6 +16,6 @@ sources:
   - source: source:edmonds-1922
 ---
 
-The pursuit is slow — the Allied armies are as tired as the Germans, the roads are choked and it rains — and the 1st and 2nd Armies break contact. By the evening of the 11th they are across the Aisne between Compiègne and Reims; by the 13th, when the British and French come up, the Germans are dug in on the heights north of the river and the attacks of the next days fail.[^herwig-2009] [^edmonds-1922]
+The Allied pursuit was slow. The French and British were as tired as the Germans, the roads were choked, and it rained. The German 1st and 2nd Armies broke contact, and by the evening of 11 September they were across the Aisne between Compiègne and Reims. When the French and British came up on the 13th they found the Germans dug in on the heights north of the river, and the attacks of the following days failed.[^herwig-2009] [^edmonds-1922]
 
-The Schlieffen timetable is dead: the French army is intact, Paris is safe, and the war of movement in the West is over. What remains of 1914 is the Race to the Sea, Antwerp, the Yser and Ypres — and, from the North Sea to Switzerland, the trench line.[^herwig-2009]
+The German timetable had called for the French army to be beaten by now and the troop trains to be running east. Instead the French army was intact and Paris was safe. Over the next two months the fighting moved north, through the Race to the Sea, the fall of Antwerp, and the battles on the Yser and at Ypres. By the end of it the trenches ran from the North Sea to Switzerland.[^herwig-2009]

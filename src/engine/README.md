@@ -29,10 +29,11 @@ scenario pack it is given.
   per-tick helpers take them as an optional last argument.
 - `useActiveBeat.ts` — the beat that is on, as a subscription to the beat.
 
-- `map/` — MapLibre GL + PMTiles + deck.gl: `style.ts` (themed Protomaps v4
+- `map/` — MapLibre GL + PMTiles: `style.ts` (themed Protomaps v4
   basemap from our own archive), `borders.ts` (historical borders per year),
-  `MapView.tsx` (the surface; `MapHandle.flyTo/fitRegion/setDeckLayers` for
-  tours, zoom-ins and data layers).
+  `glyphs.ts` (the pack labels' IBM Plex, drawn from the web font),
+  `MapView.tsx` (the surface; `MapHandle.flyTo/fitRegion` for tours and
+  zoom-ins, `layers` for what the pack draws).
 
 - `focus.ts` — zoom-in logic: a battle's clock range, the instant to enter at,
   the instant to restore on exit; the App's FocusController applies it from
@@ -51,13 +52,14 @@ scenario pack it is given.
   own (`waypointConfidence`), what the clock is between at an instant
   (`confidenceAt`), and the question the map asks of a position
   (`isApproximate`) — `sand-23b.4`.
-- `layers/` — data layers on the deck.gl overlay: `places.ts` (cities and
+- `layers/` — data layers, as native MapLibre ones: `pack-layers.ts` (the fixed
+  list of sources and layers, and `syncPackLayers`), `places.ts` (cities and
   fortress rings from the shared registry), `movement.ts`
   (composeRoutes per branch — a formation's route legs joined into one path,
   each keeping its own mode and the confidence of each of its waypoints —
   positionAt, ghost + sliced-path trail + tokens + labels), `approx-halo.ts`
-  (the dashed ring a `low` or `contested` position wears, as a mask icon so
-  its colour still comes from the tokens), `colors.ts` (design tokens → RGBA
+  (the dashed ring a `low` or `contested` position wears, an image drawn in
+  the token's colour), `colors.ts` (design tokens → RGBA
   per side), `useMovementLayers`.
 
 Coming: branches

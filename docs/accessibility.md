@@ -158,7 +158,7 @@ for `Space`, which presses its buttons instead of starting the clock.
 
 ### The map has a keyboard now (`sand-pmz.11`)
 
-The army tokens, the commander portraits and the tally markers are deck.gl
+The army tokens, the commander portraits and the tally markers are
 geometry on a WebGL canvas. There is nothing there to focus — no element, no
 role, no name — so until this pass they answered to a click and to nothing
 else, and axe could not see them to say so. Each had an equivalent elsewhere

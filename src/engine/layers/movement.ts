@@ -8,13 +8,12 @@
  *                       waypoints; parked at the ends)
  *   existsAt/dissolvedBy  whether the formation is on the board at all
  *
- * Pure, era-agnostic, and deliberately free of deck.gl: the supply gauges
+ * Pure, era-agnostic, and deliberately free of the map: the supply gauges
  * (`src/engine/logistics.ts`) ask `positionAt` where an army is, and they are
  * part of the dossier, which the reader sees before the map surface has
- * finished loading. While the two lived in one file that single import pulled
- * deck.gl, luma.gl, math.gl and loaders.gl into the eager bundle — 165 kB
- * gzip of WebGL that nothing on screen was using yet (ADR 0016, `sand-pmz.3`).
- * The layers those numbers feed are next door in `movement-layers.ts`.
+ * finished loading. While the two lived in one file that single import put the
+ * WebGL stack in the eager bundle (ADR 0016, `sand-pmz.3`). The layers those
+ * numbers feed are next door in `movement-layers.ts`.
  */
 import type {
   Branch,
@@ -90,7 +89,7 @@ function legsOf(routes: Route[], cut: number): ComposedLeg[] {
  * The legs of one path, with their longitudes made continuous end to end
  * (`sand-lry.22`).
  *
- * Every consumer of these points — the deck.gl path layers, the trail, the
+ * Every consumer of these points — the line layers, the trail, the
  * interpolation in `positionAt`, the bearing along a segment — treats the list
  * as a polyline and works on the numbers between neighbours. Across the
  * antimeridian those numbers lie: Hitokappu Bay at 147.672 followed by the

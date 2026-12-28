@@ -106,7 +106,7 @@ CI runs the same commands in the `web` job; `lint` and `security` jobs cover doc
 ## Architecture Overview
 
 See `docs/ROADMAP.md` for the phased plan and thesis. In one paragraph: a
-static, client-only web app (Vite + TypeScript + React; MapLibre GL + deck.gl)
+static, client-only web app (Vite + TypeScript + React; MapLibre GL)
 that renders data-driven **scenario packs** (JSON + Markdown under `content/`)
 on real geography with a timeline, narrative dossier, counterfactual branches,
 battle zoom-ins, and timeline-synced technology and science "rails". The engine
@@ -175,7 +175,7 @@ receipts -- --fetch` re-runs it against the source. Receipts live outside
   because both pages are behind a dynamic import (ADR 0024). First map paint, frame rate and PMTiles cost are
   measured by `npm run perf` and reported, because a runner rasterising through
   SwiftShader runs the campaign six times slower than a laptop. Don't import
-  deck.gl or MapLibre from anything the shell can reach —
+  MapLibre from anything the shell can reach —
   `src/ui/MapSurface.tsx` is the lazy boundary and the budget is what notices
   when it leaks.
 - **Content is fetched, not bundled:** ADR 0018 — every era under

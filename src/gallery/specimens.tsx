@@ -1347,5 +1347,5 @@ export const SECTIONS: GallerySection[] = [
  */
 export const NOT_IN_GALLERY: Record<string, string> = {
   MapSurface:
-    'The map itself — a MapLibre canvas over PMTiles and deck.gl layers, which needs the assets bucket, a camera and the whole clock to mean anything. It is reviewed in the app (scripts/visual-review.mjs), not in a 400px pane.',
+    'The map itself — a MapLibre canvas over PMTiles with the pack drawn over it, which needs the assets bucket, a camera and the whole clock to mean anything. It is reviewed in the app (scripts/visual-review.mjs), not in a 400px pane.',
 };

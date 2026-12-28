@@ -23,6 +23,8 @@ sources:
   - source: source:tuchman-1962
 ---
 
-At dawn the XVIII and III Corps go forward along the Ribemont road towards Saint-Quentin and are stopped by [Bülow](person:bulow-karl-von)'s X Reserve Corps; the blow aimed at Kluck has landed on Bülow. At midday the Guard and X Corps come over the Oise at Guise against the army's right, which bends.[^afgg-1-1] [^herwig-2009]
+At dawn on 29 August the French XVIII and III Corps advanced west along the Ribemont road towards Saint-Quentin. The attack had been meant for Kluck's army. It ran instead into the X Reserve Corps of [Bülow](person:bulow-karl-von)'s 2nd Army, which stopped it. At midday the Prussian Guard and the X Corps crossed the Oise at Guise and attacked the French right, which bent back.[^afgg-1-1] [^herwig-2009]
 
-[Lanrezac](person:lanrezac-charles)'s answer is the I Corps, brought across from the right during the morning: in the afternoon Franchet d'Espèrey leads it forward — the bands playing, by the accounts that made the legend — drives the Guard back over the Oise and retakes the crossings. Bülow reports a victory and asks for a day's rest. It is the only French attack of August that succeeds, and it makes one general's reputation and ends another's.[^herwig-2009] [^tuchman-1962]
+[Lanrezac](person:lanrezac-charles) had spent the morning moving his I Corps to meet that danger. In the afternoon [Franchet d'Espèrey](person:franchet-desperey-louis) led it forward, with the bands playing according to the accounts that made the legend. It drove the Guard back over the Oise and retook the crossings.
+
+Bülow reported a victory and asked for a day's rest. The counter-attack at Guise was the one French attack of August that succeeded. It made Franchet d'Espèrey's reputation, and within a week he had Lanrezac's command.[^herwig-2009] [^tuchman-1962]

@@ -16,7 +16,7 @@ map style is `sand-neh.2`; components are `sand-neh.3`; motion is `sand-neh.4`.
   it drifts, and another test fails when any text/ground pair drops below
   **AA 4.5:1** in either theme.
 - **Consumers:** components use the CSS variables only — no literal colours or
-  typefaces. The engine reads them at run time for deck.gl
+  typefaces. The engine reads them at run time for the map's data layers
   (`src/engine/layers/colors.ts`); the MapLibre style carries its own palette
   approximation until `sand-neh.2` drives it from the same source.
 

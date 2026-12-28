@@ -1,8 +1,8 @@
 /**
  * The theme the map is drawn in, followed live.
  *
- * CSS repaints itself when the theme changes; deck.gl does not, because its
- * layers were handed RGBA arrays read out of the tokens (`layers/colors.ts`)
+ * CSS repaints itself when the theme changes; the map does not, because its
+ * layers were handed colours read out of the tokens (`layers/colors.ts`)
  * and those are cached. So the cache is dropped here, at the moment the new
  * theme is first seen and before any caller re-renders with it: a layer memo
  * that lists the returned theme as a dependency rebuilds in the new colours.

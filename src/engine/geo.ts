@@ -1,7 +1,7 @@
 /**
  * Geometry on the globe, with nothing else attached. Kept apart from
  * `logistics.ts` so the content validator can measure distances without
- * pulling deck.gl into a command-line tool.
+ * pulling the map into a command-line tool.
  *
  * The antimeridian lives here too (`sand-lry.22`). Longitude is the one
  * coordinate that wraps, and a Pacific theatre is the first content this

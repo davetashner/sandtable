@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 
-// jsdom has no WebGL: stub maplibre and the deck overlay, keep the rest real.
+// jsdom has no WebGL: stub maplibre, keep the rest real.
 const maps: FakeMap[] = [];
 class FakeMap {
   handlers = new Map<string, (() => void)[]>();
@@ -28,7 +28,9 @@ class FakeMap {
   once(ev: string, fn: () => void) {
     this.handlers.set(ev, [...(this.handlers.get(ev) ?? []), fn]);
   }
-  on(ev: string, fn: (e?: unknown) => void) {
+  /** `on(event, fn)`, or `on(event, layerIds, fn)` for what is under the pointer. */
+  on(ev: string, a: unknown, b?: (e?: unknown) => void) {
+    const fn = b ?? (a as (e?: unknown) => void);
     this.standing.set(ev, [...(this.standing.get(ev) ?? []), fn]);
   }
   fire(ev: string, e?: unknown) {
@@ -58,9 +60,18 @@ class FakeMap {
   removeLayer(id: string) {
     this.layers = this.layers.filter((l) => l.id !== id);
   }
-  styleLoaded = true;
-  isStyleLoaded() {
-    return this.styleLoaded;
+  images = new Map<string, unknown>();
+  hasImage(id: string) {
+    return this.images.has(id);
+  }
+  addImage(id: string, image: unknown) {
+    this.images.set(id, image);
+  }
+  /** What a new style does to everything mounted on the old one. */
+  wipe() {
+    this.layers = [];
+    this.sources.clear();
+    this.images.clear();
   }
   getStyle() {
     return {
@@ -82,21 +93,13 @@ vi.mock('maplibre-gl/dist/maplibre-gl.css', () => ({}));
 vi.mock('maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url', () => ({
   default: '/app/maplibre-gl-worker-bundled.js',
 }));
-vi.mock('@deck.gl/mapbox', () => ({
-  MapboxOverlay: class {
-    props: unknown;
-    constructor(p: unknown) {
-      this.props = p;
-    }
-    setProps = vi.fn();
-  },
-}));
 vi.mock('pmtiles', () => ({
   Protocol: class {
     tile = vi.fn();
   },
 }));
 
+import { circles, type PackLayer } from '../layers/pack-layers.js';
 import type { MapHandle as Handle } from './MapView.js';
 
 const { MapView } = await import('./MapView.js');
@@ -120,7 +123,7 @@ describe('<MapView>', () => {
     );
   });
 
-  it('registers the bundled MapLibre worker and bridges map.transform for deck.gl (sand-2fw)', () => {
+  it('registers the bundled MapLibre worker and leaves the map object alone (sand-2fw)', () => {
     render(
       <MapView
         camera={{ center: [4.2, 49.7], zoom: 6.3 }}
@@ -131,10 +134,74 @@ describe('<MapView>', () => {
     // Production builds must not resolve the worker relative to the bundle
     // (maplibre-gl 6 default), but to the URL Vite emitted for it.
     expect(vi.mocked(setWorkerUrl)).toHaveBeenCalledWith('/app/maplibre-gl-worker-bundled.js');
-    // @deck.gl/mapbox reads map.transform, which maplibre-gl 6 moved to _camera.
-    const map = maps[0]! as unknown as { _camera?: unknown; transform?: unknown };
-    map._camera = { transform: { height: 480 } };
-    expect(map.transform).toEqual({ height: 480 });
+    // No reaching into MapLibre's private camera (sand-vys.12).
+    expect('transform' in maps[0]!).toBe(false);
+  });
+
+  describe("the pack's own layers (sand-vys.12)", () => {
+    const token = (id: string, onSelect?: (d: { id: string }) => void) =>
+      circles(
+        'movement-tokens',
+        [{ id, position: [4, 50] as [number, number] }],
+        () => ({ radius: 7, fill: [1, 2, 3, 255] }),
+        onSelect,
+      );
+    const view = (layers: PackLayer[], theme: 'light' | 'dark' = 'light') => (
+      <MapView
+        camera={{ center: [4.2, 49.7], zoom: 6.3 }}
+        theme={theme}
+        layers={layers}
+        styleFor={EMPTY_STYLE}
+      />
+    );
+    const drawnIds = (map: FakeMap) =>
+      (
+        map.getSource('pack-movement') as { data: { features: { properties: { id: string } }[] } }
+      ).data.features.map((f) => f.properties.id);
+
+    it('waits for the style, then draws, and follows the layers it is handed', () => {
+      const { rerender } = render(view([token('a')]));
+      const map = maps[0]!;
+      expect(map.getSource('pack-movement')).toBeUndefined();
+      act(() => map.fire('style.load'));
+      expect(drawnIds(map)).toEqual(['a']);
+      rerender(view([token('b')]));
+      expect(drawnIds(map)).toEqual(['b']);
+    });
+
+    it('touches nothing while a new theme loads, and draws again on the new style', () => {
+      const { rerender } = render(view([token('a')]));
+      const map = maps[0]!;
+      act(() => map.fire('style.load'));
+
+      map.setStyle.mockImplementation(() => map.wipe());
+      const add = vi.spyOn(map, 'addLayer');
+      rerender(view([token('b')], 'dark'));
+      expect(map.setStyle).toHaveBeenCalled();
+      expect(add).not.toHaveBeenCalled(); // `addLayer` throws on a style still loading
+
+      act(() => map.fire('style.load'));
+      expect(drawnIds(map)).toEqual(['b']);
+    });
+
+    it('opens what is clicked, with the handler of the moment, and points at what can be', () => {
+      const first = vi.fn();
+      const second = vi.fn();
+      const { rerender } = render(view([token('a', first)]));
+      const map = maps[0]!;
+      act(() => map.fire('style.load'));
+      rerender(view([token('a', second)]));
+      map.fire('click', {
+        features: [{ layer: { id: 'movement-tokens' }, properties: { id: 'a' } }],
+      });
+      expect(first).not.toHaveBeenCalled();
+      expect(second).toHaveBeenCalledWith(expect.objectContaining({ id: 'a' }));
+
+      map.fire('mouseenter');
+      expect(map.canvas.style.cursor).toBe('pointer');
+      map.fire('mouseleave');
+      expect(map.canvas.style.cursor).toBe('');
+    });
   });
 
   it('mounts with the camera, loads borders after style load, and exposes the camera API', async () => {
@@ -156,14 +223,14 @@ describe('<MapView>', () => {
     expect(map.opts['zoom']).toBe(6.3);
 
     await act(async () => {
-      map.fire('load');
+      map.fire('style.load');
       await Promise.resolve();
       await Promise.resolve();
     });
     expect(onReady).toHaveBeenCalledTimes(1);
     expect(fetch).toHaveBeenCalledWith('/assets/geo/borders/1914.geojson');
     await vi.waitFor(() => expect(map.getSource('borders')).toBeDefined());
-    expect(map.layers.map((l) => l.id)).toEqual([
+    expect(map.layers.map((l) => l.id).filter((id) => id.startsWith('borders'))).toEqual([
       'borders-fill',
       'borders-line',
       'borders-label',
@@ -304,10 +371,10 @@ describe('<MapView>', () => {
     });
   });
 
-  it('is ready on styledata even when the basemap never finishes loading', async () => {
+  it('is ready with the style even when the basemap never finishes loading', async () => {
     // `load` also waits for the first tiles. When the tile source cannot be
     // read it never fires, and the screen-space label layout that hangs off
-    // `onReady` never runs — every deck label falls back to its default slot
+    // `onReady` never runs — every pack label falls back to its default slot
     // and the army and place names pile up (sand-1l0.15).
     const onReady = vi.fn();
     render(
@@ -321,14 +388,14 @@ describe('<MapView>', () => {
     );
     const map = maps[0]!;
     await act(async () => {
-      map.fire('styledata');
+      map.fire('style.load');
       await Promise.resolve();
     });
     expect(onReady).toHaveBeenCalledTimes(1);
 
-    // …and a `load` that arrives later does not announce a second time.
+    // …and the next style, after a theme change, does not announce again.
     await act(async () => {
-      map.fire('load');
+      map.fire('style.load');
       await Promise.resolve();
     });
     expect(onReady).toHaveBeenCalledTimes(1);
@@ -437,16 +504,11 @@ describe('<MapView> front line (sand-g80.1)', () => {
 
   const mount = async (props: { frontSeries?: string; frontAt?: number }) => {
     const view = render(
-      <MapView
-        camera={{ center: [4, 50], zoom: 6 }}
-        styleFor={() => ({ version: 8, sources: {}, layers: [] })}
-        {...props}
-      />,
+      <MapView camera={{ center: [4, 50], zoom: 6 }} styleFor={EMPTY_STYLE} {...props} />,
     );
     const map = maps.at(-1)!;
     await act(async () => {
-      map.fire('load');
-      map.fire('styledata');
+      map.fire('style.load');
     });
     return { view, map };
   };
@@ -500,7 +562,7 @@ describe('<MapView> front line (sand-g80.1)', () => {
       view.rerender(
         <MapView
           camera={{ center: [4, 50], zoom: 6 }}
-          styleFor={() => ({ version: 8, sources: {}, layers: [] })}
+          styleFor={EMPTY_STYLE}
           frontSeries="western-front"
           frontAt={at('1918-11-11')}
         />,
@@ -540,40 +602,25 @@ describe('<MapView> front line waits for the style (sand-g80.1)', () => {
     );
   });
 
-  /**
-   * `styledata` fires long before the style is done, and `addLayer` throws until
-   * it is — 46 visual-gate scenes died of exactly this. The layers must wait.
-   */
-  it('does not touch the map until the style is loaded, then mounts on idle', async () => {
+  /** `addLayer` throws on a style still loading — 46 visual-gate scenes died of exactly this. */
+  it('does not touch the map until the style is loaded', async () => {
     render(
       <MapView
         camera={{ center: [4, 50], zoom: 6 }}
-        styleFor={() => ({ version: 8, sources: {}, layers: [] })}
+        styleFor={EMPTY_STYLE}
         frontSeries="western-front"
         frontAt={at('1917-01-01')}
       />,
     );
     const map = maps.at(-1)!;
-    map.styleLoaded = false;
-    map.addLayer = vi.fn(() => {
-      throw new Error('Style is not done loading');
-    });
-
     await act(async () => {
-      map.fire('styledata');
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalled());
     });
-    await vi.waitFor(() => expect(fetch).toHaveBeenCalled());
-    expect(map.addLayer).not.toHaveBeenCalled();
+    expect(map.layers).toEqual([]);
     expect(map.getSource('front')).toBeUndefined();
 
-    // The style finishes; `idle` is where the work was parked.
-    map.styleLoaded = true;
-    const added: { id: string }[] = [];
-    map.addLayer = vi.fn((l: { id: string }) => added.push(l));
-    await act(async () => {
-      map.fire('idle');
-    });
-    expect(added.map((l) => l.id)).toEqual([
+    await act(async () => map.fire('style.load'));
+    expect(map.layers.map((l) => l.id).filter((id) => id.startsWith('front'))).toEqual([
       'front-halo',
       'front-wash-central',
       'front-wash-entente',

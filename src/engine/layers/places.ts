@@ -5,10 +5,9 @@
  * part of the 1914 argument), labels that stay readable over the basemap.
  * Pure; colours from the design tokens.
  */
-import type { Layer } from '@deck.gl/core';
-import { ScatterplotLayer, TextLayer } from '@deck.gl/layers';
 import type { Place } from '../../packs/schema/index.js';
 import { tokenColor } from './colors.js';
+import { circles, labels, type PackLayer } from './pack-layers.js';
 
 interface PlaceDatum {
   id: string;
@@ -22,14 +21,11 @@ export interface PlacesLayerOptions {
   places: Place[];
   /** Only these kinds are drawn (default: cities, towns, fortresses). */
   kinds?: Place['kind'][];
-  onSelect?: (placeId: string) => void;
   /**
    * Where each label goes (from `placeLabels`, recomputed on map moves);
-   * labels without an entry sit to the right of their dot. Pass
-   * `placementKey` so deck re-reads the accessors when it changes.
+   * labels without an entry sit to the right of their dot.
    */
   placement?: ReadonlyMap<string, LabelPlacement> | undefined;
-  placementKey?: string | number | undefined;
 }
 
 /** Kinds drawn (dot + label) by default; MapSurface also hides basemap labels near these. */
@@ -39,12 +35,12 @@ const DEFAULT_KINDS = DEFAULT_PLACE_KINDS;
 // ---------------------------------------------------------------- placement
 
 /**
- * Label placement — deck's TextLayer has no collision handling under the
- * interleaved MapLibre overlay (its CollisionFilterExtension culls everything
- * there), so we place the pack's few labels ourselves (sand-320): greedy by
- * priority (city > fortress > town), trying right, left, below and above of
- * the dot in screen space, hiding a label only when no slot is free. Pure:
- * the caller projects lng/lat to pixels (MapLibre's `map.project`).
+ * Label placement — MapLibre's collision index holds symbols and nothing else,
+ * so it cannot keep a label off a token or a town's dot. We place the pack's
+ * few labels ourselves (sand-320): greedy by priority (city > fortress >
+ * town), trying right, left, below and above of the dot in screen space,
+ * hiding a label only when no slot is free. Pure: the caller projects lng/lat
+ * to pixels (MapLibre's `map.project`).
  */
 export interface LabelPlacement {
   anchor: 'start' | 'end' | 'middle';
@@ -258,7 +254,7 @@ export function placeLabelCandidates(
     }));
 }
 
-export function buildPlacesLayers(o: PlacesLayerOptions): Layer[] {
+export function buildPlacesLayers(o: PlacesLayerOptions): PackLayer[] {
   const kinds = new Set(o.kinds ?? DEFAULT_KINDS);
   const data: PlaceDatum[] = o.places
     .filter((p) => kinds.has(p.kind))
@@ -275,60 +271,31 @@ export function buildPlacesLayers(o: PlacesLayerOptions): Layer[] {
   const muted = tokenColor('--muted');
 
   return [
-    // fortress ring
-    new ScatterplotLayer<PlaceDatum>({
-      id: 'places-fort-ring',
-      data: data.filter((d) => d.fortress),
-      getPosition: (d) => d.position,
-      getRadius: 7,
-      radiusUnits: 'pixels',
-      filled: false,
-      stroked: true,
-      getLineColor: brass,
-      getLineWidth: 1.5,
-      lineWidthUnits: 'pixels',
-      pickable: false,
-    }),
-    new ScatterplotLayer<PlaceDatum>({
-      id: 'places-dots',
-      data,
-      getPosition: (d) => d.position,
-      getRadius: (d) => (d.city ? 3.2 : 2.4),
-      radiusUnits: 'pixels',
-      getFillColor: (d) => (d.fortress ? brass : ink),
-      getLineColor: panel,
-      getLineWidth: 1,
-      lineWidthUnits: 'pixels',
-      stroked: true,
-      pickable: true,
-      onClick: (info) => {
-        const d = info.object as PlaceDatum | undefined;
-        if (d) o.onSelect?.(d.id);
-      },
-    }),
-    new TextLayer<PlaceDatum>({
-      id: 'places-labels',
-      data: o.placement ? data.filter((d) => o.placement!.get(d.id)?.visible !== false) : data,
-      getPosition: (d) => d.position,
-      getText: (d) => d.name,
-      getSize: (d) => (d.city ? 12 : 11),
-      sizeUnits: 'pixels',
-      getColor: (d) => (d.fortress ? brass : muted),
-      getTextAnchor: (d) => o.placement?.get(d.id)?.anchor ?? 'start',
-      getAlignmentBaseline: (d) => o.placement?.get(d.id)?.baseline ?? 'center',
-      getPixelOffset: (d) => o.placement?.get(d.id)?.offset ?? [d.fortress ? 11 : 7, 0],
-      updateTriggers: {
-        getTextAnchor: o.placementKey,
-        getAlignmentBaseline: o.placementKey,
-        getPixelOffset: o.placementKey,
-      },
-      fontFamily: 'IBM Plex Sans, ui-sans-serif, system-ui, sans-serif',
-      fontWeight: 500,
-      outlineWidth: 3,
-      outlineColor: panel,
-      fontSettings: { sdf: true },
-      characterSet: 'auto',
-      pickable: false,
-    }),
+    circles(
+      'places-fort-ring',
+      data.filter((d) => d.fortress),
+      () => ({ radius: 7, stroke: brass, strokeWidth: 1.5 }),
+    ),
+    circles('places-dots', data, (d) => ({
+      radius: d.city ? 3.2 : 2.4,
+      fill: d.fortress ? brass : ink,
+      stroke: panel,
+      strokeWidth: 1,
+    })),
+    labels(
+      'places-labels',
+      data.filter((d) => o.placement?.get(d.id)?.visible !== false),
+      (d) => ({
+        text: d.name,
+        size: d.city ? 12 : 11,
+        color: d.fortress ? brass : muted,
+        halo: panel,
+        at: o.placement?.get(d.id) ?? {
+          anchor: 'start',
+          baseline: 'center',
+          offset: [d.fortress ? 11 : 7, 0],
+        },
+      }),
+    ),
   ];
 }

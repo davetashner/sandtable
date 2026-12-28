@@ -26,7 +26,8 @@ Verified on the built output rather than reasoned from the dependency graph:
 - No chunk under `dist/app/` contains `image-size`'s parsers, or
   `texture-compressor`. The only symbol matching `imageSize` is React DOM's
   `imageSizes`/`imageSrcSet` attribute table.
-- `@deck.gl/geo-layers` **is no longer a dependency at all** (`sand-pmz.40`).
+- `@deck.gl/geo-layers` **is no longer a dependency at all** (`sand-pmz.40`),
+  and since `sand-vys.12` neither is any other part of deck.gl.
   It was here for one symbol, `TripsLayer`, in
   `src/engine/layers/movement-layers.ts`. That layer ran with `fadeTrail:
 false` and an unbounded `trailLength` — every property distinguishing it from

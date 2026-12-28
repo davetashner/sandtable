@@ -126,9 +126,9 @@ export interface BuildStyleOptions {
   glyphs?: string;
   /**
    * Basemap city/town labels within `suppressRadiusM` of any of these points
-   * are dropped — the pack labels those places itself (layers/places.ts draws
-   * them with deck.gl, outside MapLibre's collision system, so both labels
-   * would otherwise overprint: "Paris" over "Paris"). [lng, lat] pairs.
+   * are dropped — the pack labels those places itself (layers/places.ts), and
+   * a basemap label pushed aside by one would otherwise say it twice: "Paris"
+   * beside "Paris". [lng, lat] pairs.
    */
   suppressLocalityLabelsNear?: ReadonlyArray<readonly [number, number]>;
   /**
