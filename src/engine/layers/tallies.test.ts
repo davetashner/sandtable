@@ -19,11 +19,11 @@ const tally: Tally = {
 describe('buildTallyLayers', () => {
   it('shows a marker per positioned entry the clock has passed, labelled with the delta', () => {
     const layers = buildTallyLayers({ tallies: [tally], now: Date.parse('1914-08-22T00:00:00Z') });
-    const markers = layers[0]!.props as unknown as { data: { id: string; label: string }[] };
+    const markers = layers[0]! as unknown as { data: { id: string; label: string }[] };
     expect(markers.data.map((d) => d.id)).toEqual(['1914:tally-x/a']);
     expect(markers.data[0]!.label).toBe('−1 corps');
     const later = buildTallyLayers({ tallies: [tally], now: Date.parse('1914-09-01T00:00:00Z') });
-    expect((later[0]!.props as unknown as { data: unknown[] }).data).toHaveLength(2); // c has no position
+    expect((later[0]! as unknown as { data: unknown[] }).data).toHaveLength(2); // c has no position
   });
 
   it('lays its labels out with the other labels rather than over them', () => {
@@ -50,8 +50,8 @@ describe('buildTallyLayers', () => {
     const hiding = new Map(
       [...placement].map(([k, v]) => [k, { ...v, visible: k.endsWith('/b') ? false : v.visible }]),
     );
-    const layers = buildTallyLayers({ tallies: [tally], now, placement: hiding, placementKey: 1 });
-    const labels = layers[1]!.props as unknown as { data: { id: string }[] };
+    const layers = buildTallyLayers({ tallies: [tally], now, placement: hiding });
+    const labels = layers[1]! as unknown as { data: { id: string }[] };
     expect(labels.data.map((d) => d.id)).toEqual(['1914:tally-x/a']);
   });
 });

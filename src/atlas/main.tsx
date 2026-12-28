@@ -1,6 +1,6 @@
 /**
  * The `/atlas.html` entry (`sand-shn.1`). A page of its own, like the gallery,
- * so none of the campaign app — MapLibre, deck.gl, the pack itself — can reach
+ * so none of the campaign app — MapLibre, the pack itself — can reach
  * it: the atlas reads a manifest of a few hundred bytes an era and nothing more.
  *
  * The atlas's home is now `/` (ADR 0024). This address is kept because it is

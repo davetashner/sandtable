@@ -1,8 +1,9 @@
 /**
  * Colours for data layers come from the design tokens (src/styles/tokens.css),
  * read at run time so light/dark and the design-system palette (sand-neh.1)
- * flow through without literal colours in the engine. deck.gl wants RGBA
- * arrays, so we parse the CSS value once per token and cache per theme.
+ * flow through without literal colours in the engine. The layers vary alpha
+ * and mix channels, so we parse the CSS value once per token and cache it per
+ * theme.
  */
 import type { Side } from '../../packs/schema/index.js';
 

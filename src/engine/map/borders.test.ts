@@ -1,3 +1,4 @@
+import { LOWEST_PACK_LAYER } from '../layers/pack-layers.js';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
@@ -18,6 +19,7 @@ import {
   ringSpanDeg,
   showBorders,
   type BordersGeoJSON,
+  mountBorders,
 } from './borders.js';
 import { lngSpan, type Box } from '../geo.js';
 
@@ -420,5 +422,31 @@ describe('borders', () => {
       expect(errors).toHaveLength(1);
       expect(errors[0]?.message).toContain('top-level');
     });
+  });
+});
+
+describe('mountBorders over a campaign already drawn (sand-vys.12)', () => {
+  const beforeOf = (existing: string[]) => {
+    const placed = new Map<string, string | undefined>();
+    mountBorders(
+      {
+        getSource: () => undefined,
+        addSource: () => {},
+        removeSource: () => {},
+        getLayer: (id) => existing.find((l) => l === id),
+        addLayer: (l, before) => placed.set(l.id, before),
+        removeLayer: () => {},
+        getStyle: () => ({ layers: [{ id: 'places_locality', type: 'symbol' }] }),
+      },
+      { type: 'FeatureCollection', features: [] },
+      'light',
+    );
+    return placed;
+  };
+
+  it('keeps the names of the powers under the armies, whichever arrived first', () => {
+    expect(beforeOf([LOWEST_PACK_LAYER]).get('borders-label')).toBe(LOWEST_PACK_LAYER);
+    expect(beforeOf([]).get('borders-label')).toBeUndefined();
+    expect(beforeOf([LOWEST_PACK_LAYER]).get('borders-fill')).toBe('places_locality');
   });
 });

@@ -5,7 +5,7 @@
  *   sandtable:pack-start / sandtable:pack-ready  the seed pack being read and
  *                                                validated (src/packs/seed.ts)
  *   sandtable:map-ready                          MapLibre's style is live and
- *                                                the deck overlay can project
+ *                                                the map can project
  *                                                (src/engine/map/MapView.tsx)
  *
  * `scripts/perf-measure.mjs` reads them out of the page together with the

@@ -228,22 +228,21 @@ describe('buildMovementLayers', () => {
       'movement-tokens',
       'movement-labels',
     ]);
-    // The trail is a PathLayer over a path sliced at the clock, not a
-    // TripsLayer with a `currentTime` uniform (`sand-pmz.40`). So the thing to
+    // The trail is a path sliced at the clock (`sand-pmz.40`), so the thing to
     // assert is the shape it draws: it starts where the leg started, and it
     // ends where the token is now rather than at the last waypoint passed.
-    const trail = layers[1]!.props as unknown as {
+    const trail = layers[1]! as unknown as {
       data: { id: string; path: [number, number][]; timestamps: number[] }[];
     };
     const drawn = trail.data[0]!;
     expect(drawn.timestamps[0]).toBe((Date.parse(t('13')) - start) / 1000);
     expect(drawn.path.length).toBeGreaterThan(1);
     const tokenNow = (
-      layers[3]!.props as unknown as { data: { id: string; position: [number, number] }[] }
+      layers[3]! as unknown as { data: { id: string; position: [number, number] }[] }
     ).data.find((d) => d.id === drawn.id)!.position;
     expect(drawn.path.at(-1)![0]).toBeCloseTo(tokenNow[0], 6);
     expect(drawn.path.at(-1)![1]).toBeCloseTo(tokenNow[1], 6);
-    const tokens = layers[3]!.props as unknown as {
+    const tokens = layers[3]! as unknown as {
       data: { id: string; position: [number, number]; phase: string }[];
     };
     expect(tokens.data[0]).toMatchObject({ id: '1914:army-de-1', phase: 'moving' });
@@ -273,7 +272,7 @@ describe('buildMovementLayers', () => {
     const now = Date.UTC(1914, 7, 15);
     const tokensOf = (layers: ReturnType<typeof buildMovementLayers>) =>
       (
-        layers.find((l) => l.id === 'movement-tokens')!.props as unknown as {
+        layers.find((l) => l.id === 'movement-tokens')! as unknown as {
           data: { id: string }[];
         }
       ).data.map((d) => d.id);
@@ -346,16 +345,13 @@ describe('buildMovementLayers', () => {
     expect(plain.labelBoxes).toEqual([]);
     const scene = buildMovementScene({ ...opts, project });
     expect(scene.labelBoxes.length).toBeGreaterThanOrEqual(4); // two dots + two labels
-    const labels = scene.layers.find((l) => l.id === 'movement-labels')!.props as unknown as {
+    const labels = scene.layers.find((l) => l.id === 'movement-labels')! as unknown as {
       data: { id: string }[];
-      getAlignmentBaseline: (d: { id: string }) => string;
-      getTextAnchor: (d: { id: string }) => string;
+      features: { properties: { anchor: string } }[];
     };
     expect(labels.data.map((d) => d.id)).toEqual(['1. Armee', 'II. AK']);
-    expect(labels.getAlignmentBaseline({ id: '1. Armee' })).toBe('bottom');
-    expect(
-      labels.getAlignmentBaseline({ id: 'II. AK' }) + labels.getTextAnchor({ id: 'II. AK' }),
-    ).not.toBe('bottommiddle');
+    expect(labels.features[0]!.properties.anchor).toBe('bottom');
+    expect(labels.features[1]!.properties.anchor).not.toBe('bottom');
   });
 
   it('shows a rail leg\u2019s token only while it is moving and flags its path as dashed', () => {
@@ -382,19 +378,19 @@ describe('buildMovementLayers', () => {
     };
     const base = { routes: [rail], rangeStart: Date.UTC(1914, 7, 2), sides };
     const tokensOf = (layers: ReturnType<typeof buildMovementLayers>) =>
-      (layers.find((l) => l.id === 'movement-tokens')!.props as unknown as { data: unknown[] }).data
+      (layers.find((l) => l.id === 'movement-tokens')! as unknown as { data: unknown[] }).data
         .length;
     expect(tokensOf(buildMovementLayers({ ...base, now: Date.UTC(1914, 7, 24) }))).toBe(0); // before: hidden
     expect(tokensOf(buildMovementLayers({ ...base, now: Date.UTC(1914, 7, 26) }))).toBe(1); // under way
     expect(tokensOf(buildMovementLayers({ ...base, now: Date.UTC(1914, 7, 30) }))).toBe(0); // arrived: absorbed
     const ghost = buildMovementLayers({ ...base, now: Date.UTC(1914, 7, 26) }).find(
       (l) => l.id === 'movement-ghost',
-    )!.props as unknown as {
+    )! as unknown as {
       data: { dashed: boolean }[];
-      getDashArray: (d: { dashed: boolean }) => number[];
+      features: { properties: { mode: string } }[];
     };
     expect(ghost.data[0]!.dashed).toBe(true);
-    expect(ghost.getDashArray(ghost.data[0]!)).toEqual([6, 4]);
+    expect(ghost.features[0]!.properties.mode).toBe('rail');
   });
 });
 
@@ -444,16 +440,10 @@ describe('a route written in legs', () => {
       now: Date.parse('1914-09-19T12:00:00Z'),
       rangeStart,
       sides,
-    }).find((l) => l.id === 'movement-ghost')!.props as unknown as {
-      data: { mode: string; path: [number, number][] }[];
-      getDashArray: (d: { mode: string }) => number[];
+    }).find((l) => l.id === 'movement-ghost')! as unknown as {
+      features: { properties: { mode: string } }[];
     };
-    expect(ghost.data.map((d) => d.mode)).toEqual(['march', 'rail', 'march']);
-    expect(ghost.data.map((d) => ghost.getDashArray(d))).toEqual([
-      [0, 0],
-      [6, 4],
-      [0, 0],
-    ]);
+    expect(ghost.features.map((f) => f.properties.mode)).toEqual(['march', 'rail', 'march']);
   });
 
   it('leaves a motor column on the map when it is not driving, where a train takes its token away', () => {
@@ -480,7 +470,7 @@ describe('a route written in legs', () => {
           now: Date.parse(at),
           rangeStart,
           sides,
-        }).find((l) => l.id === 'movement-tokens')!.props as unknown as { data: unknown[] }
+        }).find((l) => l.id === 'movement-tokens')! as unknown as { data: unknown[] }
       ).data.length;
     expect(tokensAt('motor', '1914-09-07T12:00:00Z')).toBe(1);
     expect(tokensAt('motor', '1914-09-08T18:00:00Z')).toBe(1);
@@ -493,12 +483,12 @@ describe('a route written in legs', () => {
       now: Date.parse('1914-09-08T18:00:00Z'),
       rangeStart,
       sides,
-    }).find((l) => l.id === 'movement-ghost')!.props as unknown as {
-      data: { dashed: boolean; mode: string }[];
-      getDashArray: (d: { mode: string }) => number[];
+    }).find((l) => l.id === 'movement-ghost')! as unknown as {
+      data: { dashed: boolean }[];
+      features: { properties: { mode: string } }[];
     };
     expect(ghost.data[0]!.dashed).toBe(true);
-    expect(ghost.getDashArray(ghost.data[0]!)).toEqual([2, 3]); // the road, not the railway
+    expect(ghost.features[0]!.properties.mode).toBe('motor'); // the road, not the railway
   });
 });
 
@@ -534,7 +524,7 @@ describe('approximate positions (sand-23b.4)', () => {
       sides,
     });
   const dataOf = (layers: ReturnType<typeof buildMovementLayers>, id: string) =>
-    (layers.find((l) => l.id === id)!.props as unknown as { data: { label?: string }[] }).data;
+    (layers.find((l) => l.id === id)! as unknown as { data: { label?: string }[] }).data;
 
   it('opens the token, halos it and marks the label when the position is low', () => {
     const layers = scene('low');

@@ -10,12 +10,11 @@
  *
  * Pure, like the other layer builders. The caller owns the pulse.
  */
-import type { Layer } from '@deck.gl/core';
-import { IconLayer, ScatterplotLayer, TextLayer } from '@deck.gl/layers';
 import type { Formation, Place } from '../../packs/schema/index.js';
 import { tokenColor, type RGBA } from './colors.js';
 import { COMMANDER_RADIUS, type CommanderDatum } from './commanders.js';
 import type { TokenDatum } from './movement-layers.js';
+import { circles, icons, labels, type MapImage, type PackLayer } from './pack-layers.js';
 import { DEFAULT_PLACE_KINDS } from './places.js';
 
 /** How far the ring stands off a token: clear of the approximate-position halo. */
@@ -33,7 +32,7 @@ export interface HighlightMark {
    * and a ring round a token that lies under someone else's portrait reads as
    * a ring round that person.
    */
-  raised?: { radius: number; color: RGBA; open: boolean; icon?: string };
+  raised?: { radius: number; color: RGBA; open: boolean; icon?: MapImage };
   /** Set where the map draws no label of its own: a palace, a harbour. */
   label?: string;
 }
@@ -94,116 +93,69 @@ export function highlightMarks(o: HighlightSources): HighlightMark[] {
   return o.at ? [{ id: entityId, position: [o.at[0], o.at[1]], radius: 16 }] : [];
 }
 
-/** The rings. `pulse` runs 0 to 1 while one is travelling outwards; absent at rest. */
+/**
+ * The rings. `pulse` runs 0 to 1 while one is travelling outwards; absent at
+ * rest. None of it is selectable: the token underneath keeps its click.
+ */
 export function buildHighlightLayers(
   marks: readonly HighlightMark[],
   pulse: number | undefined,
-): Layer[] {
+): PackLayer[] {
   if (marks.length === 0) return [];
   const brass = tokenColor('--brass');
   const panel = tokenColor('--panel');
-  const data = [...marks];
-  const ring = {
-    data,
-    getPosition: (d: HighlightMark) => d.position,
-    radiusUnits: 'pixels',
-    lineWidthUnits: 'pixels',
-    filled: false,
-    stroked: true,
-    // The token underneath keeps its click.
-    pickable: false,
-  } as const;
-  const labelled = data.filter((d) => d.label);
-  const raised = data.filter((d) => d.raised);
+  const labelled = marks.filter((d) => d.label);
+  const raised = marks.filter((d) => d.raised);
   const faces = raised.filter((d) => d.raised!.icon);
-  return [
-    ...(pulse === undefined
-      ? []
-      : [
-          new ScatterplotLayer<HighlightMark>({
-            ...ring,
-            id: 'highlight-pulse',
-            getRadius: (d) => d.radius + pulse * PULSE_REACH,
-            getLineColor: [brass[0], brass[1], brass[2], Math.round(255 * (1 - pulse))],
-            getLineWidth: 2,
-            updateTriggers: { getRadius: [pulse] },
-          }),
-        ]),
-    // A band of panel under the brass, so the ring reads on land, on sea and
-    // over a route of any colour.
-    new ScatterplotLayer<HighlightMark>({
-      ...ring,
-      id: 'highlight-casing',
-      getRadius: (d) => d.radius,
-      getLineColor: panel,
-      getLineWidth: 6,
-    }),
-    ...(raised.length === 0
-      ? []
-      : [
-          // The ground inside the ring first, so nothing under it shows through.
-          new ScatterplotLayer<HighlightMark>({
-            id: 'highlight-ground',
-            data: raised,
-            getPosition: (d) => d.position,
-            getRadius: (d) => d.radius,
-            radiusUnits: 'pixels',
-            getFillColor: panel,
-            pickable: false,
-          }),
-          new ScatterplotLayer<HighlightMark>({
-            ...ring,
-            id: 'highlight-token',
-            data: raised,
-            filled: true,
-            getRadius: (d) => d.raised!.radius,
-            getFillColor: (d) => (d.raised!.open ? panel : d.raised!.color),
-            getLineColor: (d) => d.raised!.color,
-            getLineWidth: 2,
-          }),
-        ]),
-    ...(faces.length === 0
-      ? []
-      : [
-          new IconLayer<HighlightMark>({
-            id: 'highlight-portrait',
-            data: faces,
-            getPosition: (d) => d.position,
-            getIcon: (d) => ({ url: d.raised!.icon!, width: 128, height: 128, id: d.id }),
-            getSize: COMMANDER_RADIUS * 2,
-            sizeUnits: 'pixels',
-            pickable: false,
-          }),
-        ]),
-    new ScatterplotLayer<HighlightMark>({
-      ...ring,
-      id: 'highlight-ring',
-      getRadius: (d) => d.radius,
-      getLineColor: brass,
-      getLineWidth: 3,
-    }),
-    ...(labelled.length === 0
-      ? []
-      : [
-          new TextLayer<HighlightMark>({
-            id: 'highlight-labels',
-            data: labelled,
-            getPosition: (d) => d.position,
-            getText: (d) => d.label!,
-            getSize: 12,
-            sizeUnits: 'pixels',
-            getColor: tokenColor('--ink'),
-            getTextAnchor: 'middle',
-            getAlignmentBaseline: 'bottom',
-            getPixelOffset: (d) => [0, -(d.radius + 5)],
-            fontFamily: 'IBM Plex Sans, ui-sans-serif, system-ui, sans-serif',
-            fontWeight: 600,
-            outlineWidth: 3,
-            outlineColor: panel,
-            fontSettings: { sdf: true },
-            characterSet: 'auto',
-            pickable: false,
-          }),
-        ]),
-  ];
+  const out: PackLayer[] = [];
+  if (pulse !== undefined) {
+    const faded: RGBA = [brass[0], brass[1], brass[2], Math.round(255 * (1 - pulse))];
+    out.push(
+      circles('highlight-pulse', marks, (d) => ({
+        radius: d.radius + pulse * PULSE_REACH,
+        stroke: faded,
+        strokeWidth: 2,
+      })),
+    );
+  }
+  // A band of panel under the brass, so the ring reads on land, on sea and
+  // over a route of any colour.
+  out.push(
+    circles('highlight-casing', marks, (d) => ({
+      radius: d.radius,
+      stroke: panel,
+      strokeWidth: 6,
+    })),
+  );
+  if (raised.length > 0)
+    out.push(
+      // The ground inside the ring first, so nothing under it shows through.
+      circles('highlight-ground', raised, (d) => ({ radius: d.radius, fill: panel })),
+      circles('highlight-token', raised, (d) => ({
+        radius: d.raised!.radius,
+        fill: d.raised!.open ? panel : d.raised!.color,
+        stroke: d.raised!.color,
+        strokeWidth: 2,
+      })),
+    );
+  if (faces.length > 0)
+    out.push(icons('highlight-portrait', faces, (d) => ({ image: d.raised!.icon! })));
+  out.push(
+    circles('highlight-ring', marks, (d) => ({
+      radius: d.radius,
+      stroke: brass,
+      strokeWidth: 3,
+    })),
+  );
+  if (labelled.length > 0)
+    out.push(
+      labels('highlight-labels', labelled, (d) => ({
+        text: d.label!,
+        size: 12,
+        color: tokenColor('--ink'),
+        halo: panel,
+        at: { anchor: 'middle', baseline: 'bottom', offset: [0, -(d.radius + 5)] },
+      })),
+    );
+  return out;
 }

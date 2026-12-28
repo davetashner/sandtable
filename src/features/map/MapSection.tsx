@@ -15,8 +15,8 @@ import { useBranch, useFocus } from '../view/view.js';
 import { CommandersCtx } from './commanders-context.js';
 import { MapKey } from './MapKey.js';
 
-// MapLibre + deck.gl are the heaviest dependencies; load the whole map surface
-// on demand so the shell, timeline and dossier paint first.
+// MapLibre is the heaviest dependency; load the whole map surface on
+// demand so the shell, timeline and dossier paint first.
 const MapSurface = lazy(() => import('../../ui/MapSurface.js'));
 
 const MOVEMENT_SOURCE = {

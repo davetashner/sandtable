@@ -1,6 +1,6 @@
 /**
  * The map surface: MapView + the data layers that ride on it. Loaded lazily
- * by the App so MapLibre and deck.gl stay out of the shell bundle. When a
+ * by the App so MapLibre stays out of the shell bundle. When a
  * focus region is set (zoom-in), the camera fits it; when cleared, it fits
  * the campaign region again.
  *
@@ -12,7 +12,6 @@
  * map, and what the camera is looking at.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import type { Layer } from '@deck.gl/core';
 import { useClock } from '../engine/ClockContext.js';
 import { buildHighlightLayers, highlightMarks } from '../engine/layers/highlight.js';
 import { useMediaQuery } from '../engine/useMediaQuery.js';
@@ -48,6 +47,7 @@ import { lngSpan } from '../engine/geo.js';
 import { MapObjects } from './MapObjects.js';
 import { buildMapRoster } from './map-roster.js';
 import type { TokenDatum } from '../engine/layers/movement-layers.js';
+import type { PackLayer } from '../engine/layers/pack-layers.js';
 import type {
   BBox,
   Branch,
@@ -201,14 +201,13 @@ export function MapSurface({
     viewTick,
   });
 
-  // The four layer families, in the order deck draws them: towns under the
-  // strength markers, both under the army tokens, commanders on top, and the
-  // ring round whatever the dossier is pointing at over all of them. Each is
-  // independent of the others — only the placements above are ordered.
+  // The layer families. What is drawn over what is settled in
+  // `pack-layers.ts`; here each is independent of the others — only the
+  // placements above are ordered.
   const placeLayers = useMemo(
-    () => buildPlacesLayers({ places, placement: placed.places, placementKey: viewTick }),
+    () => buildPlacesLayers({ places, placement: placed.places }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- theme: see above
-    [places, placed.places, viewTick, theme],
+    [places, placed.places, theme],
   );
   const tallyLayers = useMemo(
     () =>
@@ -216,15 +215,14 @@ export function MapSurface({
         tallies,
         now,
         placement: placed.tallies,
-        placementKey: viewTick,
         ...(onSelectTally ? { onSelect: onSelectTally } : {}),
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- theme: see above
-    [tallies, now, placed.tallies, viewTick, onSelectTally, theme],
+    [tallies, now, placed.tallies, onSelectTally, theme],
   );
   const commanderLayers = useMemo(
-    () => drawCommanders(placed.commanders, viewTick),
-    [drawCommanders, placed.commanders, viewTick],
+    () => drawCommanders(placed.commanders),
+    [drawCommanders, placed.commanders],
   );
   const marks = useMemo(
     () =>
@@ -289,7 +287,7 @@ export function MapSurface({
       frontAt={now}
       label={`Map — ${label.date}`}
       styleFor={styleFor}
-      deckLayers={layers}
+      layers={layers}
       onUserMove={onUserMove}
       onReady={(h) => {
         handle.current = h;
@@ -403,7 +401,7 @@ function useCommanderTokens({
   /** The commanders on the map at this instant — what the roster reads. */
   commanders: CommanderDatum[];
   /** Their layers, once the label pass has said where the names go. */
-  drawCommanders: (placement: Placement | undefined, viewTick: number) => Layer[];
+  drawCommanders: (placement: Placement | undefined) => PackLayer[];
 } {
   const { now } = useClock();
   const [iconTick, setIconTick] = useState(0);
@@ -433,7 +431,7 @@ function useCommanderTokens({
   }, [commanders, portrait, icons]);
 
   const drawCommanders = useCallback(
-    (placement: Placement | undefined, viewTick: number) =>
+    (placement: Placement | undefined) =>
       commanders.length
         ? buildCommanderLayers({
             tracks,
@@ -442,7 +440,6 @@ function useCommanderTokens({
             label: (id) => labelPerson?.(id),
             icon: (id) => icons.get(id),
             placement,
-            placementKey: `${viewTick}:${iconTick}`,
             ...(onSelect ? { onSelect } : {}),
           })
         : [],
@@ -532,9 +529,7 @@ function useLabelPasses({
  * MapView sees it (sand-lry.18).
  *
  * The style's own rule is that the basemap must not label the cities the pack
- * labels itself (sand-3uq): the pack draws those with deck.gl, outside
- * MapLibre's collision system, so both would otherwise print on top of each
- * other.
+ * labels itself (sand-3uq), or the reader meets "Paris" twice.
  */
 function useBasemapStyle({
   places,

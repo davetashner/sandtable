@@ -5,7 +5,7 @@
  * `@media (prefers-color-scheme: dark)` (and Playwright's `emulateMedia`) drives
  * the page naturally. Pressing the toggle stamps `data-theme` on `<html>` and
  * remembers the choice in `localStorage`; `useMapTheme()` subscribes here so
- * MapLibre and deck.gl repaint in the same turn as CSS.
+ * the map repaints in the same turn as CSS.
  */
 import { useSyncExternalStore } from 'react';
 import type { ThemeName } from '../styles/tokens.js';

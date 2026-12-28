@@ -142,3 +142,48 @@ production advisories to none**, and the permanent Dependabot push warning is
 gone. That document had already named this exact escape as "cheapest we
 control"; it was taken for performance reasons and collected the advisories on
 the way past.
+
+## Amendment — 2026-12-28: deck.gl is gone (`sand-vys.12`)
+
+"Compile less" had an end point this record did not name: compile none of it.
+No pack draws more than a few hundred features, which is well inside what
+MapLibre's own GeoJSON sources and layers are for, so every deck layer is now a
+native one (`src/engine/layers/pack-layers.ts`) and `@deck.gl/*` has left the
+tree, with luma.gl, math.gl and loaders.gl behind it.
+
+Measured before and after on one machine and one Chromium, medians of three,
+local `vite preview` with the assets bucket stubbed, 1914 campaign view.
+"Phone" is 390×844 at 4× CPU and 1.6 Mbps/150 ms.
+
+|                            | before   | after    |
+| -------------------------- | -------- | -------- |
+| phone, worst single task   | 15556 ms | 1259 ms  |
+| phone, blocked total       | 16702 ms | 3908 ms  |
+| desktop, worst single task | 15637 ms | 1686 ms  |
+| desktop, blocked total     | 16321 ms | 3337 ms  |
+| `code`, gzip               | 839.3 kB | 653.7 kB |
+
+That browser compiles shaders in software, which is why the "before" is several
+times the 3.4 s the last amendment recorded: read the ratio, not the seconds.
+The whole campaign map now links eight programs.
+
+Three things hold that number down, and are easy to undo by accident:
+
+- **One paint per layer type.** MapLibre builds a program per shape of paint.
+  Colour, radius and width are feature properties read by an expression, so all
+  the circle layers share a program. A test counts the distinct paints.
+- **`setData` only when something changed.** Every tick and every camera move
+  rebuilds the layers; `syncPackLayers` compares before it sends.
+- **Our own label placement stays.** MapLibre's collision index holds symbols
+  only, so it cannot keep a label off a token, nor rank an army over a town
+  across sources. `placeLabels` still chooses the slot, and the pack's labels
+  are entered in the index so the basemap's give way to them.
+
+Two workarounds went too: the getter that put MapLibre 6's private camera back
+on `map.transform` for `@deck.gl/mapbox`, and waiting for `idle` before drawing
+the front line, which a playing clock would now hold off for ever. Everything
+mounts on `style.load`.
+
+One was added. A style has one glyph server, ours has no IBM Plex, and the
+pack's labels are set in it; `src/engine/map/glyphs.ts` draws those ranges from
+the web font through MapLibre's `transformRequest` and `addProtocol`.

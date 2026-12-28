@@ -42,10 +42,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@deck.gl/core": "^9.3.10",
-    "@deck.gl/extensions": "^9.3.10",
-    "@deck.gl/layers": "^9.3.10",
-    "@deck.gl/mapbox": "^9.3.10",
+    "@mapbox/tiny-sdf": "^2.3.0",
     "maplibre-gl": "^6.6.0",
     "pmtiles": "^4.5.0",
     "protomaps-themes-base": "^4.5.0",
@@ -73,6 +70,7 @@
     "globals": "^17.11.0",
     "jsdom": "^30.0.1",
     "mapshaper": "^0.7.55",
+    "pbf": "^5.2.1",
     "playwright": "1.62.1",
     "prettier": "^3.9.6",
     "sharp": "^0.35.4",

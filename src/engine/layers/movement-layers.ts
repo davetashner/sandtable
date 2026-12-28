@@ -1,21 +1,18 @@
 /**
  * The movement layers — the geometry of `movement.ts` drawn on the map:
- * a faint ghost of the whole route, the travelled trail (TripsLayer), a token
- * at "now" and its label, laid out against the other labels. Colours come
- * from the design tokens.
+ * a faint ghost of the whole route, the travelled trail, a token at "now" and
+ * its label, laid out against the other labels. Colours come from the design
+ * tokens.
  *
- * Separate from `movement.ts` because this half imports deck.gl and that half
- * must not: `positionAt` is read by the supply gauges in the dossier, and one
- * import of it used to be enough to put the whole WebGL stack in the bundle
- * the browser downloads before first paint (ADR 0016, `sand-pmz.3`).
+ * Separate from `movement.ts` because that half is read by the dossier's
+ * supply gauges, which are on screen before the map surface has loaded; this
+ * half belongs to the map's chunk (ADR 0016, `sand-pmz.3`).
  */
-import type { Layer } from '@deck.gl/core';
-import { PathStyleExtension, type PathStyleExtensionProps } from '@deck.gl/extensions';
-import { IconLayer, PathLayer, ScatterplotLayer, TextLayer } from '@deck.gl/layers';
 import type { Formation, MovementMode, Side } from '../../packs/schema/index.js';
 import { APPROX_MARK, confidenceAt, isApproximate } from '../confidence.js';
-import { APPROX_HALO_ICON, haloSize } from './approx-halo.js';
+import { approxHalo, haloScale } from './approx-halo.js';
 import { type RGBA, sideColor, tokenColor } from './colors.js';
+import { circles, icons, labels, lines, type PackLayer } from './pack-layers.js';
 import {
   occupiedBoxes,
   placeLabels,
@@ -58,14 +55,6 @@ export interface MovementLayerOptions {
  * The part of a leg already travelled at `currentTime`, in the same seconds-
  * from-range-start clock the timestamps use (`sand-pmz.40`).
  *
- * This exists to draw the trail with a `PathLayer` instead of a `TripsLayer`.
- * `TripsLayer` was configured with `fadeTrail: false` and a `trailLength` of
- * `Number.MAX_SAFE_INTEGER` — every property that distinguishes it from a path
- * was switched off, so it was already only "a path revealed up to now" — while
- * costing a whole extra program set to compile and pulling in
- * `@deck.gl/geo-layers` for one call site. Measured: about 917 ms of the boot
- * freeze on a phone profile.
- *
  * The final point is interpolated, not snapped to the last waypoint, so the
  * trail ends exactly under the token rather than lagging it by up to a leg.
  * Returns fewer than two points when nothing has been travelled yet, which is
@@ -107,21 +96,6 @@ interface RouteDatum {
   color: RGBA;
   hypothetical: boolean;
 }
-
-/**
- * How each mode draws. A march is a solid line — the army is on the ground
- * the whole way. A transfer by rail, sea or air is the long dash: the
- * formation is aboard something and off the map until it arrives. The road
- * gets a dash of its own, short and close, so a column of cars reads as
- * movement over the ground but not as a march (sand-23b.8).
- */
-const DASH: Record<MovementMode, [number, number]> = {
-  march: [0, 0],
-  motor: [2, 3],
-  rail: [6, 4],
-  sea: [6, 4],
-  air: [6, 4],
-};
 
 export interface TokenDatum {
   id: string;
@@ -219,13 +193,13 @@ const LABEL_PRIORITY: Partial<Record<Formation['kind'], number>> = {
   regiment: 1,
 };
 
-/** deck.gl layers for the current instant. Rebuild every tick; deck diffs props. */
-export function buildMovementLayers(o: MovementLayerOptions): Layer[] {
+/** The layers for the current instant. Rebuild every tick. */
+export function buildMovementLayers(o: MovementLayerOptions): PackLayer[] {
   return buildMovementScene(o).layers;
 }
 
 export interface MovementScene {
-  layers: Layer[];
+  layers: PackLayer[];
   /** The formations drawn at this instant (sand-pmz.11). */
   tokens: TokenDatum[];
   /** Screen boxes of the token dots and their placed labels (empty without `project`). */
@@ -255,8 +229,9 @@ export function buildMovementScene(o: MovementLayerOptions): MovementScene {
   const trailData: RouteDatum[] = routeData
     .map((d) => ({ ...d, path: travelledPath(d.path, d.timestamps, currentTime) }))
     .filter((d) => d.path.length > 1);
-  const ink = tokenColor('--panel');
-  const halo = tokenColor('--ink');
+  const panel = tokenColor('--panel');
+  const ink = tokenColor('--ink');
+  const { onSelect } = o;
 
   // Label layout against each other (sand-4xz); without a projection every
   // label sits above its token as before.
@@ -278,113 +253,62 @@ export function buildMovementScene(o: MovementLayerOptions): MovementScene {
     ? tokens.filter((t) => placement.get(t.id)?.visible !== false)
     : tokens;
 
-  const layers: Layer[] = [
+  const grown = (d: { id: string }) => (o.highlight === d.id ? 1.3 : 1);
+  const layers: PackLayer[] = [
     // the whole route, faint — what is still to come
-    new PathLayer<RouteDatum, PathStyleExtensionProps<RouteDatum>>({
-      id: 'movement-ghost',
-      data: routeData,
-      getPath: (d) => d.path,
-      getColor: (d) => [d.color[0], d.color[1], d.color[2], d.hypothetical ? 70 : 55],
-      getWidth: 2,
-      widthUnits: 'pixels',
-      widthMinPixels: 1.5,
-      capRounded: true,
-      extensions: [new PathStyleExtension({ dash: true })],
-      getDashArray: (d) => DASH[d.mode],
-      dashJustified: true,
-      jointRounded: true,
-      pickable: false,
-    }),
-    // The travelled part, revealed by the clock. A PathLayer over a sliced
-    // path rather than a TripsLayer (`sand-pmz.40`): the TripsLayer here ran
-    // with `fadeTrail: false` and an unbounded `trailLength`, so nothing it
-    // does beyond "reveal up to now" was in use, and it cost a program set of
-    // its own — about 917 ms of the boot freeze, measured — plus the whole
-    // `@deck.gl/geo-layers` package for this one call site.
-    //
-    // Re-uploading the path each tick was expected to cost frames and does
-    // not: 16.5 fps playing before, 18.3 after. See `useMovementLayers.ts`.
-    new PathLayer<RouteDatum>({
-      id: 'movement-trail',
-      data: trailData,
-      getPath: (d) => d.path,
-      getColor: (d) => d.color,
-      getWidth: (d) => (o.highlight === d.id ? 5 : 3.5),
-      widthUnits: 'pixels',
-      widthMinPixels: 2,
-      capRounded: true,
-      jointRounded: true,
-      pickable: false,
-      updateTriggers: { getWidth: [o.highlight] },
-    }),
+    lines('movement-ghost', routeData, (d) => ({
+      color: [d.color[0], d.color[1], d.color[2], d.hypothetical ? 70 : 55],
+      width: 2,
+      mode: d.mode,
+    })),
+    // the travelled part, revealed by the clock
+    lines('movement-trail', trailData, (d) => ({
+      color: d.color,
+      width: o.highlight === d.id ? 5 : 3.5,
+    })),
     // The dashed halo of an approximate position (`sand-23b.4`): the token is
     // the middle of a zone, not a pin. Drawn under the token so the token
     // keeps its edge, and in the side's own colour so it reads as part of the
     // token rather than as a warning.
-    new IconLayer<TokenDatum>({
-      id: 'movement-approx',
-      data: tokens.filter((d) => d.approximate),
-      getPosition: (d) => d.position,
-      getIcon: () => APPROX_HALO_ICON,
-      getSize: (d) => haloSize(d.radius * (o.highlight === d.id ? 1.3 : 1)),
-      sizeUnits: 'pixels',
-      getColor: (d) => [d.color[0], d.color[1], d.color[2], 200],
-      pickable: false,
-      updateTriggers: { getSize: [o.highlight] },
-    }),
+    icons(
+      'movement-approx',
+      tokens.filter((d) => d.approximate),
+      (d) => ({ image: approxHalo(d.color), scale: haloScale(d.radius * grown(d)) }),
+    ),
     // tokens at "now"
-    new ScatterplotLayer<TokenDatum>({
-      id: 'movement-tokens',
-      data: tokens,
-      getPosition: (d) => d.position,
-      getRadius: (d) => d.radius * (o.highlight === d.id ? 1.3 : 1),
-      radiusUnits: 'pixels',
-      // A closed disc is a position the sources give. An approximate one opens
-      // — the fill all but empties and the outline, in the side's colour,
-      // becomes the token — so the two do not differ by colour alone.
-      getFillColor: (d) => {
+    circles(
+      'movement-tokens',
+      tokens,
+      (d) => {
+        // A closed disc is a position the sources give. An approximate one
+        // opens — the fill all but empties and the outline, in the side's
+        // colour, becomes the token — so the two do not differ by colour alone.
         const alpha = d.phase === 'before' ? 120 : 255;
-        return d.approximate
-          ? [d.color[0], d.color[1], d.color[2], Math.round(alpha * 0.22)]
-          : alpha === 255
-            ? d.color
-            : [d.color[0], d.color[1], d.color[2], alpha];
+        return {
+          radius: d.radius * grown(d),
+          fill: [
+            d.color[0],
+            d.color[1],
+            d.color[2],
+            d.approximate ? Math.round(alpha * 0.22) : alpha,
+          ],
+          stroke: d.approximate ? d.color : panel,
+          strokeWidth: d.approximate ? 2 : 1.5,
+        };
       },
-      getLineColor: (d) => (d.approximate ? d.color : ink),
-      getLineWidth: (d) => (d.approximate ? 2 : 1.5),
-      lineWidthUnits: 'pixels',
-      stroked: true,
-      pickable: true,
-      onClick: (info) => {
-        const d = info.object as TokenDatum | undefined;
-        if (d) o.onSelect?.(d.id);
+      onSelect && ((d) => onSelect(d.id)),
+    ),
+    labels('movement-labels', labelData, (d) => ({
+      text: d.label,
+      size: 12,
+      color: ink,
+      halo: panel,
+      at: placement?.get(d.id) ?? {
+        anchor: 'middle',
+        baseline: 'bottom',
+        offset: [0, -(d.radius + 5)],
       },
-      updateTriggers: {
-        getRadius: [o.highlight],
-        getFillColor: [o.now],
-        getLineColor: [o.now],
-        getLineWidth: [o.now],
-      },
-    }),
-    new TextLayer<TokenDatum>({
-      id: 'movement-labels',
-      data: labelData,
-      getPosition: (d) => d.position,
-      getText: (d) => d.label,
-      getSize: 12,
-      sizeUnits: 'pixels',
-      getColor: () => halo,
-      getTextAnchor: (d) => placement?.get(d.id)?.anchor ?? 'middle',
-      getAlignmentBaseline: (d) => placement?.get(d.id)?.baseline ?? 'bottom',
-      getPixelOffset: (d) => placement?.get(d.id)?.offset ?? [0, -(d.radius + 5)],
-      fontFamily: 'IBM Plex Mono, ui-monospace, monospace',
-      fontWeight: 600,
-      outlineWidth: 3,
-      outlineColor: ink,
-      fontSettings: { sdf: true },
-      characterSet: 'auto',
-      pickable: false,
-    }),
+    })),
   ];
   return { layers, tokens, labelBoxes };
 }

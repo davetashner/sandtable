@@ -11,14 +11,13 @@
  * Pure, like the other layer builders: the caller supplies the clock, the
  * icons and the screen projection.
  */
-import type { Layer } from '@deck.gl/core';
-import { IconLayer, ScatterplotLayer, TextLayer } from '@deck.gl/layers';
 import type { PersonTrack, Side } from '../../packs/schema/index.js';
 import { APPROX_MARK, confidenceAt, isApproximate, waypointConfidence } from '../confidence.js';
 import { unwrapLngs } from '../geo.js';
-import { APPROX_HALO_ICON, haloSize } from './approx-halo.js';
+import { approxHalo, haloScale } from './approx-halo.js';
 import { sideColor, tokenColor, type RGBA } from './colors.js';
 import { positionAt } from './movement.js';
+import { circles, icons, labels, type MapImage, type PackLayer } from './pack-layers.js';
 import { PLACE_SLOTS, type LabelCandidate, type LabelPlacement } from './places.js';
 
 /** Radius of a portrait token in screen pixels; the ring sits just outside it. */
@@ -36,8 +35,8 @@ export interface CommanderDatum {
   tokenLabel: string;
   position: [number, number];
   color: RGBA;
-  /** Data URL of the circular portrait, when one has been made. */
-  icon: string | undefined;
+  /** The circular portrait, when one has been made. */
+  icon: MapImage | undefined;
   /**
    * The position at this instant is `low` or `contested` (`sand-23b.4`). The
    * portrait is left alone — ADR 0012 does not fade photographs — and the
@@ -55,11 +54,10 @@ export interface CommanderLayerOptions {
    * carry "Helmuth von Moltke the Younger" beside every other label.
    */
   label: (personId: string) => string | undefined;
-  /** person id → circular portrait data URL, once loaded. */
-  icon: (personId: string) => string | undefined;
+  /** person id → circular portrait, once loaded. */
+  icon: (personId: string) => MapImage | undefined;
   /** Screen-space label placement, as for places and tokens. */
   placement?: ReadonlyMap<string, LabelPlacement> | undefined;
-  placementKey?: string | number | undefined;
   onSelect?: ((personId: string) => void) | undefined;
 }
 
@@ -128,103 +126,61 @@ export function commanderLabelCandidates(data: CommanderDatum[]): LabelCandidate
 
 export const COMMANDER_SLOTS = PLACE_SLOTS;
 
-export function buildCommanderLayers(o: CommanderLayerOptions): Layer[] {
+export function buildCommanderLayers(o: CommanderLayerOptions): PackLayer[] {
   const data = commandersAt(o);
   const ink = tokenColor('--ink');
   const panel = tokenColor('--panel');
-  const withIcon = data.filter((d) => d.icon);
-  const withoutIcon = data.filter((d) => !d.icon);
-  const labelData = o.placement
-    ? data.filter((d) => o.placement!.get(d.id)?.visible !== false)
-    : data;
+  const { onSelect } = o;
 
   return [
     // The dashed halo of an approximate position (`sand-23b.4`), outside the
     // ring: Heeringen's two dated facts a fortnight apart are not the same
     // kind of claim as Gallieni's hour-by-hour afternoon, and the map should
     // not draw them the same.
-    new IconLayer<CommanderDatum>({
-      id: 'commander-approx',
-      data: data.filter((d) => d.approximate),
-      getPosition: (d) => d.position,
-      getIcon: () => APPROX_HALO_ICON,
-      getSize: haloSize(COMMANDER_RADIUS + 2, 3),
-      sizeUnits: 'pixels',
-      getColor: (d) => [d.color[0], d.color[1], d.color[2], 200],
-      pickable: false,
-    }),
-    // The ring: side colour, and dashed-looking for a journey — a journey is
-    // the man, an hq is a place, and they must not read the same.
-    new ScatterplotLayer<CommanderDatum>({
-      id: 'commander-rings',
+    icons(
+      'commander-approx',
+      data.filter((d) => d.approximate),
+      (d) => ({ image: approxHalo(d.color), scale: haloScale(COMMANDER_RADIUS + 2, 3) }),
+    ),
+    // The ring: side colour, and heavier for a journey — a journey is the
+    // man, an hq is a place, and they must not read the same.
+    circles(
+      'commander-rings',
       data,
-      getPosition: (d) => d.position,
-      getRadius: COMMANDER_RADIUS + 2,
-      radiusUnits: 'pixels',
-      filled: true,
-      getFillColor: () => panel,
-      stroked: true,
-      getLineColor: (d) => d.color,
-      getLineWidth: (d) => (d.kind === 'journey' ? 3 : 2),
-      lineWidthUnits: 'pixels',
-      pickable: true,
-      onClick: (info) => {
-        const d = info.object as CommanderDatum | undefined;
-        if (d) o.onSelect?.(d.person);
-      },
-      updateTriggers: { getLineWidth: [o.now] },
-    }),
+      (d) => ({
+        radius: COMMANDER_RADIUS + 2,
+        fill: panel,
+        stroke: d.color,
+        strokeWidth: d.kind === 'journey' ? 3 : 2,
+      }),
+      onSelect && ((d) => onSelect(d.person)),
+    ),
     // A commander whose portrait has not loaded (or who has none) is still on
     // the map — a filled disc in his side's colour, not a hole.
-    new ScatterplotLayer<CommanderDatum>({
-      id: 'commander-fallback',
-      data: withoutIcon,
-      getPosition: (d) => d.position,
-      getRadius: COMMANDER_RADIUS,
-      radiusUnits: 'pixels',
-      filled: true,
-      getFillColor: (d) => d.color,
-      pickable: false,
-    }),
-    new IconLayer<CommanderDatum>({
-      id: 'commander-portraits',
-      data: withIcon,
-      getPosition: (d) => d.position,
-      getIcon: (d) => ({
-        url: d.icon!,
-        width: 128,
-        height: 128,
-        id: d.person,
-        mask: false,
+    circles(
+      'commander-fallback',
+      data.filter((d) => !d.icon),
+      (d) => ({ radius: COMMANDER_RADIUS, fill: d.color }),
+    ),
+    icons(
+      'commander-portraits',
+      data.filter((d) => d.icon),
+      (d) => ({ image: d.icon! }),
+    ),
+    labels(
+      'commander-labels',
+      data.filter((d) => o.placement?.get(d.id)?.visible !== false),
+      (d) => ({
+        text: d.tokenLabel,
+        size: 11,
+        color: ink,
+        halo: panel,
+        at: o.placement?.get(d.id) ?? {
+          anchor: 'middle',
+          baseline: 'bottom',
+          offset: [0, -(COMMANDER_RADIUS + 5)],
+        },
       }),
-      getSize: COMMANDER_RADIUS * 2,
-      sizeUnits: 'pixels',
-      pickable: false,
-      updateTriggers: { getIcon: [withIcon.map((d) => d.icon).join('|')] },
-    }),
-    new TextLayer<CommanderDatum>({
-      id: 'commander-labels',
-      data: labelData,
-      getPosition: (d) => d.position,
-      getText: (d) => d.tokenLabel,
-      getSize: 11,
-      sizeUnits: 'pixels',
-      getColor: () => ink,
-      getTextAnchor: (d) => o.placement?.get(d.id)?.anchor ?? 'middle',
-      getAlignmentBaseline: (d) => o.placement?.get(d.id)?.baseline ?? 'bottom',
-      getPixelOffset: (d) => o.placement?.get(d.id)?.offset ?? [0, -(COMMANDER_RADIUS + 5)],
-      updateTriggers: {
-        getTextAnchor: o.placementKey,
-        getAlignmentBaseline: o.placementKey,
-        getPixelOffset: o.placementKey,
-      },
-      fontFamily: 'IBM Plex Sans, ui-sans-serif, system-ui, sans-serif',
-      fontWeight: 600,
-      outlineWidth: 3,
-      outlineColor: panel,
-      fontSettings: { sdf: true },
-      characterSet: 'auto',
-      pickable: false,
-    }),
+    ),
   ];
 }

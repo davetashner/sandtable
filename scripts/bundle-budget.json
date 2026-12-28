@@ -16,11 +16,11 @@
       "$note": "history: new in sand-shn.22 (ADR 0024), the first measurement of the atlas."
     },
     "code": {
-      "maxGzipKb": 890,
-      "measuredKb": 822.6,
-      "measuredOn": "2026-08-29",
-      "why": "Every emitted chunk under dist/app/, eager and on demand, plus index.html. A second ceiling because the first one alone can be met by moving bytes behind a dynamic import forever, and a reader who opens the map pays for those too. Loose on purpose: MapLibre and deck.gl are 590 kB gzip of it and neither is going anywhere (ADR 0001). This was called `total` and included the pack JSON; it is code-only as of ADR 0018, because a ceiling a content pull request can turn red is the toll that record removes.",
-      "$note": "history: 1100 including the pack (1082.2 kB) → 890 code-only (805.6 kB), sand-shn.1.1."
+      "maxGzipKb": 700,
+      "measuredKb": 653.7,
+      "measuredOn": "2026-12-28",
+      "why": "Every emitted chunk under dist/app/, eager and on demand, plus index.html. A second ceiling because the first one alone can be met by moving bytes behind a dynamic import forever, and a reader who opens the map pays for those too. MapLibre is most of it. The ceiling came down from 890 with deck.gl, which was 186 kB (ADR 0025, sand-vys.12), so that the room it left is not quietly spent: 700 is about 7% above where that left it. This was called `total` and included the pack JSON; it is code-only as of ADR 0018, because a ceiling a content pull request can turn red is the toll that record removes.",
+      "$note": "history: 1100 including the pack (1082.2 kB) → 890 code-only (805.6 kB), sand-shn.1.1 → 700 without deck.gl (839.3 → 653.7 kB), sand-vys.12."
     },
     "pack": {
       "maxGzipKb": 340,

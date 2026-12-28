@@ -6,8 +6,8 @@
  * Pure, and deliberately fed from the same data the layers are built from —
  * the tokens the movement scene actually drew, the commanders `commandersAt`
  * actually placed, the tally entries the clock has passed — so the roster
- * cannot claim something the map is not showing. Nothing here imports deck.gl
- * or MapLibre; it is types and arithmetic, and it is tested as such.
+ * cannot claim something the map is not showing. Nothing here imports
+ * MapLibre; it is types and arithmetic, and it is tested as such.
  */
 import { haversineKm } from '../engine/geo.js';
 import type { CommanderDatum } from '../engine/layers/commanders.js';
