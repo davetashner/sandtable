@@ -1,13 +1,11 @@
 /**
  * The map surface: MapLibre GL with the PMTiles protocol, the themed basemap
- * style, the historical-borders layer for a year, and a deck.gl overlay
- * (interleaved) ready for data layers (sand-a55.11). Exposes a small camera
- * API through `onReady` / the returned handle for tours and zoom-ins.
+ * style, the historical-borders layer for a year, and the pack's own layers on
+ * top (`layers/pack-layers.ts`). Exposes a small camera API through `onReady` /
+ * the returned handle for tours and zoom-ins.
  *
- * Era-agnostic: it is given a camera, a border year and (later) deck layers.
+ * Era-agnostic: it is given a camera, a border year and layers to draw.
  */
-import { MapboxOverlay } from '@deck.gl/mapbox';
-import type { Layer as DeckLayer } from '@deck.gl/core';
 import {
   addProtocol,
   Map as MapLibreMap,
@@ -38,9 +36,11 @@ import {
 } from 'react';
 import type { BBox, Camera } from '../../packs/schema/index.js';
 import { unwrapEast } from '../geo.js';
+import { SELECTABLE_LAYERS, syncPackLayers, type PackLayer } from '../layers/pack-layers.js';
 import { OWNS_KEYS } from '../shortcuts.js';
 import { bordersMeaningful, fetchBorders, mountBorders, showBorders } from './borders.js';
 import { fetchFront, mountFront, unmountFront, type FrontGeoJSON } from './front.js';
+import { GLYPH_PROTOCOL, loadGlyphs, transformRequest } from './glyphs.js';
 import { BASEMAP_SOURCE, buildStyle, type MapTheme } from './style.js';
 import { useMapTheme } from './useMapTheme.js';
 import './map.css';
@@ -62,29 +62,14 @@ const reducedMotion = () =>
 const CANVAS_LABEL = 'Map — pan with the arrow keys, zoom with plus and minus';
 
 let maplibreConfigured = false;
-/** One-time MapLibre globals: the bundled worker URL and the PMTiles protocol. */
+/** One-time MapLibre globals: the bundled worker URL and the two protocols. */
 function ensureMapLibreConfigured() {
   if (maplibreConfigured) return;
   setWorkerUrl(maplibreWorkerUrl);
   const protocol = new Protocol();
   addProtocol('pmtiles', protocol.tile);
+  addProtocol(GLYPH_PROTOCOL, loadGlyphs);
   maplibreConfigured = true;
-}
-
-/**
- * deck.gl 9.3's `MapboxOverlay` (interleaved) reads the undocumented
- * `map.transform` to derive the near/far planes each frame; maplibre-gl 6
- * moved the camera state to `map._camera.transform`, so without this bridge
- * the overlay throws on every render — no deck layers, and the map's `load`
- * event never fires (so borders never load either). Remove once
- * @deck.gl/mapbox supports maplibre-gl 6 (sand-2fw follow-up).
- */
-function bridgeTransformForDeck(map: MapLibreMap) {
-  if ('transform' in map) return;
-  Object.defineProperty(map, 'transform', {
-    configurable: true,
-    get: () => (map as unknown as { _camera?: { transform?: unknown } })._camera?.transform,
-  });
 }
 
 export interface CameraTarget {
@@ -101,7 +86,6 @@ export interface MapHandle {
   flyTo(target: CameraTarget): void;
   fitRegion(region: BBox, opts?: { padding?: number; duration?: number; maxZoom?: number }): void;
   getMap(): MapLibreMap | null;
-  setDeckLayers(layers: DeckLayer[]): void;
 }
 
 export interface MapViewProps {
@@ -133,9 +117,9 @@ export interface MapViewProps {
    * extract. `src/engine/map/tiles.ts` builds it from the archive a pack names.
    */
   tilesUrl?: string;
-  /** deck.gl layers rendered interleaved with the basemap. */
-  deckLayers?: DeckLayer[];
-  /** Called once the style has loaded. */
+  /** The pack's own layers at this instant, drawn over the basemap. */
+  layers?: readonly PackLayer[];
+  /** Called once, when the style has loaded and the map can project. */
   onReady?: (handle: MapHandle) => void;
   /**
    * Called when the reader starts to pan or zoom the map themselves, by
@@ -158,6 +142,9 @@ export interface MapViewProps {
   children?: ReactNode;
 }
 
+/** An identity of its own, so a map with no layers does not see new ones every render. */
+const NO_LAYERS: readonly PackLayer[] = [];
+
 export function MapView({
   camera,
   borderYear,
@@ -166,7 +153,7 @@ export function MapView({
   frontAt,
   theme,
   tilesUrl,
-  deckLayers,
+  layers = NO_LAYERS,
   onReady,
   onUserMove,
   ref,
@@ -176,10 +163,21 @@ export function MapView({
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
-  const overlayRef = useRef<MapboxOverlay | null>(null);
   // Follows the OS / document theme unless a theme prop pins it.
   const systemTheme = useMapTheme();
-  const [ready, setReady] = useState(false);
+  /**
+   * How many styles have finished loading; 0 until the first. A theme or an
+   * archive change is a new style with none of our sources in it, so everything
+   * mounted on top of one is an effect that depends on this.
+   */
+  const [styleEpoch, setStyleEpoch] = useState(0);
+  /**
+   * Whether the style on the map right now is one of those. `addLayer` throws
+   * on a style still loading, and the render that asks for a new style still
+   * has the old epoch in hand. Not `map.isStyleLoaded()`, which is also false
+   * while any source is re-tiling — on a playing clock, always.
+   */
+  const styleUp = useRef(false);
   /**
    * The archive the pack named could not be read (`sand-lry.18`). Every era's
    * extract is uploaded by hand (`sand-lry.17`), so a pack can legitimately
@@ -194,9 +192,11 @@ export function MapView({
   // The map is mounted once and outlives any one render, so its listener reads
   // the callback of the moment from here.
   const userMoveRef = useRef(onUserMove);
+  const layersRef = useRef(layers);
   useLayoutEffect(() => {
     userMoveRef.current = onUserMove;
-  }, [onUserMove]);
+    layersRef.current = layers;
+  }, [onUserMove, layers]);
 
   const handle = useMemo<MapHandle>(() => {
     return {
@@ -236,9 +236,6 @@ export function MapView({
         });
       },
       getMap: () => mapRef.current,
-      setDeckLayers(layers) {
-        overlayRef.current?.setProps({ layers });
-      },
     };
   }, []);
   useImperativeHandle(ref, () => handle, [handle]);
@@ -263,6 +260,7 @@ export function MapView({
       maxPitch: 60,
       dragRotate: false,
       touchPitch: false,
+      transformRequest,
     });
     map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
     // MapLibre gives the canvas `tabindex="0"` and the pan/zoom keys but no
@@ -271,39 +269,46 @@ export function MapView({
     // thing under the keyboard is and which keys drive it (sand-pmz.4).
     map.getCanvas().setAttribute('aria-label', CANVAS_LABEL);
     map.addControl(new ScaleControl({ maxWidth: 120, unit: 'metric' }), 'bottom-left');
-    bridgeTransformForDeck(map);
-    const overlay = new MapboxOverlay({ interleaved: true, layers: deckLayers ?? [] });
-    map.addControl(overlay);
     mapRef.current = map;
-    overlayRef.current = overlay;
     // MapLibre puts the event that caused a move on `movestart`, and a move the
     // app asked for has none.
     map.on('movestart', (e) => {
       if ((e as { originalEvent?: unknown }).originalEvent) userMoveRef.current?.();
     });
-    // `load` waits for the first tiles as well as the style. When the basemap
+    // What a click on a token, a portrait or a strength marker opens. MapLibre
+    // hands over what is under the pointer, topmost first.
+    map.on('click', SELECTABLE_LAYERS, (e) => {
+      const hit = e.features?.[0];
+      if (!hit) return;
+      layersRef.current
+        .find((l) => l.id === hit.layer.id)
+        ?.onSelect?.(String(hit.properties['id']));
+    });
+    map.on('mouseenter', SELECTABLE_LAYERS, () => {
+      map.getCanvas().style.cursor = 'pointer';
+    });
+    map.on('mouseleave', SELECTABLE_LAYERS, () => {
+      map.getCanvas().style.cursor = '';
+    });
+    // Not `load`, which waits for the first tiles as well. When the basemap
     // source cannot be read — offline, a blocked tile host, a bad range
-    // request — it never fires, and with it the screen-space label layout
-    // never runs: every deck label falls back to its default slot and the
-    // army and place names pile up on each other (sand-1l0.15). The style
-    // alone is enough for what `onReady` is for — `map.project` and the
-    // interleaved overlay are both live by then — so take whichever comes
-    // first.
+    // request — it never fires, and the campaign would never be drawn over the
+    // empty ground nor its labels laid out (sand-1l0.15). The style alone is
+    // enough: `map.project` works and layers can be added.
     let announced = false;
-    const announce = () => {
+    map.on('style.load', () => {
+      styleUp.current = true;
+      setStyleEpoch((n) => n + 1);
       if (announced) return;
       announced = true;
       mark('sandtable:map-ready');
-      setReady(true);
       onReady?.(handle);
-    };
-    map.once('load', announce);
-    map.once('styledata', announce);
+    });
     // MapLibre reports a source it cannot read through `error`, once per
     // failed request — the archive's header first, then every tile the camera
     // asks for. Registering a listener is also what stops MapLibre logging
     // each of them itself, so the flood becomes one warning and one line on
-    // the map. Errors from anything else (a deck layer, a sprite) keep their
+    // the map. Errors from anything else (the borders, a sprite) keep their
     // old behaviour of being logged and otherwise ignored.
     let warned = false;
     map.on('error', (e) => {
@@ -321,14 +326,14 @@ export function MapView({
     });
     return () => {
       mapRef.current = null;
-      overlayRef.current = null;
+      styleUp.current = false;
       map.remove();
     };
     // Mount once; camera/theme/borders changes are handled by the effects below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Theme switch → new style, then re-add borders.
+  // Theme switch → new style, and `style.load` puts everything back on it.
   const firstStyle = useRef(true);
   useEffect(() => {
     const map = mapRef.current;
@@ -340,22 +345,21 @@ export function MapView({
       activeTheme,
       tilesUrl,
     );
+    styleUp.current = false;
     map.setStyle(style, { diff: false });
-    setReady(false);
     // A zoom-in may swap the archive as well as the theme (a battle's own
     // `tiles`), so the verdict on the old one does not carry over: ask again.
     setBasemapMissing(false);
-    map.once('styledata', () => setReady(true));
   }, [activeTheme, tilesUrl, styleFor]);
 
-  // Borders for the year, (re)added whenever the style is ready.
+  // Borders for the year, (re)added to every style that loads.
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !ready || !borderYear) return;
+    if (!map || !styleUp.current || !borderYear) return;
     let cancelled = false;
     fetchBorders(borderYear)
       .then((geo) => {
-        if (cancelled || !mapRef.current) return;
+        if (cancelled || !mapRef.current || !styleUp.current) return;
         mountBorders(mapRef.current, geo, activeTheme);
         showBorders(mapRef.current, bordersMeaningful(focusSpanDeg));
       })
@@ -367,13 +371,13 @@ export function MapView({
     // because the reader opened a zoom-in would be absurd. The effect below
     // toggles what is already mounted.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, borderYear, activeTheme]);
+  }, [styleEpoch, borderYear, activeTheme]);
 
   // Borders on or off for the scale on screen, without a re-fetch.
   useEffect(() => {
-    if (!mapRef.current || !ready) return;
+    if (!mapRef.current || !styleUp.current) return;
     showBorders(mapRef.current, bordersMeaningful(focusSpanDeg));
-  }, [ready, focusSpanDeg, borderYear, activeTheme]);
+  }, [styleEpoch, focusSpanDeg, borderYear, activeTheme]);
 
   // The front-line series: fetched once, then the clock picks a snapshot out of
   // it. Two effects, because the fetch must not repeat every time `frontAt`
@@ -405,35 +409,17 @@ export function MapView({
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !ready) return;
-    let cancelled = false;
+    if (!map || !styleUp.current) return;
+    const geo = frontRef.current;
+    if (!geo || !wantsFront || frontAt === undefined) unmountFront(map);
+    else mountFront(map, geo, frontAt, activeTheme);
+  }, [styleEpoch, wantsFront, frontAt, frontLoaded, activeTheme]);
 
-    const apply = () => {
-      const m = mapRef.current;
-      const geo = frontRef.current;
-      if (cancelled || !m) return;
-      if (!geo || !wantsFront || frontAt === undefined) unmountFront(m);
-      else mountFront(m, geo, frontAt, activeTheme);
-    };
-
-    // `ready` goes true on the first `styledata`, which fires well before the
-    // style has finished loading — and `addLayer` throws "Style is not done
-    // loading" until it has. The borders effect never trips over this only
-    // because it runs inside a fetch's `.then`, by which time the style is up;
-    // this one can run synchronously off a series that is already in hand, so
-    // it has to ask.
-    if (map.isStyleLoaded()) apply();
-    else map.once('idle', apply);
-
-    return () => {
-      cancelled = true;
-    };
-  }, [ready, wantsFront, frontAt, frontLoaded, activeTheme]);
-
-  // deck.gl layers.
+  // The pack's own layers.
   useEffect(() => {
-    overlayRef.current?.setProps({ layers: deckLayers ?? [] });
-  }, [deckLayers]);
+    const map = mapRef.current;
+    if (map && styleUp.current) syncPackLayers(map, layers);
+  }, [styleEpoch, layers]);
 
   return (
     <div

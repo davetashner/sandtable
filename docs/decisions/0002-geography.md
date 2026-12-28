@@ -85,8 +85,8 @@ must show the political geography of the period (Alsace-Lorraine German in
 - Borders: `npm run borders` builds one world file per era year from
   aourednik/historical-basemaps (GPL-3.0); `content/shared/geo/borders/README.md`
   lists years, caveats and attribution. Drawn by `src/engine/map/borders.ts`.
-- deck.gl (`MapboxOverlay`, interleaved) is mounted by `MapView` for the data
-  layers of `sand-a55.11`; `MapHandle.flyTo/fitRegion` is the camera API for
+- The pack's data layers are native MapLibre sources and layers, mounted by
+  `MapView` (`src/engine/layers/pack-layers.ts`, `sand-vys.12`); `MapHandle.flyTo/fitRegion` is the camera API for
   tours and zoom-ins.
 
 ## Implementation note (2026-08-27, `sand-en0.1` / `sand-lry.1`)

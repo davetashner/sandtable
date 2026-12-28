@@ -2,8 +2,8 @@
  * Persisted Light / Dark theme switch in the header utility cluster.
  *
  * Writes `data-theme` on `<html>` via `chooseTheme()`, which repaints CSS
- * tokens immediately and wakes `useMapTheme()` so MapLibre and deck.gl redraw
- * in the new palette without a reload.
+ * tokens immediately and wakes `useMapTheme()` so the map redraws in
+ * the new palette without a reload.
  */
 import { chooseTheme, useTheme, type Theme } from '../engine/theme.js';
 import './theme-toggle.css';

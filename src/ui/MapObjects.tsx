@@ -1,8 +1,8 @@
 /**
  * What is on the map, for a reader who is not holding a mouse (sand-pmz.11).
  *
- * The map draws its armies, its commanders and its losses as deck.gl geometry
- * on a WebGL canvas. There is nothing there to focus: no element, no role, no
+ * The map draws its armies, its commanders and its losses as geometry on a
+ * WebGL canvas. There is nothing there to focus: no element, no role, no
  * name — a click is the only way in, and axe cannot see it to say so. Each of
  * those things has an equivalent elsewhere (a commander is on the cast strip,
  * a tally is a gauge under the timeline), but an equivalent is not the map,

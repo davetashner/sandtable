@@ -52,7 +52,7 @@ export default defineConfig({
     rollupOptions: {
       input: { main: 'index.html', gallery: 'gallery.html', atlas: 'atlas.html' },
     },
-    // The map chunk (maplibre-gl + deck.gl, lazy-loaded by App) is large by
+    // The map chunk (maplibre-gl, lazy-loaded by App) is large by
     // nature and this only silences the generic warning about it. The number
     // that is actually held is in `scripts/bundle-budget.json`, checked by
     // `npm run bundle:budget` in CI, and it distinguishes the bytes a reader

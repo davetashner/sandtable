@@ -1,0 +1,141 @@
+import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  circles,
+  icons,
+  labels,
+  lines,
+  PACK_LAYERS,
+  syncPackLayers,
+  textAnchor,
+  type PackHost,
+} from './pack-layers.js';
+
+const at = (id: string, position: [number, number] = [4, 50]) => ({ id, position });
+const RED: [number, number, number, number] = [200, 30, 20, 255];
+
+/** Enough of a map to be drawn on. */
+function host() {
+  const sources = new Map<string, { setData: ReturnType<typeof vi.fn>; data: unknown }>();
+  const layers: string[] = [];
+  const images = new Map<string, unknown>();
+  const map: PackHost = {
+    getSource: (id) => sources.get(id),
+    addSource: (id, spec) => sources.set(id, { setData: vi.fn(), data: spec.data }),
+    getLayer: (id) => layers.find((l) => l === id),
+    addLayer: (l) => layers.push(l.id),
+    hasImage: (id) => images.has(id),
+    addImage: (id, image) => images.set(id, image),
+  };
+  return { map, sources, layers, images };
+}
+
+describe('the pack layers', () => {
+  it('are a style MapLibre accepts', () => {
+    const sources = Object.fromEntries(
+      PACK_LAYERS.map((l) => [
+        l.source,
+        { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+      ]),
+    );
+    const style = { version: 8, sources, layers: PACK_LAYERS };
+    expect(validateStyleMin(style as never)).toEqual([]);
+  });
+
+  it('share one paint per type, so each type is one shader program', () => {
+    const paints = (type: string) =>
+      new Set(PACK_LAYERS.filter((l) => l.type === type).map((l) => JSON.stringify(l.paint)));
+    expect(paints('circle').size).toBe(1);
+    expect(paints('symbol').size).toBe(2); // text, and icons, which paint nothing
+  });
+});
+
+describe('features', () => {
+  it('strokes a circle through its radius, where MapLibre strokes outside it', () => {
+    const [f] = circles('places-dots', [at('a')], () => ({
+      radius: 7,
+      stroke: RED,
+      strokeWidth: 2,
+    })).features;
+    expect(f!.properties).toMatchObject({
+      layer: 'places-dots',
+      radius: 6,
+      strokeWidth: 2,
+      stroke: 'rgba(200, 30, 20, 1)',
+      fill: 'rgba(0, 0, 0, 0)',
+    });
+  });
+
+  it('gives a line its mode, and a march when none is said', () => {
+    const path: [number, number][] = [
+      [147, 45],
+      [203, 21],
+    ];
+    const draw = (mode?: 'sea') =>
+      lines('movement-ghost', [{ id: 'a', path }], () => ({
+        color: RED,
+        width: 2,
+        ...(mode ? { mode } : {}),
+      })).features[0]!;
+    expect(draw('sea').properties['mode']).toBe('sea');
+    expect(draw().properties['mode']).toBe('march');
+    expect(draw().geometry.coordinates).toEqual(path); // past 180 as it was unwrapped
+  });
+
+  it('hangs a label the way the layout pass decided, in ems', () => {
+    const [f] = labels('movement-labels', [at('a')], () => ({
+      text: '1. Armee',
+      size: 12,
+      color: RED,
+      halo: RED,
+      at: { anchor: 'end', baseline: 'bottom', offset: [-6, -12] },
+    })).features;
+    expect(f!.properties).toMatchObject({ anchor: 'bottom-right', offset: [-0.5, -1] });
+    expect(textAnchor({ anchor: 'middle', baseline: 'top' })).toBe('top');
+    expect(textAnchor({ anchor: 'start', baseline: 'center' })).toBe('left');
+  });
+});
+
+describe('syncPackLayers', () => {
+  const tokens = (...ids: string[]) =>
+    circles(
+      'movement-tokens',
+      ids.map((id) => at(id)),
+      () => ({ radius: 7, fill: RED }),
+    );
+
+  it('mounts every layer in order, drawn or not, and mounts them once', () => {
+    const { map, layers } = host();
+    syncPackLayers(map, [tokens('a')]);
+    syncPackLayers(map, []);
+    expect(layers).toEqual(PACK_LAYERS.map((l) => l.id));
+  });
+
+  it('sends a source only what changed, and empties one that has nothing left', () => {
+    const { map, sources } = host();
+    syncPackLayers(map, [tokens('a')]);
+    const { setData } = sources.get('pack-movement')!;
+    syncPackLayers(map, [tokens('a')]); // rebuilt by a tick, and the same
+    expect(setData).not.toHaveBeenCalled();
+    syncPackLayers(map, [tokens('a', 'b')]);
+    expect(setData.mock.lastCall![0].features).toHaveLength(2);
+    syncPackLayers(map, []);
+    expect(setData.mock.lastCall![0].features).toEqual([]);
+    expect(sources.get('pack-places')!.setData).not.toHaveBeenCalled();
+  });
+
+  it('registers an image before the symbol that wants it, and draws it once', () => {
+    const { map, images } = host();
+    const pixels = vi.fn(() => ({}) as ImageData);
+    const layer = icons('commander-portraits', [at('a'), at('b')], () => ({
+      image: { id: 'portrait x', pixelRatio: 2, pixels },
+    }));
+    const addSource = vi.spyOn(map, 'addSource').mockImplementation((id) => {
+      if (id === 'pack-commanders') expect(images.has('portrait x')).toBe(true);
+    });
+    syncPackLayers(map, [layer]);
+    syncPackLayers(map, [layer]);
+    expect(addSource).toHaveBeenCalled();
+    expect(pixels).toHaveBeenCalledTimes(1);
+  });
+});

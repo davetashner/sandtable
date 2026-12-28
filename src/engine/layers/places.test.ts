@@ -19,19 +19,19 @@ describe('buildPlacesLayers', () => {
   it('draws cities, towns and fortresses (not rivers) with a ring for fortresses', () => {
     const layers = buildPlacesLayers({ places });
     expect(layers.map((l) => l.id)).toEqual(['places-fort-ring', 'places-dots', 'places-labels']);
-    const ring = layers[0]!.props as unknown as { data: { id: string }[] };
+    const ring = layers[0]! as unknown as { data: { id: string }[] };
     expect(ring.data.map((d) => d.id)).toEqual(['place:liege']);
-    const dots = layers[1]!.props as unknown as { data: { id: string }[] };
+    const dots = layers[1]! as unknown as { data: { id: string }[] };
     expect(dots.data.map((d) => d.id)).toEqual(['place:liege', 'place:paris', 'place:mons']);
   });
 
   it('honours a kinds filter', () => {
     const layers = buildPlacesLayers({ places, kinds: ['fortress'] });
-    const dots = layers[1]!.props as unknown as { data: { id: string }[] };
+    const dots = layers[1]! as unknown as { data: { id: string }[] };
     expect(dots.data.map((d) => d.id)).toEqual(['place:liege']);
   });
 
-  it('applies a placement map: accessors follow it and hidden labels are dropped', () => {
+  it('applies a placement map: labels follow it and hidden labels are dropped', () => {
     const placement = new Map([
       [
         'place:paris',
@@ -52,17 +52,16 @@ describe('buildPlacesLayers', () => {
         },
       ],
     ]);
-    const layers = buildPlacesLayers({ places, placement, placementKey: 1 });
-    const labels = layers[2]!.props as unknown as {
+    const layers = buildPlacesLayers({ places, placement });
+    const labels = layers[2]! as unknown as {
       data: { id: string }[];
-      getTextAnchor: (d: { id: string }) => string;
-      getPixelOffset: (d: { id: string; fortress: boolean }) => [number, number];
+      features: { properties: { anchor: string; offset: [number, number] } }[];
     };
     expect(labels.data.map((d) => d.id)).toEqual(['place:liege', 'place:paris']);
-    expect(labels.getTextAnchor({ id: 'place:paris' })).toBe('end');
-    expect(labels.getPixelOffset({ id: 'place:paris', fortress: false })).toEqual([-7, 0]);
-    expect(labels.getTextAnchor({ id: 'place:liege' })).toBe('start'); // default
-    expect(labels.getPixelOffset({ id: 'place:liege', fortress: true })).toEqual([11, 0]);
+    const [liege, paris] = labels.features.map((f) => f.properties);
+    // offsets are in ems of the label's own size: 12 for a city, 11 for the rest
+    expect(paris).toMatchObject({ anchor: 'right', offset: [-7 / 12, 0] });
+    expect(liege).toMatchObject({ anchor: 'left', offset: [1, 0] }); // default
   });
 });
 

@@ -1,18 +1,18 @@
 import { act, render } from '@testing-library/react';
-import type { Layer } from '@deck.gl/core';
 import { useImperativeHandle, type Ref } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClockProvider } from '../engine/ClockContext.js';
 import { resetTokenColors } from '../engine/layers/colors.js';
+import type { PackLayer } from '../engine/layers/pack-layers.js';
 import type { Branch, Camera, PersonTrack, Place, Side, Tally } from '../packs/schema/index.js';
 
 // MapLibre needs WebGL; what is under test is the layers it would be handed.
-let drawn: Layer[] = [];
+let drawn: readonly PackLayer[] = [];
 const flyTo = vi.fn();
 const fitRegion = vi.fn();
 vi.mock('../engine/map/MapView.js', () => ({
-  MapView: ({ deckLayers, ref }: { deckLayers: Layer[]; ref?: Ref<unknown> }) => {
-    drawn = deckLayers;
+  MapView: ({ layers, ref }: { layers: readonly PackLayer[]; ref?: Ref<unknown> }) => {
+    drawn = layers;
     useImperativeHandle(ref, () => ({ flyTo, fitRegion, getMap: () => null }));
     return null;
   },
@@ -87,20 +87,15 @@ function paint(theme: 'light' | 'dark', army: string, ink: string, red: string) 
   root.setAttribute('data-theme', theme);
 }
 
-/** The colour a layer gives its first datum, whether by accessor or constant. */
-function colorOf(id: string, accessor: string): unknown {
-  const props = drawn.find((l) => l.id === id)!.props as unknown as Record<string, unknown>;
-  const value = props[accessor];
-  return typeof value === 'function'
-    ? (value as (d: unknown) => unknown)((props['data'] as unknown[])[0])
-    : value;
-}
+/** What a layer's first feature carries. */
+const first = (id: string, property: string) =>
+  drawn.find((l) => l.id === id)!.features[0]!.properties[property];
 
 const painted = () => ({
-  place: colorOf('places-dots', 'getFillColor'),
-  tally: colorOf('tally-markers', 'getLineColor'),
-  token: colorOf('movement-tokens', 'getFillColor'),
-  commander: colorOf('commander-rings', 'getLineColor'),
+  place: first('places-dots', 'fill'),
+  tally: first('tally-markers', 'stroke'),
+  token: first('movement-tokens', 'fill'),
+  commander: first('commander-rings', 'stroke'),
 });
 
 describe('<MapSurface>', () => {
@@ -115,10 +110,10 @@ describe('<MapSurface>', () => {
     paint('light', '#9a2e22', '#241f16', '#9a2e23');
     render(surface());
     expect(painted()).toEqual({
-      place: [36, 31, 22, 255],
-      tally: [154, 46, 35, 255],
-      token: [154, 46, 34, 255],
-      commander: [154, 46, 34, 255],
+      place: 'rgba(36, 31, 22, 1)',
+      tally: 'rgba(154, 46, 35, 1)',
+      token: 'rgba(154, 46, 34, 1)',
+      commander: 'rgba(154, 46, 34, 1)',
     });
 
     await act(async () => {
@@ -126,18 +121,18 @@ describe('<MapSurface>', () => {
       await Promise.resolve(); // MutationObserver reports on a microtask
     });
     expect(painted()).toEqual({
-      place: [233, 225, 203, 255],
-      tally: [224, 118, 94, 255],
-      token: [212, 91, 63, 255],
-      commander: [212, 91, 63, 255],
+      place: 'rgba(233, 225, 203, 1)',
+      tally: 'rgba(224, 118, 94, 1)',
+      token: 'rgba(212, 91, 63, 1)',
+      commander: 'rgba(212, 91, 63, 1)',
     });
   });
 
   it('emphasises and rings the formation it is told to, and lets go of it', () => {
-    const radius = () => colorOf('movement-tokens', 'getRadius');
+    const radius = () => (first('movement-tokens', 'radius') as number) + 0.75; // half the stroke
     const ring = () => drawn.find((l) => l.id === 'highlight-ring');
     const { rerender } = render(surface());
-    const plain = radius() as number;
+    const plain = radius();
     expect(ring()).toBeUndefined();
     rerender(surface({ highlightedEntityId: 'x:fleet' }));
     expect(radius()).toBeCloseTo(plain * 1.3);

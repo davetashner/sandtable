@@ -17,7 +17,7 @@ const PACIFIC: Box = [99, -12, -155, 52];
 /** The 1914 pack's: a corner of western Europe. */
 const WESTERN_EUROPE: Box = [0, 47, 9, 52];
 
-const layer = (id: string, data: unknown) => ({ id, props: { data } });
+const layer = (id: string, data: unknown) => ({ id, data });
 const path = (...lngs: number[]) => ({ path: lngs.map((l) => [l, 30]) });
 const at = (lng: number) => ({ position: [lng, 30] });
 

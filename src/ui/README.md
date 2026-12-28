@@ -59,7 +59,7 @@ to its work's card, because `formatCitation` writes the title as a link and
 Sources block and under every beat.
 
 `MapObjects.tsx` is the map's keyboard (`sand-pmz.11`). The armies, the
-commander portraits and the tally markers are deck.gl geometry on a WebGL
+commander portraits and the tally markers are geometry on a WebGL
 canvas, with no element to focus and nothing axe can see; this is the one stop
 in the tab order that says how many of them there are, and opens a roving list
 of the same objects with the same labels, where `Enter` does what a click on

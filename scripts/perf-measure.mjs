@@ -177,8 +177,9 @@ const BOOT_SCENES = [
  * A "long task" is the platform's own definition — a main-thread turn over
  * 50 ms, during which the page answers nothing: no scroll, no tap, no frame.
  * PR #127 measured one of 5,173 ms on the campaign and 1 ms on `gallery.html`,
- * which has no map, and named the cause: MapLibre's and deck.gl's shader
- * programs compiling, once per WebGL context, once per load.
+ * which has no map, and named the cause: shader programs compiling, once per
+ * WebGL context, once per load. Nearly all of it was deck.gl's, which is gone
+ * (ADR 0025's second amendment).
  */
 const LONGTASK_INIT = () => {
   window.__sandtableLongTasks = [];
@@ -233,7 +234,7 @@ async function bootOnce(browser, base, qs, { stub }) {
     .then(() => true)
     .catch(() => false);
   // Keep watching past the mark. `sandtable:map-ready` means MapLibre's style
-  // is live and the deck overlay can project, which is BEFORE either of them
+  // is live and the map can project, which is BEFORE it
   // has compiled a shader — the cost `sand-pmz.23` is about lands on the first
   // actual draw. Reading the observer at the mark measured a window that
   // closes before the expensive turn and reported 58 ms against PR #127's

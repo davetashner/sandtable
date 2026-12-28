@@ -135,7 +135,7 @@ bd prime                # Refresh Beads context
 ## Project Overview
 
 See `docs/ROADMAP.md` for the phased plan. Static, client-only web app (Vite +
-TypeScript + React; MapLibre GL + deck.gl) rendering data-driven scenario packs
+TypeScript + React; MapLibre GL) rendering data-driven scenario packs
 (JSON + Markdown under `content/`) on real geography with a timeline, narrative
 dossier, counterfactual branches, battle zoom-ins, and tech/science rails.
 `poc/schlieffen-plan.html` is the single-file proof of concept.

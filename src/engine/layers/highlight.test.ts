@@ -3,6 +3,7 @@ import type { Formation, Place } from '../../packs/schema/index.js';
 import type { CommanderDatum } from './commanders.js';
 import { buildHighlightLayers, highlightMarks } from './highlight.js';
 import type { TokenDatum } from './movement-layers.js';
+import { SELECTABLE_LAYERS } from './pack-layers.js';
 
 const token = { id: '1914:army-de-1', position: [4, 50], radius: 7.5 } as unknown as TokenDatum;
 const commander = {
@@ -69,7 +70,11 @@ describe('buildHighlightLayers', () => {
       'highlight-token',
       'highlight-ring',
     ]);
-    const face = find('person:kluck', { commanders: [{ ...commander, icon: 'data:face' }] });
+    const face = find('person:kluck', {
+      commanders: [
+        { ...commander, icon: { id: 'portrait x', pixelRatio: 2, pixels: () => undefined } },
+      ],
+    });
     expect(buildHighlightLayers(face, undefined).map((l) => l.id)).toContain('highlight-portrait');
   });
 
@@ -78,7 +83,7 @@ describe('buildHighlightLayers', () => {
     expect(ids(0.5)).toContain('highlight-pulse');
     expect(ids(undefined, 'place:tauride')).toContain('highlight-labels');
     for (const l of buildHighlightLayers(find('place:tauride'), 0.5))
-      expect(l.props.pickable).toBe(false);
+      expect(SELECTABLE_LAYERS).not.toContain(l.id);
     expect(buildHighlightLayers([], 0.5)).toEqual([]);
   });
 });

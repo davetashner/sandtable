@@ -101,18 +101,19 @@ describe('buildCommanderLayers', () => {
     const noIcon = buildCommanderLayers(opts('1914-08-20T00:00:00Z', [hq]));
     const fallback = noIcon.find((l) => l.id === 'commander-fallback')!;
     const portraits = noIcon.find((l) => l.id === 'commander-portraits')!;
-    expect((fallback.props as { data: unknown[] }).data).toHaveLength(1);
-    expect((portraits.props as { data: unknown[] }).data).toHaveLength(0);
+    expect(fallback.data).toHaveLength(1);
+    expect(portraits.data).toHaveLength(0);
 
     const withIcon = buildCommanderLayers({
       ...opts('1914-08-20T00:00:00Z', [hq]),
-      icon: () => 'data:image/png;base64,x',
+      icon: (id) => ({ id: `portrait ${id}`, pixelRatio: 2, pixels: () => undefined }),
     });
     expect(
-      (withIcon.find((l) => l.id === 'commander-fallback')!.props as { data: unknown[] }).data,
+      (withIcon.find((l) => l.id === 'commander-fallback')! as unknown as { data: unknown[] }).data,
     ).toHaveLength(0);
     expect(
-      (withIcon.find((l) => l.id === 'commander-portraits')!.props as { data: unknown[] }).data,
+      (withIcon.find((l) => l.id === 'commander-portraits')! as unknown as { data: unknown[] })
+        .data,
     ).toHaveLength(1);
   });
 
@@ -130,7 +131,7 @@ describe('buildCommanderLayers', () => {
     ]);
     const layers = buildCommanderLayers({ ...opts('1914-08-20T00:00:00Z', [hq]), placement });
     const labels = layers.find((l) => l.id === 'commander-labels')!;
-    expect((labels.props as { data: unknown[] }).data).toHaveLength(0);
+    expect(labels.data).toHaveLength(0);
   });
 });
 
@@ -149,7 +150,7 @@ describe('approximate positions (sand-23b.4)', () => {
     expect(d.tokenLabel).toBe('≈ Moltke · OHL');
     const layers = buildCommanderLayers(opts('1914-08-20T00:00:00Z', [heeringen]));
     const halo = layers.find((l) => l.id === 'commander-approx')!;
-    expect((halo.props as unknown as { data: unknown[] }).data).toHaveLength(1);
+    expect(halo.data).toHaveLength(1);
   });
 
   it('leaves a documented track alone, halo and all', () => {
@@ -157,7 +158,7 @@ describe('approximate positions (sand-23b.4)', () => {
     expect(d.approximate).toBe(false);
     expect(d.tokenLabel).toBe('Moltke · OHL');
     const layers = buildCommanderLayers(opts('1914-08-20T00:00:00Z', [hq]));
-    expect((layers[0]!.props as unknown as { data: unknown[] }).data).toHaveLength(0);
+    expect((layers[0]! as unknown as unknown as { data: unknown[] }).data).toHaveLength(0);
   });
 
   it('takes one waypoint’s word over the track’s, and only between its own legs', () => {

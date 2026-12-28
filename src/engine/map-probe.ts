@@ -55,7 +55,7 @@ export type LayerCount = {
 };
 
 export type MapProbe = {
-  /** Every layer handed to deck, in draw order. */
+  /** Every layer handed to the map, in draw order. */
   readonly layers: readonly LayerCount[];
   /** The widest single path anywhere, and the layer it is in. */
   readonly widestPath: { readonly layer: string; readonly span: number } | null;
@@ -160,7 +160,7 @@ export function enclosingArc(lngs: readonly number[]): number {
  * checking a mirror.
  */
 export function mapProbe(input: {
-  readonly layers: readonly { readonly id: string; readonly props?: { data?: unknown } }[];
+  readonly layers: readonly { readonly id: string; readonly data?: unknown }[];
   readonly region: Box;
   readonly focusRegion?: Box | undefined;
 }): MapProbe {
@@ -170,7 +170,7 @@ export function mapProbe(input: {
   let seen = 0;
 
   for (const layer of input.layers) {
-    const data = layer.props?.data;
+    const { data } = layer;
     const { paths, points } = geometryOf(data);
     let widestHere = 0;
     for (const lngs of paths) {

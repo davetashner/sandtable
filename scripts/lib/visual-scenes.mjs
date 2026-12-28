@@ -484,8 +484,8 @@ async function walkFaithful(browser, vpName, viewport, scheme, opts) {
 /**
  * Wait for the resize to have finished travelling.
  *
- * `page.setViewportSize` moves the shell immediately; MapLibre and deck.gl
- * resize their canvases from a `ResizeObserver`, on a frame that — on a
+ * `page.setViewportSize` moves the shell immediately; MapLibre
+ * resizes its canvas from a `ResizeObserver`, on a frame that — on a
  * machine running two of these at once — arrives whenever it arrives. The
  * condition below is what "arrived" means: every canvas is the width of the
  * element it sits in. It is polled on animation frames, so it is answered by

@@ -26,7 +26,8 @@ examples and agent knowledge applies.
   mirrored to the URL.
 - **Map:** MapLibre GL JS for the basemap (vector tiles, custom style, camera
   API for tours and zoom-ins).
-- **Data layers:** deck.gl over MapLibre for everything that moves or is
+- **Data layers** (superseded: native MapLibre layers since `sand-vys.12`,
+  [0025](0025-the-deck-shader-cost.md)): deck.gl over MapLibre for everything that moves or is
   numerous — `TripsLayer` for time-revealed routes, `PathLayer`/`ArcLayer`
   for static and rail movements, `IconLayer`/`TextLayer` for tokens and
   labels, `GeoJsonLayer` for borders, fronts and fortress rings.

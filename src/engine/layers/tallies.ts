@@ -1,13 +1,12 @@
 /**
  * Tally markers (sand-1l0.19): a ring where strength left (or arrived) once
  * the clock has passed the entry — with a short label — so the right wing's
- * bleeding is on the map as well as in the ledger. Pure deck.gl layers.
+ * bleeding is on the map as well as in the ledger. Pure.
  */
-import type { Layer } from '@deck.gl/core';
-import { ScatterplotLayer, TextLayer } from '@deck.gl/layers';
 import type { Tally } from '../../packs/schema/index.js';
 import { tokenColor } from './colors.js';
 import { deltaLabel } from '../tally.js';
+import { circles, labels, type PackLayer } from './pack-layers.js';
 import { PLACE_SLOTS, type LabelCandidate, type LabelPlacement } from './places.js';
 
 export interface MarkerDatum {
@@ -32,7 +31,6 @@ export interface TallyLayerOptions {
    * (sand-1l0.15).
    */
   placement?: ReadonlyMap<string, LabelPlacement> | undefined;
-  placementKey?: string | number | undefined;
 }
 
 /** The markers visible at `now` — the data behind both layers, and the label candidates. */
@@ -69,53 +67,30 @@ export function tallyLabelCandidates(tallies: Tally[], now: number): LabelCandid
 
 export const TALLY_SLOTS = PLACE_SLOTS;
 
-export function buildTallyLayers(o: TallyLayerOptions): Layer[] {
+export function buildTallyLayers(o: TallyLayerOptions): PackLayer[] {
   const data = tallyMarkers(o.tallies, o.now);
   const brass = tokenColor('--brass');
   const panel = tokenColor('--panel');
   const ink = tokenColor('--ink');
   const red = tokenColor('--accent-red');
+  const { onSelect } = o;
   return [
-    new ScatterplotLayer<MarkerDatum>({
-      id: 'tally-markers',
+    circles(
+      'tally-markers',
       data,
-      getPosition: (d) => d.position,
-      getRadius: 9,
-      radiusUnits: 'pixels',
-      filled: false,
-      stroked: true,
-      getLineColor: (d) => (d.sign === 'minus' ? red : brass),
-      getLineWidth: 2,
-      lineWidthUnits: 'pixels',
-      pickable: true,
-      onClick: (info) => {
-        const d = info.object as MarkerDatum | undefined;
-        if (d) o.onSelect?.(d.tallyId);
-      },
-    }),
-    new TextLayer<MarkerDatum>({
-      id: 'tally-marker-labels',
-      data: o.placement ? data.filter((d) => o.placement!.get(d.id)?.visible !== false) : data,
-      getPosition: (d) => d.position,
-      getText: (d) => d.label,
-      getSize: 11,
-      sizeUnits: 'pixels',
-      getColor: (d) => (d.sign === 'minus' ? red : ink),
-      getTextAnchor: (d) => o.placement?.get(d.id)?.anchor ?? 'start',
-      getAlignmentBaseline: (d) => o.placement?.get(d.id)?.baseline ?? 'center',
-      getPixelOffset: (d) => o.placement?.get(d.id)?.offset ?? [13, 0],
-      updateTriggers: {
-        getTextAnchor: o.placementKey,
-        getAlignmentBaseline: o.placementKey,
-        getPixelOffset: o.placementKey,
-      },
-      fontFamily: 'IBM Plex Mono, ui-monospace, monospace',
-      fontWeight: 600,
-      outlineWidth: 3,
-      outlineColor: panel,
-      fontSettings: { sdf: true },
-      characterSet: 'auto',
-      pickable: false,
-    }),
+      (d) => ({ radius: 9, stroke: d.sign === 'minus' ? red : brass, strokeWidth: 2 }),
+      onSelect && ((d) => onSelect(d.tallyId)),
+    ),
+    labels(
+      'tally-marker-labels',
+      data.filter((d) => o.placement?.get(d.id)?.visible !== false),
+      (d) => ({
+        text: d.label,
+        size: 11,
+        color: d.sign === 'minus' ? red : ink,
+        halo: panel,
+        at: o.placement?.get(d.id) ?? { anchor: 'start', baseline: 'center', offset: [13, 0] },
+      }),
+    ),
   ];
 }

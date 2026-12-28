@@ -10,6 +10,7 @@ import type {
   LineLayerSpecification,
   SymbolLayerSpecification,
 } from 'maplibre-gl';
+import { LOWEST_PACK_LAYER } from '../layers/pack-layers.js';
 import type { MapTheme } from './style.js';
 
 export const BORDERS_SOURCE = 'borders';
@@ -275,7 +276,10 @@ export function mountBorders(map: BordersHost, geo: BordersGeoJSON, theme: MapTh
   });
   // Sit below the first label layer so place names stay readable.
   const firstSymbol = map.getStyle().layers.find((l) => l.type === 'symbol')?.id;
-  for (const l of layers) map.addLayer(l, l.type === 'symbol' ? undefined : firstSymbol);
+  // The names go over the basemap's, and under the armies: the borders arrive
+  // from a fetch, so the pack's own layers may well be up already.
+  const pack = map.getLayer(LOWEST_PACK_LAYER) ? LOWEST_PACK_LAYER : undefined;
+  for (const l of layers) map.addLayer(l, l.type === 'symbol' ? pack : firstSymbol);
 }
 
 /**

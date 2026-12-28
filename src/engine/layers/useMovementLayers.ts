@@ -1,25 +1,14 @@
 /**
- * React glue: routes for the active branch + the clock → deck.gl layers.
- * Composition is memoised per branch; the layers are rebuilt on every tick and
- * deck diffs the props.
- *
- * The trail used to be a `TripsLayer`, where a tick moved only its
- * `currentTime` uniform; it is now a `PathLayer` over a path sliced at the
- * clock (`sand-pmz.40`), so a tick re-uploads the trail geometry.
- *
- * That sounds like it should cost frames and does not. Measured, same command
- * on the same machine: 16.5 fps playing before, 18.3 after, with the frames
- * over 50 ms falling from 99 to 80. Uploading a short sliced path is cheaper
- * than TripsLayer deriving the same trail from timestamps in the shader every
- * frame. The expected trade was checked before the swap was taken, and there
- * was no trade.
+ * React glue: routes for the active branch + the clock → the movement layers.
+ * Composition is memoised per branch; the layers are rebuilt on every tick,
+ * and `syncPackLayers` sends the map only what changed.
  */
-import type { Layer } from '@deck.gl/core';
 import { useMemo } from 'react';
 import type { Branch, Formation, Route, Side } from '../../packs/schema/index.js';
 import { useClock } from '../ClockContext.js';
 import { composeRoutes } from './movement.js';
 import { buildMovementScene, type TokenDatum } from './movement-layers.js';
+import type { PackLayer } from './pack-layers.js';
 import type { Box } from './places.js';
 
 export interface MovementSource {
@@ -50,7 +39,7 @@ export function useMovementLayers(
   branch: Branch,
   layout: MovementLayoutOptions = {},
 ): {
-  layers: Layer[];
+  layers: PackLayer[];
   /** The formations drawn at this instant — what the keyboard roster reads (sand-pmz.11). */
   tokens: TokenDatum[];
   /** Screen boxes of token dots and labels — obstacles for the place labels. */
