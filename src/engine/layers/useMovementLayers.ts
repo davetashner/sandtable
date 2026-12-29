@@ -6,6 +6,7 @@
 import { useMemo } from 'react';
 import type { Branch, Formation, Route, Side } from '../../packs/schema/index.js';
 import { useClock } from '../ClockContext.js';
+import { buildHistoryScene, type Ghost } from './history.js';
 import { composeRoutes } from './movement.js';
 import { buildMovementScene, type TokenDatum } from './movement-layers.js';
 import type { PackLayer } from './pack-layers.js';
@@ -32,7 +33,13 @@ export interface MovementLayoutOptions {
   highlight?: string | undefined;
   /** What a click on a token does: open the formation's card (sand-y0u.29). */
   onSelect?: ((formationId: string) => void) | undefined;
+  /** Draw where history had the armies too, under a branch that moved them (sand-4ft.6). */
+  compare?: boolean | undefined;
 }
+
+/** The branch every pack has, whatever it calls it: the base routes, uncut. */
+const HISTORY: Branch = { id: '', title: '', kind: 'historical', summary: '' };
+const NO_GHOSTS: Ghost[] = [];
 
 export function useMovementLayers(
   source: MovementSource,
@@ -44,6 +51,8 @@ export function useMovementLayers(
   tokens: TokenDatum[];
   /** Screen boxes of token dots and labels — obstacles for the place labels. */
   labelBoxes: Box[];
+  /** The formations history had elsewhere, when comparing. */
+  ghosts: Ghost[];
 } {
   const { now, range } = useClock();
   const composed = useMemo(
@@ -67,9 +76,36 @@ export function useMovementLayers(
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [composed, now, range.start, source.sides, highlight, project, placementKey, theme, onSelect],
   );
-  return {
-    layers: scene.layers,
-    tokens: scene.tokens,
-    labelBoxes: scene.labelBoxes,
-  };
+  const comparing = layout.compare === true && branch.kind === 'counterfactual';
+  const actual = useMemo(
+    () =>
+      comparing
+        ? composeRoutes(source.routes, source.formations, source.sides, HISTORY)
+        : undefined,
+    [comparing, source],
+  );
+  const history = useMemo(
+    () =>
+      actual &&
+      buildHistoryScene({
+        actual,
+        shown: composed,
+        tokens: scene.tokens,
+        now,
+        sides: source.sides,
+        project,
+        under: scene.labelBoxes,
+      }),
+    // `scene` already changes with the camera and the theme.
+    [actual, composed, scene, now, source.sides, project],
+  );
+  return useMemo(
+    () => ({
+      layers: history ? [...history.layers, ...scene.layers] : scene.layers,
+      tokens: scene.tokens,
+      labelBoxes: history ? [...scene.labelBoxes, ...history.labelBoxes] : scene.labelBoxes,
+      ghosts: history?.ghosts ?? NO_GHOSTS,
+    }),
+    [scene, history],
+  );
 }

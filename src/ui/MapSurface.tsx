@@ -19,6 +19,8 @@ import {
   placeAnnotationLabels,
   type AnnotationLabel,
 } from '../engine/layers/annotations.js';
+import { HISTORY_LAYER } from '../engine/layers/history.js';
+import { buildMeasureLayers } from '../engine/layers/measure.js';
 import { buildHighlightLayers, highlightMarks } from '../engine/layers/highlight.js';
 import {
   SOLAR_LAYER,
@@ -65,8 +67,11 @@ import { MapView, type CameraTarget, type MapHandle } from '../engine/map/MapVie
 import { labelNow } from '../engine/ticks.js';
 import { publishMapProbe } from '../engine/map-probe.js';
 import { lngSpan } from '../engine/geo.js';
+import { DividersCard } from './DividersCard.js';
+import { HistoryKey } from './HistoryKey.js';
 import { MapObjects } from './MapObjects.js';
 import { buildMapRoster } from './map-roster.js';
+import { DIVIDERS_KEY, useDividers } from './useDividers.js';
 import type { TokenDatum } from '../engine/layers/movement-layers.js';
 import { recede, type PackLayer } from '../engine/layers/pack-layers.js';
 import type {
@@ -241,6 +246,8 @@ export function MapSurface({
   );
   const [showSolar, toggleSolar] = useLayerSwitch(SOLAR_LAYER, solarDefault);
   const [spotlightOn, toggleSpotlight] = useLayerSwitch(SPOTLIGHT_LAYER, true);
+  const [compareOn, toggleCompare] = useLayerSwitch(HISTORY_LAYER, false);
+  const hypothetical = branch.kind === 'counterfactual';
   const solarLayers = useMemo(
     () => (showSolar ? buildTerminatorLayers(now, theme) : []),
     [showSolar, now, theme],
@@ -251,6 +258,7 @@ export function MapSurface({
     layers: movementLayers,
     tokens,
     labelBoxes,
+    ghosts,
   } = useMovementLayers(movement, branch, {
     project: viewTick > 0 ? project : undefined,
     placementKey: viewTick,
@@ -258,7 +266,14 @@ export function MapSurface({
     // Only a formation's own id: any other would rebuild the scene for nothing.
     highlight: movement.formations.find((f) => f.id === highlightedEntityId)?.id,
     onSelect: onSelectFormation,
+    compare: compareOn,
   });
+  const dividers = useDividers(handle);
+  const measureLayers = useMemo(
+    () => buildMeasureLayers(dividers.points),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- theme: see above
+    [dividers.points, theme],
+  );
   const { commanders, drawCommanders } = useCommanderTokens({
     tracks,
     sides,
@@ -344,6 +359,7 @@ export function MapSurface({
       ...movementLayers,
       ...commanderLayers,
       ...highlightLayers,
+      ...measureLayers,
     ],
     [
       solarLayers,
@@ -353,9 +369,10 @@ export function MapSurface({
       movementLayers,
       commanderLayers,
       highlightLayers,
+      measureLayers,
     ],
   );
-  const layers = useSpotlight(drawn, {
+  const lit = useSpotlight(drawn, {
     on: spotlightOn,
     entityId: highlightedEntityId,
     ringed: marks.length > 0,
@@ -364,6 +381,11 @@ export function MapSurface({
     formations: movement.formations,
     tracks,
   });
+  // A press on an army with the dividers out measures from it, and opens nothing.
+  const layers = useMemo(
+    () => (dividers.on ? lit.map((l) => ({ ...l, onSelect: undefined })) : lit),
+    [dividers.on, lit],
+  );
 
   // What the map drew, for the visual gate to read (`sand-pmz.9.2`). A no-op
   // unless the harness set `window.__sandtableProbe` before the document
@@ -491,7 +513,63 @@ export function MapSurface({
             />
           </svg>
         </button>
+        {hypothetical && (
+          <button
+            type="button"
+            className="mapview__layer-btn"
+            aria-label="Compare with history"
+            aria-pressed={compareOn}
+            onClick={toggleCompare}
+            title={compareOn ? 'Hide where history had the armies' : 'Compare with history'}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="10.5" cy="8" r="4" fill="currentColor" />
+              <circle
+                cx="5.5"
+                cy="8"
+                r="4"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeDasharray="2.1 2.09"
+              />
+            </svg>
+          </button>
+        )}
+        <button
+          type="button"
+          ref={dividers.switchRef}
+          className="mapview__layer-btn"
+          aria-label="Dividers"
+          aria-keyshortcuts={DIVIDERS_KEY}
+          aria-pressed={dividers.on}
+          onClick={dividers.toggle}
+          title={dividers.on ? 'Put the dividers away (Esc)' : 'Measure a distance (M)'}
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="3" r="1.6" stroke="currentColor" strokeWidth="1.4" />
+            <path
+              d="M7.4 4.6 3.5 14M8.6 4.6l3.9 9.4M5.4 9.6h5.2"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
       </div>
+      {((hypothetical && compareOn) || dividers.on) && (
+        <div className="mapview__cards">
+          {hypothetical && compareOn && <HistoryKey ghosts={ghosts} />}
+          {dividers.on && (
+            <DividersCard
+              ref={dividers.cardRef}
+              points={dividers.points}
+              year={borderYear}
+              onClose={dividers.toggle}
+            />
+          )}
+        </div>
+      )}
+      {dividers.on && <div className="mapview__centre" aria-hidden="true" />}
     </MapView>
   );
 }

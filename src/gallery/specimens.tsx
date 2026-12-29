@@ -43,6 +43,7 @@ import { beatPosition } from '../engine/beats.js';
 import { BeatStepper } from '../ui/BeatStepper.js';
 import { CardBack } from '../ui/CardBack.js';
 import { PreviousCardContext } from '../ui/card-trail-context.js';
+import { DividersCard } from '../ui/DividersCard.js';
 import { Dossier } from '../ui/Dossier.js';
 import { FollowToggle } from '../ui/FollowToggle.js';
 import { FormationCardView } from '../ui/FormationCardView.js';
@@ -51,6 +52,7 @@ import { HumanCostLine } from '../ui/HumanCostLine.js';
 import { InstrumentsStrip } from '../ui/InstrumentsStrip.js';
 import { MediaCredit } from '../ui/MediaCredit.js';
 import { HistoriographyCardView } from '../ui/HistoriographyCardView.js';
+import { HistoryKey } from '../ui/HistoryKey.js';
 import { MapObjects, type MapObject } from '../ui/MapObjects.js';
 import { MediaFigure } from '../ui/MediaFigure.js';
 import { MediaLightbox } from '../ui/MediaLightbox.js';
@@ -1333,6 +1335,42 @@ export const SECTIONS: GallerySection[] = [
           'objects there are. Arrows walk the list, Enter opens the same card the token opens.',
         covers: ['MapObjects'],
         render: () => <MapObjectsSpecimen />,
+      },
+      {
+        id: 'history-key',
+        title: 'Compared with history',
+        note: 'The key to the dashed rings, beside the switch that draws them under a counterfactual branch.',
+        covers: ['HistoryKey'],
+        render: () => (
+          <HistoryKey
+            ghosts={[
+              {
+                id: 'history/specimen',
+                label: '1. Armee',
+                position: [3.4, 49],
+                radius: 7.5,
+                color: [128, 128, 128, 255],
+                apart: { to: [1.5, 48.45], km: 152 },
+              },
+            ]}
+          />
+        ),
+      },
+      {
+        id: 'dividers-card',
+        title: 'Dividers',
+        note: 'Liège to Paris, at the paces of 1914. A Pacific campaign reads in knots and flying hours.',
+        covers: ['DividersCard'],
+        render: () => (
+          <DividersCard
+            points={[
+              [5.57, 50.63],
+              [2.35, 48.86],
+            ]}
+            year={1914}
+            onClose={() => {}}
+          />
+        ),
       },
     ],
   },

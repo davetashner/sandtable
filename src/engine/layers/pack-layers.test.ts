@@ -174,12 +174,14 @@ describe('the spotlight (sand-4ft.3)', () => {
     expect(r).toBe(ring);
   });
 
-  it('draws the receded under everything that is not, apart from the sun', () => {
+  it('draws the receded under everything that is not, apart from the sun and the ghosts', () => {
     const ids = PACK_LAYERS.map((l) => l.id);
     const last = ids.lastIndexOf(ids.filter((id) => id.endsWith('-receded')).at(-1)!);
-    const lit = ids.filter((id) => !id.endsWith('-receded') && !id.startsWith('solar-'));
+    const lit = ids.filter((id) => !/-receded$|^(solar|history)-/.test(id));
     expect(ids.indexOf(lit[0]!)).toBe(last + 1);
     expect(ids).not.toContain('highlight-ring-receded');
+    expect(ids.indexOf('history-labels')).toBeLessThan(ids.findIndex((id) => /-receded$/.test(id)));
+    expect(ids.at(-1)).toBe('measure-pins');
   });
 
   it('joins the pieces of a receded trail edge to edge, so none shows twice', () => {

@@ -213,13 +213,18 @@ const DASHED = {
 
 /**
  * Every layer, bottom to top: live solar day/night shading underneath
- * everything, then the tactical annotations (sand-4ft.4), then towns under the strength markers, both under the armies,
- * commanders over those, and the ring round whatever the dossier is pointing
- * at over all of them.
+ * everything, then where history had the armies of a branch (sand-4ft.6), then
+ * the tactical annotations (sand-4ft.4), then towns under the strength markers,
+ * both under the armies, commanders over those, the ring round whatever the
+ * dossier is pointing at, and the reader's own dividers over all of them.
  */
 const LAYERS = [
   { id: 'solar-night', source: 'pack-solar', type: 'fill', ...FILL },
   { id: 'solar-twilight', source: 'pack-solar', type: 'line', ...TWILIGHT },
+  { id: 'history-routes', source: 'pack-history', type: 'line', ...DASHED },
+  { id: 'history-links', source: 'pack-history', type: 'line', ...DASHED },
+  { id: 'history-tokens', source: 'pack-history', type: 'symbol', ...ICON },
+  { id: 'history-labels', source: 'pack-history', type: 'symbol', ...label(SANS) },
   { id: 'annotation-fills', source: 'pack-annotations', type: 'fill', ...FILL },
   { id: 'annotation-lines', source: 'pack-annotations', type: 'line', ...DASHED },
   { id: 'annotation-heads', source: 'pack-annotations', type: 'symbol', ...ARROW },
@@ -247,6 +252,9 @@ const LAYERS = [
   { id: 'highlight-portrait', source: 'pack-highlight', type: 'symbol', ...ICON },
   { id: 'highlight-ring', source: 'pack-highlight', type: 'circle', ...CIRCLE },
   { id: 'highlight-labels', source: 'pack-highlight', type: 'symbol', ...label(SANS_BOLD) },
+  { id: 'measure-casing', source: 'pack-measure', type: 'line', ...LINE },
+  { id: 'measure-arc', source: 'pack-measure', type: 'line', ...LINE },
+  { id: 'measure-pins', source: 'pack-measure', type: 'circle', ...CIRCLE },
 ] as const satisfies readonly (
   | FillLayerSpecification
   | CircleLayerSpecification
@@ -275,9 +283,13 @@ export const SPOTLIGHT_MS = 260;
 
 /**
  * Whether the spotlight can step a layer back: not the sun, nor the ring round
- * what is lit, nor an annotation, which is on the map because of the moment.
+ * what is lit, nor an annotation, which is on the map because of the moment,
+ * nor what the reader asked for: a ghost, already faint, or the dividers.
  */
-export const recedes = (id: PackLayerId) => !/^(solar|highlight|annotation)-/.test(id);
+export const recedes = (id: PackLayerId) =>
+  !/^(solar|highlight|annotation|history|measure)-/.test(id);
+/** What lies under even the receded: a ghost is never drawn over an army. */
+const beneath = (id: PackLayerId) => /^(solar|history)-/.test(id);
 const twinOf = (id: PackLayerId) => `${id}${RECEDED}`;
 
 const specs = (receded: boolean, layers: readonly PackLayerSpec[]): PackLayerSpec[] =>
@@ -306,7 +318,7 @@ const specs = (receded: boolean, layers: readonly PackLayerSpec[]): PackLayerSpe
 export const PACK_LAYERS: readonly PackLayerSpec[] = [
   ...specs(
     false,
-    LAYERS.filter((l) => l.id.startsWith('solar-')),
+    LAYERS.filter((l) => beneath(l.id)),
   ),
   ...specs(
     true,
@@ -314,7 +326,7 @@ export const PACK_LAYERS: readonly PackLayerSpec[] = [
   ),
   ...specs(
     false,
-    LAYERS.filter((l) => !l.id.startsWith('solar-')),
+    LAYERS.filter((l) => !beneath(l.id)),
   ),
 ];
 
