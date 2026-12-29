@@ -1,5 +1,5 @@
-import { act, render } from '@testing-library/react';
-import { useImperativeHandle, type Ref } from 'react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { useImperativeHandle, type ReactNode, type Ref } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClockProvider } from '../engine/ClockContext.js';
 import { resetTokenColors } from '../engine/layers/colors.js';
@@ -25,6 +25,7 @@ vi.mock('../engine/map/MapView.js', () => ({
     styleFor,
     onReady,
     ref,
+    children,
   }: {
     layers: readonly PackLayer[];
     projection?: 'mercator' | 'globe' | undefined;
@@ -33,11 +34,12 @@ vi.mock('../engine/map/MapView.js', () => ({
       | ((h: { flyTo: typeof flyTo; fitRegion: typeof fitRegion; getMap: () => unknown }) => void)
       | undefined;
     ref?: Ref<unknown>;
+    children?: ReactNode;
   }) => {
     drawn = layers;
     lastViewProps = { projection, styleFor, onReady };
     useImperativeHandle(ref, () => ({ flyTo, fitRegion, getMap: () => mockMap }));
-    return null;
+    return <>{children}</>;
   },
 }));
 
@@ -169,6 +171,53 @@ describe('<MapSurface>', () => {
     expect(ring()).toBeDefined();
     rerender(surface());
     expect(ring()).toBeUndefined();
+  });
+
+  describe('the spotlight (sand-4ft.3)', () => {
+    /** The ids stepped back, over every layer. */
+    const back = () =>
+      new Set(
+        drawn.flatMap((l) =>
+          l.features.filter((f) => f.properties['receded']).map((f) => f.properties['id']),
+        ),
+      );
+    const beatLinks = { formations: ['x:fleet'] };
+
+    it('keeps what the beat links to and steps the rest back', () => {
+      render(surface({ beatLinks }));
+      expect(back()).toEqual(new Set(['place:x', 'x:tally/e', 'x:track']));
+    });
+
+    it('goes to what is highlighted instead, and back to the beat after', () => {
+      const { rerender } = render(surface({ beatLinks }));
+      rerender(surface({ beatLinks, highlightedEntityId: 'place:x' }));
+      expect(back()).toEqual(new Set(['x:fleet', 'x:tally/e', 'x:track']));
+      // A card the map draws nothing for leaves the beat in the light.
+      rerender(surface({ beatLinks, highlightedEntityId: 'x:tech-railways' }));
+      expect(back()).toEqual(new Set(['place:x', 'x:tally/e', 'x:track']));
+    });
+
+    it('lights what a battle is about along with the battle', () => {
+      const battle = { highlightedEntityId: 'x:battle', highlightedAt: [140, 30] as const };
+      render(surface({ ...battle, highlightedLinks: { people: ['person:x'] } }));
+      expect(back()).toEqual(new Set(['place:x', 'x:tally/e', 'x:fleet']));
+    });
+
+    it('dims nothing when nothing in focus is on the map', () => {
+      render(surface({ beatLinks: { people: ['person:elsewhere'], places: [] } }));
+      expect(back().size).toBe(0);
+    });
+
+    it('is cleared by its switch', () => {
+      render(surface({ beatLinks }));
+      const button = screen.getByRole('button', { name: 'Spotlight' });
+      expect(button).toHaveAttribute('aria-pressed', 'true');
+      fireEvent.click(button);
+      expect(button).toHaveAttribute('aria-pressed', 'false');
+      expect(back().size).toBe(0);
+      fireEvent.click(button);
+      expect(back().size).toBeGreaterThan(0);
+    });
   });
 
   it('moves to each frame once, and not back to it when the zoom-in is left', () => {

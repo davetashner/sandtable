@@ -67,6 +67,8 @@ class FakeMap {
   addImage(id: string, image: unknown) {
     this.images.set(id, image);
   }
+  setPaintProperty = vi.fn();
+  setFeatureState = vi.fn();
   /** What a new style does to everything mounted on the old one. */
   wipe() {
     this.layers = [];
@@ -99,7 +101,7 @@ vi.mock('pmtiles', () => ({
   },
 }));
 
-import { circles, type PackLayer } from '../layers/pack-layers.js';
+import { circles, recede, type PackLayer } from '../layers/pack-layers.js';
 import type { MapHandle as Handle } from './MapView.js';
 
 const { MapView } = await import('./MapView.js');
@@ -201,6 +203,87 @@ describe('<MapView>', () => {
       expect(map.canvas.style.cursor).toBe('pointer');
       map.fire('mouseleave');
       expect(map.canvas.style.cursor).toBe('');
+    });
+  });
+
+  describe('the spotlight (sand-4ft.3)', () => {
+    const armies = circles(
+      'movement-tokens',
+      ['a', 'b'].map((id) => ({ id, position: [4, 50] as [number, number] })),
+      () => ({ radius: 7 }),
+    );
+    const view = (lit: 'a' | 'b', theme: 'light' | 'dark' = 'light') => (
+      <MapView
+        camera={{ center: [4.2, 49.7], zoom: 6.3 }}
+        theme={theme}
+        layers={recede([armies], (id) => id === lit)}
+        styleFor={EMPTY_STYLE}
+      />
+    );
+    /** Every opacity a token has been given, in order. */
+    const opacities = (map: FakeMap, id: string) =>
+      map.setFeatureState.mock.calls
+        .filter(([target]) => target.source === 'pack-movement' && target.id === id)
+        .map(([, state]) => state.opacity as number);
+
+    it('crossfades from one subject to the next, and opens a new style at its level', async () => {
+      const { rerender } = render(view('a'));
+      const map = maps[0]!;
+      act(() => map.fire('style.load'));
+      expect(opacities(map, 'b')).toEqual([0.35]);
+      rerender(view('b'));
+      await vi.waitFor(() => expect(opacities(map, 'b').at(-1)).toBe(1));
+      expect(opacities(map, 'a').at(-1)).toBe(0.35);
+      for (const id of ['a', 'b'])
+        expect(opacities(map, id).some((o) => o > 0.35 && o < 1)).toBe(true);
+
+      map.setStyle.mockImplementation(() => map.wipe());
+      map.setFeatureState.mockClear();
+      rerender(view('b', 'dark'));
+      expect(map.setFeatureState).not.toHaveBeenCalled();
+      act(() => map.fire('style.load'));
+      expect(opacities(map, 'a')).toEqual([0.35]);
+    });
+
+    it('passes at once for a reader who asked for less motion', () => {
+      vi.stubGlobal('matchMedia', (q: string) => ({
+        media: q,
+        matches: q.includes('prefers-reduced-motion'),
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }));
+      try {
+        const { rerender } = render(view('a'));
+        const map = maps[0]!;
+        act(() => map.fire('style.load'));
+        rerender(view('b'));
+        expect(opacities(map, 'a')).toEqual([0.35]);
+        expect(opacities(map, 'b')).toEqual([0.35, 1]);
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('opens the card of a receded token', () => {
+      const onSelect = vi.fn();
+      const token = circles(
+        'movement-tokens',
+        [{ id: 'a', position: [4, 50] as [number, number] }],
+        () => ({ radius: 7 }),
+        onSelect,
+      );
+      render(
+        <MapView
+          camera={{ center: [4.2, 49.7], zoom: 6.3 }}
+          theme="light"
+          layers={[token]}
+          styleFor={EMPTY_STYLE}
+        />,
+      );
+      maps[0]!.fire('click', {
+        features: [{ layer: { id: 'movement-tokens-receded' }, properties: { id: 'a' } }],
+      });
+      expect(onSelect).toHaveBeenCalled();
     });
   });
 

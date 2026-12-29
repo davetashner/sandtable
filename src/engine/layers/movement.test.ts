@@ -8,7 +8,14 @@ import type {
   Side,
 } from '../../packs/schema/index.js';
 import { composeRoutes, modeAt, positionAt } from './movement.js';
-import { buildMovementLayers, buildMovementScene, travelledPath } from './movement-layers.js';
+import {
+  buildMovementLayers,
+  buildMovementScene,
+  forceWidth,
+  headingOf,
+  taper,
+  travelledPath,
+} from './movement-layers.js';
 
 /** A one-leg composed route: the same points as the whole path and as its only leg. */
 const oneLeg = (
@@ -224,6 +231,7 @@ describe('buildMovementLayers', () => {
     expect(layers.map((l) => l.id)).toEqual([
       'movement-ghost',
       'movement-trail',
+      'movement-arrows',
       'movement-approx',
       'movement-tokens',
       'movement-labels',
@@ -238,11 +246,13 @@ describe('buildMovementLayers', () => {
     expect(drawn.timestamps[0]).toBe((Date.parse(t('13')) - start) / 1000);
     expect(drawn.path.length).toBeGreaterThan(1);
     const tokenNow = (
-      layers[3]! as unknown as { data: { id: string; position: [number, number] }[] }
+      layers.find((l) => l.id === 'movement-tokens')! as unknown as {
+        data: { id: string; position: [number, number] }[];
+      }
     ).data.find((d) => d.id === drawn.id)!.position;
     expect(drawn.path.at(-1)![0]).toBeCloseTo(tokenNow[0], 6);
     expect(drawn.path.at(-1)![1]).toBeCloseTo(tokenNow[1], 6);
-    const tokens = layers[3]! as unknown as {
+    const tokens = layers.find((l) => l.id === 'movement-tokens')! as unknown as {
       data: { id: string; position: [number, number]; phase: string }[];
     };
     expect(tokens.data[0]).toMatchObject({ id: '1914:army-de-1', phase: 'moving' });
@@ -547,5 +557,104 @@ describe('approximate positions (sand-23b.4)', () => {
     const composed = composeRoutes(routes, formations, sides, historical);
     const de1 = composed.find((r) => r.formation.id === '1914:army-de-1')!;
     expect(de1.confidences).toEqual(de1.points.map(() => 'low'));
+  });
+});
+
+describe('force-weighted arrows (sand-4ft.3)', () => {
+  it('weighs an army over a corps over a division, whatever strength each is given', () => {
+    const range = (kind: Formation['kind']) => ({
+      least: forceWidth({ kind, strength: { men: 1 } }),
+      plain: forceWidth({ kind }),
+      most: forceWidth({ kind, strength: { men: 9_000_000 } }),
+    });
+    const ladder = (['army-group', 'army', 'corps', 'division', 'brigade'] as const).map(range);
+    for (const { least, plain, most } of ladder) {
+      expect(least).toBeLessThanOrEqual(plain);
+      expect(most).toBeGreaterThanOrEqual(plain);
+    }
+    for (let i = 1; i < ladder.length; i++)
+      expect(ladder[i - 1]!.least).toBeGreaterThan(ladder[i]!.most);
+    expect(forceWidth({ kind: 'fleet' })).toBe(forceWidth({ kind: 'army' }));
+    expect(forceWidth({ kind: 'flotilla' })).toBeLessThan(forceWidth({ kind: 'corps' }));
+  });
+
+  it('reads corps or divisions where no head count is given, and nothing from a zero', () => {
+    const plain = forceWidth({ kind: 'army' });
+    expect(forceWidth({ kind: 'army', strength: { corps: 6 } })).toBeGreaterThan(plain);
+    expect(forceWidth({ kind: 'army', strength: { divisions: 5 } })).toBeLessThan(plain);
+    expect(forceWidth({ kind: 'army', strength: { men: 0 } })).toBe(plain);
+  });
+
+  it('widens from tail to head across legs, without moving the path', () => {
+    const legs: [number, number][][] = [
+      [
+        [0, 0],
+        [4, 0],
+      ],
+      [
+        [4, 0],
+        [4, 0],
+        [10, 0],
+      ],
+    ];
+    const pieces = taper(legs);
+    const shares = pieces.map((p) => p.share);
+    expect(shares).toEqual([...shares].sort((a, b) => a - b));
+    expect(shares[0]).toBeLessThan(0.5);
+    expect(shares.at(-1)).toBe(1);
+    expect(pieces[0]!.path[0]).toEqual([0, 0]);
+    expect(pieces.at(-1)!.path.at(-1)).toEqual([10, 0]);
+    for (let i = 1; i < pieces.length; i++)
+      expect(pieces[i]!.path[0]).toEqual(pieces[i - 1]!.path.at(-1));
+  });
+
+  it('keeps the heading an army halted on, and has none for one that never moved', () => {
+    const halted: [number, number][] = [
+      [0, 0],
+      [2, 0],
+      [2, 0],
+    ];
+    expect(headingOf([halted])).toBeCloseTo(90);
+    expect(halted[0]).toEqual([0, 0]); // read, not reordered
+    expect(headingOf([halted.slice(1)])).toBeUndefined();
+    expect(headingOf([])).toBeUndefined();
+  });
+
+  const sceneAt = (day: string, highlight?: string) =>
+    buildMovementLayers({
+      routes: composeRoutes(routes, formations, sides, historical),
+      now: Date.parse(t(day)),
+      rangeStart: Date.parse('1914-08-02T00:00:00Z'),
+      sides,
+      ...(highlight ? { highlight } : {}),
+    });
+  const arrowsOf = (layers: ReturnType<typeof sceneAt>) =>
+    layers.find((l) => l.id === 'movement-arrows')!;
+
+  it('heads each trail at its tip, pointing the way it is going, clear of the token', () => {
+    const layers = sceneAt('16');
+    const { features, images } = arrowsOf(layers);
+    expect(features).toHaveLength(1); // the French 6th Army has not set out
+    const token = layers.find((l) => l.id === 'movement-tokens')!.features[0]!;
+    expect(features[0]!.geometry).toEqual(token.geometry);
+    const { bearing, scale, offset } = features[0]!.properties as unknown as {
+      bearing: number;
+      scale: number;
+      offset: [number, number];
+    };
+    expect(bearing).toBeCloseTo(270);
+    expect(offset[0]).toBe(0);
+    expect(-offset[1] * scale).toBeGreaterThan(token.properties['radius'] as number);
+    expect(images).toHaveLength(1);
+
+    const ringed = arrowsOf(sceneAt('16', '1914:army-de-1')).features[0]!.properties;
+    const forward = (ringed['offset'] as unknown as number[])[1]! * (ringed['scale'] as number);
+    expect(forward).toBeLessThan(offset[1] * scale); // out past the ring as well
+  });
+
+  it('still counts a trail by its legs, however many pieces draw it', () => {
+    const trail = sceneAt('22').find((l) => l.id === 'movement-trail')!;
+    expect(trail.data).toHaveLength(1);
+    expect(trail.features.length).toBeGreaterThan(1);
   });
 });

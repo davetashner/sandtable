@@ -199,7 +199,11 @@ export function positionAt(points: [number, number, number][], now: number): Pos
   return { lngLat: [last[0], last[1]], bearing: 0, phase: 'after' };
 }
 
-function bearingBetween(a: [number, number, number], b: [number, number, number]): number {
+/** Heading from `a` to `b` in degrees clockwise from north; only the lng and lat are read. */
+export function bearingBetween(
+  a: readonly [number, number, ...number[]],
+  b: readonly [number, number, ...number[]],
+): number {
   const dx = (b[0] - a[0]) * Math.cos(((a[1] + b[1]) / 2) * (Math.PI / 180));
   const dy = b[1] - a[1];
   if (dx === 0 && dy === 0) return 0;

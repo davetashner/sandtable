@@ -1233,7 +1233,11 @@ export async function auditGlobeInteractions(browser, opts = {}) {
     leaks,
     fontHealth,
   );
-  const SELECTABLE = ['tally-markers', 'movement-tokens', 'commander-rings'];
+  // With the twins the spotlight draws receded features in (sand-4ft.3).
+  const SELECTABLE = ['tally-markers', 'movement-tokens', 'commander-rings'].flatMap((id) => [
+    id,
+    `${id}-receded`,
+  ]);
   const SELECTABLE_SOURCES = ['pack-tallies', 'pack-movement', 'pack-commanders'];
   const waitGlobeReady = () =>
     page.waitForFunction(

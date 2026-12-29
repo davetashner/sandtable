@@ -81,6 +81,23 @@ describe('the highlight', () => {
   });
 });
 
+describe('the spotlight (sand-4ft.3)', () => {
+  it('is given what the beat on screen links to, and nothing from under a tour', async () => {
+    const view = await open('/?t=1914-08-24T12:00:00Z');
+    const beat = seed.beats.find((b) => b.links === map.beatLinks);
+    expect(beat?.title).toBe(dossier().querySelector('.dossier__title')!.textContent);
+    view.unmount();
+    await open(`${TOUR}two-corps-east`);
+    expect(map.beatLinks).toBeUndefined();
+  });
+
+  it('is given what a battle is about', async () => {
+    await open('/?t=1914-08-24T12:00:00Z&card=1914:marne');
+    const marne = seed.battles.find((b) => b.id === '1914:marne')!;
+    expect(map.highlightedLinks).toBe(marne.links);
+  });
+});
+
 describe('framing the story', () => {
   const RUN = seed.beats.filter((b) => !b.focus && (!b.branch || b.branch === '1914:historical'));
 

@@ -122,6 +122,24 @@ Plex Sans 400–600, Plex Mono 400–600) with system fallbacks.
   binds rather than sitting there inert. Do not conflate it with `--space-5`,
   which is also a number near 24 and means something else.
 
+## Movement and the spotlight
+
+- **A route is a staff-map arrow** (`sand-4ft.3`). `forceWidth` in
+  `src/engine/layers/movement-layers.ts` gives it a width by echelon, from
+  6.25px for an army group and 5px for an army or a fleet down to 1.8px for a
+  regiment. A strength in the pack moves that by a tenth at most, so no corps is
+  drawn heavier than an army. The trail widens from tail to head, and the head
+  points along the last ground covered. Labels keep clear of the heads. The
+  route still to come stays a faint line of under half the width.
+- **The spotlight** steps the rest of the pack's layers back to 35% while
+  something is in focus: what the reader is pointing at or has open, or else
+  the formations, people and places the beat links to. A commander and their
+  command light each other. When none of it is on the map, nothing dims.
+- Each feature fades on its own (`spotlight-fade.ts`), so passing the light from
+  one subject to another is a crossfade. It takes `--dur-base`, or no time
+  under `prefers-reduced-motion`. The switch beside the zoom buttons clears the
+  spotlight and leaves `layers=-spotlight` in the URL.
+
 ## Photographs
 
 The imagery policy is [ADR 0007](decisions/0007-imagery.md); how a photograph

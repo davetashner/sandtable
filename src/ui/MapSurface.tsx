@@ -19,6 +19,13 @@ import {
   buildTerminatorLayers,
   defaultSolarTerminator,
 } from '../engine/layers/terminator.js';
+import {
+  SPOTLIGHT_LAYER,
+  anyDrawn,
+  isLit,
+  spotlightIds,
+  type SpotlightLinks,
+} from '../engine/layers/spotlight.js';
 import { layerOn } from '../engine/url-state.js';
 import { useMediaQuery } from '../engine/useMediaQuery.js';
 import {
@@ -54,7 +61,7 @@ import { lngSpan } from '../engine/geo.js';
 import { MapObjects } from './MapObjects.js';
 import { buildMapRoster } from './map-roster.js';
 import type { TokenDatum } from '../engine/layers/movement-layers.js';
-import type { PackLayer } from '../engine/layers/pack-layers.js';
+import { recede, type PackLayer } from '../engine/layers/pack-layers.js';
 import type {
   BBox,
   Branch,
@@ -129,6 +136,10 @@ export interface MapSurfaceProps {
   highlightedEntityId?: string | undefined;
   /** Where that is, when it is something the map draws no token for. */
   highlightedAt?: readonly [number, number] | undefined;
+  /** What that is about, when it is a battle or an event: these stay lit with it (sand-4ft.3). */
+  highlightedLinks?: SpotlightLinks | undefined;
+  /** What the beat on screen links to: lit while nothing is highlighted. */
+  beatLinks?: SpotlightLinks | undefined;
   onSelectTally?: ((tallyId: string) => void) | undefined;
 }
 
@@ -180,10 +191,10 @@ export function MapSurface({
   onUserMove,
   highlightedEntityId,
   highlightedAt,
+  highlightedLinks,
+  beatLinks,
 }: MapSurfaceProps) {
   const { now, range } = useClock();
-  const { layers: urlLayers } = useViewState();
-  const urlControls = useViewStateControls();
   const label = labelNow(now, range);
   // Every layer below reads its colours from the tokens as it is built, so the
   // theme is an input to all four families even though none of them names it.
@@ -192,14 +203,8 @@ export function MapSurface({
     solarTerminator,
     campaignSpanMs ?? range.end - range.start,
   );
-  const [localSolar, setLocalSolar] = useState<boolean | null>(null);
-  const showSolar = urlControls
-    ? layerOn(urlLayers, SOLAR_LAYER, solarDefault)
-    : (localSolar ?? solarDefault);
-  const toggleSolar = useCallback(() => {
-    if (urlControls) urlControls.setLayer(SOLAR_LAYER, !showSolar, solarDefault);
-    else setLocalSolar(!showSolar);
-  }, [urlControls, showSolar, solarDefault]);
+  const [showSolar, toggleSolar] = useLayerSwitch(SOLAR_LAYER, solarDefault);
+  const [spotlightOn, toggleSpotlight] = useLayerSwitch(SPOTLIGHT_LAYER, true);
   const solarLayers = useMemo(
     () => (showSolar ? buildTerminatorLayers(now, theme) : []),
     [showSolar, now, theme],
@@ -277,7 +282,7 @@ export function MapSurface({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- theme: see above
     [marks, pulse, theme],
   );
-  const layers = useMemo(
+  const drawn = useMemo(
     () => [
       ...solarLayers,
       ...placeLayers,
@@ -288,6 +293,15 @@ export function MapSurface({
     ],
     [solarLayers, placeLayers, tallyLayers, movementLayers, commanderLayers, highlightLayers],
   );
+  const layers = useSpotlight(drawn, {
+    on: spotlightOn,
+    entityId: highlightedEntityId,
+    ringed: marks.length > 0,
+    entityLinks: highlightedLinks,
+    beatLinks,
+    formations: movement.formations,
+    tracks,
+  });
 
   // What the map drew, for the visual gate to read (`sand-pmz.9.2`). A no-op
   // unless the harness set `window.__sandtableProbe` before the document
@@ -365,9 +379,93 @@ export function MapSurface({
             <path d="M8 2.5a5.5 5.5 0 0 1 0 11Z" fill="currentColor" />
           </svg>
         </button>
+        <button
+          type="button"
+          className="mapview__layer-btn"
+          aria-label="Spotlight"
+          aria-pressed={spotlightOn}
+          onClick={toggleSpotlight}
+          title={
+            spotlightOn
+              ? 'Clear the spotlight and show everything alike'
+              : 'Spotlight what the story is about'
+          }
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.5" fill="currentColor" />
+            <circle
+              cx="8"
+              cy="8"
+              r="6"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeDasharray="2.4 2.31"
+            />
+          </svg>
+        </button>
       </div>
     </MapView>
   );
+}
+
+/**
+ * One of the map's own on/off switches. It lives in the URL's `layers`
+ * (ADR 0009), or here when the surface is on a clock that has no URL.
+ */
+function useLayerSwitch(name: string, byDefault: boolean): [on: boolean, toggle: () => void] {
+  const { layers } = useViewState();
+  const controls = useViewStateControls();
+  const [local, setLocal] = useState<boolean | null>(null);
+  const on = controls ? layerOn(layers, name, byDefault) : (local ?? byDefault);
+  const toggle = useCallback(() => {
+    if (controls) controls.setLayer(name, !on, byDefault);
+    else setLocal(!on);
+  }, [controls, name, on, byDefault]);
+  return [on, toggle];
+}
+
+/**
+ * The spotlight (sand-4ft.3): the layers with everything outside it marked to
+ * step back. The rules for what stays lit are in `spotlight.ts`, and the map
+ * does the fading (`spotlight-fade.ts`).
+ */
+function useSpotlight(
+  drawn: PackLayer[],
+  o: {
+    on: boolean;
+    entityId: string | undefined;
+    /** The entity has a ring on the map, so it is there even if it has no token. */
+    ringed: boolean;
+    entityLinks: SpotlightLinks | undefined;
+    beatLinks: SpotlightLinks | undefined;
+    formations: MovementSource['formations'];
+    tracks: PersonTrack[];
+  },
+): PackLayer[] {
+  const { on, entityId, ringed, entityLinks, beatLinks, formations, tracks } = o;
+  const entity = useMemo(() => {
+    const own = entityId ? [entityId] : [];
+    return spotlightIds(
+      {
+        formations: [...own, ...(entityLinks?.formations ?? [])],
+        people: [...own, ...(entityLinks?.people ?? [])],
+        places: [...own, ...(entityLinks?.places ?? [])],
+      },
+      formations,
+      tracks,
+    );
+  }, [entityId, entityLinks, formations, tracks]);
+  const beat = useMemo(
+    () => spotlightIds(beatLinks, formations, tracks),
+    [beatLinks, formations, tracks],
+  );
+  const lit = useMemo(() => {
+    if (!on) return undefined;
+    if (ringed || anyDrawn(drawn, entity)) return entity;
+    return anyDrawn(drawn, beat) ? beat : undefined;
+  }, [on, ringed, drawn, entity, beat]);
+
+  return useMemo(() => (lit ? recede(drawn, (id) => isLit(lit, id)) : drawn), [drawn, lit]);
 }
 
 /**

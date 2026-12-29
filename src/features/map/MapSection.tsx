@@ -2,6 +2,7 @@ import { Suspense, lazy, useContext, useMemo } from 'react';
 import { useViewStateControls } from '../../engine/ClockContext.js';
 import { movementSourceFor } from '../../engine/focus.js';
 import type { PortraitSource } from '../../engine/layers/portrait-icons.js';
+import { useActiveBeat } from '../../engine/useActiveBeat.js';
 import { useMediaQuery } from '../../engine/useMediaQuery.js';
 import { largestSrc, portraitFor } from '../../packs/media-index.js';
 import type { Tally } from '../../packs/schema/index.js';
@@ -95,6 +96,7 @@ export function MapSection() {
   const { frame } = useFraming();
   const { release } = useFramingActions();
   const highlighted = useHighlightedEntity();
+  const beat = useActiveBeat(seed.beats, branch.id, focus?.id, packIndex.spans.beats);
   return (
     <section className="surface surface--map" data-hypothetical={hypothetical || undefined}>
       {hypothetical && <p className="hypothetical-ribbon">Hypothetical · {branch.title}</p>}
@@ -133,6 +135,9 @@ export function MapSection() {
           onUserMove={release}
           highlightedEntityId={highlighted.id}
           highlightedAt={highlighted.at}
+          highlightedLinks={highlighted.links}
+          // A tour has the dossier to itself, so no beat is on screen to follow.
+          beatLinks={pos ? undefined : beat?.links}
           onSelectTally={setCard}
         />
       </Suspense>
