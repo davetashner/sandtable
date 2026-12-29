@@ -17,8 +17,10 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { commandersAt, commanderLabelCandidates } from './commanders.js';
-import { placeLabels, placeLabelCandidates, occupiedBoxes, type Box } from './places.js';
-import type { Place } from '../../packs/schema/index.js';
+import { placeLabels, placeLabelCandidates, occupiedBoxes, textWidth, type Box } from './places.js';
+import type { Branch, Formation, Place, Route, Side } from '../../packs/schema/index.js';
+import { composeRoutes } from './movement.js';
+import { buildMovementScene } from './movement-layers.js';
 
 const ERA = join('content', 'eras', '1914-schlieffen-marne');
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8')) as unknown;
@@ -53,9 +55,12 @@ function shortPersonName(id: string): string | undefined {
   return words.at(-1) ?? person.name;
 }
 
-/** Web Mercator at a centre and zoom, the way MapLibre's `map.project` does it. */
-function projector(center: [number, number], zoom: number, w: number, h: number) {
-  const s = (256 * Math.pow(2, zoom)) / 360;
+/**
+ * Web Mercator at a centre and zoom. The densities above the armies' were
+ * recorded on 256px tiles; MapLibre's own zoom counts 512px ones.
+ */
+function projector(center: [number, number], zoom: number, w: number, h: number, tile = 256) {
+  const s = (tile * Math.pow(2, zoom)) / 360;
   const my = (lat: number) =>
     (Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * 180) / Math.PI;
   const cx = center[0] * s;
@@ -159,5 +164,100 @@ describe('label density at peak (sand-neh.18)', () => {
         `place labels hidden ${hiddenAlone.length} -> ${hiddenWith.length} of ${places.length} ` +
         `on screen (cost ${cost})`,
     );
+  });
+});
+
+describe('arrowheads and army labels (sand-4ft.3)', () => {
+  const pack = readJson(join(ERA, 'pack.json')) as {
+    camera: { center: [number, number]; zoom: number };
+    timeRange: { start: string; end: string };
+    sides: Side[];
+  };
+  const routes = composeRoutes(
+    readJson(join(ERA, 'routes.json')) as Route[],
+    readJson(join(ERA, 'formations.json')) as Formation[],
+    pack.sides,
+    { id: '1914:history', title: 'History', kind: 'historical' } as unknown as Branch,
+  );
+  const flat = projector(pack.camera.center, pack.camera.zoom, 1440, 900, 512);
+  /** The same view with the map turned, as a tour camera may turn it. */
+  const turned = (p: [number, number]): [number, number] => {
+    const [x, y] = flat(p)!;
+    const a = (-40 * Math.PI) / 180;
+    const [dx, dy] = [x - 720, y - 450];
+    return [720 + dx * Math.cos(a) - dy * Math.sin(a), 450 + dx * Math.sin(a) + dy * Math.cos(a)];
+  };
+
+  /** Heads whose tip or barbs fall inside any label, read from the features as drawn. */
+  const covered = (now: number, project: typeof turned, turn: number) => {
+    const { layers } = buildMovementScene({
+      routes,
+      now,
+      rangeStart: Date.parse(pack.timeRange.start),
+      sides: pack.sides,
+      project,
+    });
+    const features = (id: string) => layers.find((l) => l.id === id)!.features;
+    const boxes = features('movement-labels').map((f) => {
+      const { text, size, anchor, offset } = f.properties as unknown as {
+        text: string;
+        size: number;
+        anchor: string;
+        offset: [number, number];
+      };
+      const [x, y] = project(f.geometry.coordinates as [number, number]);
+      const [w, h] = [textWidth(text, size), size + 2];
+      const cx = x + offset[0] * size;
+      const cy = y + offset[1] * size;
+      const x0 = anchor.includes('left') ? cx : anchor.includes('right') ? cx - w : cx - w / 2;
+      const y0 = anchor.includes('top') ? cy : anchor.includes('bottom') ? cy - h : cy - h / 2;
+      return { text, x0, y0, x1: x0 + w, y1: y0 + h };
+    });
+    const hits: string[] = [];
+    for (const f of features('movement-arrows')) {
+      const { id, bearing, scale, offset } = f.properties as unknown as {
+        id: string;
+        bearing: number;
+        scale: number;
+        offset: [number, number];
+      };
+      const [x, y] = project(f.geometry.coordinates as [number, number]);
+      const rad = ((bearing + turn) * Math.PI) / 180;
+      // Tip and barbs of the head in `arrow-head.ts`, from its middle.
+      for (const [side, up] of [
+        [0, 12.5],
+        [11, -12.5],
+        [-11, -12.5],
+      ] as const) {
+        const forward = (up - offset[1]) * scale;
+        const px = x + forward * Math.sin(rad) + side * scale * Math.cos(rad);
+        const py = y - forward * Math.cos(rad) + side * scale * Math.sin(rad);
+        for (const b of boxes)
+          if (px > b.x0 && px < b.x1 && py > b.y0 && py < b.y1) hits.push(`${id} in ${b.text}`);
+      }
+    }
+    return { hits, labels: boxes.map((b) => b.text), arrows: features('movement-arrows').length };
+  };
+
+  it('keeps every head out of every label on 10 September, and still names the armies', () => {
+    const { hits, labels, arrows } = covered(Date.parse('1914-09-10T12:00:00Z'), flat as never, 0);
+    expect(hits).toEqual([]);
+    expect(arrows).toBeGreaterThanOrEqual(6);
+    // The 4th Army has a neighbour's name on one side and a neighbour's head on
+    // the other. The rest step out past their own heads and keep their names.
+    for (const army of ['1. Armee', '2. Armee', '3. Armee', '5. Armee', '6. Armee', 'BEF'])
+      expect(labels.join(), army).toContain(army);
+  });
+
+  it.each([
+    ['north up', flat as typeof turned, 0],
+    ['turned', turned, -40],
+  ])('does so on every day of the campaign, %s', (_name, project, turn) => {
+    const end = Date.parse(pack.timeRange.end);
+    const bad: string[] = [];
+    for (let t = Date.parse(pack.timeRange.start); t <= end; t += 86_400_000)
+      for (const hit of covered(t, project, turn).hits)
+        bad.push(`${new Date(t).toISOString().slice(0, 10)}: ${hit}`);
+    expect(bad).toEqual([]);
   });
 });

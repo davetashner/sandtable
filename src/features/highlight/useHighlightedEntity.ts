@@ -1,5 +1,6 @@
 import { useContext } from 'react';
 import { useViewState } from '../../engine/ClockContext.js';
+import type { Links } from '../../packs/schema/index.js';
 import { packIndex } from '../../packs/seed.js';
 import { locationOf } from '../framing/beat-frame.js';
 import { HoveredEntityCtx } from './highlight-context.js';
@@ -8,6 +9,8 @@ export interface HighlightedEntity {
   id: string | undefined;
   /** Where it is, for a battle or an event: the map draws no token for either. */
   at: [number, number] | undefined;
+  /** What a battle or an event is about, for the map to keep lit with it (sand-4ft.3). */
+  links: Links | undefined;
 }
 
 /**
@@ -24,6 +27,6 @@ export function useHighlightedEntity(): HighlightedEntity {
   const hovered = useContext(HoveredEntityCtx);
   const { card } = useViewState();
   const id = hovered ?? card;
-  const battleOrEvent = id && (packIndex.battles.has(id) || packIndex.events.has(id));
-  return { id, at: battleOrEvent ? locationOf(id) : undefined };
+  const found = id ? (packIndex.battles.get(id) ?? packIndex.events.get(id)) : undefined;
+  return { id, at: found && locationOf(found.id), links: found?.links };
 }

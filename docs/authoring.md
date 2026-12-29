@@ -266,6 +266,9 @@ Namur was supposed to hold for weeks. It held for four days.[^herwig-2009]
   beat a `camera: { center: [30.31, 59.94], zoom: 10 }` when that box is wrong:
   the story is in one city and the links reach across a country. A centre
   outside the pack's region, or the battle's, is a warning.
+- The formations, people and places in `links` are also what the map keeps in
+  the light while that beat is on screen (`sand-4ft.3`). A person brings the
+  formation they command.
 - Write contested points as historiography: "Zuber argues …; Mombauer
   replies …", each with a footnote.
 

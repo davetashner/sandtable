@@ -36,7 +36,13 @@ import {
 } from 'react';
 import type { BBox, Camera, MapProjection } from '../../packs/schema/index.js';
 import { unwrapEast } from '../geo.js';
-import { SELECTABLE_LAYERS, syncPackLayers, type PackLayer } from '../layers/pack-layers.js';
+import {
+  packLayerId,
+  SELECTABLE_LAYERS,
+  SPOTLIGHT_MS,
+  type PackLayer,
+} from '../layers/pack-layers.js';
+import { createSpotlightFade, type SpotlightFade } from '../layers/spotlight-fade.js';
 import { OWNS_KEYS } from '../shortcuts.js';
 import { bordersMeaningful, fetchBorders, mountBorders, showBorders } from './borders.js';
 import { fetchFront, mountFront, unmountFront, type FrontGeoJSON } from './front.js';
@@ -119,7 +125,10 @@ export interface MapViewProps {
   tilesUrl?: string;
   /** Native MapLibre projection (`globe` for wide theatres; default `mercator`). */
   projection?: MapProjection | undefined;
-  /** The pack's own layers at this instant, drawn over the basemap. */
+  /**
+   * The pack's own layers at this instant, drawn over the basemap. A feature
+   * that becomes or stops being `receded` fades there and back (sand-4ft.3).
+   */
   layers?: readonly PackLayer[];
   /** Called once, when the style has loaded and the map can project. */
   onReady?: (handle: MapHandle) => void;
@@ -181,6 +190,8 @@ export function MapView({
    * while any source is re-tiling — on a playing clock, always.
    */
   const styleUp = useRef(false);
+  /** Draws the pack's layers on the style that is up; a new style gets a new one. */
+  const fadeRef = useRef<SpotlightFade | null>(null);
   /**
    * The archive the pack named could not be read (`sand-lry.18`). Every era's
    * extract is uploaded by hand (`sand-lry.17`), so a pack can legitimately
@@ -292,7 +303,7 @@ export function MapView({
       const hit = e.features?.[0];
       if (!hit) return;
       layersRef.current
-        .find((l) => l.id === hit.layer.id)
+        .find((l) => l.id === packLayerId(hit.layer.id))
         ?.onSelect?.(String(hit.properties['id']));
     });
     map.on('mouseenter', SELECTABLE_LAYERS, () => {
@@ -338,6 +349,8 @@ export function MapView({
     return () => {
       mapRef.current = null;
       styleUp.current = false;
+      fadeRef.current?.stop();
+      fadeRef.current = null;
       if (typeof window !== 'undefined' && window.__sandtableMapInstance === map) {
         delete window.__sandtableMapInstance;
       }
@@ -365,6 +378,8 @@ export function MapView({
         }))
     )(activeTheme, tilesUrl);
     styleUp.current = false;
+    fadeRef.current?.stop();
+    fadeRef.current = null;
     map.setStyle(style, { diff: false });
     // A zoom-in may swap the archive as well as the theme (a battle's own
     // `tiles`), so the verdict on the old one does not carry over: ask again.
@@ -434,10 +449,13 @@ export function MapView({
     else mountFront(map, geo, frontAt, activeTheme);
   }, [styleEpoch, wantsFront, frontAt, frontLoaded, activeTheme]);
 
-  // The pack's own layers.
+  // The pack's own layers. A new style opens with the spotlight already where
+  // it should be; only a change the reader can see is a transition.
   useEffect(() => {
     const map = mapRef.current;
-    if (map && styleUp.current) syncPackLayers(map, layers);
+    if (!map || !styleUp.current) return;
+    fadeRef.current ??= createSpotlightFade(map);
+    fadeRef.current.draw(layers, reducedMotion() ? 0 : SPOTLIGHT_MS);
   }, [styleEpoch, layers]);
 
   return (

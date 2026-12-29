@@ -23,6 +23,7 @@
  */
 import type {
   CircleLayerSpecification,
+  ExpressionSpecification,
   FillLayerSpecification,
   GeoJSONSourceSpecification,
   LineLayerSpecification,
@@ -91,8 +92,17 @@ const TWILIGHT: Pick<LineLayerSpecification, 'layout' | 'paint'> = {
   },
 };
 
+/**
+ * How strongly one feature is drawn. Feature state rather than a property, so
+ * the spotlight can fade each feature on its own without sending its source to
+ * the worker again (`spotlight-fade.ts`). Whole until something says otherwise.
+ */
+const OPACITY: ExpressionSpecification = ['number', ['feature-state', 'opacity'], 1];
+
 const CIRCLE: Pick<CircleLayerSpecification, 'paint'> = {
   paint: {
+    'circle-opacity': OPACITY,
+    'circle-stroke-opacity': OPACITY,
     'circle-radius': ['get', 'radius'],
     'circle-color': ['get', 'fill'],
     'circle-stroke-color': ['get', 'stroke'],
@@ -102,13 +112,25 @@ const CIRCLE: Pick<CircleLayerSpecification, 'paint'> = {
   },
 };
 
-const ICON: Pick<SymbolLayerSpecification, 'layout'> = {
+const ICON: Pick<SymbolLayerSpecification, 'layout' | 'paint'> = {
+  paint: { 'icon-opacity': OPACITY },
   layout: {
     'icon-image': ['get', 'icon'],
     'icon-size': ['get', 'scale'],
     'icon-overlap': 'always',
     'icon-ignore-placement': true,
     'symbol-z-order': 'source',
+  },
+};
+
+/** An arrowhead: an icon turned to its heading and pushed forward along it. */
+const ARROW: Pick<SymbolLayerSpecification, 'layout' | 'paint'> = {
+  ...ICON,
+  layout: {
+    ...ICON.layout,
+    'icon-rotate': ['get', 'bearing'],
+    'icon-rotation-alignment': 'map',
+    'icon-offset': ['array', 'number', 2, ['get', 'offset']] as never,
   },
 };
 
@@ -133,6 +155,7 @@ const label = (font: PackFont): Pick<SymbolLayerSpecification, 'layout' | 'paint
     'symbol-z-order': 'source',
   },
   paint: {
+    'text-opacity': OPACITY,
     'text-color': ['get', 'color'],
     'text-halo-color': ['get', 'halo'],
     'text-halo-width': 1.5,
@@ -155,7 +178,11 @@ export const DASH: Record<Exclude<MovementMode, 'march'>, [number, number]> = {
 
 const LINE = {
   layout: { 'line-cap': 'round', 'line-join': 'round' },
-  paint: { 'line-color': ['get', 'color'], 'line-width': ['get', 'width'] },
+  paint: {
+    'line-color': ['get', 'color'],
+    'line-width': ['get', 'width'],
+    'line-opacity': OPACITY,
+  },
 } as const satisfies Pick<LineLayerSpecification, 'layout' | 'paint'>;
 
 /**
@@ -200,6 +227,7 @@ const LAYERS = [
     },
   },
   { id: 'movement-trail', source: 'pack-movement', type: 'line', ...LINE },
+  { id: 'movement-arrows', source: 'pack-movement', type: 'symbol', ...ARROW },
   { id: 'movement-approx', source: 'pack-movement', type: 'symbol', ...ICON },
   { id: 'movement-tokens', source: 'pack-movement', type: 'circle', ...CIRCLE },
   { id: 'movement-labels', source: 'pack-movement', type: 'symbol', ...label(MONO) },
@@ -230,23 +258,77 @@ type PackLayerSpec =
   | LineLayerSpecification
   | SymbolLayerSpecification;
 
-/** The specs as MapLibre is given them: each layer takes its own features from its source. */
-export const PACK_LAYERS: readonly PackLayerSpec[] = LAYERS.map((l) => ({
-  ...l,
-  filter: ['==', ['get', 'layer'], l.id],
-}));
+/**
+ * The spotlight (sand-4ft.3). A feature marked `receded` is drawn by its
+ * layer's twin, which lies under everything still lit. How faint it is belongs
+ * to the feature, not to the twin: see `spotlight-fade.ts`.
+ */
+const RECEDED = '-receded';
+/** How far the background steps back while something is in the spotlight. */
+export const RECEDED_OPACITY = 0.35;
+/** `--dur-base`, for paint that CSS cannot reach. */
+export const SPOTLIGHT_MS = 260;
+
+/** Whether the spotlight can step a layer back: not the sun, nor the ring round what is lit. */
+export const recedes = (id: PackLayerId) =>
+  !id.startsWith('solar-') && !id.startsWith('highlight-');
+const twinOf = (id: PackLayerId) => `${id}${RECEDED}`;
+
+const specs = (receded: boolean, layers: readonly PackLayerSpec[]): PackLayerSpec[] =>
+  layers.map((l) => {
+    const id = l.id as PackLayerId;
+    const spec = {
+      ...l,
+      id: receded ? twinOf(id) : id,
+      filter: [
+        'all',
+        ['==', ['get', 'layer'], id],
+        receded ? ['has', 'receded'] : ['!', ['has', 'receded']],
+      ],
+    } as PackLayerSpec;
+    // A trail is several pieces end to end. Seen through, their round caps
+    // would overlap into beads, so the twin's pieces meet edge to edge.
+    if (receded && id === 'movement-trail') spec.layout = { ...LINE.layout, 'line-cap': 'butt' };
+    return spec;
+  });
+
+/**
+ * The specs as MapLibre is given them: each layer takes its own features from
+ * its source. Everything receded lies under everything that is not, so no
+ * faded portrait covers an army in the spotlight.
+ */
+export const PACK_LAYERS: readonly PackLayerSpec[] = [
+  ...specs(
+    false,
+    LAYERS.filter((l) => l.id.startsWith('solar-')),
+  ),
+  ...specs(
+    true,
+    LAYERS.filter((l) => recedes(l.id)),
+  ),
+  ...specs(
+    false,
+    LAYERS.filter((l) => !l.id.startsWith('solar-')),
+  ),
+];
 
 /** The lowest pack layer: what anything belonging to the basemap mounts beneath. */
 export const LOWEST_PACK_LAYER: PackLayerId = LAYERS[0].id;
 
 const SOURCES = [...new Set(LAYERS.map((l) => l.source))];
+/** The sources whose features the spotlight can step back. */
+export const RECEDING_SOURCES: readonly string[] = [
+  ...new Set(LAYERS.filter((l) => recedes(l.id)).map((l) => l.source)),
+];
 
 /** The layers a click means something on. A ring or a label over one lets it through. */
-export const SELECTABLE_LAYERS: PackLayerId[] = [
-  'tally-markers',
-  'movement-tokens',
-  'commander-rings',
-];
+const SELECTABLE: PackLayerId[] = ['tally-markers', 'movement-tokens', 'commander-rings'];
+/** With their twins: a token that has stepped back still opens its card. */
+export const SELECTABLE_LAYERS: string[] = [...SELECTABLE, ...SELECTABLE.map(twinOf)];
+
+/** The layer a hit belongs to, whichever of the two drew it. */
+export const packLayerId = (drawnBy: string): string =>
+  drawnBy.endsWith(RECEDED) ? drawnBy.slice(0, -RECEDED.length) : drawnBy;
 
 // ------------------------------------------------------- features, by the kind
 
@@ -339,16 +421,30 @@ export function lines<D extends Row & { path: LngLat[] }>(
   };
 }
 
+export interface IconStyle {
+  image: MapImage;
+  scale?: number;
+  /** Set for an arrowhead: where it points, and how far ahead of its point it sits, in pixels. */
+  heading?: { bearing: number; forward: number };
+}
+
 export function icons<D extends Placed>(
   id: PackLayerId,
   data: readonly D[],
-  style: (d: D) => { image: MapImage; scale?: number },
+  style: (d: D) => IconStyle,
 ): PackLayer {
   const images = new Map<string, MapImage>();
   const features = data.map((d) => {
-    const { image, scale = 1 } = style(d);
+    const { image, scale = 1, heading } = style(d);
     images.set(image.id, image);
-    return point(id, d, { icon: image.id, scale });
+    const feature = point(id, d, { icon: image.id, scale });
+    if (!heading) return feature;
+    // MapLibre scales the offset with the icon, and turns it with the icon.
+    const offset = [0, -heading.forward / scale] as never;
+    return {
+      ...feature,
+      properties: { ...feature.properties, bearing: heading.bearing, offset },
+    };
   });
   return { id, data, features, images: [...images.values()] };
 }
@@ -392,6 +488,25 @@ export function labels<D extends Placed>(
       return { ...feature, properties: { ...feature.properties, offset: offset as never } };
     }),
   };
+}
+
+/** The same layers, with every feature `lit` says no to marked to step back. */
+export function recede(
+  layers: readonly PackLayer[],
+  lit: (featureId: string) => boolean,
+): PackLayer[] {
+  return layers.map((l) =>
+    recedes(l.id)
+      ? {
+          ...l,
+          features: l.features.map((f) =>
+            lit(String(f.properties['id']))
+              ? f
+              : { ...f, properties: { ...f.properties, receded: 1 } },
+          ),
+        }
+      : l,
+  );
 }
 
 // ------------------------------------------------------------------ the map
@@ -441,7 +556,8 @@ export function syncPackLayers(map: PackHost, layers: readonly PackLayer[]): voi
       holding.set(source, next);
       continue;
     }
-    map.addSource(id, { type: 'geojson', data });
+    // `promoteId`, so feature state can be set by the id the pack gives.
+    map.addSource(id, { type: 'geojson', data, promoteId: 'id' });
     const added = map.getSource(id);
     if (added) holding.set(added, next);
   }

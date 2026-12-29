@@ -1,8 +1,8 @@
 /**
  * The movement layers — the geometry of `movement.ts` drawn on the map:
- * a faint ghost of the whole route, the travelled trail, a token at "now" and
- * its label, laid out against the other labels. Colours come from the design
- * tokens.
+ * a faint ghost of the whole route, the travelled trail as a staff-map arrow
+ * whose weight is the formation's (sand-4ft.3), a token at "now" and its label,
+ * laid out against the other labels. Colours come from the design tokens.
  *
  * Separate from `movement.ts` because that half is read by the dossier's
  * supply gauges, which are on screen before the map surface has loaded; this
@@ -11,6 +11,7 @@
 import type { Formation, MovementMode, Side } from '../../packs/schema/index.js';
 import { APPROX_MARK, confidenceAt, isApproximate } from '../confidence.js';
 import { approxHalo, haloScale } from './approx-halo.js';
+import { ARROW_HEAD, arrowHead, arrowHeadBox } from './arrow-head.js';
 import { type RGBA, sideColor, tokenColor } from './colors.js';
 import { circles, icons, labels, lines, type PackLayer } from './pack-layers.js';
 import {
@@ -22,6 +23,7 @@ import {
   type LabelPlacement,
 } from './places.js';
 import {
+  bearingBetween,
   dissolvedBy,
   existsAt,
   isTransfer,
@@ -86,8 +88,137 @@ export function travelledPath(
   return out;
 }
 
+/**
+ * The width of a formation's arrow at its head, in screen pixels, by echelon.
+ * Far enough apart that a known strength (±10%, below) never lifts a formation
+ * over the echelon above it.
+ */
+const ECHELON_WIDTH: Record<Formation['kind'], number> = {
+  'army-group': 6.25,
+  army: 5,
+  fleet: 5,
+  corps: 3.6,
+  squadron: 2.9,
+  division: 2.9,
+  other: 2.9,
+  garrison: 2.3,
+  brigade: 2.3,
+  flotilla: 2.3,
+  detachment: 1.8,
+  regiment: 1.8,
+};
+
+/** An ordinary establishment, which a formation's own strength is read against. */
+const ESTABLISHMENT: Partial<
+  Record<Formation['kind'], { men: number; corps?: number; divisions?: number }>
+> = {
+  'army-group': { men: 600_000, corps: 12, divisions: 25 },
+  army: { men: 200_000, corps: 4, divisions: 9 },
+  corps: { men: 40_000, divisions: 2 },
+  division: { men: 17_000 },
+};
+
+/**
+ * How heavy a formation's arrow is drawn: its echelon's width, nudged by the
+ * strength the pack gives it. A tenth either way at most, because half the
+ * formations have no figure and must not look weaker for it.
+ */
+export function forceWidth({ kind, strength }: Pick<Formation, 'kind' | 'strength'>): number {
+  const usual = ESTABLISHMENT[kind];
+  const ratios = usual
+    ? (['men', 'corps', 'divisions'] as const).map((k) => (strength?.[k] ?? 0) / (usual[k] ?? 1))
+    : [];
+  const ratio = ratios.find((r) => r > 0) ?? 1;
+  const nudge = Math.min(1.1, Math.max(0.9, 1 + 0.1 * Math.log2(ratio)));
+  return ECHELON_WIDTH[kind] * nudge;
+}
+
+type LngLat = [number, number];
+
+/** How many widths a trail steps through from tail to head: under a pixel apart. */
+const TAPER_STEPS = 8;
+/** The tail's width, as a share of the head's. */
+const TAPER_TAIL = 0.4;
+
+/** Length on the ground, near enough to share out a taper. */
+const spanOf = (a: LngLat, b: LngLat) =>
+  Math.hypot((b[0] - a[0]) * Math.cos(((a[1] + b[1]) / 2) * (Math.PI / 180)), b[1] - a[1]);
+
+/**
+ * One formation's trail, cut into pieces that widen towards its head. MapLibre
+ * draws a line at one width, so a tapered one is several. The taper runs over
+ * every leg together: a route written in three legs is still one arrow.
+ */
+export function taper(legs: readonly LngLat[][]): { path: LngLat[]; share: number }[] {
+  const total = legs.reduce(
+    (sum, path) => sum + path.slice(1).reduce((s, p, i) => s + spanOf(path[i]!, p), 0),
+    0,
+  );
+  const share = (step: number) => TAPER_TAIL + ((1 - TAPER_TAIL) * (step + 1)) / TAPER_STEPS;
+  if (total === 0) return legs.map((path) => ({ path, share: 1 }));
+  const out: { path: LngLat[]; share: number }[] = [];
+  let step = 0;
+  let done = 0;
+  for (const path of legs) {
+    let piece: LngLat[] = path.slice(0, 1);
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1]!;
+      const b = path[i]!;
+      const length = spanOf(a, b);
+      while (step < TAPER_STEPS - 1 && ((step + 1) * total) / TAPER_STEPS < done + length) {
+        const f = (((step + 1) * total) / TAPER_STEPS - done) / length;
+        const cut: LngLat = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+        out.push({ path: [...piece, cut], share: share(step) });
+        piece = [cut];
+        step += 1;
+      }
+      piece.push(b);
+      done += length;
+    }
+    if (piece.length > 1) out.push({ path: piece, share: share(step) });
+  }
+  return out;
+}
+
+/**
+ * Which way a trail points at its tip. Read back past any stretch spent
+ * standing still, so an army that has halted keeps the heading it arrived on;
+ * undefined for one that has not moved.
+ */
+export function headingOf(legs: readonly LngLat[][]): number | undefined {
+  const path = legs.flat();
+  const tip = path.at(-1);
+  const from = tip && path.reverse().find((p) => spanOf(p, tip) > 1e-6);
+  return from && bearingBetween(from, tip);
+}
+
+/**
+ * A point a little way along a heading, a kilometre or so off. Projecting it
+ * is what says which way the heading runs on a turned map or a globe.
+ */
+const ahead = ([lng, lat]: LngLat, bearing: number): LngLat => {
+  const rad = (bearing * Math.PI) / 180;
+  return [
+    lng + (0.01 * Math.sin(rad)) / Math.cos((lat * Math.PI) / 180),
+    lat + 0.01 * Math.cos(rad),
+  ];
+};
+
+interface ArrowDatum {
+  id: string;
+  position: LngLat;
+  bearing: number;
+  color: RGBA;
+  /** Length of the head, in screen pixels. */
+  head: number;
+  /** How far ahead of the tip the middle of the head sits, clear of the token. */
+  forward: number;
+}
+
 interface RouteDatum {
   id: string;
+  /** Width at the head of the arrow, from the formation's weight. */
+  width: number;
   mode: MovementMode;
   /** Anything but a march is dashed. */
   dashed: boolean;
@@ -202,7 +333,7 @@ export interface MovementScene {
   layers: PackLayer[];
   /** The formations drawn at this instant (sand-pmz.11). */
   tokens: TokenDatum[];
-  /** Screen boxes of the token dots and their placed labels (empty without `project`). */
+  /** Screen boxes of the arrowheads, the token dots and their placed labels (empty without `project`). */
   labelBoxes: Box[];
 }
 
@@ -215,6 +346,7 @@ export function buildMovementScene(o: MovementLayerOptions): MovementScene {
       .filter((leg) => leg.points.length > 1)
       .map((leg) => ({
         id: r.formation.id,
+        width: forceWidth(r.formation),
         mode: leg.mode,
         path: leg.points.map((p) => [p[0], p[1]] as [number, number]),
         timestamps: leg.points.map((p) => (p[2] - o.rangeStart) / 1000),
@@ -229,9 +361,50 @@ export function buildMovementScene(o: MovementLayerOptions): MovementScene {
   const trailData: RouteDatum[] = routeData
     .map((d) => ({ ...d, path: travelledPath(d.path, d.timestamps, currentTime) }))
     .filter((d) => d.path.length > 1);
+  const legsById = new Map<string, RouteDatum[]>();
+  for (const d of trailData) legsById.set(d.id, [...(legsById.get(d.id) ?? []), d]);
+  const tokenById = new Map(tokens.map((t) => [t.id, t]));
+  const pieces: { id: string; path: LngLat[]; color: RGBA; width: number }[] = [];
+  const arrows: ArrowDatum[] = [];
+  for (const [id, legs] of legsById) {
+    const { color, width } = legs[0]!;
+    const paths = legs.map((d) => d.path);
+    for (const { path, share } of taper(paths))
+      pieces.push({ id, path, color, width: width * share });
+    const bearing = headingOf(paths);
+    if (bearing === undefined) continue;
+    const token = tokenById.get(id);
+    const head = 4 + width * 1.7;
+    // Past the disc, past the halo an approximate one wears, and past the ring
+    // round a highlighted one, whose ground would cover it.
+    const clear = !token
+      ? 0
+      : o.highlight === id
+        ? token.radius * 1.3 + 13
+        : token.radius + (token.approximate ? 6 : 0);
+    arrows.push({
+      id,
+      position: paths.at(-1)!.at(-1)!,
+      bearing,
+      color,
+      head,
+      forward: clear + head / 2 - 1,
+    });
+  }
   const panel = tokenColor('--panel');
   const ink = tokenColor('--ink');
   const { onSelect } = o;
+
+  // The arrowheads take their space first: a head goes where its army is going,
+  // and a label can go somewhere else.
+  const heads = new Map<string, Box>();
+  for (const a of arrows) {
+    const at = o.project?.(a.position);
+    const on = at && o.project?.(ahead(a.position, a.bearing));
+    if (on) heads.set(a.id, arrowHeadBox(at, on, a));
+  }
+  // A formation that has arrived by train leaves its arrow and takes its token.
+  const orphans = [...heads].filter(([id]) => !tokenById.has(id)).map(([, box]) => box);
 
   // Label layout against each other (sand-4xz); without a projection every
   // label sits above its token as before.
@@ -244,11 +417,13 @@ export function buildMovementScene(o: MovementLayerOptions): MovementScene {
     size: 12,
     gap: t.radius + 5,
     radius: t.radius + 2,
+    head: heads.get(t.id),
   }));
   const placement: ReadonlyMap<string, LabelPlacement> | undefined = o.project
-    ? placeLabels(candidates, o.project, [], TOKEN_SLOTS)
+    ? placeLabels(candidates, o.project, orphans, TOKEN_SLOTS)
     : undefined;
-  const labelBoxes = o.project && placement ? occupiedBoxes(candidates, placement, o.project) : [];
+  const labelBoxes =
+    o.project && placement ? [...orphans, ...occupiedBoxes(candidates, placement, o.project)] : [];
   const labelData = placement
     ? tokens.filter((t) => placement.get(t.id)?.visible !== false)
     : tokens;
@@ -258,13 +433,23 @@ export function buildMovementScene(o: MovementLayerOptions): MovementScene {
     // the whole route, faint — what is still to come
     lines('movement-ghost', routeData, (d) => ({
       color: [d.color[0], d.color[1], d.color[2], d.hypothetical ? 70 : 55],
-      width: 2,
+      width: Math.max(1.25, d.width * 0.45),
       mode: d.mode,
     })),
-    // the travelled part, revealed by the clock
-    lines('movement-trail', trailData, (d) => ({
-      color: d.color,
-      width: o.highlight === d.id ? 5 : 3.5,
+    // the travelled part, revealed by the clock and widening to its head. Its
+    // rows are the legs; the pieces are only how the taper is drawn.
+    {
+      ...lines('movement-trail', pieces, (d) => ({
+        color: d.color,
+        width: d.width * (o.highlight === d.id ? 1.4 : 1),
+      })),
+      data: trailData,
+    },
+    // the head, at the leading tip and just ahead of the token standing on it
+    icons('movement-arrows', arrows, (d) => ({
+      image: arrowHead(d.color, panel),
+      scale: d.head / ARROW_HEAD,
+      heading: { bearing: d.bearing, forward: d.forward },
     })),
     // The dashed halo of an approximate position (`sand-23b.4`): the token is
     // the middle of a zone, not a pin. Drawn under the token so the token

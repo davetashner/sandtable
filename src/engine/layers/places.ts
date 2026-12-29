@@ -74,6 +74,11 @@ export interface LabelCandidate {
   gap: number;
   /** Radius of the dot itself in px (an obstacle for every other label); default 4. */
   radius?: number;
+  /**
+   * The screen box of the item's own arrowhead, an obstacle for every label. In
+   * the slot it points into, this item's label stands beyond it.
+   */
+  head?: Box | undefined;
 }
 
 export interface Box {
@@ -86,6 +91,13 @@ export interface Box {
 const PAD = 2;
 const overlaps = (a: Box, b: Box) =>
   a.x0 < b.x1 + PAD && a.x1 + PAD > b.x0 && a.y0 < b.y1 + PAD && a.y1 + PAD > b.y0;
+
+const shifted = (b: Box, [dx, dy]: readonly [number, number]): Box => ({
+  x0: b.x0 + dx,
+  y0: b.y0 + dy,
+  x1: b.x1 + dx,
+  y1: b.y1 + dy,
+});
 
 /** Rough text extent: IBM Plex Sans at ~0.55em per glyph. */
 export const textWidth = (text: string, size: number) => Math.ceil(text.length * size * 0.55) + 2;
@@ -146,12 +158,36 @@ function offsetFor(name: LabelSlot, gap: number): [number, number] {
   }
 }
 
-function boxFor(name: LabelSlot, gap: number, w: number, h: number): Box {
+/** The box of a `w`×`h` label in a slot, `[dx, dy]` from its point. */
+function boxFor(name: LabelSlot, [dx, dy]: [number, number], w: number, h: number): Box {
   const slot = SLOT_DEFS[name];
-  const [dx, dy] = offsetFor(name, gap);
   const x0 = slot.anchor === 'start' ? dx : slot.anchor === 'end' ? dx - w : dx - w / 2;
   const y0 = slot.baseline === 'top' ? dy : slot.baseline === 'bottom' ? dy - h : dy - h / 2;
   return { x0, y0, x1: x0 + w, y1: y0 + h };
+}
+
+/**
+ * The offsets that stand a label past the item's own arrowhead, on the four
+ * sides a head can point to; the corners have none. In line with the point
+ * first, then with the head, which leans the way its arrow does. `head` is
+ * measured from the item's point.
+ */
+function offsetsPast(name: LabelSlot, head: Box): [number, number][] {
+  const midX = (head.x0 + head.x1) / 2;
+  const midY = (head.y0 + head.y1) / 2;
+  const off = PAD + 1;
+  switch (name) {
+    case 'above':
+      return [0, midX].map((x) => [x, head.y0 - off]);
+    case 'below':
+      return [0, midX].map((x) => [x, head.y1 + off]);
+    case 'right':
+      return [0, midY].map((y) => [head.x1 + off, y]);
+    case 'left':
+      return [0, midY].map((y) => [head.x0 - off, y]);
+    default:
+      return [];
+  }
 }
 
 export function placeLabels(
@@ -162,7 +198,7 @@ export function placeLabels(
   slots: LabelSlot[] = PLACE_SLOTS,
 ): Map<string, LabelPlacement> {
   const out = new Map<string, LabelPlacement>();
-  const placed: Box[] = [...obstacles];
+  const placed: Box[] = [...obstacles, ...items.flatMap((it) => it.head ?? [])];
   const order = [...items].sort(
     (a, b) => b.priority - a.priority || a.text.localeCompare(b.text) || a.id.localeCompare(b.id),
   );
@@ -190,25 +226,22 @@ export function placeLabels(
     }
     const w = textWidth(it.text, it.size);
     const h = it.size + 2;
+    const boxAt = (name: LabelSlot, offset: [number, number]) =>
+      shifted(boxFor(name, offset, w, h), p);
+    const free = (box: Box) =>
+      ![...dots].some(([id, d]) => id !== it.id && overlaps(box, d)) &&
+      !placed.some((b) => overlaps(box, b));
     let chosen: LabelPlacement | undefined;
     for (const name of slots) {
-      const slot = SLOT_DEFS[name];
-      const rel = boxFor(name, it.gap, w, h);
-      const box: Box = {
-        x0: p[0] + rel.x0,
-        y0: p[1] + rel.y0,
-        x1: p[0] + rel.x1,
-        y1: p[1] + rel.y1,
-      };
-      let hitsDot = false;
-      for (const [id, d] of dots) {
-        if (id !== it.id && overlaps(box, d)) {
-          hitsDot = true;
-          break;
-        }
-      }
-      if (hitsDot || placed.some((b) => overlaps(box, b))) continue;
-      chosen = { ...slot, offset: offsetFor(name, it.gap), visible: true, box };
+      const near = offsetFor(name, it.gap);
+      const offsets =
+        it.head && overlaps(boxAt(name, near), it.head)
+          ? offsetsPast(name, shifted(it.head, [-p[0], -p[1]]))
+          : [near];
+      const offset = offsets.find((o) => free(boxAt(name, o)));
+      if (!offset) continue;
+      const box = boxAt(name, offset);
+      chosen = { ...SLOT_DEFS[name], offset, visible: true, box };
       placed.push(box);
       break;
     }
@@ -217,7 +250,7 @@ export function placeLabels(
   return out;
 }
 
-/** Screen boxes occupied by placed labels and by the dots themselves — obstacles for a later pass. */
+/** Screen boxes of the placed labels, the dots and their arrowheads — obstacles for a later pass. */
 export function occupiedBoxes(
   items: LabelCandidate[],
   placement: ReadonlyMap<string, LabelPlacement>,
@@ -230,6 +263,7 @@ export function occupiedBoxes(
       const r = it.radius ?? 4;
       out.push({ x0: p[0] - r, y0: p[1] - r, x1: p[0] + r, y1: p[1] + r });
     }
+    if (it.head) out.push(it.head);
     const pl = placement.get(it.id);
     if (pl?.visible && pl.box) out.push(pl.box);
   }
