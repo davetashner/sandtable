@@ -34,6 +34,144 @@
     },
     "sources": [{ "source": "source:herwig-2009" }, { "source": "source:tuchman-1962" }]
   },
+  "annotations": [
+    {
+      "id": "1914:map-reach-pontisse",
+      "kind": "rangeRing",
+      "label": "Pontisse 12 cm guns: 8 km",
+      "center": [5.618, 50.7],
+      "radiusKm": 8,
+      "from": "1914-08-04T00:00:00Z",
+      "to": "1914-08-13T12:30:00Z",
+      "focus": "1914:liege",
+      "side": "be",
+      "sources": [
+        {
+          "source": "source:passioncompassion-loncin-12cm",
+          "note": "the 12 cm gun, 8,000 m from a turret; two twin turrets of them at Pontisse. The ring is the gun's greatest range, not the distance at which its fire could be observed. Four of the twelve forts are drawn, one on each side of the city; the other eight carried the same gun"
+        },
+        {
+          "source": "source:reichsarchiv-weltkrieg-1",
+          "pages": "119–120",
+          "note": "Pontisse fell on 13 August"
+        }
+      ]
+    },
+    {
+      "id": "1914:map-reach-fleron",
+      "kind": "rangeRing",
+      "label": "Fléron 12 cm guns: 8 km",
+      "center": [5.687, 50.62],
+      "radiusKm": 8,
+      "from": "1914-08-04T00:00:00Z",
+      "to": "1914-08-14T09:45:00Z",
+      "focus": "1914:liege",
+      "side": "be",
+      "sources": [
+        {
+          "source": "source:passioncompassion-loncin-12cm",
+          "note": "the 12 cm gun, 8,000 m from a turret; two twin turrets of them at Fléron. The ring is the gun's greatest range, not the distance at which its fire could be observed"
+        },
+        {
+          "source": "source:reichsarchiv-weltkrieg-1",
+          "pages": "120",
+          "note": "Fléron fell in the forenoon of 14 August"
+        }
+      ]
+    },
+    {
+      "id": "1914:map-reach-boncelles",
+      "kind": "rangeRing",
+      "label": "Boncelles 12 cm guns: 8 km",
+      "center": [5.548, 50.563],
+      "radiusKm": 8,
+      "from": "1914-08-04T00:00:00Z",
+      "to": "1914-08-15T07:30:00Z",
+      "focus": "1914:liege",
+      "side": "be",
+      "sources": [
+        {
+          "source": "source:passioncompassion-loncin-12cm",
+          "note": "the 12 cm gun, 8,000 m from a turret; two twin turrets of them at Boncelles. The ring is the gun's greatest range, not the distance at which its fire could be observed"
+        },
+        {
+          "source": "source:reichsarchiv-weltkrieg-1",
+          "pages": "120",
+          "note": "Boncelles fell in the morning of 15 August"
+        }
+      ]
+    },
+    {
+      "id": "1914:map-reach-loncin",
+      "kind": "rangeRing",
+      "label": "Loncin 12 cm guns: 8 km",
+      "center": [5.5, 50.672],
+      "radiusKm": 8,
+      "from": "1914-08-04T00:00:00Z",
+      "to": "1914-08-15T17:20:00Z",
+      "focus": "1914:liege",
+      "side": "be",
+      "sources": [
+        {
+          "source": "source:passioncompassion-loncin-12cm",
+          "note": "the 12 cm gun, 8,000 m from a turret; two twin turrets of them at Loncin. The ring is the gun's greatest range, not the distance at which its fire could be observed"
+        },
+        {
+          "source": "source:reichsarchiv-weltkrieg-1",
+          "pages": "120",
+          "note": "Loncin blew up on 15 August; no hour is given"
+        }
+      ]
+    },
+    {
+      "id": "1914:map-railhead-de-1",
+      "kind": "tether",
+      "label": "About 120 km to the railhead",
+      "path": [
+        [3.376, 50.041],
+        [3.015, 48.99]
+      ],
+      "from": "1914-09-06T12:00:00Z",
+      "to": "1914-09-07T12:00:00Z",
+      "branch": "1914:historical",
+      "side": "de",
+      "sources": [
+        {
+          "source": "source:herwig-2009",
+          "note": "railheads lagging 100–150 km behind the corps"
+        },
+        {
+          "source": "source:strachan-2001",
+          "note": "Approximate. Both ends are read at midnight on 6–7 September from the routes of the 1st Army and its railhead, 120 km apart in a straight line; the wagons had farther to go by road"
+        }
+      ]
+    },
+    {
+      "id": "1914:map-marne-gap",
+      "kind": "corridor",
+      "label": "The gap, 30 to 40 km wide",
+      "polygon": [
+        [3.085, 48.815],
+        [3.128, 48.951],
+        [3.403, 49.046],
+        [3.54, 48.871]
+      ],
+      "from": "1914-09-07T12:00:00Z",
+      "to": "1914-09-09T12:00:00Z",
+      "branch": "1914:historical",
+      "sources": [
+        {
+          "source": "source:edmonds-1922",
+          "pages": "329–330, 343",
+          "note": "the Marne crossings from Château-Thierry to La Ferté-sous-Jouarre, 15 miles in an air line, abandoned by the Germans on the 8th in the gap between the two armies (pp. 329–330); a gap of 25 miles on the 9th (p. 343). The corners drawn are Coulommiers, La Ferté-sous-Jouarre, Château-Thierry and Montmirail"
+        },
+        {
+          "source": "source:herwig-2009",
+          "note": "thirty kilometres wide by the evening of 7 September"
+        }
+      ]
+    }
+  ],
   "sides": [
     {
       "id": "de",

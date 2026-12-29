@@ -579,6 +579,33 @@ handed over is drawn as `80 min behind` rather than rounded to nothing
 `Z`) in the card. A whole-day `plannedDay` reads in days exactly as before, so
 mixing the two in one timetable is fine.
 
+### Map annotations
+
+`annotations` in `pack.json` — gaps, lines of attack, ranges and supply lines
+drawn on the map while they matter (kinds in `docs/content-model.md`):
+
+```json
+{
+  "id": "1914:map-reach-loncin",
+  "kind": "rangeRing",
+  "label": "Loncin 12 cm guns: 8 km",
+  "center": [5.5, 50.672],
+  "radiusKm": 8,
+  "from": "1914-08-04T00:00:00Z",
+  "to": "1914-08-15T17:20:00Z",
+  "focus": "1914:liege",
+  "side": "be",
+  "sources": [{ "source": "source:passioncompassion-loncin-12cm" }]
+}
+```
+
+`from` and `to` are always times. Give each one the narrowest window its source
+supports, and a `focus` when it is too small to read on the campaign map. Say
+in the citation's `note` how the positions were arrived at. A label states what
+the source states: a ring for the distance of one radar plot is not labelled as
+the range of the set. A gun's reach is centred on the gun, not on the town it
+defends, and ends when the gun is lost.
+
 ### Strength ledgers
 
 `tallies.json` — a running count that changes as dated entries bite (the

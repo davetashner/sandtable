@@ -140,6 +140,15 @@ Plex Sans 400–600, Plex Mono 400–600) with system fallbacks.
   under `prefers-reduced-motion`. The switch beside the zoom buttons clears the
   spotlight and leaves `layers=-spotlight` in the URL.
 
+## Tactical annotations
+
+- Drawn under the towns and the armies (`sand-4ft.4`,
+  `src/engine/layers/annotations.ts`), in the colour of the side they belong to,
+  or brass when they belong to neither. Labels are `--ink` on a `--panel` halo.
+- A corridor is a tint with a solid edge, a vector a long dash with an
+  arrowhead, a range ring a fine dash, a tether a long dash without a head.
+- The spotlight does not dim them. They are there because of the moment.
+
 ## Photographs
 
 The imagery policy is [ADR 0007](decisions/0007-imagery.md); how a photograph

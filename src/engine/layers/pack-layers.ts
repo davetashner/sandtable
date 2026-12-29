@@ -194,38 +194,42 @@ const MONO: PackFont = 'IBM Plex Mono SemiBold';
 const SANS: PackFont = 'IBM Plex Sans Medium';
 const SANS_BOLD: PackFont = 'IBM Plex Sans SemiBold';
 
+/** A line whose dash is its feature's `mode`. */
+const DASHED = {
+  layout: LINE.layout,
+  paint: {
+    ...LINE.paint,
+    'line-dasharray': [
+      'match',
+      ['get', 'mode'],
+      'motor',
+      ['literal', DASH.motor],
+      ['rail', 'sea', 'air'],
+      ['literal', DASH.rail],
+      ['literal', [1, 0]],
+    ],
+  },
+} satisfies Pick<LineLayerSpecification, 'layout' | 'paint'>;
+
 /**
  * Every layer, bottom to top: live solar day/night shading underneath
- * everything, then towns under the strength markers, both under the armies,
+ * everything, then the tactical annotations (sand-4ft.4), then towns under the strength markers, both under the armies,
  * commanders over those, and the ring round whatever the dossier is pointing
  * at over all of them.
  */
 const LAYERS = [
   { id: 'solar-night', source: 'pack-solar', type: 'fill', ...FILL },
   { id: 'solar-twilight', source: 'pack-solar', type: 'line', ...TWILIGHT },
+  { id: 'annotation-fills', source: 'pack-annotations', type: 'fill', ...FILL },
+  { id: 'annotation-lines', source: 'pack-annotations', type: 'line', ...DASHED },
+  { id: 'annotation-heads', source: 'pack-annotations', type: 'symbol', ...ARROW },
+  { id: 'annotation-labels', source: 'pack-annotations', type: 'symbol', ...label(SANS_BOLD) },
   { id: 'places-fort-ring', source: 'pack-places', type: 'circle', ...CIRCLE },
   { id: 'places-dots', source: 'pack-places', type: 'circle', ...CIRCLE },
   { id: 'places-labels', source: 'pack-places', type: 'symbol', ...label(SANS) },
   { id: 'tally-markers', source: 'pack-tallies', type: 'circle', ...CIRCLE },
   { id: 'tally-marker-labels', source: 'pack-tallies', type: 'symbol', ...label(MONO) },
-  {
-    id: 'movement-ghost',
-    source: 'pack-routes',
-    type: 'line',
-    layout: LINE.layout,
-    paint: {
-      ...LINE.paint,
-      'line-dasharray': [
-        'match',
-        ['get', 'mode'],
-        'motor',
-        ['literal', DASH.motor],
-        ['rail', 'sea', 'air'],
-        ['literal', DASH.rail],
-        ['literal', [1, 0]],
-      ],
-    },
-  },
+  { id: 'movement-ghost', source: 'pack-routes', type: 'line', ...DASHED },
   { id: 'movement-trail', source: 'pack-movement', type: 'line', ...LINE },
   { id: 'movement-arrows', source: 'pack-movement', type: 'symbol', ...ARROW },
   { id: 'movement-approx', source: 'pack-movement', type: 'symbol', ...ICON },
@@ -269,9 +273,11 @@ export const RECEDED_OPACITY = 0.35;
 /** `--dur-base`, for paint that CSS cannot reach. */
 export const SPOTLIGHT_MS = 260;
 
-/** Whether the spotlight can step a layer back: not the sun, nor the ring round what is lit. */
-export const recedes = (id: PackLayerId) =>
-  !id.startsWith('solar-') && !id.startsWith('highlight-');
+/**
+ * Whether the spotlight can step a layer back: not the sun, nor the ring round
+ * what is lit, nor an annotation, which is on the map because of the moment.
+ */
+export const recedes = (id: PackLayerId) => !/^(solar|highlight|annotation)-/.test(id);
 const twinOf = (id: PackLayerId) => `${id}${RECEDED}`;
 
 const specs = (receded: boolean, layers: readonly PackLayerSpec[]): PackLayerSpec[] =>
@@ -418,6 +424,24 @@ export function lines<D extends Row & { path: LngLat[] }>(
         geometry: { type: 'LineString', coordinates: d.path },
       };
     }),
+  };
+}
+
+/** Shapes given as one closed ring each. */
+export function areas<D extends Row & { ring: LngLat[] }>(
+  id: PackLayerId,
+  data: readonly D[],
+  fill: (d: D) => RGBA,
+): PackLayer {
+  return {
+    id,
+    data,
+    images: [],
+    features: data.map((d) => ({
+      type: 'Feature',
+      properties: { layer: id, id: d.id, fill: css(fill(d)) },
+      geometry: { type: 'Polygon', coordinates: [d.ring] },
+    })),
   };
 }
 

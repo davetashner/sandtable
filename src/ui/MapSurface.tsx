@@ -4,7 +4,7 @@
  * focus region is set (zoom-in), the camera fits it; when cleared, it fits
  * the campaign region again.
  *
- * `MapSurface` itself is the assembly: gather the data, build the four layer
+ * `MapSurface` itself is the assembly: gather the data, build the layer
  * families from it, render. Every rule it used to hold inline is a hook below
  * it, named for the rule it owns — the screen projection the labels are laid
  * out in, the commander portraits, the order the label passes take, the
@@ -13,6 +13,12 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { useClock, useViewState, useViewStateControls } from '../engine/ClockContext.js';
+import {
+  annotationsAt,
+  buildAnnotationLayers,
+  placeAnnotationLabels,
+  type AnnotationLabel,
+} from '../engine/layers/annotations.js';
 import { buildHighlightLayers, highlightMarks } from '../engine/layers/highlight.js';
 import {
   SOLAR_LAYER,
@@ -66,6 +72,7 @@ import type {
   BBox,
   Branch,
   Camera,
+  MapAnnotation,
   MapProjection,
   PersonTrack,
   Place,
@@ -98,6 +105,10 @@ export interface MapSurfaceProps {
    * `central-pacific-z10` (ADR 0002). Omit to stay on the pack's.
    */
   focusTiles?: string | undefined;
+  /** Which zoom-in that is, for the annotations that belong to one. */
+  focusId?: string | undefined;
+  /** Gaps, lines of attack, ranges and supply lines (`pack.annotations`, sand-4ft.4). */
+  annotations?: MapAnnotation[] | undefined;
   /** Cities and fortresses to label. */
   places?: Place[];
   /** Strength ledgers whose positioned entries appear as markers (sand-1l0.19). */
@@ -153,6 +164,8 @@ const PULSES = 2;
 
 /** Screen projection, or nothing while the map has not been drawn yet. */
 type Project = (lngLat: [number, number]) => [number, number] | null;
+/** The map's size in the same pixels, or nothing before it has one. */
+type ViewSize = () => { width: number; height: number } | undefined;
 /** What one label pass decided: candidate id → where its text goes. */
 type Placement = Map<string, LabelPlacement>;
 
@@ -162,6 +175,7 @@ const NO_PLACES: Place[] = [];
 const NO_TALLIES: Tally[] = [];
 const NO_TRACKS: PersonTrack[] = [];
 const NO_SIDES: Side[] = [];
+const NO_ANNOTATIONS: MapAnnotation[] = [];
 
 export function MapSurface({
   camera,
@@ -176,6 +190,8 @@ export function MapSurface({
   projection,
   focusRegion,
   focusTiles,
+  focusId,
+  annotations = NO_ANNOTATIONS,
   places = NO_PLACES,
   tallies = NO_TALLIES,
   tracks = NO_TRACKS,
@@ -210,7 +226,7 @@ export function MapSurface({
     [showSolar, now, theme],
   );
   const handle = useRef<MapHandle | null>(null);
-  const { project, viewTick, follow } = useScreenProjection(handle, projection);
+  const { project, viewSize, viewTick, follow } = useScreenProjection(handle, projection);
   const {
     layers: movementLayers,
     tokens,
@@ -232,12 +248,18 @@ export function MapSurface({
     theme,
     onSelect: onSelectCommander,
   });
+  const active = useMemo(
+    () => annotationsAt(annotations, { now, branch: branch.id, focus: focusId }),
+    [annotations, now, branch.id, focusId],
+  );
   const placed = useLabelPasses({
     commanders,
     tallies,
+    annotations: active,
     places,
     under: labelBoxes,
     project,
+    viewSize,
     viewTick,
   });
 
@@ -248,6 +270,11 @@ export function MapSurface({
     () => buildPlacesLayers({ places, placement: placed.places }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- theme: see above
     [places, placed.places, theme],
+  );
+  const annotationLayers = useMemo(
+    () => buildAnnotationLayers({ active, sides, placed: placed.annotations }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- theme: see above
+    [active, sides, placed.annotations, theme],
   );
   const tallyLayers = useMemo(
     () =>
@@ -285,13 +312,22 @@ export function MapSurface({
   const drawn = useMemo(
     () => [
       ...solarLayers,
+      ...annotationLayers,
       ...placeLayers,
       ...tallyLayers,
       ...movementLayers,
       ...commanderLayers,
       ...highlightLayers,
     ],
-    [solarLayers, placeLayers, tallyLayers, movementLayers, commanderLayers, highlightLayers],
+    [
+      solarLayers,
+      annotationLayers,
+      placeLayers,
+      tallyLayers,
+      movementLayers,
+      commanderLayers,
+      highlightLayers,
+    ],
   );
   const layers = useSpotlight(drawn, {
     on: spotlightOn,
@@ -365,6 +401,16 @@ export function MapSurface({
       }}
     >
       <MapObjects objects={objects} when={label.date} />
+      {/* A canvas says nothing to a screen reader, and these open no card. */}
+      {active.length > 0 && (
+        <div className="visually-hidden">
+          <ul aria-label="Marked on the map">
+            {active.map((a) => (
+              <li key={a.id}>{a.label}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="mapview__layer-ctrl" role="group" aria-label="Map layers">
         <button
           type="button"
@@ -509,6 +555,7 @@ function useScreenProjection(
   projection?: MapProjection,
 ): {
   project: Project;
+  viewSize: ViewSize;
   viewTick: number;
   follow: (h: MapHandle) => void;
 } {
@@ -521,6 +568,10 @@ function useScreenProjection(
     },
     [handle, projection],
   );
+  const viewSize = useCallback<ViewSize>(() => {
+    const el = handle.current?.getMap()?.getContainer?.();
+    return el?.clientWidth ? { width: el.clientWidth, height: el.clientHeight } : undefined;
+  }, [handle]);
   const follow = useCallback((h: MapHandle) => {
     const map = h.getMap();
     if (!map) return;
@@ -536,7 +587,7 @@ function useScreenProjection(
     map.on('resize', bump);
     bump();
   }, []);
-  return { project, viewTick, follow };
+  return { project, viewSize, viewTick, follow };
 }
 
 /**
@@ -621,10 +672,11 @@ function useCommanderTokens({
 }
 
 /**
- * Four passes over the labels, in order of who may not be pushed aside: army
+ * Five passes over the labels, in order of who may not be pushed aside: army
  * tokens first (laid out with the movement scene, and arriving here as
  * `under`), then the commanders, then the tally markers that sit on their
- * route, then the towns. Each pass avoids the boxes the passes before it took
+ * route, then the annotations,
+ * then the towns. Each pass avoids the boxes the passes before it took
  * (sand-320, sand-1l0.15, sand-1l0.27).
  *
  * Until the map has been projected once (`viewTick > 0`) there is no screen
@@ -634,20 +686,26 @@ function useCommanderTokens({
 function useLabelPasses({
   commanders,
   tallies,
+  annotations,
   places,
   under,
   project,
+  viewSize,
   viewTick,
 }: {
   commanders: CommanderDatum[];
   tallies: Tally[];
+  /** The ones on the map at this instant. */
+  annotations: MapAnnotation[];
   places: Place[];
   under: Box[];
   project: Project;
+  viewSize: ViewSize;
   viewTick: number;
 }): {
   commanders: Placement | undefined;
   tallies: Placement | undefined;
+  annotations: Map<string, AnnotationLabel> | undefined;
   places: Placement | undefined;
 } {
   const { now } = useClock();
@@ -678,15 +736,29 @@ function useLabelPasses({
     [afterCommanders, tallyCandidates, tallyPlacement, project],
   );
 
+  const notes = useMemo(
+    () =>
+      viewTick > 0
+        ? placeAnnotationLabels(annotations, project, afterTallies, viewSize())
+        : undefined,
+    [annotations, viewTick, project, viewSize, afterTallies],
+  );
+  const afterNotes = notes?.occupied ?? afterTallies;
+
   const placeCandidates = useMemo(() => placeLabelCandidates(places), [places]);
   const placePlacement = useMemo(
-    () => (viewTick > 0 ? placeLabels(placeCandidates, project, afterTallies) : undefined),
-    [placeCandidates, viewTick, project, afterTallies],
+    () => (viewTick > 0 ? placeLabels(placeCandidates, project, afterNotes) : undefined),
+    [placeCandidates, viewTick, project, afterNotes],
   );
 
   return useMemo(
-    () => ({ commanders: commanderPlacement, tallies: tallyPlacement, places: placePlacement }),
-    [commanderPlacement, tallyPlacement, placePlacement],
+    () => ({
+      commanders: commanderPlacement,
+      tallies: tallyPlacement,
+      annotations: notes?.labels,
+      places: placePlacement,
+    }),
+    [commanderPlacement, tallyPlacement, notes, placePlacement],
   );
 }
 

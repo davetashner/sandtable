@@ -676,6 +676,54 @@ export const PaceTable = z
   })
   .strict();
 
+// ------------------------------------------------------------ MapAnnotation
+
+const annotation = {
+  id: Id.describe('<era>:map-<slug>'),
+  label: z.string().min(1).max(48).describe('What the map says beside it'),
+  from: IsoTime.optional().describe('Drawn from this instant; omit for the start of the campaign'),
+  to: IsoTime.optional().describe('Drawn until this instant; omit for the end of the campaign'),
+  branch: Id.optional().describe('Absent: every branch; present: only that branch'),
+  focus: Id.optional().describe('Battle id: drawn only inside that zoom-in. Absent: everywhere'),
+  side: Slug.optional().describe('Side whose colour it takes; omit for brass'),
+  sources: Sources,
+};
+
+/** A gap, a line of attack, a reach or a supply line, drawn on the map itself (sand-4ft.4). */
+// `z.union` of one-value enums, not `z.discriminatedUnion` of literals: the types
+// narrow on `kind` either way, and nothing else in the eager bundle needs those.
+export const MapAnnotation = z.union([
+  z
+    .object({
+      ...annotation,
+      kind: z.enum(['corridor']),
+      polygon: z.array(LngLat).min(3).describe('Its corners in order; the shape closes itself'),
+    })
+    .strict(),
+  z
+    .object({
+      ...annotation,
+      kind: z.enum(['vector']),
+      path: z.array(LngLat).min(2).describe('In the direction of travel'),
+    })
+    .strict(),
+  z
+    .object({
+      ...annotation,
+      kind: z.enum(['rangeRing']),
+      center: LngLat,
+      radiusKm: z.number().positive().max(5000),
+    })
+    .strict(),
+  z
+    .object({
+      ...annotation,
+      kind: z.enum(['tether']),
+      path: z.tuple([LngLat, LngLat]).describe('[where the supply is, who it feeds]'),
+    })
+    .strict(),
+]);
+
 // ------------------------------------------------------------------- Pack
 
 export type MapProjection = 'mercator' | 'globe';
@@ -727,6 +775,10 @@ export const Pack = z
       'How fast this era’s technology moved, per mode, where it differs from the 1914 default (ADR 0020); omit a mode to keep the default',
     ),
     opening: Opening.optional().describe('The first thirty seconds (sand-1l0.26)'),
+    annotations: z
+      .array(MapAnnotation)
+      .optional()
+      .describe('Gaps, lines of attack, ranges and supply lines drawn on the map (sand-4ft.4)'),
   })
   .strict();
 
@@ -1432,6 +1484,7 @@ export type Vignette = z.infer<typeof Vignette>;
 export type Place = z.infer<typeof Place>;
 export type Media = z.infer<typeof Media>;
 export type PlateSet = z.infer<typeof PlateSet>;
+export type MapAnnotation = z.infer<typeof MapAnnotation>;
 
 // ----------------------------------------------------------------------- Cue
 
