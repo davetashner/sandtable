@@ -13,6 +13,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  utimesSync,
   writeFileSync,
 } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -29,17 +30,20 @@ import {
   readEra,
   projectTimings,
   readingDrift,
+  segmentNames,
   turnTimings,
   wireNarration,
   type Chapter,
   type ImportOptions,
+  type StudioClip,
 } from './narration-bridge.js';
 import { readContent } from './lib/read-content.js';
 import { glossaryFor } from './lib/narration-glossary.js';
 import { heardWords, markdownToSpoken, printedParagraphs, speakable } from './lib/spoken-text.js';
 import { splitFrontMatter } from '../src/packs/validate/frontmatter.js';
 import { validateContent } from '../src/packs/validate/validate.js';
-import { Cue } from '../src/packs/schema/index.js';
+import { Cue } from '../src/packs/schema/audio.js';
+import { archivalClip } from '../src/packs/validate/archival-fixture.js';
 
 const ERA = '1941-pearl-harbor';
 
@@ -52,6 +56,20 @@ const temp = () => {
 afterAll(() => {
   for (const dir of temps) rmSync(dir, { recursive: true, force: true });
 });
+
+/** An `archival-audio.json` entry for the first beat of the era. */
+const splice = (over: Record<string, unknown> = {}) => {
+  const { startSec: _start, endSec: _end, ...provenance } = archivalClip();
+  return {
+    ...provenance,
+    beatId: `${ERA}:beat-the-two-clocks`,
+    afterTurnId: 't002',
+    file: 'speech.ogg',
+    ...over,
+  };
+};
+const listSplices = (root: string, ...splices: object[]) =>
+  writeFileSync(join(root, 'eras', ERA, 'archival-audio.json'), JSON.stringify(splices));
 
 const readJson = <T>(...path: string[]) => JSON.parse(readFileSync(join(...path), 'utf8')) as T;
 
@@ -290,6 +308,220 @@ describe('exportProject', () => {
       expect(chapterOf(out, 'ch01').sandtable_beat_id).toBe(`${ERA}:beat-the-two-clocks`);
     });
 
+    describe('with archival recordings', () => {
+      const ch01 = () => chapterOf(out, 'ch01');
+      const clips = () => ch01().archival_clips;
+      const again = () => exportProject({ era: ERA, out, root });
+      const edit = (change: (clips: StudioClip[]) => StudioClip[]) =>
+        writeFileSync(
+          join(out, 'scripts/ch01.json'),
+          JSON.stringify({ ...ch01(), archival_clips: change(clips() ?? []) }),
+        );
+
+      it('writes them as archival_clips.py reads them, and touches nothing else', () => {
+        const before = ch01();
+        expect(before).not.toHaveProperty('archival_clips');
+        listSplices(
+          root,
+          splice({
+            trimStartSec: 4.5,
+            trimDurationSec: 11,
+            vintageEq: false,
+            gainOffsetDb: -2,
+            fadeInSec: 0,
+            fadeOutSec: 0.6,
+            pauseBeforeSec: 0.8,
+            pauseAfterSec: 1,
+          }),
+        );
+        expect(again().written).toEqual(['ch01']);
+        expect(clips()).toEqual([
+          {
+            id: 'test-speech',
+            enabled: true,
+            file: 'speech.ogg',
+            title: 'A test speech',
+            speaker_name: 'A. Speaker',
+            source: 'Example Sound Archive',
+            date: '1914-08-06',
+            display_text: 'Dies ist eine Probe.',
+            after_turn_id: 't002',
+            trim_start_s: 4.5,
+            trim_duration_s: 11,
+            vintage_eq: false,
+            gain_offset_db: -2,
+            fade_in_s: 0,
+            fade_out_s: 0.6,
+            pause_before_s: 0.8,
+            pause_after_s: 1,
+          },
+        ]);
+        expect(ch01().turns).toEqual(before.turns);
+        expect(again().written).toEqual([]);
+      });
+
+      it("fills in the splicer's own defaults", () => {
+        listSplices(root, splice({ afterTurnId: undefined, afterTextMatch: 'hitokappu bay' }));
+        again();
+        expect(clips()![0]).toMatchObject({
+          after_text_match: 'hitokappu bay',
+          trim_start_s: 0,
+          vintage_eq: true,
+          gain_offset_db: -1,
+          fade_in_s: 0.3,
+          fade_out_s: 0.45,
+          pause_before_s: 1.3,
+          pause_after_s: 1.5,
+        });
+        expect(clips()![0]).not.toHaveProperty('trim_duration_s');
+        expect(clips()![0]).not.toHaveProperty('after_turn_id');
+      });
+
+      it('keeps what was changed in Audio Studio, and brings over what was not', () => {
+        listSplices(root, splice());
+        again();
+        const byHand = { ...clips()![0]!, id: 'by-hand', title: 'Added in Audio Studio' };
+        edit(([c]) => [{ ...c!, trim_start_s: 7, label: 'mine' }, byHand]);
+        expect(again().written).toEqual([]);
+        listSplices(root, splice({ trimStartSec: 2, title: 'A better title' }));
+        expect(again().written).toEqual(['ch01']);
+        expect(clips()).toMatchObject([
+          { trim_start_s: 7, label: 'mine', title: 'A better title' },
+          byHand,
+        ]);
+        // Out of the list, out of the script; what was added there stays.
+        listSplices(root);
+        again();
+        expect(clips()).toEqual([byHand]);
+      });
+
+      describe('in the order of the list', () => {
+        const ids = () => clips()!.map((c) => c.id);
+        const list = (...names: string[]) =>
+          listSplices(root, ...names.map((id) => splice({ id })));
+        const byHand = (c: StudioClip) => ({ ...c, id: 'by-hand' });
+        beforeEach(() => {
+          list('a', 'b');
+          again();
+        });
+
+        it('follows one that was reversed or added to', () => {
+          list('b', 'a');
+          expect(again().written).toEqual(['ch01']);
+          expect(ids()).toEqual(['b', 'a']);
+          list('b', 'new', 'a');
+          again();
+          expect(ids()).toEqual(['b', 'new', 'a']);
+          list('first', 'a', 'new');
+          again();
+          expect(ids()).toEqual(['first', 'a', 'new']);
+          expect(again().written).toEqual([]);
+        });
+
+        it('keeps a clip added in Audio Studio after the one it was put after', () => {
+          edit(([a, b]) => [a!, byHand(a!), b!]);
+          list('b', 'a');
+          again();
+          expect(ids()).toEqual(['b', 'a', 'by-hand']);
+        });
+
+        it('leaves an order made in Audio Studio, and fits a new one into it', () => {
+          edit(([a, b]) => [b!, a!]);
+          expect(again().written).toEqual([]);
+          list('a', 'new', 'b');
+          again();
+          expect(ids()).toEqual(['b', 'a', 'new']);
+          again();
+          expect(ids()).toEqual(['b', 'a', 'new']);
+        });
+
+        it('does not take a deletion in Audio Studio for a new order', () => {
+          list('a', 'b', 'c');
+          again();
+          edit(([a, , c]) => [a!, c!]);
+          list('c', 'b', 'a');
+          again();
+          expect(ids()).toEqual(['c', 'a']);
+        });
+      });
+
+      it('refuses a file changed in Audio Studio to one outside archival/', () => {
+        listSplices(root, splice());
+        again();
+        for (const file of [' /tmp/speech.ogg', '~/speech.ogg', '../speech.ogg']) {
+          edit(([c]) => [{ ...c!, file }]);
+          expect(again).toThrow(/test-speech: file .* archival\/ directory/);
+        }
+      });
+
+      it('does not bring back a clip deleted in Audio Studio, unless forced', () => {
+        listSplices(root, splice());
+        again();
+        edit(() => []);
+        again();
+        expect(clips()).toEqual([]);
+        exportProject({ era: ERA, out, root, force: true });
+        expect(clips()).toHaveLength(1);
+      });
+
+      it('refuses a turn that is not there, before writing anything', () => {
+        const before = readFileSync(join(out, 'scripts/ch01.json'), 'utf8');
+        for (const over of [
+          { afterTurnId: 't099' },
+          { afterTurnId: undefined, afterTextMatch: 'words nobody wrote' },
+        ]) {
+          listSplices(root, splice(over));
+          expect(again).toThrow(/test-speech: .* has no turn .* to follow/);
+        }
+        expect(readFileSync(join(out, 'scripts/ch01.json'), 'utf8')).toBe(before);
+        listSplices(root, splice({ afterTurnId: '__end__' }));
+        expect(again().written).toEqual(['ch01']);
+      });
+
+      describe('after words that are read aloud otherwise than printed', () => {
+        // t003 prints "0600 in Honolulu was 0130", which is read as "oh six hundred …".
+        const after = (afterTextMatch: string) => {
+          const { sandtable_beat_id: beatId } = chapterOf(out, 'ch03');
+          listSplices(root, splice({ beatId, afterTurnId: undefined, afterTextMatch }));
+        };
+
+        it.each([
+          ['oh six hundred in Honolulu', /as read aloud \(none, t003\)/],
+          ['0600 in Honolulu', /as read aloud \(t003, none\)/],
+        ])('refuses "%s", which Audio Studio can miss', (words, why) => {
+          const before = readFileSync(join(out, 'scripts/ch03.json'), 'utf8');
+          after(words);
+          expect(again).toThrow(why);
+          expect(readFileSync(join(out, 'scripts/ch03.json'), 'utf8')).toBe(before);
+        });
+
+        it('takes words of the same turn that are the same in both', () => {
+          after('in Honolulu was');
+          expect(again().written).toEqual(['ch03']);
+        });
+
+        it('refuses words an earlier turn has in only one of them', () => {
+          const edited = chapterOf(out, 'ch03');
+          edited.turns[0]!.spoken_override = `${edited.turns[0]!.text} [pause 1s] in Honolulu  was`;
+          writeFileSync(join(out, 'scripts/ch03.json'), JSON.stringify(edited));
+          after('in Honolulu was');
+          expect(again).toThrow(/\(t003, t001\)/);
+        });
+      });
+
+      it.each([
+        [{ licence: 'UNVERIFIED' }, /licence is flagged/],
+        [{ licence: 'CC BY 4.0' }, /not a public-domain statement/],
+        [{ file: ' /tmp/speech.ogg' }, /archival\/ directory/],
+        [{ archiveUrl: 'http://example.org' }, /archiveUrl/],
+        [{ transcript: undefined }, /transcript/],
+        [{ beatId: `${ERA}:beat-none` }, /no beat/],
+      ])('refuses one that is not cleared: %j', (over, why) => {
+        listSplices(root, splice(over));
+        expect(again).toThrow(why);
+      });
+    });
+
     it('recasts only when forced', () => {
       expect(() => exportProject({ era: ERA, out, root, voice: 'norah' })).toThrow(/--force/);
       exportProject({ era: ERA, out, root, voice: 'norah', force: true });
@@ -398,6 +630,25 @@ describe('wireNarration', () => {
   });
 });
 
+describe('segmentNames', () => {
+  // Digests worked out in Python by the expression in archival_clips.py.
+  it('names a stretch as Audio Studio does', () => {
+    const source = join(temp(), 'speech.ogg');
+    writeFileSync(source, 'OggS');
+    utimesSync(source, 1_700_000_000, 1_700_000_000);
+    const clip = { id: 'test-speech', file: 'speech.ogg' } as StudioClip;
+    const names = segmentNames(
+      { ...clip, trim_start_s: 5, trim_duration_s: 11, fade_in_s: 0.3, vintage_eq: true },
+      source,
+    );
+    expect(names.size).toBe(141);
+    expect(names).toContain('test-speech-543fd7098f2a22.wav');
+    expect(segmentNames({ ...clip, fade_out_s: 0, vintage_eq: false }, source)).toContain(
+      'test-speech-6fa7f4d396c8cc.wav',
+    );
+  });
+});
+
 describe('importProject', () => {
   let root: string;
   let from: string;
@@ -439,6 +690,17 @@ describe('importProject', () => {
       }),
     );
     clips(id, CLIP);
+    cut(id, ...(readJson<Chapter>(from, 'scripts', `${id}.json`).archival_clips ?? []));
+  };
+  /** The stretches of recordings that Audio Studio keeps when it renders `used`. */
+  const cut = (id: string, ...used: StudioClip[]) => {
+    const dir = join(from, 'renders', id, 'archival_cache');
+    rmSync(dir, { recursive: true, force: true });
+    mkdirSync(dir, { recursive: true });
+    for (const c of used) {
+      const [name] = segmentNames(c, join(from, 'archival', c.file));
+      writeFileSync(join(dir, name!), '');
+    }
   };
   const run = (over: Partial<ImportOptions> = {}) =>
     importProject({ era: ERA, from, root, voicesDir, ...over }, tools);
@@ -456,6 +718,8 @@ describe('importProject', () => {
     }
     from = join(root, 'project');
     exportProject({ era: ERA, out: from, root });
+    mkdirSync(join(from, 'archival'));
+    writeFileSync(join(from, 'archival/speech.ogg'), 'OggS');
     voicesDir = join(root, 'voices');
     mkdirSync(join(voicesDir, 'dave'), { recursive: true });
     writeFileSync(join(voicesDir, 'dave/ref1.wav'), 'RIFF one');
@@ -519,6 +783,280 @@ describe('importProject', () => {
       shared: { ...merged.shared, audio: withMine(merged.shared.audio) },
     };
     expect(messages(landed)).toEqual(messages(real));
+  });
+
+  describe('with archival recordings spliced in', () => {
+    /** Turns of 10 s, 0.5 s apart, with the recording after the second. */
+    const timed = (over: Record<string, unknown> = {}) => {
+      const turns: Record<string, unknown>[] = recordOf('ch01').map((t, i) => ({
+        ...t,
+        pause_before_s: i ? 0.5 : 0,
+        duration_s: 10,
+      }));
+      turns.splice(2, 0, {
+        id: 'test-speech',
+        kind: 'archival',
+        archival: true,
+        speaker: 'archival',
+        speaker_name: 'A. Speaker',
+        title: 'A test speech',
+        source: 'Example Sound Archive',
+        date: '1914-08-06',
+        file: 'speech.ogg',
+        display_text: 'Dies ist eine Probe.',
+        spoken_text: '',
+        pause_before_s: 1.3,
+        duration_s: 11.234,
+        qa: { mode: 'archival', passed: true },
+        ...over,
+      });
+      return turns;
+    };
+    const lengthOf = (turns: Record<string, unknown>[]) =>
+      turns.reduce((n, t) => n + Number(t.pause_before_s) + Number(t.duration_s), 0);
+    const bring = (duration = lengthOf(timed()), over: Partial<ImportOptions> = {}) =>
+      importProject(
+        { era: ERA, from, root, voicesDir, ...over },
+        { duration: () => duration, encode },
+      );
+
+    beforeEach(() => {
+      listSplices(root, splice());
+      exportProject({ era: ERA, out: from, root });
+    });
+
+    it('records when each is heard, and still credits the narration to Dave', async () => {
+      render('ch01', { turns: timed() });
+      const { warnings } = await bring();
+      expect(warnings).toEqual(['ch01: not marked approved in Audio Studio']);
+      const cue = cueOf();
+      // 10 + 0.5 + 10 + 1.3, then 11.234 of it.
+      expect(cue.archivalClips).toEqual([archivalClip({ startSec: 21.8, endSec: 33.034 })]);
+      expect(cue.provenance.voice).toMatch(/^Dave Tashner, cloned/);
+      expect(cue.credit).toMatch(/Archival recordings: A test speech \(Example Sound Archive\)\.$/);
+    });
+
+    it.each([{ kind: undefined }, { archival: undefined }])(
+      'knows one by kind or by flag: %j',
+      async (over) => {
+        render('ch01', { turns: timed(over) }, 'meta.json');
+        await bring();
+        expect(cueOf().archivalClips).toHaveLength(1);
+      },
+    );
+
+    it('takes one that runs to the very end of a master measured a hair shorter', async () => {
+      const turns = timed();
+      turns.push(...turns.splice(2, 1));
+      listSplices(root, splice({ afterTurnId: '__end__' }));
+      exportProject({ era: ERA, out: from, root });
+      render('ch01', { turns });
+      const { warnings } = await bring(54.02);
+      expect(warnings).toHaveLength(1);
+      expect(cueOf()).toMatchObject({ duration: 54.02, archivalClips: [{ endSec: 54.02 }] });
+    });
+
+    it('goes on checking the narration against the page and the voice', async () => {
+      const drifted = timed();
+      drifted[1]!.spoken_text = 'Something else.';
+      render('ch01', { turns: drifted });
+      await expect(bring()).rejects.toThrow(/not the page/);
+      render('ch01', { turns: timed({ kind: 'narration', archival: false }) });
+      await expect(bring()).rejects.toThrow(/read by archival, dave/);
+      render('ch01', { turns: timed() });
+      clips('ch01', DESIGNED);
+      await expect(bring()).rejects.toThrow(/may not be Dave's voice/);
+      render('ch01', { turns: timed().filter((t) => t.archival) });
+      await expect(bring()).rejects.toThrow(/no narration/);
+      expect(existsSync(audio())).toBe(false);
+    });
+
+    it.each([
+      [{ id: 'somebody-else' }, /archival-audio\.json does not list/],
+      [{ file: 'other.ogg' }, /spliced from other\.ogg/],
+      [{ file: undefined }, /spliced from a file the render does not name, not speech\.ogg/],
+      [{ file: '' }, /spliced from a file the render does not name/],
+      [{ display_text: 'Dies ist etwas anderes.' }, /transcript of archival clip/],
+      [{ title: 'Another speech' }, /the title of archival clip test-speech is "Another speech"/],
+      [{ speaker_name: 'B. Speaker' }, /the speaker of archival clip/],
+      [{ source: 'Another Archive' }, /the source of archival clip/],
+      [{ date: '1939-09-03' }, /the date of archival clip/],
+      [{ date: undefined }, /the date of archival clip test-speech is "" in the render/],
+      [{ duration_s: undefined }, /no telling when/],
+    ])('refuses one it cannot vouch for: %j', async (over, why) => {
+      render('ch01', { turns: timed(over) });
+      await expect(bring(55)).rejects.toThrow(why);
+      expect(existsSync(audio())).toBe(false);
+    });
+
+    describe('cut to an excerpt', () => {
+      const excerpt = { trimStartSec: 5, trimDurationSec: 11 };
+      const script = () => join(from, 'scripts/ch01.json');
+      /** What somebody does by hand in Audio Studio, before a render or after it. */
+      const edit = (change: (c: StudioClip[]) => StudioClip[]) => {
+        const chapter = readJson<Chapter>(script());
+        const archival_clips = change(chapter.archival_clips!);
+        writeFileSync(script(), JSON.stringify({ ...chapter, archival_clips }));
+      };
+      const trim = (over: Partial<StudioClip>) => edit(([c]) => [{ ...c!, ...over }]);
+      const rendered = async (seconds = 11) => {
+        const turns = timed({ duration_s: seconds });
+        render('ch01', { turns });
+        return bring(lengthOf(turns));
+      };
+      beforeEach(() => {
+        listSplices(root, splice(excerpt));
+        exportProject({ era: ERA, out: from, root });
+      });
+
+      it('takes the one that is listed', async () => {
+        await rendered();
+        expect(cueOf().archivalClips).toHaveLength(1);
+      });
+
+      it.each<[Partial<StudioClip>, number, string]>([
+        [{ trim_start_s: 25, trim_duration_s: 2 }, 2, '2 s from 25 s'],
+        [{ trim_start_s: 25 }, 11, '11 s from 25 s'],
+        [{ trim_duration_s: undefined }, 11, 'all from 5 s'],
+      ])('refuses another chosen by hand: %j', async (over, seconds, plays) => {
+        trim(over);
+        await expect(rendered(seconds)).rejects.toThrow(
+          `plays ${plays} in Audio Studio, and archival-audio.json lists 11 s from 5 s`,
+        );
+        expect(existsSync(audio())).toBe(false);
+      });
+
+      it('takes one chosen by hand once it is listed, with its own transcript', async () => {
+        trim({ trim_start_s: 25, trim_duration_s: 2 });
+        const transcript = 'Eine Probe.';
+        listSplices(root, splice({ trimStartSec: 25, trimDurationSec: 2, transcript }));
+        // Listed, but the render still has the words of the old one.
+        await expect(rendered(2)).rejects.toThrow(/transcript of archival clip/);
+        exportProject({ era: ERA, out: from, root });
+        const turns = timed({ duration_s: 2, display_text: transcript });
+        render('ch01', { turns });
+        await bring(lengthOf(turns));
+        expect(cueOf().archivalClips).toMatchObject([{ transcript, startSec: 21.8, endSec: 23.8 }]);
+      });
+
+      it('refuses a render of another length than the trim', async () => {
+        await expect(rendered(2)).rejects.toThrow(/lasts 2 s in the render and is trimmed to 11 s/);
+      });
+
+      it('refuses one the script no longer has', async () => {
+        edit(() => []);
+        await expect(rendered()).rejects.toThrow(/no longer in the chapter's script/);
+      });
+
+      it('refuses one the script changed to while another was being rendered', async () => {
+        const turns = timed({ duration_s: 11 });
+        render('ch01', { turns });
+        // The master is newer than the script and the length is right, but this was cut.
+        const [listed] = readJson<Chapter>(script()).archival_clips!;
+        const other = { ...listed!, trim_start_s: 60 };
+        for (const used of [[other], [listed!, other]]) {
+          cut('ch01', ...used);
+          await expect(bring(lengthOf(turns))).rejects.toThrow(
+            /no telling which part of speech\.ogg .* is not 11 s from 5 s of speech\.ogg/,
+          );
+        }
+        cut('ch01');
+        await expect(bring(lengthOf(turns))).rejects.toThrow(/no record of the part/);
+        expect(existsSync(audio())).toBe(false);
+        cut('ch01', listed!);
+        await bring(lengthOf(turns));
+        expect(cueOf().archivalClips).toHaveLength(1);
+      });
+
+      it('refuses a recording replaced or removed since the render', async () => {
+        const turns = timed({ duration_s: 11 });
+        render('ch01', { turns });
+        const file = join(from, 'archival/speech.ogg');
+        writeFileSync(file, 'OggS, another');
+        await expect(bring(lengthOf(turns))).rejects.toThrow(/speech\.ogg as it is now/);
+        rmSync(file);
+        await expect(bring(lengthOf(turns))).rejects.toThrow(/is not there to check it against/);
+        expect(existsSync(audio())).toBe(false);
+      });
+
+      it('goes by the clip that is played when the script has it twice', async () => {
+        const off = (c: StudioClip) => ({ ...c, enabled: false });
+        edit(([c]) => [off(c!), { ...c!, trim_start_s: 60 }]);
+        await expect(rendered()).rejects.toThrow(/plays 11 s from 60 s in Audio Studio/);
+        edit(([c]) => [c!, c!].map((x) => ({ ...x, enabled: true, trim_start_s: 5 })));
+        await expect(rendered()).rejects.toThrow(/has archival clip test-speech 2 times/);
+        edit(([c]) => [off(c!)]);
+        await expect(rendered()).rejects.toThrow(/or is disabled there/);
+        expect(existsSync(audio())).toBe(false);
+      });
+
+      it('refuses a script changed since the render, even back to what is listed', async () => {
+        const turns = timed({ duration_s: 11 });
+        render('ch01', { turns });
+        const later = new Date(Date.now() + 5000);
+        utimesSync(script(), later, later);
+        await expect(bring(lengthOf(turns))).rejects.toThrow(/has changed since the render/);
+        expect(existsSync(audio())).toBe(false);
+      });
+    });
+
+    it.each([
+      { file: 'other.ogg' },
+      { file: undefined },
+      { speaker_name: 'B. Speaker' },
+      { source: 'Another Archive' },
+    ])('refuses a render whose two records name different recordings: %j', async (over) => {
+      for (const [transcript, meta] of [
+        [timed(), timed(over)],
+        [timed(over), timed()],
+      ]) {
+        render('ch01', { turns: transcript });
+        render('ch01', { turns: meta }, 'meta.json');
+        await expect(bring()).rejects.toThrow(/describe different readings/);
+      }
+      expect(existsSync(audio())).toBe(false);
+    });
+
+    it.each(['pause_before_s', 'duration_s'])(
+      'refuses a render whose two records differ on the %s of the narration, at the same total',
+      async (field) => {
+        const other = timed();
+        other[1]![field] = Number(other[1]![field]) + 0.25;
+        other[3]![field] = Number(other[3]![field]) - 0.25;
+        expect(lengthOf(other)).toBeCloseTo(lengthOf(timed()));
+        for (const [transcript, meta] of [
+          [timed(), other],
+          [other, timed()],
+        ]) {
+          render('ch01', { turns: transcript });
+          render('ch01', { turns: meta }, 'meta.json');
+          await expect(bring()).rejects.toThrow(/describe different readings/);
+        }
+        expect(existsSync(audio())).toBe(false);
+        render('ch01', { turns: timed() }, 'transcript.json');
+        await bring();
+        expect(cueOf().archivalClips).toHaveLength(1);
+      },
+    );
+
+    it('refuses a master that is not as long as its turns', async () => {
+      render('ch01', { turns: timed() });
+      await expect(bring(90)).rejects.toThrow(/no telling when/);
+    });
+
+    it('says when one was left out, or put after another turn', async () => {
+      render('ch01');
+      expect((await bring()).warnings).toContain(
+        'ch01: archival clip test-speech is not in the render',
+      );
+      expect(cueOf()).not.toHaveProperty('archivalClips');
+      const turns = timed();
+      turns.push(...turns.splice(2, 1));
+      render('ch01', { turns });
+      expect((await bring()).warnings).toContainEqual(
+        expect.stringContaining('does not follow the turn it was meant to'),
+      );
+    });
   });
 
   it('refuses a reading that is not the page, and writes nothing at all', async () => {

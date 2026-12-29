@@ -108,3 +108,22 @@ holds for it, and it adds these.
 - **Provenance names the voice.** `provenance.voice` says whose it is, whether
   it was read or cloned, and on whose consent. The validator refuses narration
   without it, or with a blank or a placeholder in its place.
+
+## Amendment — 2026-12-28: historical recordings (`sand-4ft.9`)
+
+A reading may have recordings from the period spliced into it, and a document
+card may play one whole (`role: "archival"`). Both follow the narration rules:
+−16 LUFS, the score ducks, nothing plays until it is asked.
+
+- **Each carries its own provenance.** `archivalClips` on the cue says who is
+  speaking, when, which archive holds it and where, on what public-domain basis, and the
+  words. The validator refuses one that is missing any of these, or whose
+  licence is not one of the public-domain statements in
+  `src/packs/validate/archival.ts`. An open licence such as CC BY is refused:
+  it still has an owner.
+- **"The page is the transcript" has one exception.** A spliced recording is not
+  on the page, so while it is heard the player prints its attribution, transcript
+  and translation in a live region. The narration round it is still checked word
+  for word against the beat.
+- **One voice at a time.** A card's player can be open beside the beat's.
+  Starting either stops the other.

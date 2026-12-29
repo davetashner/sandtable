@@ -5,7 +5,9 @@
 #   2. every media.json has the fields the imagery policy requires and is not
 #      flagged BLOCKED / UNVERIFIED / UNKNOWN
 #   3. no image binaries are tracked in git (they live in S3 — decision 0004)
-#   4. every cue.json carries its provenance, and no audio binaries are tracked
+#   4. every cue.json carries its provenance, every historical recording in one
+#      (or listed in an era's archival-audio.json) its own, and no audio
+#      binaries are tracked
 #   5. the generated index.json the app reads still covers every manifest
 set -euo pipefail
 
@@ -77,13 +79,40 @@ if git ls-files -z -- 'content/**/*.png' 'content/**/*.jpg' 'content/**/*.jpeg' 
   git ls-files -- 'content/**/*.png' 'content/**/*.jpg' 'content/**/*.webp' | sed 's/^/    /'
 fi
 
+# What a historical recording owes its listener (`sand-4ft.9`), for the clips in
+# a cue and the splices an era asks for. `src/packs/validate/archival.ts` also
+# asks that the licence is a public-domain one; this runs where there is no Node.
+# shellcheck disable=SC2016 # a jq program, not shell expansions
+archival_filter='
+  def flagged: tostring
+    | test("(^|[^\\p{L}\\p{N}])(BLOCKED|UNVERIFIED|UNKNOWN|HOLD|TODO|TBD)($|[^\\p{L}\\p{N}])"; "i");
+  # In text that may use those words in earnest, one in capitals, "tbd", or one
+  # that is all the text says of itself.
+  def flagged_text: tostring
+    | test("(^|[^\\p{L}\\p{N}])(BLOCKED|UNVERIFIED|UNKNOWN|HOLD|TODO|[Tt][Bb][Dd])($|[^\\p{L}\\p{N}])")
+      or test("^[^\\p{L}\\p{N}]*((title|date|transcript|translation|language|credit)[^\\p{L}\\p{N}]+(is[^\\p{L}\\p{N}]+)?)?(BLOCKED|UNVERIFIED|UNKNOWN|HOLD|TODO|TBD)[^\\p{L}\\p{N}]*$"; "i");
+  def provenance:
+    . as $clip
+    | (
+        (("source", "archiveUrl", "date", "transcript", "licence", "speaker", "title")
+          | select($clip[.] // "" | tostring | test("^\\s*$")) | "missing ." + .),
+        (if $clip.archiveUrl // "" | tostring | test("^https://[^/\\s]+\\.") then empty
+         else ".archiveUrl is not an https:// address" end),
+        (("licence", "speaker", "source")
+          | select($clip[.] // "" | flagged) | "." + . + " is a placeholder"),
+        (("title", "date", "archiveUrl", "transcript", "language", "translation")
+          | select($clip[.] // "" | flagged_text) | "." + . + " is a placeholder")
+      )
+    | "archival clip \($clip.id // "(no id)"): " + .;
+'
+
 echo "4) score cues"
 # `.loop` is asked for by presence, not truth. `.loop // empty` treats `false`
 # as absent, so the first cue authored with "loop": false would be rejected for
 # missing the field it just declared (`sand-pmz.30`). Every cue today is
 # `loop: true`, which is why nothing caught it.
 # shellcheck disable=SC2016 # a jq program, not shell expansions
-check_manifests content/shared/audio cue.json '
+check_manifests content/shared/audio cue.json "$archival_filter"'
   def blank: (. // "") == "";
   (
     (if .id | blank then "missing .id" else empty end),
@@ -101,8 +130,25 @@ check_manifests content/shared/audio cue.json '
     # Same bar as the imagery policy: no placeholders in a shipped manifest.
     (if [.provenance.licence, .provenance.tool, ."$comment"]
         | map(tostring) | join(" ") | test("BLOCKED|UNVERIFIED|UNKNOWN|HOLD|TODO|TBD"; "i")
-     then "cue is flagged BLOCKED/UNVERIFIED/UNKNOWN/HOLD/TODO — resolve before merging" else empty end)
+     then "cue is flagged BLOCKED/UNVERIFIED/UNKNOWN/HOLD/TODO — resolve before merging" else empty end),
+    (if .role == "archival" and ((.archivalClips // []) | length) == 0
+     then "an archival cue needs .archivalClips" else empty end),
+    (if has("archivalClips") or .role == "archival"
+     then ("title", "credit") as $field
+       | select(.[$field] // "" | tostring | test("^\\s*$") or flagged_text)
+       | "." + $field + " is blank or a placeholder"
+     else empty end),
+    (if has("archivalClips") and (.role // "cue" | . != "narration" and . != "archival")
+     then ".archivalClips is only for narration and archival cues" else empty end),
+    (.duration as $duration | (.archivalClips // [])[]
+      | provenance,
+        (if (.startSec | type) == "number" and (.endSec | type) == "number"
+            and .startSec >= 0 and .startSec < .endSec and .endSec <= $duration
+         then empty
+         else "archival clip \(.id // "(no id)"): startSec-endSec is not a stretch of the cue" end))
   ) | input_filename + ": " + .'
+check_manifests content/eras archival-audio.json "$archival_filter"'
+  .[] | provenance | input_filename + ": " + .'
 
 echo "5) no tracked audio binaries"
 if git ls-files -z -- 'content/**/*.wav' 'content/**/*.aif' 'content/**/*.aiff' 'content/**/*.flac' 'content/**/*.mp3' 'content/**/*.m4a' 'content/**/*.opus' 'content/**/*.ogg' | grep -qz .; then

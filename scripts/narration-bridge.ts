@@ -16,6 +16,10 @@
  * Timings reads a render and prints when each paragraph and sentence is spoken,
  * for a beat's `mapCues` (sand-4ft.5). It writes nothing.
  *
+ * A beat may have historical recordings spliced into it, listed in the era's
+ * `archival-audio.json` (`sand-4ft.9`). Export hands them to Audio Studio's
+ * splicer, and import records when in the reading each one is heard.
+ *
  * Three things it will not do:
  *
  *   - **Undo work done by ear.** Exporting again rewrites a chapter only if its
@@ -27,7 +31,8 @@
  *     one that left no record of what was spoken.
  *   - **Guess whose voice it is.** The render says who read it, not the current
  *     cast. It is Dave's only if the clips it was cloned from are Dave's own;
- *     anything else needs `--voice-note`.
+ *     anything else needs `--voice-note`. A historical speaker is not the
+ *     narrator, and is credited only from `archival-audio.json`.
  *
  * Masters are copied beside their manifests and git ignores them. Nothing here
  * talks to the network: publishing is `npm run audio -- --upload`.
@@ -43,6 +48,7 @@ import {
   openSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   renameSync,
   rmSync,
   statSync,
@@ -52,13 +58,20 @@ import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { format, resolveConfig } from 'prettier';
+import { ArchivalFile, ArchivalSplice, Cue } from '../src/packs/schema/audio.js';
 import {
   BeatFrontMatter,
-  Cue,
   Pack,
+  type ArchivalClip,
   type BeatFrontMatter as FrontMatter,
 } from '../src/packs/schema/index.js';
-import { BEATS_DIR, CUE_MANIFEST, PACK_FILE } from '../src/packs/schema/files.js';
+import {
+  ARCHIVAL_AUDIO_FILE,
+  BEATS_DIR,
+  CUE_MANIFEST,
+  PACK_FILE,
+} from '../src/packs/schema/files.js';
+import { clipProblems, provenanceProblems } from '../src/packs/validate/archival.js';
 import { splitFrontMatter } from '../src/packs/validate/frontmatter.js';
 import { probe } from './audio-pipeline.js';
 import { glossaryFor } from './lib/narration-glossary.js';
@@ -84,6 +97,8 @@ export interface Era {
   id: string;
   pack: Pack;
   beats: Beat[];
+  /** The historical recordings to splice in, from `archival-audio.json`. */
+  splices: ArchivalSplice[];
 }
 
 /**
@@ -131,7 +146,27 @@ export function readEra(era: string, root = 'content'): Era {
     return { meta: BeatFrontMatter.parse(split.data), file, body: split.body };
   });
   if (!beats.length) fail(`${id} has no beats to narrate`);
-  return { id, pack, beats: orderBeats(beats, pack) };
+  const splices = readSplices(join(eras, id, ARCHIVAL_AUDIO_FILE), beats);
+  return { id, pack, beats: orderBeats(beats, pack), splices };
+}
+
+/** An era's splices, refused before anything is rendered unless they are cleared for use. */
+function readSplices(path: string, beats: Beat[]): ArchivalSplice[] {
+  const parsed = ArchivalSplice.array().safeParse(readJson(path) ?? []);
+  if (!parsed.success)
+    fail(
+      `${path}: ${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`,
+    );
+  const splices = parsed.data;
+  const ids = splices.map((s) => s.id);
+  const beatIds = new Set(beats.map((b) => b.meta.id));
+  const problems = [
+    ...splices.flatMap(provenanceProblems),
+    ...ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `${id} is listed twice`),
+    ...splices.filter((s) => !beatIds.has(s.beatId)).map((s) => `${s.id}: no beat ${s.beatId}`),
+  ];
+  if (problems.length) fail(`${path}: ${problems.join('; ')}`);
+  return splices;
 }
 
 // ------------------------------------------------------- Audio Studio's files
@@ -148,6 +183,29 @@ export interface Turn {
   [extra: string]: unknown;
 }
 
+/** An `archival_clips` entry, as Audio Studio's `tools/archival_clips.py` reads it. */
+export interface StudioClip {
+  id: string;
+  enabled?: boolean;
+  file: string;
+  title: string;
+  speaker_name: string;
+  source: string;
+  date: string;
+  display_text: string;
+  after_turn_id?: string;
+  after_text_match?: string;
+  trim_start_s: number;
+  trim_duration_s?: number;
+  vintage_eq: boolean;
+  gain_offset_db: number;
+  fade_in_s: number;
+  fade_out_s: number;
+  pause_before_s: number;
+  pause_after_s: number;
+  [extra: string]: unknown;
+}
+
 export interface Chapter {
   number: number;
   title: string;
@@ -159,6 +217,9 @@ export interface Chapter {
   /** Digest of the title and prose exported, to tell a new beat from an edited script. */
   sandtable_text_sha256: string;
   turns: Turn[];
+  archival_clips?: StudioClip[];
+  /** The clips as last exported, in order, to tell an edit made in Audio Studio from a new splice. */
+  sandtable_archival?: StudioClip[];
   [extra: string]: unknown;
 }
 
@@ -274,6 +335,124 @@ export function buildChapter(
   };
 }
 
+/** The splicer's own defaults, written out so the script says what will be heard. */
+const studioClip = (s: ArchivalSplice): StudioClip => ({
+  id: s.id,
+  enabled: true,
+  file: s.file,
+  title: s.title,
+  speaker_name: s.speaker,
+  source: s.source,
+  date: s.date,
+  display_text: s.transcript,
+  ...(s.afterTurnId === undefined ? {} : { after_turn_id: s.afterTurnId }),
+  ...(s.afterTextMatch === undefined ? {} : { after_text_match: s.afterTextMatch }),
+  trim_start_s: s.trimStartSec ?? 0,
+  ...(s.trimDurationSec === undefined ? {} : { trim_duration_s: s.trimDurationSec }),
+  vintage_eq: s.vintageEq ?? true,
+  gain_offset_db: s.gainOffsetDb ?? -1,
+  fade_in_s: s.fadeInSec ?? 0.3,
+  fade_out_s: s.fadeOutSec ?? 0.45,
+  pause_before_s: s.pauseBeforeSec ?? 1.3,
+  pause_after_s: s.pauseAfterSec ?? 1.5,
+});
+
+/** `wanted`, but for each field changed in Audio Studio since `exported` was written. */
+function mergeClip(
+  current: StudioClip,
+  exported: StudioClip | undefined,
+  wanted: StudioClip,
+): StudioClip {
+  const merged: Record<string, unknown> = {};
+  for (const key of new Set([...Object.keys(wanted), ...Object.keys(current)])) {
+    const edited = exported ? !isDeepStrictEqual(current[key], exported[key]) : key in current;
+    const value = edited ? current[key] : wanted[key];
+    if (value !== undefined) merged[key] = value;
+  }
+  return merged as StudioClip;
+}
+
+/** A turn's words without Audio Studio's `[pause 0.8s]` marks, as it matches them. */
+const matchable = (text: string) =>
+  text
+    .replace(/\[pause\s+\d+(?:\.\d+)?\s*s?\]/gi, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .toLowerCase();
+
+/**
+ * Audio Studio puts a clip whose anchor it cannot find at the end of the
+ * chapter, and says nothing. It looks for `after_text_match` in each turn's
+ * `display_text` and takes the first. A render puts the printed `text` there,
+ * and a re-stitch of its takes the `spoken_override`, so the words have to find
+ * the same turn in both.
+ */
+function checkAnchor(clip: StudioClip, turns: Turn[], beat: string): void {
+  if (clip.enabled === false) return;
+  const { after_turn_id: id, after_text_match: match } = clip;
+  if (turns.some((t) => t.id === clip.id)) fail(`archival clip ${clip.id} has the id of a turn`);
+  if (id && (id === '__end__' || turns.some((t) => t.id === id))) return;
+  const words = match?.trim().toLowerCase();
+  if (words) {
+    const printed = turns.findIndex((t) => matchable(t.text).includes(words));
+    const spoken = turns.findIndex((t) => matchable(t.spoken_override || t.text).includes(words));
+    if (printed >= 0 && printed === spoken) return;
+    if (printed !== spoken)
+      fail(
+        `archival clip ${clip.id}: “${match}” is not in the same turn of ${beat} as printed and as read aloud (${[printed, spoken].map((i) => turns[i]?.id ?? 'none').join(', ')}). Use words that are the same in both, or afterTurnId`,
+      );
+  }
+  fail(
+    `archival clip ${clip.id}: ${beat} has no turn ${[id, match && `reading “${match}”`].filter(Boolean).join(' or ')} to follow`,
+  );
+}
+
+/** `order`, with each clip that only `other` has put after the one it follows there. */
+function weave(order: StudioClip[], other: StudioClip[]): StudioClip[] {
+  const woven = [...order];
+  other.forEach((clip, i) => {
+    if (!woven.includes(clip)) woven.splice(i ? woven.indexOf(other[i - 1]!) + 1 : 0, 0, clip);
+  });
+  return woven;
+}
+
+/**
+ * A chapter with its beat's splices as `archival_clips`. A clip added in Audio
+ * Studio stays, as does a field changed there and a clip deleted there; one
+ * taken out of `archival-audio.json` goes.
+ *
+ * Audio Studio plays the clips after one turn in the order they are listed.
+ * That is the order of `archival-audio.json`, unless they have been put in
+ * another in Audio Studio since they were exported.
+ */
+export function withArchival(chapter: Chapter, splices: ArchivalSplice[]): Chapter {
+  const exported = new Map(chapter.sandtable_archival?.map((c) => [c.id, c]));
+  const wanted = new Map(splices.map((s) => [s.id, studioClip(s)]));
+  if (!wanted.size && !exported.size) return chapter;
+  const kept = (chapter.archival_clips ?? []).flatMap((c) => {
+    const want = wanted.get(c.id);
+    if (want) return [mergeClip(c, exported.get(c.id), want)];
+    return exported.has(c.id) ? [] : [c];
+  });
+  const listed = [...wanted.values()].flatMap((want) => {
+    const here = kept.find((c) => c.id === want.id);
+    return here ? [here] : exported.has(want.id) ? [] : [want];
+  });
+  const order = kept.map((c) => c.id).filter((id) => wanted.has(id));
+  const exportedOrder = [...exported.keys()].filter((id) => order.includes(id));
+  const clips = isDeepStrictEqual(order, exportedOrder) ? weave(listed, kept) : weave(kept, listed);
+  for (const c of clips) {
+    if (!wanted.has(c.id)) continue;
+    // Checked after the merge: `file` may have been changed in Audio Studio.
+    const file = ArchivalFile.safeParse(c.file);
+    if (!file.success)
+      fail(
+        `archival clip ${c.id}: file ${JSON.stringify(c.file)} ${file.error.issues[0]!.message}`,
+      );
+    checkAnchor(c, chapter.turns, chapter.sandtable_beat_id);
+  }
+  return { ...chapter, archival_clips: clips, sandtable_archival: [...wanted.values()] };
+}
+
 export interface ExportOptions {
   era: string;
   out?: string;
@@ -329,9 +508,14 @@ export function exportProject(opts: ExportOptions): ExportReport {
     const number = numberOf.get(beat.meta.id) ?? ++last;
     const id = chapterId(number);
     const previous = opts.force ? undefined : existing.get(id);
-    const chapter = buildChapter(beat, number, voice, previous);
-    prose.push(...chapter.turns.map((t) => t.text));
-    if (previous?.sandtable_text_sha256 === chapter.sandtable_text_sha256) report.kept.push(id);
+    const built = buildChapter(beat, number, voice, previous);
+    prose.push(...built.turns.map((t) => t.text));
+    const same = previous?.sandtable_text_sha256 === built.sandtable_text_sha256;
+    const chapter = withArchival(
+      same ? previous : built,
+      era.splices.filter((s) => s.beatId === beat.meta.id),
+    );
+    if (same && isDeepStrictEqual(chapter, previous)) report.kept.push(id);
     else {
       report.written.push(id);
       files.set(`scripts/${id}.json`, json(chapter));
@@ -403,16 +587,30 @@ const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 // ------------------------------------------------------------------- import
 
 interface RenderTurn {
+  id?: string;
   speaker: string;
   /** The turn as scripted, and as sent to the speech model after the glossary. */
   display_text: string;
   spoken_text: string;
   manual?: boolean;
+  /** A historical recording spliced in. Its words are not on the page, nor its voice Dave's. */
+  kind?: string;
+  archival?: boolean;
+  file?: string;
+  /** What Audio Studio was told the recording is, copied from the script it rendered. */
+  title?: string;
+  speaker_name?: string;
+  source?: string;
+  date?: string;
+  pause_before_s?: number;
+  duration_s?: number;
   /** `mode` is "clone", or "design" for a voice made up from a description. */
   qa?: { engine?: string; mode?: string; manual?: boolean };
 }
 
 const isManual = (t: RenderTurn) => Boolean(t.manual || t.qa?.manual);
+
+const isArchival = (t: RenderTurn) => t.kind === 'archival' || t.archival === true;
 
 /** What a render says about itself. */
 interface RenderMeta {
@@ -424,14 +622,16 @@ interface RenderMeta {
   turns?: RenderTurn[];
 }
 
-/** Whether a record says, for every turn, who spoke and what was spoken. */
+/** Whether a record says, for every narrated turn, who spoke and what was spoken. */
 function isComplete(record?: RenderMeta): boolean {
   const turns: unknown = record?.turns;
   return (
     Array.isArray(turns) &&
     turns.length > 0 &&
-    turns.every((t: Partial<RenderTurn> | null) =>
-      [t?.speaker, t?.display_text, t?.spoken_text].every((v) => typeof v === 'string'),
+    turns.every(
+      (t: RenderTurn | null) =>
+        (t && isArchival(t)) ||
+        [t?.speaker, t?.display_text, t?.spoken_text].every((v) => typeof v === 'string'),
     )
   );
 }
@@ -440,16 +640,217 @@ function isComplete(record?: RenderMeta): boolean {
  * The record of a render. Audio Studio writes `transcript.json`; a `meta.json`
  * may stand in for it, but only if it is complete, and never against it.
  * `turns` is absent when neither file is evidence of what was read.
+ *
+ * With an archival recording in it, the two must also agree on the length of
+ * every turn and pause. The narration before a recording is what says when it
+ * is heard, and lengths that differ can still add up to the same total.
  */
 function readRender(dir: string): RenderMeta {
   const transcript = readJson<RenderMeta>(join(dir, 'transcript.json'));
   const meta = readJson<RenderMeta>(join(dir, 'meta.json'));
   const complete = [transcript, meta].filter(isComplete);
-  const said = complete.map((r) => r!.turns!.map((t) => [t.speaker, t.spoken_text]));
+  const spliced = complete.some((r) => r!.turns!.some(isArchival));
+  const said = complete.map((r) =>
+    r!.turns!.map((t) => [
+      ...(isArchival(t)
+        ? ['archival', t.id, t.file, t.display_text, t.title, t.speaker_name, t.source, t.date]
+        : [t.speaker, t.spoken_text]),
+      ...(spliced ? [t.pause_before_s, t.duration_s] : []),
+    ]),
+  );
   if (said.length === 2 && !isDeepStrictEqual(said[0], said[1]))
     fail(`transcript.json and meta.json in ${dir} describe different readings`);
   const { turns: _turns, ...rest } = { ...meta, ...transcript };
   return complete[0] ? { ...rest, ...complete[0] } : rest;
+}
+
+const squash = (text: string) => text.normalize('NFC').replace(/\s+/g, ' ').trim();
+const toMs = (seconds: number) => Number(seconds.toFixed(3));
+/** How far a master's length may be from the sum of its turns: an encoder's padding. */
+const LENGTH_SLACK_S = 0.5;
+/** How far a recording's length in a render may be from the length it was trimmed to. */
+const TRIM_SLACK_S = 0.1;
+
+/** The part of the file a clip plays, as `archival_clips.py` reads its trims: to the millisecond. */
+function excerptOf(clip: StudioClip): string {
+  const start = Number(clip.trim_start_s ?? 0);
+  const length = Number(clip.trim_duration_s ?? 0);
+  return `${length > 0 ? `${toMs(length)} s` : 'all'} from ${toMs(Math.max(0, start))} s`;
+}
+
+/** A number as Python's `str(float(x))` writes it. */
+const pyFloat = (n: number) => (Number.isInteger(n) ? n.toFixed(1) : String(n));
+
+/**
+ * The names `_prepare_archival_segment` in `archival_clips.py` may give the
+ * stretch it cuts for a clip: `<id>-<digest>.wav`. The digest covers the file's
+ * size and time, the trims, the fades, the EQ and the loudness aimed at. A
+ * render does not record that last one, so there is a name for each it can be.
+ */
+export function segmentNames(clip: StudioClip, source: string): Set<string> {
+  const { size, mtimeNs } = statSync(source, { bigint: true });
+  const length = clip.trim_duration_s as number | null | undefined;
+  const cut = [
+    basename(realpathSync(source)),
+    size,
+    mtimeNs,
+    Number(clip.trim_start_s || 0).toFixed(3),
+    length === undefined || length === null ? 'None' : pyFloat(Number(length)),
+    Number(clip.fade_in_s ?? 0.3).toFixed(2),
+    Number(clip.fade_out_s ?? 0.45).toFixed(2),
+    clip.vintage_eq === undefined || clip.vintage_eq ? 'True' : 'False',
+  ].join(':');
+  const names = new Set<string>();
+  // It holds the loudness between -30 and -16 LUFS, in steps of 0.1.
+  for (let tenths = 160; tenths <= 300; tenths++) {
+    const digest = createHash('sha256').update(`${cut}:-${(tenths / 10).toFixed(1)}:v1`);
+    names.add(`${clip.id.slice(0, 48)}-${digest.digest('hex').slice(0, 14)}.wav`);
+  }
+  return names;
+}
+
+/**
+ * Why a render cannot be said to play the stretch of a recording that `clip`
+ * asks for, or undefined when it can.
+ *
+ * The script is no proof: Audio Studio reads it when a render starts, and one
+ * changed before the render ends is older than the master and was not used.
+ * What a render does leave is every stretch it cut, in
+ * `renders/chNN/archival_cache`. They pile up, so one that is not the stretch
+ * asked for leaves it in doubt, as with the voice in `referenceDoubt`.
+ */
+function excerptDoubt(render: string, archival: string, clip: StudioClip): string | undefined {
+  const source = join(archival, clip.file);
+  if (!existsSync(source)) return `${source} is not there to check it against`;
+  const kept = join(render, 'archival_cache');
+  const prefix = `${clip.id.slice(0, 48)}-`;
+  const cut = (existsSync(kept) ? readdirSync(kept) : []).filter(
+    (n) => n.startsWith(prefix) && /^[0-9a-f]{14}\.wav$/.test(n.slice(prefix.length)),
+  );
+  if (!cut.length) return `${kept} has no record of the part that was used`;
+  const asked = segmentNames(clip, source);
+  const strange = cut.filter((n) => !asked.has(n));
+  return strange.length
+    ? `${kept} has ${strange.join(', ')}, which is not ${excerptOf(clip)} of ${clip.file} as it is now`
+    : undefined;
+}
+
+/**
+ * When each historical recording in a render is heard, and what it is.
+ *
+ * Audio Studio lays the turns end to end, so a clip starts after every pause
+ * and turn before it. Its own `start_s` is not used: that counts the music
+ * lead-in of `episode.m4a`, and `chooseMaster` takes the voice alone.
+ *
+ * The turn says which recording it is and `archival-audio.json` says the rest,
+ * so one that is not listed there, or that was spliced from another file, with
+ * other words or as somebody else's, is refused rather than credited.
+ *
+ * Its turns do not say which part of the file was used. The script does
+ * (`scripted`, the clips that are not disabled), and a trim changed there is a
+ * different excerpt, of which the listed transcript may no longer be true.
+ * `excerptDoubt` asks whether that script is the one rendered.
+ */
+export function archivalClipsIn(
+  turns: RenderTurn[],
+  splices: ArchivalSplice[],
+  scripted: StudioClip[],
+  duration: number,
+): ArchivalClip[] {
+  if (!turns.some(isArchival)) return [];
+  const clips: ArchivalClip[] = [];
+  let at = 0;
+  for (const t of turns) {
+    const [pause, length] = [t.pause_before_s, t.duration_s];
+    if (!(Number.isFinite(pause) && Number.isFinite(length) && pause! >= 0 && length! > 0))
+      fail(
+        `turn ${t.id ?? '(no id)'} has no pause_before_s and duration_s, so there is no telling when the archival recordings are heard`,
+      );
+    const start = at + pause!;
+    at = start + length!;
+    if (!isArchival(t)) continue;
+    const s = splices.find((x) => x.id === t.id);
+    if (!s)
+      fail(
+        `it has an archival recording, ${t.id ?? '(no id)'}, that ${ARCHIVAL_AUDIO_FILE} does not list for this beat. Add it there with its provenance`,
+      );
+    if (t.file !== s.file)
+      fail(
+        `archival clip ${s.id} was spliced from ${t.file || 'a file the render does not name'}, not ${s.file}`,
+      );
+    if (squash(t.display_text ?? '') !== squash(s.transcript))
+      fail(
+        `the transcript of archival clip ${s.id} in the render is not the one in ${ARCHIVAL_AUDIO_FILE}. Correct whichever is wrong, export and render again`,
+      );
+    for (const [field, said, listed] of [
+      ['title', t.title, s.title],
+      ['speaker', t.speaker_name, s.speaker],
+      ['source', t.source, s.source],
+      ['date', t.date, s.date],
+    ] as const)
+      if (squash(said ?? '') !== squash(listed))
+        fail(
+          `the ${field} of archival clip ${s.id} is ${JSON.stringify(said ?? '')} in the render and ${JSON.stringify(listed)} in ${ARCHIVAL_AUDIO_FILE}. Correct whichever is wrong, export and render again`,
+        );
+    const [script, ...twins] = scripted.filter((c) => c.id === s.id);
+    if (twins.length)
+      fail(
+        `the chapter's script has archival clip ${s.id} ${twins.length + 1} times, so there is no telling which is heard. Leave one, and render again`,
+      );
+    if (!script)
+      fail(
+        `archival clip ${s.id} is no longer in the chapter's script, or is disabled there, so there is no telling which part of ${s.file} is heard. Put it back, or render without it`,
+      );
+    const [used, listed] = [excerptOf(script), excerptOf(studioClip(s))];
+    if (used !== listed)
+      fail(
+        `archival clip ${s.id} plays ${used} in Audio Studio, and ${ARCHIVAL_AUDIO_FILE} lists ${listed}. Put the trim that is right in both, with the transcript of that part, then export and render again`,
+      );
+    if (s.trimDurationSec !== undefined && Math.abs(length! - s.trimDurationSec) > TRIM_SLACK_S)
+      fail(
+        `archival clip ${s.id} lasts ${length} s in the render and is trimmed to ${s.trimDurationSec} s, so it is another part of ${s.file}, or the file ends first. Correct the trim, export and render again`,
+      );
+    const { id, title, speaker, date, source, archiveUrl, licence, transcript } = s;
+    clips.push({
+      id,
+      startSec: toMs(start),
+      endSec: toMs(at),
+      ...{ title, speaker, date, source, archiveUrl, licence, transcript },
+      ...(s.language === undefined ? {} : { language: s.language }),
+      ...(s.translation === undefined ? {} : { translation: s.translation }),
+    });
+  }
+  if (Math.abs(at - duration) > LENGTH_SLACK_S)
+    fail(
+      `its turns last ${at.toFixed(2)} s and the master ${duration.toFixed(2)} s, so there is no telling when the archival recordings are heard. Render it again`,
+    );
+  // The cue's length is rounded, and a clip may run to the last sample of it.
+  for (const c of clips) c.endSec = Math.min(c.endSec, duration);
+  const problems = clipProblems(clips, duration);
+  if (problems.length) fail(problems.join('; '));
+  return clips;
+}
+
+/**
+ * Clips heard somewhere other than after their anchor. A turn long enough to
+ * be read in parts is renamed, `t001` to `t001_p1`, and a clip whose turn is
+ * not found goes to the end of the chapter without a word said about it.
+ */
+function strayClips(turns: RenderTurn[], scripted: StudioClip[]): string[] {
+  return turns.flatMap((t, i) => {
+    const clip = isArchival(t) ? scripted.find((c) => c.id === t.id) : undefined;
+    if (!clip) return [];
+    const before = turns
+      .slice(0, i)
+      .filter((x) => !isArchival(x))
+      .at(-1);
+    const { after_turn_id: id, after_text_match: match } = clip;
+    const placed =
+      (id === '__end__' && turns.slice(i).every(isArchival)) ||
+      (id !== undefined && id === before?.id) ||
+      (match && before?.display_text.toLowerCase().includes(match.trim().toLowerCase()));
+    return placed ? [] : [clip.id];
+  });
 }
 
 interface Reviews {
@@ -764,9 +1165,12 @@ export async function importProject(
           `no transcript.json saying who read each turn and what was spoken, so there is no telling what ${basename(master)} is. Render it again`,
         );
 
+      const narrated = records.filter((t) => !isArchival(t));
+      if (!narrated.length) fail('it has archival recordings and no narration');
+
       // The script and cast are what the next render will be; the record is
       // what this one was. A forced export can change the first two under it.
-      const speakers = [...new Set(records.map((t) => t.speaker))].sort();
+      const speakers = [...new Set(narrated.map((t) => t.speaker))].sort();
       const scripted = [...new Set(chapter.turns.map((t) => t.speaker))].sort();
       const uncast = speakers.filter((s) => !cast?.roles?.[s]);
       if (uncast.length || !isDeepStrictEqual(speakers, scripted))
@@ -778,7 +1182,7 @@ export async function importProject(
         .map((p) => p.text)
         .join('\n');
       for (const field of ['display_text', 'spoken_text'] as const) {
-        const drift = readingDrift(page, records.map((t) => t[field]).join('\n'), meta.pronounce);
+        const drift = readingDrift(page, narrated.map((t) => t[field]).join('\n'), meta.pronounce);
         if (drift)
           fail(
             `the reading is not the page: ${drift}. Export again and re-render, or put a respelling in the glossary`,
@@ -799,7 +1203,7 @@ export async function importProject(
       else if (review.audioMtimeNs && Math.abs(review.audioMtimeNs - reviewedAt) > 1e6)
         report.warnings.push(`${id}: rendered again since it was approved`);
 
-      const engines = records
+      const engines = narrated
         .filter((t) => !isManual(t))
         .map((t) => t.qa?.engine ?? 'an engine it does not name')
         .filter((e) => e !== 'voxcpm2');
@@ -808,12 +1212,41 @@ export async function importProject(
           `rendered with ${[...new Set(engines)].join(', ')}; the provenance written here is for VoxCPM2`,
         );
       const { model, voice, credit, licence } = describeVoice(
-        records,
+        narrated,
         cast,
         dir,
         expandHome(opts.voicesDir ?? SHARED_VOICES),
         opts.voiceNote,
       );
+
+      const duration = Number(tools.duration(master).toFixed(2));
+      const splices = era.splices.filter((s) => s.beatId === beat.meta.id);
+      const enabled = (chapter.archival_clips ?? []).filter((c) => c.enabled !== false);
+      const clips = archivalClipsIn(records, splices, enabled, duration);
+      // The script says which part of a recording is heard only if it is the one rendered.
+      const changed = statSync(join(project, 'scripts', `${id}.json`), { bigint: true }).mtime;
+      if (clips.length && changed > take.modified)
+        fail(
+          `scripts/${id}.json has changed since the render, so there is no telling which part of each archival recording is heard. Render or re-stitch it again`,
+        );
+      for (const heard of enabled.filter((c) => clips.some((x) => x.id === c.id))) {
+        const doubt = excerptDoubt(dir, join(project, 'archival'), heard);
+        if (doubt)
+          fail(
+            `there is no telling which part of ${heard.file} is heard as archival clip ${heard.id}: ${doubt}. Delete ${join(dir, 'archival_cache')} and re-stitch or render it again`,
+          );
+      }
+      for (const stray of strayClips(records, enabled))
+        report.warnings.push(
+          `${id}: archival clip ${stray} does not follow the turn it was meant to; try afterTextMatch`,
+        );
+      // Audio Studio leaves out a clip whose file it cannot find.
+      for (const s of splices)
+        if (
+          !clips.some((c) => c.id === s.id) &&
+          chapter.archival_clips?.find((c) => c.id === s.id)?.enabled !== false
+        )
+          report.warnings.push(`${id}: archival clip ${s.id} is not in the render`);
 
       const slug = cueSlug(era.id, beat.meta.id);
       const cueDir = join(root, 'shared/audio', slug);
@@ -839,7 +1272,7 @@ export async function importProject(
         title: beat.meta.title,
         file,
         role: 'narration',
-        duration: Number(tools.duration(master).toFixed(2)),
+        duration,
         loop: false,
         ...(previous?.mixDb === undefined ? {} : { mixDb: previous.mixDb }),
         provenance: {
@@ -848,9 +1281,14 @@ export async function importProject(
           prompt: `The prose of ${beat.meta.id}, read as printed.${directions.length ? ` Direction: ${directions.join('; ')}.` : ''}`,
           voice,
           generatedAt: take.modified.toISOString().slice(0, 10),
-          licence,
+          licence: clips.length
+            ? `${licence} The archival recordings carry their own licences, under archivalClips.`
+            : licence,
         },
-        credit,
+        ...(clips.length ? { archivalClips: clips } : {}),
+        credit: clips.length
+          ? `${credit} Archival recordings: ${clips.map((c) => `${c.title} (${c.source})`).join('; ')}.`
+          : credit,
         used_by: [beat.meta.id],
         ...(previous?.notes === undefined ? {} : { notes: previous.notes }),
       });

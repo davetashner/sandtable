@@ -67,6 +67,29 @@
   color: var(--muted);
 }
 
+/* Whose voice this is and what it says, while a period recording is heard. */
+.narration__archival:not(:empty) {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--brass-dim);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.narration__archival > * {
+  margin: 0;
+}
+
+.narration__archival blockquote {
+  font-family: var(--font-display);
+}
+
+.narration__archival .narration__source {
+  font-size: var(--fs-xs);
+  color: var(--brass);
+}
+
 .narration__status {
   margin: 0;
   font-size: var(--fs-sm);

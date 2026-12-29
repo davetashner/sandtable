@@ -418,3 +418,15 @@ this record already depends on for `?pack=`.
 The top-level `await` is untouched and is why the campaign branch has to be a
 dynamic import: a module that statically imported the campaign would suspend the
 atlas on an era fetch it never wanted.
+
+## Amendment: the build parses beat front matter (`sand-4ft.9`)
+
+A beat went into the bundle as raw Markdown, so every reader downloaded the
+`yaml` package to read its front matter. `scripts/lib/pack-bundle.ts` now splits
+each beat and emits `{ file, data, body }`, with the front matter as JSON.
+
+`seed.ts` still parses `data` with `BeatFrontMatter` on arrival, so what the
+browser validates has not changed. A beat whose YAML does not parse now fails
+the build, or the dev server's request for the bundle, and not the page.
+
+It took `eager` from 226.2 to 197.0 kB gzip, under a ceiling that stays at 230.

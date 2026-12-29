@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { archivalClip } from './archival-fixture.js';
 import { registryFileName, type SharedRegistryDir } from '../schema/files.js';
 import type { RawContent, RawFile } from './tree.js';
 import { validateContent } from './validate.js';
@@ -334,6 +335,335 @@ describe('validateContent', () => {
       expect(messages(validateContent(raw))).toEqual([
         expect.stringContaining('is narration, which the score cannot play'),
       ]);
+    });
+
+    describe('archival recordings', () => {
+      const withClips = (clips: unknown[], over: Record<string, unknown> = {}) =>
+        messages(validateContent(withBeatCue(cue({ archivalClips: clips, ...over }))));
+
+      it('accepts one with its provenance', () => {
+        expect(withClips([archivalClip()])).toEqual([]);
+        expect(withClips([archivalClip({ startSec: 0, endSec: 90 })])).toEqual([]);
+      });
+
+      it.each(['source', 'archiveUrl', 'date', 'transcript', 'licence', 'speaker', 'title'])(
+        'refuses one with no %s, or a blank one',
+        (field) => {
+          const { [field]: _, ...without } = archivalClip() as Record<string, unknown>;
+          for (const clip of [without, { ...without, [field]: ' ' }])
+            expect(withClips([clip])).toContainEqual(expect.stringContaining(`0.${field}`));
+        },
+      );
+
+      it.each(['http://example.org/a', 'example.org/a', 'https://', 'ftp://example.org/a'])(
+        'refuses %s as the archive record',
+        (archiveUrl) => {
+          expect(withClips([archivalClip({ archiveUrl })])).toContainEqual(
+            expect.stringContaining('archiveUrl'),
+          );
+        },
+      );
+
+      it.each([
+        'BLOCKED',
+        'Public domain, UNVERIFIED',
+        'unknown',
+        'HOLD: public domain?',
+        'TBD',
+        'TODO',
+        'All rights reserved',
+        'CC BY-NC 4.0',
+        'CC BY-ND 4.0',
+        'Not in the public domain',
+        'Probably public domain',
+        'Courtesy of the archive',
+        'CC BY 4.0',
+        'CC BY-SA 3.0',
+        'Creative Commons Attribution 4.0',
+        'Open Government Licence v3.0',
+        'CC0 1.0 or CC BY 4.0',
+        'public domain status disputed',
+        'Public domain: status disputed',
+        'Public domain: copyright expired in some countries',
+        'Public domain in the US; CC BY 4.0 elsewhere',
+        'Public domain: published before 1942',
+        'PD-USGov-disputed',
+        'No known copyright restrictions',
+        'Public domain',
+        'PD',
+      ])('refuses the licence %j', (licence) => {
+        expect(withClips([archivalClip({ licence })])).toEqual([
+          expect.stringContaining('archival clip test-speech: licence'),
+        ]);
+      });
+
+      it.each([
+        ['speaker', 'UNKNOWN'],
+        ['speaker', 'unknown announcer'],
+        ['source', 'Archive tbd'],
+        ['title', 'TBD'],
+        ['title', '[tbd]'],
+        ['title', 'Speech, date UNVERIFIED'],
+        ['transcript', 'TODO'],
+        ['transcript', 'todo.'],
+        ['transcript', 'TODO: transcribe the second half'],
+        ['translation', 'Hold'],
+        ['language', 'TBD'],
+        ['speaker', 'TBD_speaker'],
+        ['title', 'Speech, date tbd'],
+        ['transcript', 'Transcript unverified'],
+        ['translation', '[translation is unknown]'],
+        ['archiveUrl', 'https://archive.example.org/TODO'],
+      ])('refuses a placeholder %s: %j', (field, value) => {
+        expect(withClips([archivalClip({ [field]: value })])).toEqual([
+          expect.stringContaining(`archival clip test-speech: ${field} is a placeholder`),
+        ]);
+      });
+
+      it.each([
+        ['title', 'Burial of the Unknown Warrior'],
+        ['transcript', 'We hold these truths. The road is blocked, the number of dead unknown.'],
+        ['transcript', 'Todo por la patria.'],
+        ['transcript', 'There are unverified reports of a second attack.'],
+        ['speaker', 'Unidentified announcer'],
+        ['archiveUrl', 'https://archive.example.org/unknown-warrior'],
+      ])('accepts the words where they are meant, as the %s: %j', (field, value) =>
+        expect(withClips([archivalClip({ [field]: value })])).toEqual([]),
+      );
+
+      it.each([
+        'CC0 1.0',
+        'CC0 1.0 Universal',
+        'Public Domain Mark 1.0',
+        'PD-USGov',
+        'public domain: a work of the US government',
+        'Public domain: a work of the United States government (17 U.S.C. § 105)',
+        'Public domain: copyright expired',
+        'Public domain: published before 1923',
+      ])('accepts the licence %j', (licence) =>
+        expect(withClips([archivalClip({ licence })])).toEqual([]),
+      );
+
+      /** A recording's date, the year its licence says it was published before, and whether both can be. */
+      const PUBLISHED: [string, number, boolean][] = [
+        ['1941-12-08', 1923, false],
+        ['1941-12-08T12:30:00-05:00', 1923, false],
+        ['1941', 1926, false],
+        ['1923-01', 1923, false],
+        ['1923', 1923, false],
+        ['1922-12-31', 1923, true],
+        ['1922', 1923, true],
+      ];
+      const publishedBefore = (year: number) => `Public domain: published before ${year}`;
+      const contradiction = (what: string, date: string, year: number) =>
+        expect.stringContaining(
+          `${what} "${publishedBefore(year)}" cannot be true of a recording made ${date}`,
+        );
+
+      it.each(PUBLISHED)('made %s and published before %i, in a cue: %s', (date, year, ok) => {
+        const licence = publishedBefore(year);
+        expect(withClips([archivalClip({ date, licence })])).toEqual(
+          ok ? [] : [contradiction('archival clip test-speech: licence', date, year)],
+        );
+        // One that stands alone also has a licence of its own.
+        expect(
+          withDocument('archival', {
+            provenance: { ...provenance, licence },
+            archivalClips: [archivalClip({ date, licence: 'CC0 1.0' })],
+          }),
+        ).toEqual(ok ? [] : [contradiction('provenance.licence', date, year)]);
+      });
+
+      it.each([
+        ['1925-12-31', true],
+        ['1926', false],
+        ['1941-12-08', false],
+      ])('made %s and out of copyright: %s', (date, ok) => {
+        const licence = 'Public domain: copyright expired';
+        const why = expect.stringContaining(`cannot be true of a recording made ${date}`);
+        expect(withClips([archivalClip({ date, licence })])).toEqual(ok ? [] : [why]);
+        const cleared = [archivalClip({ date, licence: 'PD-USGov' })];
+        expect(
+          withDocument('archival', {
+            provenance: { ...provenance, licence },
+            archivalClips: cleared,
+          }),
+        ).toEqual(ok ? [] : [why]);
+      });
+
+      it.each(PUBLISHED)('made %s and published before %i, to splice: %s', (date, year, ok) => {
+        expect(messages(withSplices([splice({ date, licence: publishedBefore(year) })]))).toEqual(
+          ok ? [] : [contradiction('archival clip test-speech: licence', date, year)],
+        );
+      });
+
+      it('refuses a window that is not in the cue, an overlap and a repeated id', () => {
+        for (const [startSec, endSec] of [
+          [5, 5],
+          [9, 5],
+          [80, 90.1],
+        ] as const)
+          expect(withClips([archivalClip({ startSec, endSec })])).toEqual([
+            expect.stringContaining('is not a stretch of a 90 s cue'),
+          ]);
+        expect(withClips([archivalClip({ startSec: -1 })])).toContainEqual(
+          expect.stringContaining('startSec'),
+        );
+        expect(withClips([archivalClip(), archivalClip({ startSec: 20, endSec: 30 })])).toEqual([
+          expect.stringContaining('is listed twice'),
+          expect.stringContaining('starts before the one listed above it ends'),
+        ]);
+      });
+
+      const provenance = { tool: 'Gramophone', licence: 'Public domain: copyright expired' };
+      const withDocument = (role: string, over: Record<string, unknown> = {}) => {
+        const raw = fixture();
+        raw.shared.audio = [cue({ role, provenance, archivalClips: [archivalClip()], ...over })];
+        raw.packs[0]!.collections['documents.json'] = {
+          path: 'eras/1914-test/documents.json',
+          data: [
+            {
+              id: '1914:document-speech',
+              title: 'A speech',
+              date: '1914-08-06',
+              author: 'A. Speaker',
+              kind: 'speech',
+              excerpt: 'Dies ist eine Probe.',
+              audio: 'cue:read-aloud',
+              sources: [{ source: 'source:herwig-2009' }],
+            },
+          ],
+        };
+        // The excerpt's own receipt is another rule's business.
+        return messages(validateContent(raw)).filter((m) => !m.includes('receipt'));
+      };
+
+      it.each([
+        ['title', { title: 'TBD' }],
+        ['credit', { credit: 'Credit unknown' }],
+        ['credit', { credit: ' ' }],
+        ['provenance.tool', { provenance: { ...provenance, tool: 'TODO' } }],
+      ])('refuses a cue with a placeholder %s', (field, over) => {
+        const why = expect.stringContaining(`${field} is blank or a placeholder`);
+        expect(withDocument('archival', over)).toContainEqual(why);
+      });
+
+      it('plays on a document only from an archival cue that says what it is', () => {
+        expect(withDocument('archival')).toEqual([]);
+        expect(
+          withDocument('narration', { provenance: { ...provenance, voice: 'A. Speaker' } }),
+        ).toEqual([expect.stringContaining('has role "narration", expected "archival"')]);
+        expect(withDocument('archival', { id: 'cue:other' })).toEqual([
+          expect.stringContaining('audio cue:read-aloud does not exist'),
+        ]);
+        const bad = {
+          loop: true,
+          archivalClips: undefined,
+          provenance: { tool: 'Gramophone', licence: 'Courtesy of the archive' },
+        };
+        expect(withDocument('archival', bad)).toEqual([
+          expect.stringContaining('must not loop'),
+          expect.stringContaining('needs archivalClips'),
+          expect.stringContaining('provenance.licence'),
+        ]);
+      });
+
+      it('is not a reading of a beat, nor part of the score', () => {
+        expect(withClips([archivalClip()], { role: 'archival', provenance })).toEqual([
+          expect.stringContaining('has role "archival", expected "narration"'),
+        ]);
+        const raw = fixture();
+        raw.shared.audio = [cue({ role: 'archival', provenance, archivalClips: [archivalClip()] })];
+        raw.packs[0]!.collections['score.json'] = {
+          path: 'eras/1914-test/score.json',
+          data: [{ opening: true, cue: 'cue:read-aloud' }],
+        };
+        expect(messages(validateContent(raw))).toEqual([
+          expect.stringContaining('is archival, which the score cannot play'),
+        ]);
+      });
+
+      it.each(['cue', 'bed', undefined])('is refused in music, role %s', (role) => {
+        const raw = fixture();
+        const over = { role, loop: true, mixDb: -9, archivalClips: [archivalClip()] };
+        raw.shared.audio = [cue(over)];
+        expect(messages(validateContent(raw))).toEqual([
+          expect.stringContaining('cannot have archivalClips'),
+        ]);
+      });
+
+      const { startSec: _start, endSec: _end, ...cleared } = archivalClip();
+      const splice = (over: Record<string, unknown> = {}) => ({
+        ...cleared,
+        beatId: '1914:beat-1',
+        afterTurnId: 't001',
+        file: 'speech.ogg',
+        ...over,
+      });
+      const withSplices = (data: unknown) => {
+        const raw = fixture();
+        raw.packs[0]!.collections['archival-audio.json'] = {
+          path: 'eras/1914-test/archival-audio.json',
+          data,
+        };
+        return validateContent(raw);
+      };
+
+      it('may be listed for splicing, in a file the validator knows', () => {
+        const report = withSplices([splice()]);
+        expect(messages(report)).toEqual([]);
+        expect(report.warnings.filter((w) => w.path.includes('archival-audio'))).toEqual([]);
+      });
+
+      it.each([
+        [{ licence: 'UNKNOWN' }, 'licence is flagged'],
+        [{ speaker: 'UNKNOWN' }, 'speaker is a placeholder'],
+        [{ transcript: 'TODO' }, 'transcript is a placeholder'],
+        [{ beatId: '1914:beat-none' }, 'beatId 1914:beat-none does not exist'],
+        [{ afterTurnId: undefined }, 'afterTextMatch'],
+        [{ gainOffsetDb: 0 }, 'use 0.01'],
+        [{ file: '../speech.ogg' }, 'archival/'],
+        [{ file: '/tmp/speech.ogg' }, 'archival/'],
+        [{ sourceUrl: 'x' }, 'sourceUrl'],
+      ])('is refused for splicing with %j', (over, why) => {
+        expect(messages(withSplices([splice(over)]))).toEqual([expect.stringContaining(why)]);
+      });
+
+      it.each([
+        ' /tmp/speech.ogg',
+        '\t/tmp/speech.ogg',
+        '\u00a0/tmp/speech.ogg',
+        '\u0085/tmp/speech.ogg',
+        '\u001c/tmp/speech.ogg',
+        ' ~/speech.ogg',
+        '~/speech.ogg',
+        ' speech.ogg',
+        'speech.ogg ',
+        'speech.ogg\n',
+        'a/../../speech.ogg',
+        './speech.ogg',
+        'a//speech.ogg',
+        'a/ /speech.ogg',
+        'a/',
+        'a\\speech.ogg',
+        'C:/speech.ogg',
+        '',
+      ])('is refused for splicing from %j', (file) => {
+        expect(messages(withSplices([splice({ file })]))).toEqual([
+          expect.stringContaining('archival/'),
+        ]);
+      });
+
+      it.each(['speech.ogg', '1941/fdr speech (take 2).wav', "nara/a_b-c.d'e.flac"])(
+        'may be spliced from %j',
+        (file) => expect(messages(withSplices([splice({ file })]))).toEqual([]),
+      );
+
+      it('is listed once', () => {
+        expect(messages(withSplices([splice(), splice()]))).toEqual([
+          expect.stringContaining('is listed twice'),
+        ]);
+      });
     });
 
     it('refuses a missing cue, a loop, and a voice nobody is named for', () => {

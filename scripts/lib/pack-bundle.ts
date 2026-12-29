@@ -5,8 +5,8 @@
  * that era reaches, and writes them into a single JSON document whose shape is
  * `ContentBundle` (`src/packs/content-bundle.ts`). Nothing here validates: the
  * browser parses the whole thing with the schema on arrival
- * (`src/packs/seed.ts`), so this is a file-concatenator and the schema stays
- * the only contract.
+ * (`src/packs/seed.ts`), so the schema stays the only contract. The one thing
+ * parsed here is a beat's YAML front matter, which goes out as JSON.
  *
  * "The part that era reaches" is `scripts/lib/shared-refs.ts`, and is the one
  * thing here that is not a straight copy of a file. It has to exist: the
@@ -24,7 +24,13 @@ import { join } from 'node:path';
 import { PACK_BUNDLE_DIR, type ContentBundle } from '../../src/packs/content-bundle.js';
 import { tourMinutes } from '../../src/engine/tour-length.js';
 import type { Tour } from '../../src/packs/schema/index.js';
-import { BEATS_DIR, DIAGRAMS_DIR, PACK_FILE } from '../../src/packs/schema/files.js';
+import {
+  ARCHIVAL_AUDIO_FILE,
+  BEATS_DIR,
+  DIAGRAMS_DIR,
+  PACK_FILE,
+} from '../../src/packs/schema/files.js';
+import { splitFrontMatter } from '../../src/packs/validate/frontmatter.js';
 import { readRegistry } from './registry.js';
 import { sharedFor, type SharedRegistries } from './shared-refs.js';
 import { COAST_FILE, theatreFor, type Borders, type Theatre } from './theatre.js';
@@ -198,15 +204,16 @@ export function buildContentBundle(root: string, id = SEED_PACK_ID): ContentBund
 
   const collections: Record<string, unknown> = {};
   for (const name of listing(dir, '.json')) {
-    if (name === PACK_FILE) continue;
+    if (name === PACK_FILE || name === ARCHIVAL_AUDIO_FILE) continue;
     collections[name] = readJson(join(dir, name));
   }
 
   const beatsDir = join(dir, BEATS_DIR);
-  const beats = listing(beatsDir, '.md').map((name) => ({
-    file: `${BEATS_DIR}/${name}`,
-    text: readFileSync(join(beatsDir, name), 'utf8'),
-  }));
+  // A file with no front matter is not a beat; `validate:content` reports it.
+  const beats = listing(beatsDir, '.md').flatMap((name) => {
+    const split = splitFrontMatter(readFileSync(join(beatsDir, name), 'utf8'));
+    return split ? [{ file: `${BEATS_DIR}/${name}`, ...split }] : [];
+  });
 
   const diagramsDir = join(dir, DIAGRAMS_DIR);
   const diagrams: Record<string, string> = {};

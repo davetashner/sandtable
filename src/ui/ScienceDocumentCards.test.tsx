@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { audioIndex } from '../packs/audio-index.js';
 import type { Document, ScienceCard, ScienceField, Source } from '../packs/schema/index.js';
 import { DocumentCardView } from './DocumentCardView.js';
 import { MeanwhileFilter } from './MeanwhileFilter.js';
@@ -79,6 +80,45 @@ describe('<DocumentCardView>', () => {
     expect(screen.getByRole('button', { name: 'First Battle of the Marne' })).toBeEnabled();
     fireEvent.click(screen.getByRole('button', { name: /Back to the narrative/ }));
     expect(onBack).toHaveBeenCalled();
+  });
+});
+
+describe('<DocumentCardView> with a recording', () => {
+  // The first cue in the real index, lent to a document as its recording.
+  const lent = audioIndex.entries.find((e) => e.sources.length > 0)!;
+  const role = lent.role;
+  afterEach(() => {
+    lent.role = role;
+    vi.restoreAllMocks();
+  });
+  const doc = (audio?: string): Document => ({
+    id: '1914:document-speech',
+    title: 'A speech',
+    date: '1914-08-06',
+    author: 'A. Speaker',
+    kind: 'speech',
+    excerpt: 'Dies ist eine Probe.',
+    ...(audio ? { audio } : {}),
+    sources: [{ source: 'source:pais-1982' }],
+  });
+  const card = (audio?: string) =>
+    render(<DocumentCardView doc={doc(audio)} sources={sources} labeller={labeller} />);
+
+  it('offers the player and starts nothing itself', () => {
+    lent.role = 'archival';
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    const { container } = card(lent.id);
+    const audio = container.querySelector('audio')!;
+    expect(play).not.toHaveBeenCalled();
+    expect(audio).not.toHaveAttribute('src');
+    expect(audio).not.toHaveAttribute('autoplay');
+    fireEvent.click(screen.getByRole('button', { name: 'Listen to recording' }));
+    expect(play).toHaveBeenCalledOnce();
+  });
+
+  it('has no player without a recording, or for one the index does not have', () => {
+    for (const audio of [undefined, 'cue:nowhere'])
+      expect(card(audio).container.querySelector('audio')).toBeNull();
   });
 });
 

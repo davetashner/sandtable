@@ -18,6 +18,8 @@
  *     vignettes.json     Vignette[]
  *     tours.json         Tour[]
  *     score.json         ScoreEntry[]      (which cue plays when)
+ *     archival-audio.json ArchivalSplice[] (recordings to splice into narration;
+ *                                          authoring only, never in the bundle)
  *     beats/*.md         NarrativeBeat     (YAML front matter + Markdown)
  *   content/shared/
  *     people/<slug>.json    Person            (one file per person)
@@ -33,28 +35,21 @@
  * Only pack.json is mandatory; every other file is optional and, when
  * present, must be an array of the entity (possibly empty).
  */
-import { z } from 'zod';
 import {
   Battle,
-  BeatFrontMatter,
   CausalLink,
-  Cue,
   DecisionPoint,
   Document,
   Event,
   Formation,
   Historiography,
-  Media,
-  Pack,
   Person,
   Place,
-  Receipt,
   Route,
   ScienceCard,
   ScoreEntry,
   Source,
   TechCard,
-  Thread,
   Tour,
   PersonTrack,
   CastEntry,
@@ -133,6 +128,8 @@ export const BEATS_DIR = 'beats';
 export const DIAGRAMS_DIR = 'diagrams';
 export const MEDIA_MANIFEST = 'media.json';
 export const CUE_MANIFEST = 'cue.json';
+/** Read by `scripts/narration-bridge.ts` and the validator; the app never sees it. */
+export const ARCHIVAL_AUDIO_FILE = 'archival-audio.json';
 export const THREAD_FILE = 'thread.json';
 /**
  * Verification receipts (ADR 0021). One file per era, named for the era's
@@ -149,35 +146,3 @@ export const RECEIPTS_DIR = 'receipts';
  * has a receipt.
  */
 export const RECEIPT_BACKLOG = 'backlog.txt';
-
-/** Every JSON Schema we publish under schema/, keyed by output file stem. */
-export const JSON_SCHEMAS = {
-  pack: Pack,
-  formations: z.array(Formation),
-  routes: z.array(Route),
-  events: z.array(Event),
-  battles: z.array(Battle),
-  decisions: z.array(DecisionPoint),
-  tech: z.array(TechCard),
-  science: z.array(ScienceCard),
-  documents: z.array(Document),
-  historiography: z.array(Historiography),
-  links: z.array(CausalLink),
-  sources: z.array(Source),
-  cast: z.array(CastEntry),
-  clocks: z.array(Timetable),
-  tallies: z.array(Tally),
-  supply: z.array(SupplyLine),
-  casualties: z.array(CasualtyRecord),
-  vignettes: z.array(Vignette),
-  tours: z.array(Tour),
-  tracks: z.array(PersonTrack),
-  score: z.array(ScoreEntry),
-  'beat-frontmatter': BeatFrontMatter,
-  people: z.array(Person),
-  places: z.array(Place),
-  media: Media,
-  cue: Cue,
-  thread: Thread,
-  receipts: z.array(Receipt),
-} as const;

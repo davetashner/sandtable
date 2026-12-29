@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useMapChoreography } from '../engine/map/choreography.js';
 import { NarrationContext, createNarrationChannel } from '../engine/narration-context.js';
 import type { AudioIndexEntry } from '../packs/audio-index.js';
+import { archivalClip } from '../packs/validate/archival-fixture.js';
 import { NarrationPlayer, type NarrationPlayerProps } from './NarrationPlayer.js';
 
 const entry = (id = 'cue:read-aloud'): AudioIndexEntry => ({
@@ -347,6 +348,117 @@ describe('<NarrationPlayer>', () => {
     press('Listen to narration');
     expect(HTMLMediaElement.prototype.load).toHaveBeenCalledOnce();
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  describe('with archival recordings in it', () => {
+    const withClip = (over: Partial<AudioIndexEntry> = {}): AudioIndexEntry => ({
+      ...entry(),
+      archivalClips: [archivalClip()],
+      ...over,
+    });
+    const playTo = (el: HTMLAudioElement, seconds: number) => {
+      Object.defineProperty(el, 'currentTime', { value: seconds, configurable: true });
+      fireEvent.timeUpdate(el);
+    };
+
+    it('says whose voice it is and prints the words, only while it is heard', async () => {
+      const { audio, container } = setup({ entry: withClip() });
+      const live = container.querySelector('[aria-live="polite"]')!;
+      expect(live).toBeEmptyDOMElement();
+      press('Listen to narration');
+      playTo(audio(), 12.4);
+      expect(live).toBeEmptyDOMElement();
+      for (const inside of [12.5, 18, 24]) {
+        playTo(audio(), inside);
+        expect(live).toHaveTextContent(
+          'Archival recording · A. Speaker (6 August 1914) — Example Sound Archive',
+        );
+      }
+      expect(screen.getByText('Dies ist eine Probe.')).toHaveAttribute('lang', 'de');
+      expect(live).toHaveTextContent('Translation: This is a test.');
+      const { violations } = await axe.run(container, {
+        rules: { 'color-contrast': { enabled: false } },
+      });
+      expect(violations).toEqual([]);
+      playTo(audio(), 24.1);
+      expect(live).toBeEmptyDOMElement();
+    });
+
+    it('changes hands within a second, without rendering for every report', () => {
+      const commits = vi.fn();
+      const first = archivalClip({ startSec: 0.2, endSec: 1.4 });
+      const second = archivalClip({ startSec: 1.6, endSec: 2.5, speaker: 'B. Speaker' });
+      const { container } = render(
+        <Profiler id="player" onRender={commits}>
+          <NarrationPlayer entry={withClip({ archivalClips: [first, second] })} />
+        </Profiler>,
+      );
+      const audio = container.querySelector('audio')!;
+      const live = container.querySelector('[aria-live="polite"]')!;
+      press('Listen to narration');
+      expect(live).toBeEmptyDOMElement();
+      playTo(audio, 1.4);
+      expect(live).toHaveTextContent('A. Speaker');
+      playTo(audio, 1.5);
+      expect(live).toBeEmptyDOMElement();
+      playTo(audio, 1.6);
+      expect(live).toHaveTextContent('B. Speaker');
+      commits.mockClear();
+      for (let i = 0; i < 20; i++) playTo(audio, 1.6 + i / 60);
+      expect(commits.mock.calls.length).toBeLessThanOrEqual(1);
+    });
+
+    it('has no such strip in a reading without one', () => {
+      const { container } = setup();
+      expect(container.querySelector('.narration__archival')).toBeNull();
+    });
+
+    it('calls a recording a recording, and shows nothing of it before it is asked', () => {
+      const whole = withClip({
+        role: 'archival',
+        archivalClips: [archivalClip({ startSec: 0, endSec: 95 })],
+      });
+      const { audio } = setup({ entry: whole });
+      expect(screen.queryByText(/A\. Speaker/)).toBeNull();
+      expect(screen.getByRole('region', { name: 'Archival recording' })).toBeInTheDocument();
+      press('Listen to recording');
+      expect(screen.getByText(/A\. Speaker/)).toBeInTheDocument();
+      fireEvent.error(audio());
+      expect(screen.getByRole('status')).toHaveTextContent('The recording did not load.');
+    });
+  });
+
+  it('stops one voice when another starts, and keeps the score down for the second', () => {
+    const channel = createNarrationChannel();
+    const { container } = render(
+      <NarrationContext.Provider value={channel}>
+        <NarrationPlayer entry={entry()} />
+        <NarrationPlayer
+          entry={{ ...entry('cue:speech'), role: 'archival', archivalClips: [archivalClip()] }}
+        />
+      </NarrationContext.Provider>,
+    );
+    const [reading, recording] = container.querySelectorAll('audio');
+    press('Listen to narration');
+    expect(channel.get().cue).toBe('cue:read-aloud');
+    slow = true;
+    press('Listen to recording');
+    // Nothing timed against the first voice is moved by the second one loading.
+    expect(channel.get().cue).toBeUndefined();
+    fireEvent.playing(recording!);
+    expect(channel.get().cue).toBe('cue:speech');
+    fireEvent.change(scrub(), { target: { value: '40' } });
+    expect(channel.get().time).toBe(0);
+    expect(pause.mock.contexts.length).toBeGreaterThan(0);
+    expect(pause.mock.contexts.every((el) => el === reading)).toBe(true);
+    expect(screen.getByRole('button', { name: 'Listen to narration' })).toBeInTheDocument();
+    expect(channel.get()).toMatchObject({ reading: true, speaking: true });
+    // Not toMatchObject or toEqual: those walk the whole document from an element.
+    expect(channel.get().player === recording).toBe(true);
+    fireEvent.waiting(reading!);
+    expect(channel.get().speaking).toBe(true);
+    press('Pause recording');
+    expect(channel.get()).toMatchObject({ reading: false, speaking: false });
   });
 
   it('credits the reader and has no accessibility violations, at rest or speaking', async () => {

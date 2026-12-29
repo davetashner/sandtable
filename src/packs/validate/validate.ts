@@ -12,6 +12,7 @@
 import type { ZodType } from 'zod';
 import { entityLinksIn } from '../../engine/entity-links.js';
 import { boxContains } from '../../engine/geo.js';
+import { ArchivalSplice, Cue } from '../schema/audio.js';
 import {
   type Battle,
   type Branch,
@@ -25,7 +26,6 @@ import {
   type Links,
   type MovementMode,
   type PaceBand,
-  Cue,
   type Cue as CueT,
   type ScoreEntry as ScoreEntryT,
   Media,
@@ -51,6 +51,7 @@ import {
   Thread,
   type Thread as ThreadT,
   type TimeRange,
+  ARCHIVAL_AUDIO_FILE,
   BeatFrontMatter,
   type CastEntry,
   type CasualtyRecord,
@@ -62,6 +63,7 @@ import {
   type Tour,
   type Vignette,
 } from '../schema/index.js';
+import { cueProblems, provenanceProblems } from './archival.js';
 import { footnoteLabels, splitFrontMatter } from './frontmatter.js';
 import { PACE_CEILING, paceBandMessages, paceFindings, paceMessage } from './pace.js';
 import { missingFragment, missingFromAny, parseReceiptBacklog } from './receipts.js';
@@ -525,7 +527,7 @@ function parseCollections(ctx: Ctx, raw: RawPack, state: PackState) {
     if (kind === 'battle') registerBattleParts(ctx, items as Battle[], f.path, raw.dir);
   }
   for (const unknownFile of Object.keys(raw.collections)) {
-    if (!(unknownFile in PACK_COLLECTIONS))
+    if (!(unknownFile in PACK_COLLECTIONS) && unknownFile !== ARCHIVAL_AUDIO_FILE)
       ctx.warn(raw.collections[unknownFile]!.path, `unknown pack file ${unknownFile} is ignored`);
   }
 }
@@ -964,6 +966,7 @@ function checkCard(ctx: Ctx, path: string, c: TechCard | ScienceCard | Document)
   if ('plates' in c) checkPlateSet(ctx, path, c.id, c.plates);
   if ('people' in c) checkIds(ctx, path, c.people, c.id, ['person'], 'people');
   if ('media' in c) checkIds(ctx, path, c.media, c.id, ['media'], 'media');
+  if ('audio' in c && c.audio) checkVoiceRef(ctx, path, c.id, c.audio, 'audio', 'archival');
   if ('author' in c && c.author.includes(':')) ctx.ref(path, c.id, c.author, ['person'], 'author');
   checkLinks(ctx, path, c.id, c.links);
   checkCitations(ctx, path, c.id, c.sources, true);
@@ -1311,7 +1314,7 @@ function checkTour(ctx: Ctx, s: PackState, path: string, tr: Tour) {
     checkBranchRef(ctx, s, path, tr.id, step.branch, true);
     if (step.card) ctx.ref(path, tr.id, step.card, CARD_KINDS, `${where}: card`);
     if (step.narrationCue)
-      checkNarrationRef(ctx, path, tr.id, step.narrationCue, `${where}: narrationCue`);
+      checkVoiceRef(ctx, path, tr.id, step.narrationCue, `${where}: narrationCue`);
     checkFootnotes(ctx, path, tr.id, step.narration, tr.sources, `${where} narration`);
     if (previous && t(step.at) < t(previous))
       ctx.warn(path, `${where}: at runs backwards from the previous step`, tr.id);
@@ -1470,7 +1473,7 @@ function checkBeat(ctx: Ctx, s: PackState, b: NarrativeBeat, asides: Map<string,
       b.id,
     );
   if (b.media) ctx.ref(path, b.id, b.media, ['media'], 'media');
-  if (b.narration) checkNarrationRef(ctx, path, b.id, b.narration, 'narration');
+  if (b.narration) checkVoiceRef(ctx, path, b.id, b.narration, 'narration');
   checkMapCues(ctx, s, b, theatre);
   if (b.diagram) checkDiagram(ctx, s, path, b.id, b.diagram);
   checkLinks(ctx, path, b.id, b.links);
@@ -1683,8 +1686,9 @@ function checkScore(ctx: Ctx, s: PackState, path: string) {
     const where = `score[${i}]`;
     if (e.cue) {
       ctx.ref(path, s.pack.id, e.cue, ['cue'], `${where}: cue`);
-      if (ctx.cueRoles.get(e.cue) === 'narration')
-        ctx.error(path, `${where}: cue ${e.cue} is narration, which the score cannot play`);
+      const role = ctx.cueRoles.get(e.cue);
+      if (role === 'narration' || role === 'archival')
+        ctx.error(path, `${where}: cue ${e.cue} is ${role}, which the score cannot play`);
     }
     if (e.focus) ctx.ref(path, s.pack.id, e.focus, ['battle'], `${where}: focus`);
     if (e.branch) checkBranchRef(ctx, s, path, s.pack.id, e.branch, true);
@@ -1710,12 +1714,37 @@ function checkScore(ctx: Ctx, s: PackState, path: string) {
     ctx.warn(path, 'no score entry covers the start of the campaign');
 }
 
-/** A beat or tour step may only be read aloud by a cue recorded as narration. */
-function checkNarrationRef(ctx: Ctx, path: string, owner: string, id: string, what: string) {
+/**
+ * A beat or tour step may only be read aloud by a cue recorded as narration,
+ * and a document only heard in a recording from its own time.
+ */
+function checkVoiceRef(
+  ctx: Ctx,
+  path: string,
+  owner: string,
+  id: string,
+  what: string,
+  expected: 'narration' | 'archival' = 'narration',
+) {
   if (!ctx.ref(path, owner, id, ['cue'], what)) return;
   const role = ctx.cueRoles.get(id);
-  if (role !== 'narration')
-    ctx.error(path, `${what} ${id} has role "${role}", expected "narration"`, owner);
+  if (role !== expected)
+    ctx.error(path, `${what} ${id} has role "${role}", expected "${expected}"`, owner);
+}
+
+/** The recordings an era wants spliced into its narration (`sand-4ft.9`). */
+function checkArchivalSplices(ctx: Ctx, file: RawFile | undefined, dir: string) {
+  if (!file) return;
+  const splices = parseWith(ctx, ArchivalSplice.array(), file, ARCHIVAL_AUDIO_FILE) ?? [];
+  const seen = new Set<string>();
+  for (const s of splices) {
+    if (seen.has(s.id)) ctx.error(file.path, `${s.id} is listed twice`, s.id);
+    seen.add(s.id);
+    const beat = ctx.ref(file.path, s.id, s.beatId, ['beat'], 'beatId');
+    if (beat && beat.pack !== dir)
+      ctx.error(file.path, `beatId ${s.beatId} is not in this pack`, s.id);
+    for (const problem of provenanceProblems(s)) ctx.error(file.path, problem, s.id);
+  }
 }
 
 /**
@@ -1742,6 +1771,7 @@ function checkCue(ctx: Ctx, c: CueT, path: string) {
     ctx.warn(path, 'generated audio without provenance.prompt — record what produced it', c.id);
   if (c.role === 'bed' && (c.mixDb === undefined || c.mixDb >= 0))
     ctx.warn(path, 'a bed should carry a negative mixDb so it sits under the cue it joins', c.id);
+  for (const problem of cueProblems(c)) ctx.error(path, problem, c.id);
   if (c.role === 'narration') {
     if (c.loop) ctx.error(path, 'narration must not loop', c.id);
     // Whose voice it is, and on whose consent, is what a listener is owed.
@@ -2047,6 +2077,8 @@ export function validateContent(raw: RawContent): Report {
       seenCast.add(c.person);
     }
     checkBeats(ctx, s);
+    const source = raw.packs.find((p) => p.dir === s.dir);
+    checkArchivalSplices(ctx, source?.collections[ARCHIVAL_AUDIO_FILE], s.dir);
   }
   checkShared(ctx, shared, raw);
   threads.forEach((th, i) => checkThread(ctx, threadFiles[i]!.path, th));

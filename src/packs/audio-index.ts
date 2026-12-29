@@ -4,9 +4,10 @@
  * same fetched bundle as the pack (ADR 0018), exactly as media-index.ts does.
  *
  * Every entry is already normalised to its role's loudness — music to one
- * level, narration 4 dB above it — so a player sets one volume and never has
+ * level, voices 4 dB above it — so a player sets one volume and never has
  * to ride the level between cues.
  */
+import type { ArchivalClip } from './schema/index.js';
 import { contentBundle } from './pack-loader.js';
 
 export interface AudioSource {
@@ -21,13 +22,15 @@ export interface AudioIndexEntry {
   dir: string;
   title: string;
   letter?: string;
-  role: 'cue' | 'bed' | 'narration';
+  role: 'cue' | 'bed' | 'narration' | 'archival';
   duration: number;
   loop: boolean;
   mixDb: number;
   sources: AudioSource[];
   credit: string;
   licence: string;
+  /** The historical recordings heard in it, and when. */
+  archivalClips?: ArchivalClip[];
   key?: string;
   bpm?: number;
   loudness?: { inputLufs: number; outputLufs: number; targetLufs: number };

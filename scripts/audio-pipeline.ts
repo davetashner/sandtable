@@ -9,7 +9,7 @@
  *   2. reads the master's real duration and channels with ffprobe, and warns
  *      when the manifest disagrees,
  *   3. normalises loudness to its role's target (-20 LUFS for the score, -16
- *      for narration) with two-pass EBU R128
+ *      for narration and archival speech) with two-pass EBU R128
  *      loudnorm and `linear=true`, so cues are matched by *gain* and keep
  *      their dynamics — background music that has been compressed to hit a
  *      number is worse than background music that is slightly quiet,
@@ -19,12 +19,13 @@
  *   5. writes content/shared/audio/index.json — per cue the sources, the
  *      duration, the credit and licence, the measured loudness before and
  *      after, and whether it loops (tracked in git),
- *   6. with --upload, syncs the derivatives to the assets bucket under
- *      audio/, so the app can fetch /assets/audio/<path>.
+ *   6. with --upload, syncs the derivatives of the cues it checked to the
+ *      assets bucket under audio/, so the app can fetch /assets/audio/<path>,
+ *      and refuses if there are any that no manifest accounts for.
  *
  *   npm run audio                 # transcode + index.json
  *   npm run audio -- --upload     # …and push to the assets bucket
- *   npm run audio -- --check      # index.json covers every manifest (CI)
+ *   npm run audio -- --check      # index.json answers for every manifest
  *
  * The masters are never uploaded: they are large, and nothing in the browser
  * wants a WAV.
@@ -36,12 +37,15 @@ import {
   readdirSync,
   readFileSync,
   renameSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs';
 import { basename, dirname, extname, join, relative } from 'node:path';
-import { Cue, type Cue as CueT } from '../src/packs/schema/index.js';
+import { isDeepStrictEqual } from 'node:util';
+import { Cue, type Cue as CueT } from '../src/packs/schema/audio.js';
 import { CUE_MANIFEST } from '../src/packs/schema/files.js';
+import { cueProblems } from '../src/packs/validate/archival.js';
 
 export const AUDIO_ROOT = 'content/shared/audio';
 export const INDEX_FILE = join(AUDIO_ROOT, 'index.json');
@@ -52,12 +56,34 @@ export const DERIVED_DIR = '.derived';
  * -14 LUFS: this is music to read over, not music to listen to.
  */
 export const TARGET_LUFS = -20;
-/** Narration is the thing being listened to, so it sits 4 dB above the score. */
+/** A voice is the thing being listened to, so it sits 4 dB above the score. */
 export const NARRATION_LUFS = -16;
 
 /** The loudness a cue is normalised to, before its own `mixDb` trim. */
 export function targetLufsFor(role: CueT['role']): number {
-  return role === 'narration' ? NARRATION_LUFS : TARGET_LUFS;
+  return role === 'narration' || role === 'archival' ? NARRATION_LUFS : TARGET_LUFS;
+}
+
+/** How far from its loudness an encoded cue may land. */
+export const LOUDNESS_TOLERANCE_LU = 1.5;
+/** How far a manifest's `duration` may be from the master's, which is the one indexed, without a word. */
+export const DURATION_TOLERANCE_S = 0.5;
+
+/**
+ * What is wrong with the loudness an encode landed at. The score is held to its
+ * target with its `mixDb` trim, which is how a bed sits under a cue. A voice is
+ * held to -16 LUFS whatever its trim, or `mixDb` would be a way round the limit.
+ */
+export function loudnessProblem(
+  role: CueT['role'],
+  mixDb: number,
+  outputLufs: number,
+): string | undefined {
+  const target = targetLufsFor(role);
+  const wanted = target === NARRATION_LUFS ? target : target + mixDb;
+  const drift = Number(Math.abs(outputLufs - wanted).toFixed(2));
+  if (drift <= LOUDNESS_TOLERANCE_LU) return undefined;
+  return `landed at ${outputLufs} LUFS, more than ${LOUDNESS_TOLERANCE_LU} LU from ${wanted}${mixDb ? `, with mixDb ${mixDb}` : ''}`;
 }
 
 /** True-peak ceiling, leaving room for the encoder. */
@@ -148,6 +174,7 @@ export interface AudioIndexEntry {
   sources: AudioSource[];
   credit: string;
   licence: string;
+  archivalClips?: CueT['archivalClips'];
   key?: string;
   bpm?: number;
   loudness?: Loudness;
@@ -245,7 +272,7 @@ export function measureLoudness(file: string, targetLufs: number): LoudnormMeasu
   return JSON.parse(stderr.slice(start, end + 1)) as LoudnormMeasurement;
 }
 
-/** Integrated loudness of a finished file, to confirm the second pass landed. */
+/** Integrated loudness of a finished file, to confirm the second pass landed; NaN if ffmpeg gives none. */
 export function integratedLoudness(file: string): number {
   const stderr = runCapturingStderr([
     '-hide_banner',
@@ -258,10 +285,14 @@ export function integratedLoudness(file: string): number {
     'null',
     '-',
   ]);
-  const m = /I:\s*(-?\d+(?:\.\d+)?)\s*LUFS/g;
-  let last: RegExpExecArray | null = null;
-  for (let hit = m.exec(stderr); hit; hit = m.exec(stderr)) last = hit;
-  return last ? Number(last[1]) : NaN;
+  // Only the closing summary: the progress lines before it give a running value
+  // in the same form, which is not the loudness of the whole.
+  const summary = stderr
+    .split(/\bSummary:/)
+    .slice(1)
+    .at(-1);
+  const value = summary && /\bI:\s*(\S+)\s+LUFS/.exec(summary)?.[1];
+  return value ? Number(value) : NaN;
 }
 
 /**
@@ -299,6 +330,10 @@ export function sourcesFor(
   ];
 }
 
+/** The derivatives of a cue as they are on disk. */
+const encodedSources = (dir: string, stem: string): AudioSource[] =>
+  sourcesFor(dir, stem).map((s) => ({ ...s, bytes: statSync(join(AUDIO_ROOT, s.src)).size }));
+
 /**
  * What to index for a cue whose master is not on this machine. Its derivatives
  * are already in the bucket, so the encode another checkout recorded still
@@ -321,15 +356,144 @@ export function carryEncode(
   };
 }
 
-/** `aws s3 sync` filters: the derivatives, and never a master, some of which are .m4a. */
-export const UPLOAD_FILTERS = [
-  '--exclude',
-  '*',
-  '--include',
-  `*/${DERIVED_DIR}/*.opus`,
-  '--include',
-  `*/${DERIVED_DIR}/*.m4a`,
-];
+/** Every encoded file on this machine, as a path under `root`; an encode in progress is not one. */
+export function derivativesIn(root: string): string[] {
+  if (!existsSync(root)) return [];
+  return readdirSync(root, { recursive: true, encoding: 'utf8' })
+    .map((p) => p.split('\\').join('/'))
+    .filter((p) => new RegExp(`(^|/)\\${DERIVED_DIR}/[^/.][^/]*\\.(opus|m4a)$`).test(p))
+    .sort();
+}
+
+/**
+ * Which of the encoded files may be published: those of the take a manifest
+ * names, since the manifest is what was checked. An earlier take of a reading,
+ * `<cue>-<digest>`, stays behind when it is imported again and is passed over.
+ * Any other file is a recording nothing here answers for, such as one whose
+ * manifest was deleted, and stops the upload.
+ */
+export function uploadPlan(
+  onDisk: string[],
+  cues: { dir: string; file: string }[],
+): { upload: string[]; superseded: string[] } {
+  const current = new Set(
+    cues.flatMap((c) => sourcesFor(c.dir, basename(c.file, extname(c.file))).map((s) => s.src)),
+  );
+  const dirs = new Set(cues.map((c) => c.dir));
+  const isEarlierTake = (path: string) => {
+    const dir = dirname(dirname(path));
+    const stem = basename(path, extname(path));
+    const slug = `${basename(dir)}-`;
+    return dirs.has(dir) && stem.startsWith(slug) && /^[0-9a-f]{8}$/.test(stem.slice(slug.length));
+  };
+  const others = onDisk.filter((p) => !current.has(p));
+  const strange = others.filter((p) => !isEarlierTake(p));
+  if (strange.length)
+    throw new Error(
+      `nothing was uploaded, because no ${CUE_MANIFEST} accounts for ${strange.join(', ')}. Restore the manifest, or delete the file from ${AUDIO_ROOT}`,
+    );
+  return { upload: onDisk.filter((p) => current.has(p)), superseded: others };
+}
+
+/** `aws s3 sync` filters for exactly these files. A name is not a pattern, so `*`, `?` and `[` are quoted. */
+export function uploadFilters(files: string[]): string[] {
+  return [
+    '--exclude',
+    '*',
+    ...files.flatMap((f) => ['--include', f.replace(/[*?[]/g, (c) => `[${c}]`)]),
+  ];
+}
+
+/**
+ * Refuse a cue whose archival recordings are not cleared, not described, or
+ * not inside it: the validator's own rules, since this can run without it.
+ */
+export function assertArchival(cue: CueT, duration?: number): void {
+  const problems = cueProblems(cue, duration);
+  if (problems.length) throw new Error(`${cue.id}: ${problems.join('; ')}`);
+}
+
+/** The part of an index entry that is copied from the manifest. */
+function manifestFields(c: CueT, dir: string) {
+  return {
+    id: c.id,
+    dir,
+    title: c.title,
+    ...(c.letter ? { letter: c.letter } : {}),
+    role: c.role,
+    loop: c.loop,
+    mixDb: c.mixDb ?? 0,
+    credit: c.credit,
+    licence: c.provenance.licence,
+    ...(c.archivalClips ? { archivalClips: c.archivalClips } : {}),
+    ...(c.musical?.key ? { key: c.musical.key } : {}),
+    ...(c.musical?.bpm ? { bpm: c.musical.bpm } : {}),
+  };
+}
+
+/** A manifest, and its directory under content/shared/audio. */
+export interface PlacedCue {
+  cue: CueT;
+  dir: string;
+}
+
+/**
+ * Everything the index says that its manifests do not. The app reads the index
+ * and the validator reads the manifests, so a difference is a recording played
+ * on terms nobody checked. An entry with no sources is a cue not encoded yet.
+ */
+export function indexProblems(cues: PlacedCue[], index?: AudioIndex): string[] {
+  const entries = new Map(index?.entries.map((e) => [e.id, e]));
+  const problems = cues.flatMap(({ cue, dir }) => {
+    const entry = entries.get(cue.id);
+    if (!entry) return [`${cue.id} is not in it`];
+    return entryProblems(cue, dir, entry).map((p) => `${cue.id}: ${p}`);
+  });
+  const known = new Set(cues.map(({ cue }) => cue.id));
+  const strays = [...entries.keys()].filter((id) => !known.has(id));
+  return [...problems, ...strays.map((id) => `${id} has no ${CUE_MANIFEST}`)];
+}
+
+function entryProblems(cue: CueT, dir: string, entry: AudioIndexEntry): string[] {
+  const { duration, sources, loudness, present: _, ...copied } = entry;
+  const wanted: Record<string, unknown> = manifestFields(cue, dir);
+  const found: Record<string, unknown> = copied;
+  const problems = [...new Set([...Object.keys(wanted), ...Object.keys(found)])]
+    .filter((key) => !isDeepStrictEqual(found[key], wanted[key]))
+    .map((key) => `its ${key} is not the manifest's`);
+
+  if (!(Math.abs(duration - cue.duration) <= DURATION_TOLERANCE_S))
+    problems.push(
+      `it lasts ${duration} s and the manifest says ${cue.duration} s; correct whichever is wrong`,
+    );
+  problems.push(...cueProblems(cue, duration));
+  if (!sources.length) return problems;
+
+  const named = sources.map(({ src, type, bitrateKbps }) => ({ src, type, bitrateKbps }));
+  if (!isDeepStrictEqual(named, sourcesFor(dir, basename(cue.file, extname(cue.file)))))
+    problems.push(`its sources were not encoded from ${cue.file}`);
+  if (!sources.every((s) => s.bytes > 0)) problems.push('one of its encodes is empty');
+  const mixDb = cue.mixDb ?? 0;
+  if (!loudness) problems.push('its loudness was not measured');
+  else {
+    if (loudness.targetLufs !== targetLufsFor(cue.role) + mixDb)
+      problems.push(`it was encoded for ${loudness.targetLufs} LUFS`);
+    const problem = loudnessProblem(cue.role, mixDb, loudness.outputLufs);
+    if (problem) problems.push(problem);
+  }
+  return problems;
+}
+
+/** Files about to be uploaded that are not the encodes the index measured. */
+export function unindexedFiles(
+  files: { src: string; bytes: number }[],
+  index?: AudioIndex,
+): string[] {
+  const measured = new Map(
+    index?.entries.flatMap((e) => e.sources.map((s) => [s.src, s.bytes] as const)),
+  );
+  return files.filter((f) => measured.get(f.src) !== f.bytes).map((f) => f.src);
+}
 
 async function buildOne(
   manifestPath: string,
@@ -346,38 +510,38 @@ async function buildOne(
   const warnings: string[] = [];
 
   const entry: AudioIndexEntry = {
-    id: c.id,
-    dir: rel,
-    title: c.title,
-    ...(c.letter ? { letter: c.letter } : {}),
-    role: c.role,
+    ...manifestFields(c, rel),
     duration: c.duration,
-    loop: c.loop,
-    mixDb,
     sources: [],
-    credit: c.credit,
-    licence: c.provenance.licence,
-    ...(c.musical?.key ? { key: c.musical.key } : {}),
-    ...(c.musical?.bpm ? { bpm: c.musical.bpm } : {}),
     present,
   };
 
-  if (!present) return { entry: carryEncode(entry, stem, indexed.get(c.id)), warnings };
+  if (!present) {
+    const carried = carryEncode(entry, stem, indexed.get(c.id));
+    assertArchival(c, carried.duration);
+    return { entry: carried, warnings };
+  }
 
   const outDir = join(dir, DERIVED_DIR);
   const opusPath = join(outDir, `${stem}.opus`);
   const m4aPath = join(outDir, `${stem}.m4a`);
   const prev = indexed.get(c.id);
   const target = targetLufsFor(c.role);
+  const seconds = Number(probe(master).duration.toFixed(2));
+  // The master says how long it is. Even within the tolerance, a clip can lie
+  // between its end and the end the manifest gives.
+  assertArchival(c, seconds);
   if (
     !force &&
     prev &&
     prev.present &&
     prev.role === c.role &&
     prev.mixDb === mixDb &&
+    // An index that gives the manifest's length would hide such a clip later.
+    (!c.archivalClips || prev.duration === seconds) &&
     prev.loudness &&
     prev.loudness.targetLufs === target + mixDb &&
-    Math.abs(prev.loudness.outputLufs - prev.loudness.targetLufs) <= 1.5 &&
+    !loudnessProblem(c.role, mixDb, prev.loudness.outputLufs) &&
     existsSync(opusPath) &&
     existsSync(m4aPath)
   ) {
@@ -385,23 +549,18 @@ async function buildOne(
     const outMtime = Math.min(statSync(opusPath).mtimeMs, statSync(m4aPath).mtimeMs);
     if (outMtime >= srcMtime) {
       const carried = carryEncode(entry, stem, prev);
-      if (carried.sources.length === 2) {
-        carried.sources = sourcesFor(rel, stem).map((s) => ({
-          ...s,
-          bytes: statSync(join(AUDIO_ROOT, s.src)).size,
-        }));
+      // The loudness kept is that of the files measured, so files of another
+      // size, such as a truncated one, are encoded and measured again.
+      if (isDeepStrictEqual(carried.sources, encodedSources(rel, stem)))
         return { entry: carried, warnings, cached: true };
-      }
     }
   }
 
-  const p = probe(master);
-  if (Math.abs(p.duration - c.duration) > 0.5) {
+  if (Math.abs(seconds - c.duration) > DURATION_TOLERANCE_S)
     warnings.push(
-      `${c.id}: manifest says ${c.duration}s, master is ${p.duration.toFixed(2)}s — using the master`,
+      `${c.id}: manifest says ${c.duration}s, master is ${seconds}s — using the master`,
     );
-    entry.duration = Number(p.duration.toFixed(2));
-  }
+  entry.duration = seconds;
 
   mkdirSync(outDir, { recursive: true });
   const measured = measureLoudness(master, target);
@@ -459,37 +618,34 @@ async function buildOne(
   const filter = loudnormFilter(measured, mixDb, target);
   let opus = encodePair(filter);
 
+  // An encode nobody could measure is not kept, or a later run might publish it.
+  const measureEncode = (file: string) => {
+    const lufs = integratedLoudness(file);
+    if (Number.isFinite(lufs)) return lufs;
+    for (const path of [opusPath, m4aPath]) rmSync(path, { force: true });
+    throw new Error(`${c.id}: could not measure the loudness of ${file}, so it was deleted`);
+  };
+
   const inputLufs = Number(measured.input_i);
-  let outputLufs = integratedLoudness(opus);
-  // Raw un-mastered narration WAVs can have isolated transient peaks that cap linear=true
+  let outputLufs = measureEncode(opus);
+  // Raw un-mastered voice WAVs can have isolated transient peaks that cap linear=true
   // below the -16 LUFS target; apply exact makeup gain + transparent -1.5 dBFS peak limiter.
-  if (
-    c.role === 'narration' &&
-    Number.isFinite(outputLufs) &&
-    Math.abs(outputLufs - (target + mixDb)) > 1.0
-  ) {
+  if (target === NARRATION_LUFS && Math.abs(outputLufs - (target + mixDb)) > 1.0) {
     const deltaDb = Number((target + mixDb - outputLufs).toFixed(2));
     const trimmedFilter = `${filter},volume=${deltaDb}dB,alimiter=limit=0.84:attack=3:release=40:level=disabled`;
     opus = encodePair(trimmedFilter);
-    outputLufs = integratedLoudness(opus);
+    outputLufs = measureEncode(opus);
   }
 
-  entry.sources = sourcesFor(rel, stem).map((s) => ({
-    ...s,
-    bytes: statSync(join(AUDIO_ROOT, s.src)).size,
-  }));
+  entry.sources = encodedSources(rel, stem);
 
   entry.loudness = {
     inputLufs,
-    outputLufs: Number.isFinite(outputLufs) ? Number(outputLufs.toFixed(1)) : inputLufs,
+    outputLufs: Number(outputLufs.toFixed(1)),
     targetLufs: target + mixDb,
   };
-  const drift = Math.abs(entry.loudness.outputLufs - entry.loudness.targetLufs);
-  if (Number.isFinite(outputLufs) && drift > 1.5) {
-    warnings.push(
-      `${c.id}: landed at ${entry.loudness.outputLufs} LUFS, ${drift.toFixed(1)} LU off the ${entry.loudness.targetLufs} target`,
-    );
-  }
+  const problem = loudnessProblem(c.role, mixDb, entry.loudness.outputLufs);
+  if (problem) warnings.push(`${c.id}: ${problem}`);
   return { entry, warnings };
 }
 
@@ -502,15 +658,21 @@ export function readIndex(): AudioIndex | undefined {
 async function main() {
   const args = new Set(process.argv.slice(2));
   const manifests = walkManifests(AUDIO_ROOT);
+  const cues = manifests.map((p) => Cue.parse(JSON.parse(readFileSync(p, 'utf8'))));
+  // Before anything is encoded, and also on the way to an --upload-only, which
+  // sends what an earlier run encoded without building it again.
+  for (const c of cues) assertArchival(c);
+  const placed = cues.map((cue, i) => ({
+    cue,
+    dir: relative(AUDIO_ROOT, dirname(manifests[i]!)).split('\\').join('/'),
+  }));
 
   if (args.has('--check')) {
     const index = readIndex();
-    const missing = manifests
-      .map((p) => Cue.parse(JSON.parse(readFileSync(p, 'utf8'))).id)
-      .filter((id) => !index?.entries.some((e) => e.id === id));
-    if (manifests.length && (!index || missing.length)) {
+    const problems = indexProblems(placed, index);
+    if (problems.length) {
       console.error(
-        `audio index is stale — missing: ${missing.join(', ') || '(no index)'} — run: npm run audio`,
+        `${INDEX_FILE} does not match the manifests — run: npm run audio\n  ${problems.join('\n  ')}`,
       );
       process.exit(1);
     }
@@ -548,6 +710,33 @@ async function main() {
   }
 
   if (args.has('--upload') || uploadOnly) {
+    // All of this comes before the first call to AWS. The index has the measured
+    // lengths and loudness, which an --upload-only has not checked.
+    const index = readIndex();
+    const problems = indexProblems(placed, index);
+    if (problems.length)
+      throw new Error(
+        `nothing was uploaded, because ${INDEX_FILE} does not match the manifests; run: npm run audio\n  ${problems.join('\n  ')}`,
+      );
+    const { upload, superseded } = uploadPlan(
+      derivativesIn(AUDIO_ROOT),
+      placed.map(({ cue, dir }) => ({ dir, file: cue.file })),
+    );
+    const unindexed = unindexedFiles(
+      upload.map((src) => ({ src, bytes: statSync(join(AUDIO_ROOT, src)).size })),
+      index,
+    );
+    if (unindexed.length)
+      throw new Error(
+        `nothing was uploaded, because ${INDEX_FILE} describes another encode of ${unindexed.join(', ')}. Run npm run audio with the master here, or delete the file`,
+      );
+    if (superseded.length)
+      console.log(`not uploading ${superseded.length} files from earlier takes`);
+    if (!upload.length) {
+      console.log('nothing to upload: no cue has been encoded on this machine');
+      return;
+    }
+
     const profile = resolveAwsProfile();
     console.log(
       `→ aws s3 sync ${AUDIO_ROOT} s3://${BUCKET}/audio (derivatives only${profile ? `, profile=${profile}` : ''})`,
@@ -562,7 +751,7 @@ async function main() {
         'sync',
         AUDIO_ROOT,
         `s3://${BUCKET}/audio`,
-        ...UPLOAD_FILTERS,
+        ...uploadFilters(upload),
         '--cache-control',
         'public, max-age=31536000, immutable',
         '--only-show-errors',

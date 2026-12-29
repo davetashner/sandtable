@@ -22,8 +22,11 @@ export interface ContentBundle {
   pack: unknown;
   /** Every other `<name>.json` in the era directory, keyed by file name. */
   collections: Record<string, unknown>;
-  /** `beats/*.md` in file order — raw text, front matter included. */
-  beats: { file: string; text: string }[];
+  /**
+   * `beats/*.md` in file order, split by the build into parsed front matter and
+   * Markdown body, so that no reader downloads a YAML parser (ADR 0018).
+   */
+  beats: { file: string; data: unknown; body: string }[];
   /** `diagrams/*.svg`, keyed by file stem, as SVG source. */
   diagrams: Record<string, string>;
   /** The registries and manifests under `content/shared/`. */
