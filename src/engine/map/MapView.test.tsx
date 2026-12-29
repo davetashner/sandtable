@@ -397,13 +397,17 @@ describe('<MapView>', () => {
     const { rerender } = render(view(first));
     maps[0]!.fire('movestart', {}); // a flight, or a resize
     expect(first).not.toHaveBeenCalled();
-    maps[0]!.fire('movestart', { originalEvent: new Event('wheel') });
+    maps[0]!.fire('movestart', { originalEvent: new Event('touchstart') });
     expect(first).toHaveBeenCalledTimes(1);
+    // MapLibre does not say that a wheel caused the move that follows it.
+    maps[0]!.fire('wheel', { originalEvent: new Event('wheel') });
+    maps[0]!.fire('movestart', {});
+    expect(first).toHaveBeenCalledTimes(2);
 
     // The map outlives the render, so it has to hear the callback of the moment.
     rerender(view(second));
     maps[0]!.fire('movestart', { originalEvent: new Event('mousedown') });
-    expect(first).toHaveBeenCalledTimes(1);
+    expect(first).toHaveBeenCalledTimes(2);
     expect(second).toHaveBeenCalledTimes(1);
   });
 

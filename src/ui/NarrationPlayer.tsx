@@ -5,9 +5,11 @@
  * a press, and nothing is fetched before the first one. The words are the prose
  * already on screen, so a reader who never presses it misses nothing.
  *
- * It reports two things on the narration channel: that a reading is under way,
- * which holds a tour on its step, and that it can be heard, which ducks the
- * score. While the recording loads or buffers only the first is true.
+ * It reports on the narration channel: that a reading is under way, which holds
+ * a tour on its step; that it can be heard, which ducks the score; and which
+ * recording it is and how far in, which moves the map (sand-4ft.5). Until the
+ * first sound only the first is true, so the map waits for the voice; if the
+ * recording buffers later, the map stays where the voice left it.
  */
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -48,12 +50,13 @@ export function NarrationPlayer({
   /** A seek made before the file has loaded, which the element would drop. */
   const pendingSeek = useRef<number | null>(null);
   const [playing, setPlaying] = useState(false);
+  /** Whole seconds, which is all that is shown: the element reports far more often. */
   const [time, setTime] = useState(0);
   const [failed, setFailed] = useState(false);
 
   const stopped = () => {
     setPlaying(false);
-    channel.set({ reading: false, speaking: false });
+    channel.set({ reading: false, speaking: false, cue: undefined });
   };
 
   // A new recording gets a new element (its `key`) and a clean start; the old
@@ -67,7 +70,7 @@ export function NarrationPlayer({
     setFailed(false);
     return () => {
       el?.pause();
-      channel.set({ reading: false, speaking: false });
+      channel.set({ reading: false, speaking: false, cue: undefined });
     };
   }, [entry.id, channel]);
 
@@ -99,6 +102,7 @@ export function NarrationPlayer({
     const el = audio.current;
     if (!el) return;
     setTime(to);
+    channel.set({ time: to });
     if (el.readyState === 0) pendingSeek.current = to;
     else el.currentTime = to;
   };
@@ -130,7 +134,7 @@ export function NarrationPlayer({
           min={0}
           max={Math.floor(entry.duration)}
           step={1}
-          value={Math.floor(time)}
+          value={time}
           onChange={(e) => seek(Number(e.target.value))}
         />
         <span className="narration__time" aria-hidden="true">
@@ -171,13 +175,16 @@ export function NarrationPlayer({
         key={entry.id}
         ref={audio}
         preload="none"
-        onPlay={() => {
+        onPlay={(e) => {
           setPlaying(true);
-          channel.set({ reading: true });
+          channel.set({
+            reading: true,
+            time: pendingSeek.current ?? e.currentTarget.currentTime,
+          });
         }}
         // `play` is the request; `playing` is sound, the first time and after
         // each `waiting`, which is the recording running out of data.
-        onPlaying={() => channel.set({ speaking: true })}
+        onPlaying={() => channel.set({ speaking: true, cue: entry.id })}
         onWaiting={() => channel.set({ speaking: false })}
         onPause={stopped}
         onEnded={() => {
@@ -194,7 +201,11 @@ export function NarrationPlayer({
           pendingSeek.current = null;
         }}
         onTimeUpdate={(e) => {
-          if (pendingSeek.current === null) setTime(e.currentTarget.currentTime);
+          if (pendingSeek.current !== null) return;
+          const at = e.currentTarget.currentTime;
+          // Some browsers send this on every frame.
+          setTime(Math.floor(at));
+          if (Math.abs(at - channel.get().time) >= 0.2) channel.set({ time: at });
         }}
       />
     </section>

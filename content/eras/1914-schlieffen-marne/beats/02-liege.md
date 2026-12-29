@@ -5,6 +5,20 @@ dateLabel: 5–16 August 1914
 from: 1914-08-09T00:00:00Z
 to: 1914-08-16T00:00:00Z
 narration: cue:narration-1914-schlieffen-marne-liege
+mapCues:
+  - atSec: 0
+    camera: { center: [5.6, 50.63], zoom: 8.8 }
+    highlight: 'place:liege'
+  - atSec: 26.1
+    camera: { center: [5.57, 50.63], zoom: 9.8 }
+    highlight: 'place:liege'
+  - atSec: 40.1
+    camera: { center: [5.8, 50.6], zoom: 8.2 }
+  - atSec: 44
+    highlight: '1914:army-de-2'
+  - atSec: 55.4
+    camera: { center: [4.98, 50.93], zoom: 7.3 }
+    highlight: 'place:antwerp'
 links:
   tech: ['1914:tech-heavy-siege-artillery']
   events: ['1914:event-siege-of-liege']

@@ -11,7 +11,7 @@ import { useOpening } from '../opening/opening-context.js';
 import { useTour } from '../tour/tour-context.js';
 import { FollowStory } from '../framing/FollowStory.js';
 import { useFraming, useFramingActions } from '../framing/framing-context.js';
-import { useHighlightedEntity } from '../highlight/useHighlightedEntity.js';
+import { entityOnMap, useHighlightedEntity } from '../highlight/useHighlightedEntity.js';
 import { RANGE, useBranch, useFocus } from '../view/view.js';
 import { CommandersCtx } from './commanders-context.js';
 import { MapKey } from './MapKey.js';
@@ -93,8 +93,8 @@ export function MapSection() {
   // Inside a zoom-in with its own routes the map animates those (sand-1l0.10).
   const movement = useMemo(() => movementSourceFor(focus, MOVEMENT_SOURCE), [focus]);
   const commanders = useContext(CommandersCtx);
-  const { frame } = useFraming();
-  const { release } = useFramingActions();
+  const { frame, following } = useFraming();
+  const { release, follow } = useFramingActions();
   const highlighted = useHighlightedEntity();
   const beat = useActiveBeat(seed.beats, branch.id, focus?.id, packIndex.spans.beats);
   return (
@@ -140,6 +140,11 @@ export function MapSection() {
           highlightedLinks={highlighted.links}
           // A tour has the dossier to itself, so no beat is on screen to follow.
           beatLinks={pos ? undefined : beat?.links}
+          narration={pos ? undefined : beat?.narration}
+          mapCues={pos ? undefined : beat?.mapCues}
+          following={following}
+          onFollow={follow}
+          locate={entityOnMap}
           onSelectTally={setCard}
         />
       </Suspense>

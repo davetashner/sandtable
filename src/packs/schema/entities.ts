@@ -1269,6 +1269,20 @@ export const BeatFrontMatter = z
     narration: Id.optional().describe(
       'cue:<slug> of a `role: "narration"` recording of this beat, offered in the dossier header and never autoplayed (ADR 0008)',
     ),
+    mapCues: z
+      .array(
+        z
+          .object({
+            atSec: z.number().min(0),
+            camera: Camera.optional(),
+            highlight: Id.optional(),
+            annotationId: Id.optional(),
+          })
+          .strict(),
+      )
+      .min(1)
+      .optional()
+      .describe('What the map does as `narration` plays (docs/authoring.md)'),
     diagram: z
       .object({
         file: Slug.describe("Stem of an SVG in the pack's diagrams/ directory"),
@@ -1646,6 +1660,7 @@ export type Position = z.infer<typeof Position>;
 export type Historiography = z.infer<typeof Historiography>;
 export type CausalLink = z.infer<typeof CausalLink>;
 export type BeatFrontMatter = z.infer<typeof BeatFrontMatter>;
+export type MapCue = NonNullable<BeatFrontMatter['mapCues']>[number];
 export type NarrativeBeat = z.infer<typeof NarrativeBeat>;
 export type Thread = z.infer<typeof Thread>;
 export type TourStep = z.infer<typeof TourStep>;

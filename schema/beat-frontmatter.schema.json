@@ -113,6 +113,78 @@
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9._/-]*$"
     },
+    "mapCues": {
+      "description": "What the map does as `narration` plays (docs/authoring.md)",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "atSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "camera": {
+            "type": "object",
+            "properties": {
+              "center": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "[lng, lat] in WGS 84"
+              },
+              "zoom": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 22
+              },
+              "bearing": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "pitch": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 85
+              }
+            },
+            "required": [
+              "center",
+              "zoom"
+            ],
+            "additionalProperties": false
+          },
+          "highlight": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9._/-]*$",
+            "description": "Qualified entity id, e.g. 1914:marne or person:joffre-joseph"
+          },
+          "annotationId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9._/-]*$",
+            "description": "Qualified entity id, e.g. 1914:marne or person:joffre-joseph"
+          }
+        },
+        "required": [
+          "atSec"
+        ],
+        "additionalProperties": false
+      }
+    },
     "diagram": {
       "description": "A concept schematic inlined above the prose (sand-1l0.33). Inlined, not an <img>, because the drawings are built from the design tokens and have to follow the theme; the claims they make are the beat's, and cite the beat's sources",
       "type": "object",

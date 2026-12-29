@@ -14,8 +14,8 @@ export interface FramingActions {
   frameBeat: (beat: NarrativeBeat) => void;
   /** The reader has moved the map themselves, so it is theirs until they give it back. */
   release: () => void;
-  /** Follow the story again, starting with the beat that is on. */
-  follow: (beat: NarrativeBeat | undefined) => void;
+  /** Follow the story again, starting with this beat, or with whatever moves the map next. */
+  follow: (beat?: NarrativeBeat) => void;
 }
 
 export const FramingCtx = createContext<FramingState>({ frame: undefined, following: true });

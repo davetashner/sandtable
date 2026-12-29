@@ -2,8 +2,10 @@
  * What a narrating voice shares with the rest of the app (sand-vys.15): whether
  * a reading is under way, which the tour waits for; whether it can be heard,
  * which the score ducks under; and the speed the reader last chose, which
- * outlives any one beat. The first two part company while the recording
- * buffers: there is nothing to duck for, and the reading is not over.
+ * outlives any one beat. It also says which recording and how far in, which is
+ * what the map's cues are timed against (sand-4ft.5). `reading` and `speaking`
+ * part company while the recording buffers: there is nothing to duck for, and
+ * the reading is not over.
  *
  * It is a store behind a context whose value never changes, so a voice starting
  * or stopping re-renders its subscribers and nothing else.
@@ -18,6 +20,13 @@ export interface NarrationState {
   /** Audible now: false while a reading loads or buffers. */
   speaking: boolean;
   rate: number;
+  /**
+   * Which recording: a `cue:` id. Set at the first sound after a press and kept
+   * while it buffers, so nothing timed against the voice moves before it.
+   */
+  cue?: string | undefined;
+  /** Seconds into it, published about four times a second. */
+  time: number;
 }
 
 export interface NarrationChannel {
@@ -27,7 +36,7 @@ export interface NarrationChannel {
 }
 
 export function createNarrationChannel(): NarrationChannel {
-  let state: NarrationState = { reading: false, speaking: false, rate: 1 };
+  let state: NarrationState = { reading: false, speaking: false, rate: 1, time: 0 };
   const listeners = new Set<() => void>();
   return {
     get: () => state,

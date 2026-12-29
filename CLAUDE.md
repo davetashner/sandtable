@@ -84,6 +84,7 @@ npm run media            # WebP derivatives + content/shared/media/index.json fr
 npm run audio            # loudness-matched Opus/AAC + content/shared/audio/index.json from cue.json manifests; -- --upload syncs (needs ffmpeg)
 npm run narration:export # an era as an Audio Studio audiobook project, one chapter per beat: -- --era 1941-pearl-harbor [--voice dave] [--out <dir>]
 npm run narration:import # its reviewed renders back as narration cues, then `npm run audio`: -- --era <era> --from <dir> [--wire] (content/shared/audio/README.md)
+npm run narration:timings # read-only: when each paragraph of a render is spoken, for a beat's mapCues: -- --era <era> [--from <dir>] [--chapter ch01]
 npm run build            # tsc -b && vite build → dist/ (bundles under dist/app/)
 npm run visual:check     # the visual gate: every scene in scripts/lib/visual-scenes.mjs x 2 themes x 2 viewports off one load each, assets stubbed, ~2.5 min (ADR 0011).
                          # Two tiers: breakage (exit 1) and structural (exit 2) block, tiny-text is reported and never fatal; exit 3 means the gate could not run.

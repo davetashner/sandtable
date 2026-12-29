@@ -297,6 +297,8 @@ export function MapView({
     map.on('movestart', (e) => {
       if ((e as { originalEvent?: unknown }).originalEvent) userMoveRef.current?.();
     });
+    // Except a wheel's, whose `movestart` comes a frame later and without it.
+    map.on('wheel', () => userMoveRef.current?.());
     // What a click on a token, a portrait or a strength marker opens. MapLibre
     // hands over what is under the pointer, topmost first.
     map.on('click', SELECTABLE_LAYERS, (e) => {

@@ -272,6 +272,50 @@ Namur was supposed to hold for weeks. It held for four days.[^herwig-2009]
 - Write contested points as historiography: "Zuber argues …; Mombauer
   replies …", each with a footnote.
 
+### Move the map with the narration
+
+A beat with a `narration` can carry `mapCues`, so that the map goes where the
+voice is (`sand-4ft.5`):
+
+```yaml
+narration: cue:narration-1941-pearl-harbor-0755
+mapCues:
+  - atSec: 2.8
+    camera: { center: [-158.01, 21.66], zoom: 10.4 }
+    highlight: 'place:opana-point'
+  - atSec: 9.3
+    camera: { center: [-158.01, 21.6856], zoom: 5.8 }
+    annotationId: '1941-pearl-harbor:map-opana-range'
+  - atSec: 16.4
+```
+
+- `atSec` is seconds into the recording. Do not guess it:
+  `npm run narration:timings -- --era 1941-pearl-harbor --chapter ch08` reads the
+  render in `~/Studio/projects/` (`--from` for another place) and prints when each
+  paragraph starts. Audio Studio times whole paragraphs, so a sentence inside one
+  is marked `~`: an estimate, usually within a second. Listen, and adjust. When
+  the beat is recorded again, check its cues again.
+- Nothing moves until the voice is heard: a cue at `atSec: 0` waits for the
+  recording to load.
+- A cue is in force until the next one. A `highlight` or an `annotationId` ends
+  there; a `camera` stays where it is until a cue names another. So a cue with
+  only `atSec` clears the rings and leaves the map still.
+- `highlight` takes a formation, person, place, battle or event. A formation is
+  ringed where the clock has it, and the voice does not move the clock: a reader
+  can listen from any moment of the beat, or with the clock running. So frame all
+  the ground it covers between the beat's `from` and `to`.
+- `annotationId` shows one of the pack's annotations whatever the clock says. It
+  still has to belong to this beat's zoom-in and branch.
+- Frame for a phone, whose map is about 340 × 420 px. `scripts/map-cues.test.ts`
+  fails when a highlight, at any time in the beat, or the whole of a range ring or
+  the head of an arrow would be off it.
+- Leave a flight time to land: it takes about two and a half seconds. Three or
+  four moves a minute is a film; ten is a fairground ride.
+
+A reader who pans or zooms keeps the map for the rest of the beat, and gets a
+**Resume map sync** button. The voice and the rings carry on. With "Follow the
+story" off, the cues never take the camera until that button is pressed.
+
 ### Link a name to its bio
 
 Name a person in the prose and link them to their card with ordinary Markdown

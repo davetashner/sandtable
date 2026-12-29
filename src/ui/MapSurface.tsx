@@ -45,6 +45,7 @@ import {
 } from '../engine/layers/places.js';
 import { projectOnMap } from '../engine/map/graticule.js';
 import { buildStyle, type MapTheme } from '../engine/map/style.js';
+import { useMapChoreography, type ChoreographyInput } from '../engine/map/choreography.js';
 import { useMapTheme } from '../engine/map/useMapTheme.js';
 import { tilesUrlFor } from '../engine/map/tiles.js';
 import { useMovementLayers, type MovementSource } from '../engine/layers/useMovementLayers.js';
@@ -80,7 +81,7 @@ import type {
   Tally,
 } from '../packs/schema/index.js';
 
-export interface MapSurfaceProps {
+export interface MapSurfaceProps extends ChoreographyInput {
   camera: Camera;
   borderYear: number;
   /** Shared front-line series to draw under the clock (`pack.frontLine`). */
@@ -137,8 +138,6 @@ export interface MapSurfaceProps {
    * its own camera, or a box around its places. Moved to once per `key`.
    */
   frame?: MapFrame | undefined;
-  /** The reader has started to pan or zoom the map themselves. */
-  onUserMove?: (() => void) | undefined;
   /**
    * What the reader is pointing at in the dossier, or has open there
    * (sand-vys.5): a formation, a person or a place, ringed wherever the map has
@@ -151,6 +150,13 @@ export interface MapSurfaceProps {
   highlightedLinks?: SpotlightLinks | undefined;
   /** What the beat on screen links to: lit while nothing is highlighted. */
   beatLinks?: SpotlightLinks | undefined;
+  /** Where a cue's entity is and what it is about, as for the highlight above. */
+  locate?:
+    | ((id: string) => {
+        at: readonly [number, number] | undefined;
+        links: SpotlightLinks | undefined;
+      })
+    | undefined;
   onSelectTally?: ((tallyId: string) => void) | undefined;
 }
 
@@ -205,11 +211,25 @@ export function MapSurface({
   cameraTarget,
   frame,
   onUserMove,
-  highlightedEntityId,
-  highlightedAt,
-  highlightedLinks,
+  highlightedEntityId: pointedAt,
+  highlightedAt: pointedAtPosition,
+  highlightedLinks: pointedAtLinks,
   beatLinks,
+  narration,
+  mapCues,
+  following,
+  onFollow,
+  locate,
 }: MapSurfaceProps) {
+  const spoken = useMapChoreography({ narration, mapCues, following, onFollow, onUserMove });
+  // The reader's own pointing, or the card they have open, comes before the voice's.
+  const highlightedEntityId = pointedAt ?? spoken.highlight;
+  const located = useMemo(
+    () => (spoken.highlight ? locate?.(spoken.highlight) : undefined),
+    [locate, spoken.highlight],
+  );
+  const highlightedAt = pointedAt ? pointedAtPosition : located?.at;
+  const highlightedLinks = pointedAt ? pointedAtLinks : located?.links;
   const { now, range } = useClock();
   const label = labelNow(now, range);
   // Every layer below reads its colours from the tokens as it is built, so the
@@ -249,8 +269,14 @@ export function MapSurface({
     onSelect: onSelectCommander,
   });
   const active = useMemo(
-    () => annotationsAt(annotations, { now, branch: branch.id, focus: focusId }),
-    [annotations, now, branch.id, focusId],
+    () =>
+      annotationsAt(annotations, {
+        now,
+        branch: branch.id,
+        focus: focusId,
+        named: spoken.annotationId,
+      }),
+    [annotations, now, branch.id, focusId, spoken.annotationId],
   );
   const placed = useLabelPasses({
     commanders,
@@ -376,6 +402,8 @@ export function MapSurface({
     onSelectTally,
   });
   useMapFraming(handle, { region, focusRegion, cameraTarget, frame });
+  // After the framing, so that a cue wins over a fit in the same commit.
+  useCameraTarget(handle, spoken.camera);
 
   return (
     <MapView
@@ -393,7 +421,7 @@ export function MapSurface({
       label={`Map — ${label.date}`}
       styleFor={styleFor}
       layers={layers}
-      onUserMove={onUserMove}
+      onUserMove={spoken.onUserMove}
       onReady={(h) => {
         handle.current = h;
         follow(h);
@@ -410,6 +438,20 @@ export function MapSurface({
             ))}
           </ul>
         </div>
+      )}
+      {spoken.onResume && (
+        <button
+          type="button"
+          className="mapview__resume"
+          onClick={() => {
+            // The button is about to go, and the keyboard with it.
+            handle.current?.getMap()?.getCanvas?.().focus({ preventScroll: true });
+            spoken.onResume?.();
+          }}
+          title="The map stays where you put it. Press to let the narration move it again"
+        >
+          Resume map sync
+        </button>
       )}
       <div className="mapview__layer-ctrl" role="group" aria-label="Map layers">
         <button
@@ -858,6 +900,26 @@ function useMapRoster({
   );
 }
 
+/** Fly to each target once per `key`, and again if it goes away and comes back. */
+function useCameraTarget(
+  handle: RefObject<MapHandle | null>,
+  cameraTarget: (CameraTarget & { key: string }) | undefined,
+) {
+  const lastCameraKey = useRef<string | null>(null);
+  useEffect(() => {
+    if (!cameraTarget) {
+      lastCameraKey.current = null;
+      return;
+    }
+    if (lastCameraKey.current === cameraTarget.key) return;
+    const h = handle.current;
+    if (!h) return;
+    lastCameraKey.current = cameraTarget.key;
+    const { key: _key, ...target } = cameraTarget;
+    h.flyTo(target);
+  }, [handle, cameraTarget]);
+}
+
 /**
  * What the camera is looking at: the campaign region, the battle extent while
  * zoomed in, a tour's own camera over both, and the chapter a reader steps to.
@@ -889,19 +951,7 @@ function useMapFraming(
   }, [handle, focusRegion, region]);
 
   // A tour's camera wins over the region fit for as long as the step lasts.
-  const lastCameraKey = useRef<string | null>(null);
-  useEffect(() => {
-    if (!cameraTarget) {
-      lastCameraKey.current = null;
-      return;
-    }
-    if (lastCameraKey.current === cameraTarget.key) return;
-    const h = handle.current;
-    if (!h) return;
-    lastCameraKey.current = cameraTarget.key;
-    const { key: _key, ...target } = cameraTarget;
-    h.flyTo(target);
-  }, [handle, cameraTarget]);
+  useCameraTarget(handle, cameraTarget);
 
   // Last, so a step wins over a fit in the same commit. The key is remembered
   // for good: leaving a tour or a zoom-in must not replay the last step.

@@ -5,6 +5,28 @@ dateLabel: '27 November – 6 December 1941'
 from: 1941-11-27T00:00:00Z
 to: 1941-12-06T22:00:00Z
 narration: cue:narration-1941-pearl-harbor-the-northern-route
+mapCues:
+  - atSec: 0
+    camera: { center: [-179.5, 38], zoom: 2.1 }
+    highlight: '1941-pearl-harbor:kido-butai'
+  - atSec: 5
+    camera: { center: [-175, 36], zoom: 2.9 }
+  - atSec: 19
+    camera: { center: [-176, 34], zoom: 3.6 }
+    highlight: 'place:midway'
+  - atSec: 23.1
+    camera: { center: [-168, 41], zoom: 4 }
+  - atSec: 39.7
+    camera: { center: [-158, 30], zoom: 3.8 }
+  - atSec: 46.6
+    camera: { center: [-157.9, 25], zoom: 5 }
+    highlight: 'place:pearl-harbor'
+  - atSec: 51.2
+    camera: { center: [107, 14], zoom: 4 }
+  - atSec: 58.2
+    camera: { center: [-175, 32], zoom: 2.8 }
+  - atSec: 64.5
+    camera: { center: [-158, 28], zoom: 4.2 }
 links:
   formations:
     ['1941-pearl-harbor:kido-butai', '1941-pearl-harbor:supply-force']

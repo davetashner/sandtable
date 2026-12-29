@@ -191,6 +191,8 @@ class Ctx {
   readonly index = new Map<string, IndexEntry>();
   /** What each audio cue is for, so narration and music cannot be swapped. */
   readonly cueRoles = new Map<string, CueT['role']>();
+  /** How long each audio cue runs, in seconds, for what is timed against it. */
+  readonly cueDurations = new Map<string, number>();
   /** Every source id anything cites, so the registry can be checked for rot. */
   readonly cited = new Set<string>();
   /** Shared entities reached from each pack directory (`sand-shn.15`). */
@@ -404,6 +406,7 @@ function parseShared(ctx: Ctx, raw: RawContent): ParsedContent['shared'] {
     if (!c) continue;
     ctx.register(c.id, { kind: 'cue', path: f.path });
     ctx.cueRoles.set(c.id, c.role);
+    ctx.cueDurations.set(c.id, c.duration);
     shared.audio.push(c);
   }
   return shared;
@@ -1468,12 +1471,47 @@ function checkBeat(ctx: Ctx, s: PackState, b: NarrativeBeat, asides: Map<string,
     );
   if (b.media) ctx.ref(path, b.id, b.media, ['media'], 'media');
   if (b.narration) checkNarrationRef(ctx, path, b.id, b.narration, 'narration');
+  checkMapCues(ctx, s, b, theatre);
   if (b.diagram) checkDiagram(ctx, s, path, b.id, b.diagram);
   checkLinks(ctx, path, b.id, b.links);
   checkCitations(ctx, path, b.id, b.sources, true);
   checkProseLinks(ctx, path, b.id, b.body, 'body');
   checkNoInlineImage(ctx, path, b.id, b.body, 'body');
   checkBeatFootnotes(ctx, b);
+}
+
+/** What the map can ring. */
+const ON_THE_MAP: Kind[] = ['formation', 'person', 'place', 'battle', 'event'];
+
+/**
+ * A beat's map cues are timed against its recording, so they need one, run in
+ * order and fall inside it; and each points at something that beat's map can
+ * show. Errors all: a cue that misses is a map that moves for no reason.
+ */
+function checkMapCues(ctx: Ctx, s: PackState, b: NarrativeBeat, theatre: PackT['region']) {
+  if (!b.mapCues) return;
+  const bad = (message: string) => ctx.error(b.file, message, b.id);
+  if (!b.narration) bad('mapCues need a narration to be timed against');
+  const duration = ctx.cueDurations.get(b.narration ?? '') ?? Infinity;
+  let last = -1;
+  b.mapCues.forEach((cue, i) => {
+    const where = `mapCues[${i}]`;
+    if (cue.atSec <= last) bad(`${where}: atSec ${cue.atSec} is not after the cue before it`);
+    last = cue.atSec;
+    if (cue.atSec >= duration)
+      bad(`${where}: atSec ${cue.atSec} is past the end of the recording, at ${duration} s`);
+    if (cue.camera && !boxContains(theatre, cue.camera.center))
+      bad(`${where}: camera.center is outside the region of the beat's map`);
+    if (cue.highlight) ctx.ref(b.file, b.id, cue.highlight, ON_THE_MAP, `${where}: highlight`);
+    if (!cue.annotationId) return;
+    const note = s.pack.annotations?.find((a) => a.id === cue.annotationId);
+    if (!note) bad(`${where}: annotationId ${cue.annotationId} is not one of this pack's`);
+    else if (
+      (note.focus && note.focus !== b.focus) ||
+      (note.branch && note.branch !== (b.branch ?? s.pack.defaultBranch))
+    )
+      bad(`${where}: annotation ${note.id} belongs to another zoom-in or branch`);
+  });
 }
 
 /** Beats a reader sees together, in time order, must not run into each other. */

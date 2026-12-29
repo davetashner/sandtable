@@ -99,6 +99,13 @@ describe('annotationsAt', () => {
     expect(ids('1914-09-08T00:00:00Z', 'x:what-if', 'x:oahu')).toEqual(['x:strike', 'x:ring']);
     expect(ids('1914-09-08T00:00:00Z', 'x:what-if', 'x:marne')).toEqual(['x:ring']);
   });
+
+  it('shows one the voice is speaking of out of its window, but not out of its branch', () => {
+    const named = (branch: string) =>
+      annotationsAt([gap], { now: Date.parse('1914-08-01T00:00:00Z'), branch, named: 'x:gap' });
+    expect(named('x:history')).toEqual([gap]);
+    expect(named('x:what-if')).toEqual([]);
+  });
 });
 
 describe('buildAnnotationLayers', () => {
