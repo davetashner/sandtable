@@ -11,7 +11,7 @@ import { useTour } from '../tour/tour-context.js';
 import { FollowStory } from '../framing/FollowStory.js';
 import { useFraming, useFramingActions } from '../framing/framing-context.js';
 import { useHighlightedEntity } from '../highlight/useHighlightedEntity.js';
-import { useBranch, useFocus } from '../view/view.js';
+import { RANGE, useBranch, useFocus } from '../view/view.js';
 import { CommandersCtx } from './commanders-context.js';
 import { MapKey } from './MapKey.js';
 
@@ -110,6 +110,8 @@ export function MapSection() {
           camera={seed.pack.camera}
           borderYear={seed.pack.borderYear}
           frontSeries={seed.pack.frontLine}
+          solarTerminator={seed.pack.solarTerminator}
+          campaignSpanMs={RANGE.end - RANGE.start}
           branch={branch}
           movement={movement}
           region={seed.pack.region}

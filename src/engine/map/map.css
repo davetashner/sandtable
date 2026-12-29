@@ -106,3 +106,41 @@
   outline: 2px solid var(--brass);
   outline-offset: -2px;
 }
+
+/* Compact map-layer toggles (day/night solar terminator, etc.) stacked cleanly
+   below MapLibre's top-right zoom controls (32px wide, aligned on right: 10px). */
+.mapview__layer-ctrl {
+  position: absolute;
+  z-index: 2;
+  top: 82px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.mapview__layer-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.mapview__layer-btn:hover {
+  color: var(--ink);
+  border-color: var(--brass-dim);
+}
+
+.mapview__layer-btn[aria-pressed='true'] {
+  color: var(--brass);
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--panel) 92%, var(--brass) 8%);
+}
