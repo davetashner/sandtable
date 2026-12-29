@@ -23,6 +23,7 @@
  */
 import type {
   CircleLayerSpecification,
+  FillLayerSpecification,
   GeoJSONSourceSpecification,
   LineLayerSpecification,
   SymbolLayerSpecification,
@@ -45,7 +46,10 @@ export interface MapImage {
 export interface PackFeature {
   type: 'Feature';
   properties: Record<string, string | number>;
-  geometry: { type: 'Point'; coordinates: LngLat } | { type: 'LineString'; coordinates: LngLat[] };
+  geometry:
+    | { type: 'Point'; coordinates: LngLat }
+    | { type: 'LineString'; coordinates: LngLat[] }
+    | { type: 'Polygon'; coordinates: LngLat[][] };
 }
 
 /** One layer's worth of what is drawn at this instant. */
@@ -66,6 +70,26 @@ export const css = ([r, g, b, a]: RGBA): string =>
   `rgba(${r}, ${g}, ${b}, ${Math.round((a / 255) * 1000) / 1000})`;
 
 export const CLEAR = 'rgba(0, 0, 0, 0)';
+
+const FILL: Pick<FillLayerSpecification, 'paint'> = {
+  paint: {
+    'fill-color': ['get', 'fill'],
+    // Disable fill antialiasing so global night polygons meet cleanly across
+    // world-copy tile seams at ±180° without a 1px hairline.
+    'fill-antialias': false,
+  },
+};
+
+const TWILIGHT: Pick<LineLayerSpecification, 'layout' | 'paint'> = {
+  // Butt caps prevent translucent twilight strokes from extending past ±180°
+  // and doubling up into a visible dark blot where world copies meet.
+  layout: { 'line-cap': 'butt', 'line-join': 'round' },
+  paint: {
+    'line-color': ['get', 'color'],
+    'line-width': ['get', 'width'],
+    'line-blur': ['get', 'blur'],
+  },
+};
 
 const CIRCLE: Pick<CircleLayerSpecification, 'paint'> = {
   paint: {
@@ -144,11 +168,14 @@ const SANS: PackFont = 'IBM Plex Sans Medium';
 const SANS_BOLD: PackFont = 'IBM Plex Sans SemiBold';
 
 /**
- * Every layer, bottom to top: towns under the strength markers, both under
- * the armies, commanders over those, and the ring round whatever the dossier
- * is pointing at over all of them.
+ * Every layer, bottom to top: live solar day/night shading underneath
+ * everything, then towns under the strength markers, both under the armies,
+ * commanders over those, and the ring round whatever the dossier is pointing
+ * at over all of them.
  */
 const LAYERS = [
+  { id: 'solar-night', source: 'pack-solar', type: 'fill', ...FILL },
+  { id: 'solar-twilight', source: 'pack-solar', type: 'line', ...TWILIGHT },
   { id: 'places-fort-ring', source: 'pack-places', type: 'circle', ...CIRCLE },
   { id: 'places-dots', source: 'pack-places', type: 'circle', ...CIRCLE },
   { id: 'places-labels', source: 'pack-places', type: 'symbol', ...label(SANS) },
@@ -189,12 +216,19 @@ const LAYERS = [
   { id: 'highlight-ring', source: 'pack-highlight', type: 'circle', ...CIRCLE },
   { id: 'highlight-labels', source: 'pack-highlight', type: 'symbol', ...label(SANS_BOLD) },
 ] as const satisfies readonly (
-  CircleLayerSpecification | LineLayerSpecification | SymbolLayerSpecification
+  | FillLayerSpecification
+  | CircleLayerSpecification
+  | LineLayerSpecification
+  | SymbolLayerSpecification
 )[];
 
 export type PackLayerId = (typeof LAYERS)[number]['id'];
 
-type PackLayerSpec = CircleLayerSpecification | LineLayerSpecification | SymbolLayerSpecification;
+type PackLayerSpec =
+  | FillLayerSpecification
+  | CircleLayerSpecification
+  | LineLayerSpecification
+  | SymbolLayerSpecification;
 
 /** The specs as MapLibre is given them: each layer takes its own features from its source. */
 export const PACK_LAYERS: readonly PackLayerSpec[] = LAYERS.map((l) => ({

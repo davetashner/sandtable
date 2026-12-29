@@ -702,6 +702,12 @@ export const Pack = z
       'Shared front-line series to draw as the clock moves, e.g. "western-front" ' +
         '(content/shared/geo/front/<name>.geojson, sand-g80.1); omit for none',
     ),
+    solarTerminator: z
+      .boolean()
+      .optional()
+      .describe(
+        'Whether live astronomical day/night solar shading starts enabled (sand-4ft.2); omit to auto-enable on short/hour-scale campaigns',
+      ),
     camera: Camera.describe('Opening camera'),
     sides: z.array(Side).min(1),
     branches: z.array(Branch).min(1),

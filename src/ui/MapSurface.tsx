@@ -12,8 +12,14 @@
  * map, and what the camera is looking at.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { useClock } from '../engine/ClockContext.js';
+import { useClock, useViewState, useViewStateControls } from '../engine/ClockContext.js';
 import { buildHighlightLayers, highlightMarks } from '../engine/layers/highlight.js';
+import {
+  SOLAR_LAYER,
+  buildTerminatorLayers,
+  defaultSolarTerminator,
+} from '../engine/layers/terminator.js';
+import { layerOn } from '../engine/url-state.js';
 import { useMediaQuery } from '../engine/useMediaQuery.js';
 import {
   DEFAULT_PLACE_KINDS,
@@ -63,6 +69,10 @@ export interface MapSurfaceProps {
   borderYear: number;
   /** Shared front-line series to draw under the clock (`pack.frontLine`). */
   frontSeries?: string | undefined;
+  /** Whether live astronomical day/night shading starts enabled (`pack.solarTerminator`). */
+  solarTerminator?: boolean | undefined;
+  /** Campaign duration in ms; short/hour-scale packs auto-enable solar shading when unset. */
+  campaignSpanMs?: number | undefined;
   branch: Branch;
   movement: MovementSource;
   /** Campaign extent, fitted when leaving a zoom-in. */
@@ -142,6 +152,8 @@ export function MapSurface({
   camera,
   borderYear,
   frontSeries,
+  solarTerminator,
+  campaignSpanMs,
   branch,
   movement,
   region,
@@ -165,10 +177,28 @@ export function MapSurface({
   highlightedAt,
 }: MapSurfaceProps) {
   const { now, range } = useClock();
+  const { layers: urlLayers } = useViewState();
+  const urlControls = useViewStateControls();
   const label = labelNow(now, range);
   // Every layer below reads its colours from the tokens as it is built, so the
   // theme is an input to all four families even though none of them names it.
   const theme = useMapTheme();
+  const solarDefault = defaultSolarTerminator(
+    solarTerminator,
+    campaignSpanMs ?? range.end - range.start,
+  );
+  const [localSolar, setLocalSolar] = useState<boolean | null>(null);
+  const showSolar = urlControls
+    ? layerOn(urlLayers, SOLAR_LAYER, solarDefault)
+    : (localSolar ?? solarDefault);
+  const toggleSolar = useCallback(() => {
+    if (urlControls) urlControls.setLayer(SOLAR_LAYER, !showSolar, solarDefault);
+    else setLocalSolar(!showSolar);
+  }, [urlControls, showSolar, solarDefault]);
+  const solarLayers = useMemo(
+    () => (showSolar ? buildTerminatorLayers(now, theme) : []),
+    [showSolar, now, theme],
+  );
   const handle = useRef<MapHandle | null>(null);
   const { project, viewTick, follow } = useScreenProjection(handle);
   const {
@@ -244,13 +274,14 @@ export function MapSurface({
   );
   const layers = useMemo(
     () => [
+      ...solarLayers,
       ...placeLayers,
       ...tallyLayers,
       ...movementLayers,
       ...commanderLayers,
       ...highlightLayers,
     ],
-    [placeLayers, tallyLayers, movementLayers, commanderLayers, highlightLayers],
+    [solarLayers, placeLayers, tallyLayers, movementLayers, commanderLayers, highlightLayers],
   );
 
   // What the map drew, for the visual gate to read (`sand-pmz.9.2`). A no-op
@@ -296,6 +327,21 @@ export function MapSurface({
       }}
     >
       <MapObjects objects={objects} when={label.date} />
+      <div className="mapview__layer-ctrl" role="group" aria-label="Map layers">
+        <button
+          type="button"
+          className="mapview__layer-btn"
+          aria-label="Day and night shading"
+          aria-pressed={showSolar}
+          onClick={toggleSolar}
+          title={showSolar ? 'Hide day/night shading' : 'Show day/night shading'}
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.4" />
+            <path d="M8 2.5a5.5 5.5 0 0 1 0 11Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
     </MapView>
   );
 }

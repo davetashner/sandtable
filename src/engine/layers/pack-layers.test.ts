@@ -48,6 +48,25 @@ describe('the pack layers', () => {
     expect(paints('circle').size).toBe(1);
     expect(paints('symbol').size).toBe(2); // text, and icons, which paint nothing
   });
+
+  it('mounts solar shading underneath places, routes, tokens and labels', () => {
+    const ids = PACK_LAYERS.map((l) => l.id);
+    expect(ids.indexOf('solar-night')).toBe(0);
+    expect(ids.indexOf('solar-twilight')).toBe(1);
+    expect(ids.indexOf('solar-twilight')).toBeLessThan(ids.indexOf('places-fort-ring'));
+    expect(ids.indexOf('solar-twilight')).toBeLessThan(ids.indexOf('movement-ghost'));
+    expect(ids.indexOf('solar-twilight')).toBeLessThan(ids.indexOf('movement-tokens'));
+    expect(ids.indexOf('solar-twilight')).toBeLessThan(ids.indexOf('places-labels'));
+  });
+
+  it('uses butt caps on solar-twilight so world copies do not double up at ±180°', () => {
+    const twilight = PACK_LAYERS.find((l) => l.id === 'solar-twilight');
+    expect(twilight?.type).toBe('line');
+    if (twilight?.type === 'line') {
+      expect(twilight.layout?.['line-cap']).toBe('butt');
+      expect(twilight.layout?.['line-join']).toBe('round');
+    }
+  });
 });
 
 describe('features', () => {

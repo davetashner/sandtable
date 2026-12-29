@@ -115,6 +115,10 @@
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*$"
     },
+    "solarTerminator": {
+      "description": "Whether live astronomical day/night solar shading starts enabled (sand-4ft.2); omit to auto-enable on short/hour-scale campaigns",
+      "type": "boolean"
+    },
     "camera": {
       "type": "object",
       "properties": {
