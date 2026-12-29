@@ -8,12 +8,35 @@ import type { Branch, Camera, PersonTrack, Place, Side, Tally } from '../packs/s
 
 // MapLibre needs WebGL; what is under test is the layers it would be handed.
 let drawn: readonly PackLayer[] = [];
+let lastViewProps: {
+  projection?: 'mercator' | 'globe' | undefined;
+  styleFor?: ((theme: 'light' | 'dark', tilesUrl?: string) => unknown) | undefined;
+  onReady?:
+    | ((h: { flyTo: typeof flyTo; fitRegion: typeof fitRegion; getMap: () => unknown }) => void)
+    | undefined;
+} = {};
+let mockMap: unknown = null;
 const flyTo = vi.fn();
 const fitRegion = vi.fn();
 vi.mock('../engine/map/MapView.js', () => ({
-  MapView: ({ layers, ref }: { layers: readonly PackLayer[]; ref?: Ref<unknown> }) => {
+  MapView: ({
+    layers,
+    projection,
+    styleFor,
+    onReady,
+    ref,
+  }: {
+    layers: readonly PackLayer[];
+    projection?: 'mercator' | 'globe' | undefined;
+    styleFor?: ((theme: 'light' | 'dark', tilesUrl?: string) => unknown) | undefined;
+    onReady?:
+      | ((h: { flyTo: typeof flyTo; fitRegion: typeof fitRegion; getMap: () => unknown }) => void)
+      | undefined;
+    ref?: Ref<unknown>;
+  }) => {
     drawn = layers;
-    useImperativeHandle(ref, () => ({ flyTo, fitRegion, getMap: () => null }));
+    lastViewProps = { projection, styleFor, onReady };
+    useImperativeHandle(ref, () => ({ flyTo, fitRegion, getMap: () => mockMap }));
     return null;
   },
 }));
@@ -99,7 +122,10 @@ const painted = () => ({
 });
 
 describe('<MapSurface>', () => {
-  beforeEach(() => resetTokenColors());
+  beforeEach(() => {
+    resetTokenColors();
+    mockMap = null;
+  });
   afterEach(() => {
     document.documentElement.removeAttribute('data-theme');
     document.documentElement.removeAttribute('style');
@@ -159,5 +185,70 @@ describe('<MapSurface>', () => {
 
     rerender(surface({ frame: { key: 'b#2', camera: { center: [140, 30], zoom: 7 } } }));
     expect(flyTo).toHaveBeenCalledWith({ center: [140, 30], zoom: 7 });
+  });
+
+  it('forwards globe projection to MapView and builds a globe style with graticule (sand-4ft.1)', () => {
+    render(surface({ projection: 'globe' }));
+    expect(lastViewProps.projection).toBe('globe');
+    const style = lastViewProps.styleFor!('dark') as {
+      projection?: { type: string };
+      sources: Record<string, unknown>;
+    };
+    expect(style.projection).toEqual({ type: 'globe' });
+    expect(style.sources['graticule']).toBeDefined();
+
+    render(surface());
+    expect(lastViewProps.projection).toBeUndefined();
+    const mercator = lastViewProps.styleFor!('light') as { projection?: { type: string } };
+    expect(mercator.projection).toBeUndefined();
+  });
+
+  it('hides back-hemisphere place labels during globe label layout so they cannot collide with visible places', async () => {
+    const honolulu = {
+      id: 'place:honolulu',
+      name: 'Honolulu',
+      kind: 'city',
+      lngLat: [-157.86, 21.31],
+    } as unknown as Place;
+    const london = {
+      id: 'place:london',
+      name: 'London',
+      kind: 'city',
+      lngLat: [-0.12, 51.5],
+    } as unknown as Place;
+    // Both project to the same screen pixel on a naive projection — globe
+    // hemisphere filtering must exclude back-side London so Honolulu keeps its
+    // label and slot cleanly.
+    mockMap = {
+      project: () => ({ x: 500, y: 300 }),
+      getCenter: () => ({ lng: -175, lat: 30 }),
+      getProjection: () => ({ type: 'globe' }),
+      on: vi.fn(),
+    };
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+      cb(0);
+      return 1;
+    });
+    try {
+      render(
+        surface({
+          projection: 'globe',
+          places: [honolulu, london],
+          tallies: [],
+          tracks: [],
+          movement: { routes: [], formations: [], sides } as never,
+        }),
+      );
+      await act(async () => {
+        lastViewProps.onReady!({ flyTo, fitRegion, getMap: () => mockMap });
+      });
+      const labels = drawn
+        .find((l) => l.id === 'places-labels')!
+        .features.map((f) => f.properties['text']);
+      expect(labels).toContain('Honolulu');
+      expect(labels).not.toContain('London');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

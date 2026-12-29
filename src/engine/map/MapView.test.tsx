@@ -629,3 +629,102 @@ describe('<MapView> front line waits for the style (sand-g80.1)', () => {
     ]);
   });
 });
+
+describe('<MapView> globe projection and war-room vignette (sand-4ft.1)', () => {
+  beforeEach(() => {
+    maps.length = 0;
+  });
+
+  it('renders a non-interactive war-room vignette overlay and stamps data-projection', () => {
+    const { container, rerender } = render(
+      <MapView camera={{ center: [4.2, 49.7], zoom: 6.3 }} theme="light" styleFor={EMPTY_STYLE} />,
+    );
+    const region = screen.getByRole('region', { name: 'Map' });
+    expect(region).toHaveAttribute('data-projection', 'mercator');
+    const vignette = container.querySelector('.mapview__vignette');
+    expect(vignette).toBeInTheDocument();
+    expect(vignette).toHaveAttribute('aria-hidden', 'true');
+
+    rerender(
+      <MapView
+        camera={{ center: [-175, 30], zoom: 2.6 }}
+        theme="dark"
+        projection="globe"
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    expect(region).toHaveAttribute('data-projection', 'globe');
+    expect(region).toHaveAttribute('data-theme', 'dark');
+  });
+
+  it('passes native globe projection into the default style and updates when projection switches', () => {
+    const { rerender } = render(
+      <MapView camera={{ center: [-175, 30], zoom: 2.6 }} theme="dark" projection="globe" />,
+    );
+    const map = maps[0]!;
+    const initialStyle = map.opts['style'] as {
+      projection?: { type: string };
+      sky?: Record<string, unknown>;
+    };
+    expect(initialStyle.projection).toEqual({ type: 'globe' });
+    expect(initialStyle.sky).toBeDefined();
+
+    rerender(
+      <MapView camera={{ center: [-175, 30], zoom: 2.6 }} theme="dark" projection="mercator" />,
+    );
+    expect(map.setStyle).toHaveBeenCalledTimes(1);
+    const nextStyle = map.setStyle.mock.calls[0]![0] as {
+      projection?: { type: string };
+      sky?: Record<string, unknown>;
+    };
+    expect(nextStyle.projection).toBeUndefined();
+    expect(nextStyle.sky).toBeUndefined();
+  });
+
+  it('wires selectable layer clicks and antimeridian bounds unwrapping under the default globe style', () => {
+    const ref = createRef<Handle>();
+    const onSelect = vi.fn();
+    const fleet = circles(
+      'movement-tokens',
+      [{ id: '1941-pearl-harbor:kido-butai', position: [-158, 23] as [number, number] }],
+      () => ({ radius: 7, fill: [1, 2, 3, 255] }),
+      onSelect,
+    );
+    render(
+      <MapView
+        ref={ref}
+        camera={{ center: [-175, 30], zoom: 2.6 }}
+        projection="globe"
+        layers={[fleet]}
+      />,
+    );
+    const map = maps[0]!;
+    const style = map.opts['style'] as {
+      projection?: { type: string };
+      layers: { id: string }[];
+    };
+    expect(style.projection).toEqual({ type: 'globe' });
+    expect(style.layers.some((l) => l.id === 'graticule')).toBe(true);
+    act(() => map.fire('style.load'));
+
+    // Unit-level callback wiring; live WebGL hit-testing and Pacific framing are
+    // verified against the real MapLibre globe in scripts/lib/visual-scenes.mjs.
+    map.fire('click', {
+      features: [
+        { layer: { id: 'movement-tokens' }, properties: { id: '1941-pearl-harbor:kido-butai' } },
+      ],
+    });
+    expect(onSelect).toHaveBeenCalledWith(
+      expect.objectContaining({ id: '1941-pearl-harbor:kido-butai' }),
+    );
+
+    ref.current!.fitRegion([99, -12, -155, 52]);
+    expect(map.fitBounds).toHaveBeenCalledWith(
+      [
+        [99, -12],
+        [205, 52],
+      ],
+      expect.anything(),
+    );
+  });
+});

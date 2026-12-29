@@ -30,6 +30,7 @@ import {
   type Box,
   type LabelPlacement,
 } from '../engine/layers/places.js';
+import { projectOnMap } from '../engine/map/graticule.js';
 import { buildStyle, type MapTheme } from '../engine/map/style.js';
 import { useMapTheme } from '../engine/map/useMapTheme.js';
 import { tilesUrlFor } from '../engine/map/tiles.js';
@@ -58,6 +59,7 @@ import type {
   BBox,
   Branch,
   Camera,
+  MapProjection,
   PersonTrack,
   Place,
   Side,
@@ -79,6 +81,8 @@ export interface MapSurfaceProps {
   region: BBox;
   /** Basemap archive the pack names (`pack.tiles`); omit for the default. */
   tiles?: string | undefined;
+  /** Map projection (`pack.projection`); omit for mercator. */
+  projection?: MapProjection | undefined;
   /** Battle extent while zoomed in. */
   focusRegion?: BBox | undefined;
   /**
@@ -158,6 +162,7 @@ export function MapSurface({
   movement,
   region,
   tiles,
+  projection,
   focusRegion,
   focusTiles,
   places = NO_PLACES,
@@ -200,7 +205,7 @@ export function MapSurface({
     [showSolar, now, theme],
   );
   const handle = useRef<MapHandle | null>(null);
-  const { project, viewTick, follow } = useScreenProjection(handle);
+  const { project, viewTick, follow } = useScreenProjection(handle, projection);
   const {
     layers: movementLayers,
     tokens,
@@ -291,7 +296,25 @@ export function MapSurface({
     publishMapProbe({ layers, region, focusRegion });
   }, [layers, region, focusRegion]);
 
-  const { tilesUrl, styleFor } = useBasemapStyle({ places, tiles, focusTiles, focusRegion });
+  // Expose the live screen projection to the visual gate (`sand-4ft.1`) so the
+  // globe horizon audit compares the application's actual `projectOnMap` result
+  // against MapLibre's live transform. Strictly inert unless `__sandtableProbe`
+  // is enabled before boot.
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.__sandtableProbe !== true) return;
+    window.__sandtableMapProject = project;
+    return () => {
+      if (window.__sandtableMapProject === project) delete window.__sandtableMapProject;
+    };
+  }, [project]);
+
+  const { tilesUrl, styleFor } = useBasemapStyle({
+    places,
+    tiles,
+    focusTiles,
+    focusRegion,
+    projection,
+  });
   const objects = useMapRoster({
     tokens,
     commanders,
@@ -314,6 +337,7 @@ export function MapSurface({
       // (`sand-neh.32`).
       focusSpanDeg={focusRegion ? lngSpan(focusRegion) : undefined}
       tilesUrl={tilesUrl}
+      projection={projection}
       frontSeries={frontSeries}
       frontAt={now}
       label={`Map — ${label.date}`}
@@ -382,7 +406,10 @@ function usePulse(key: string | undefined): number | undefined {
  * map move so the layout follows the camera, at most once per animation
  * frame. `follow` is what subscribes, once there is a map to subscribe to.
  */
-function useScreenProjection(handle: RefObject<MapHandle | null>): {
+function useScreenProjection(
+  handle: RefObject<MapHandle | null>,
+  projection?: MapProjection,
+): {
   project: Project;
   viewTick: number;
   follow: (h: MapHandle) => void;
@@ -392,10 +419,9 @@ function useScreenProjection(handle: RefObject<MapHandle | null>): {
     (p) => {
       const map = handle.current?.getMap();
       if (!map) return null;
-      const q = map.project(p);
-      return Number.isFinite(q.x) && Number.isFinite(q.y) ? [q.x, q.y] : null;
+      return projectOnMap(map, p, projection);
     },
-    [handle],
+    [handle, projection],
   );
   const follow = useCallback((h: MapHandle) => {
     const map = h.getMap();
@@ -582,11 +608,13 @@ function useBasemapStyle({
   tiles,
   focusTiles,
   focusRegion,
+  projection,
 }: {
   places: Place[];
   tiles: string | undefined;
   focusTiles: string | undefined;
   focusRegion: BBox | undefined;
+  projection: MapProjection | undefined;
 }) {
   const tilesUrl = useMemo(
     () => tilesUrlFor(focusRegion ? (focusTiles ?? tiles) : tiles),
@@ -601,9 +629,10 @@ function useBasemapStyle({
       buildStyle({
         theme,
         ...(url ? { tilesUrl: url } : {}),
+        ...(projection ? { projection } : {}),
         suppressLocalityLabelsNear: labelledPoints,
       }),
-    [labelledPoints],
+    [labelledPoints, projection],
   );
   return { tilesUrl, styleFor };
 }

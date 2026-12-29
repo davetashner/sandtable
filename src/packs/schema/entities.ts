@@ -678,6 +678,8 @@ export const PaceTable = z
 
 // ------------------------------------------------------------------- Pack
 
+export type MapProjection = 'mercator' | 'globe';
+
 export const Pack = z
   .object({
     id: Id.describe('<era>:pack, e.g. 1914:schlieffen-marne'),
@@ -698,6 +700,10 @@ export const Pack = z
       'Basemap archive this campaign is drawn on, by name — "central-pacific-z10", never a URL ' +
         '(content/shared/geo/tiles/manifest.json, ADR 0002); omit for the Central-Europe default',
     ),
+    projection: z
+      .enum(['mercator', 'globe'])
+      .optional()
+      .describe('Map projection; omit for mercator'),
     frontLine: Slug.optional().describe(
       'Shared front-line series to draw as the clock moves, e.g. "western-front" ' +
         '(content/shared/geo/front/<name>.geojson, sand-g80.1); omit for none',

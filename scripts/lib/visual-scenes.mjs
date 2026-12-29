@@ -248,9 +248,6 @@ function serveRange(route, body, contentType) {
   });
 }
 
-/** Where MapLibre's sprite sheet lives; `stubAssets` answers for it. */
-const SPRITE_ORIGIN = 'https://protomaps.github.io';
-
 /**
  * Serve `/assets/*` from inside the browser instead of the network.
  *
@@ -258,10 +255,13 @@ const SPRITE_ORIGIN = 'https://protomaps.github.io';
  * media (ADR 0004); `vite preview` proxies it to production, and PMTiles range
  * requests through that proxy can fail. Anything that depends on it is
  * therefore not reproducible — which is fine for a review a human reads, and
- * fatal for a gate. Stubbing it makes the walk hermetic and silent: images
- * become a pixel, borders an empty FeatureCollection, the basemap an empty
- * archive. Every one of them is a well-formed answer, so nothing the gate
- * hears on the console is the harness's own voice.
+ * fatal for a gate.
+ *
+ * Webfonts (`/fonts/*`), MapLibre sprites (`/map/sprites/*`), and MapLibre
+ * glyphs (`pack-glyphs://`) are all self-hosted / generated client-side by the
+ * app itself (`sand-4ft.1`), so nothing external is stubbed or hidden here:
+ * real production fonts and sprites are served from `dist/` on the local
+ * origin, and any unexpected external request fails `watchForLeaks`.
  */
 export async function stubAssets(ctx) {
   await ctx.route('**/assets/**', (route) => {
@@ -279,111 +279,76 @@ export async function stubAssets(ctx) {
     }
     return route.fulfill({ status: 404, contentType: 'text/plain', body: 'stubbed' });
   });
+}
 
-  // MapLibre's sprite sheet, which ADR 0011 never stubbed (`sand-pmz.2.7`).
-  // An empty sheet is a valid one: the JSON is an object keyed by icon name,
-  // so `{}` says "no icons" rather than "broken", which matters because a
-  // style error would be a console error and console errors are the gate's
-  // breakage tier. Sprites are map icons and no text is measured against them,
-  // so unlike the fonts below they cost the audit nothing.
-  await ctx.route(`${SPRITE_ORIGIN}/**`, (route) => {
-    const url = route.request().url().split('?')[0];
-    if (/\.json$/i.test(url))
-      return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
-    return route.fulfill({ status: 200, contentType: 'image/png', body: PIXEL });
+/**
+ * Tracks whether the app's self-hosted webfonts (`/fonts/fonts.css` and
+ * `/fonts/*.woff2`) actually arrived and loaded with HTTP 200 (`sand-pmz.2.7`,
+ * self-hosted in `sand-4ft.1`).
+ *
+ * Serving the real woff2 faces from the app's own origin eliminates both
+ * external font egress and the macOS/Linux fallback-font discrepancy
+ * documented in `sand-pmz.2.7`; verifying that both the stylesheet and woff2
+ * binaries arrive with non-empty 2xx responses guarantees typography is truly
+ * audited rather than silently falling back to system fonts.
+ */
+export function watchFontHealth(page, origin, health) {
+  const fontPath = (url) => {
+    try {
+      const u = new URL(url);
+      if (u.origin !== origin || !u.pathname.startsWith('/fonts/')) return null;
+      return u.pathname;
+    } catch {
+      return null;
+    }
+  };
+  const bump = (key) => health.set(key, (health.get(key) ?? 0) + 1);
+
+  page.on('requestfinished', async (req) => {
+    const p = fontPath(req.url());
+    if (!p) return;
+    try {
+      const res = await req.response();
+      const lenHeader = res?.headers()?.['content-length'];
+      const nonEmpty = lenHeader === undefined || Number(lenHeader) > 0;
+      const ok = Boolean(res && res.status() >= 200 && res.status() < 400 && nonEmpty);
+      bump(ok ? 'ok' : 'bad');
+      if (ok) {
+        if (/\.css$/i.test(p)) bump('css');
+        if (/\.woff2$/i.test(p)) bump('woff2');
+      }
+    } catch {
+      /* unreadable after navigation is not a failure */
+    }
+  });
+  page.on('requestfailed', (req) => {
+    if (fontPath(req.url())) bump('bad');
   });
 }
 
 /**
- * The two origins the walk is allowed to reach, and the reason it must.
+ * Records every request that left the app's own origin, so zero-external-network
+ * hermeticity is verified on every run rather than asserted in a document
+ * (`sand-pmz.2.7`, tightened to zero external origins in `sand-4ft.1`).
  *
- * Google Fonts is a **declared dependency** rather than an oversight, and
- * stubbing it was tried first and was worse. `sand-pmz.2.7` reasoned that
- * answering the stylesheet with nothing would make every runner render the
- * same fallback stack. It does not: the fallback stack is *the machine's*, and
- * macOS and `ubuntu-latest` do not have the same fonts. Measured — with the
- * fonts stubbed the gate was green on a laptop and reported two
- * `overflows-right` on the casualty table in CI, at 1445px against a 1440px
- * viewport, because the Linux fallback face is wider than the macOS one.
- *
- * So the walk keeps the real webfonts, which every runner gets identically,
- * and the risk the bead was actually worried about — a runner that cannot
- * reach `gstatic` silently auditing differently sized boxes — is answered by
- * refusing to audit at all in that case. See `assertFontsLoaded`.
+ * No external origin is stubbed or exempted: fonts, sprites, and glyphs are
+ * self-hosted, so any external request is a genuine leak.
  */
-export const FONT_ORIGINS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
-
-/**
- * Whether the font origins actually served anything, tracked as request
- * outcomes rather than as loaded faces.
- *
- * `document.fonts.check` was tried first and is the wrong instrument: Google
- * Fonts ships `font-display: swap` with `unicode-range`, so a face is fetched
- * only on a page that uses it. Fraunces is a display face and legitimately
- * absent from 104 of 116 cells, so "every family loaded in every cell" is a
- * question whose honest answer is no.
- *
- * What the gate actually needs to know is whether the runner could reach the
- * fonts at all: on a machine with egress the stylesheet is served and the
- * faces that are needed arrive, and on one without, those requests fail. So
- * the check is one success and no failures, counted across the whole walk.
- */
-export function watchFontHealth(page, health) {
-  const origin = (url) => {
+export function watchForLeaks(page, origin, into) {
+  const foreign = (url) => {
+    if (!url || url.startsWith(origin) || url.startsWith('data:') || url.startsWith('blob:'))
+      return null;
     try {
       return new URL(url).origin;
     } catch {
       return null;
     }
   };
-  page.on('requestfinished', async (req) => {
-    const o = origin(req.url());
-    if (!FONT_ORIGINS.includes(o)) return;
-    try {
-      const res = await req.response();
-      const ok = res && res.status() >= 200 && res.status() < 400;
-      health.set(ok ? 'ok' : 'bad', (health.get(ok ? 'ok' : 'bad') ?? 0) + 1);
-    } catch {
-      /* unreadable is not a failure */
-    }
-  });
-  page.on('requestfailed', (req) => {
-    if (FONT_ORIGINS.includes(origin(req.url()))) health.set('bad', (health.get('bad') ?? 0) + 1);
-  });
-}
-
-/**
- * Records every request that left the origin, so the hermeticity claim is
- * checked on every run rather than asserted in a document (`sand-pmz.2.7`).
- *
- * This is the same argument as the map probe's liveness line: a stub that has
- * silently stopped matching looks exactly like a page that asked for nothing.
- */
-export function watchForLeaks(page, origin, into) {
-  const foreign = (url) => {
-    if (!url || url.startsWith(origin) || url.startsWith('data:') || url.startsWith('blob:'))
-      return null;
-    let o;
-    try {
-      o = new URL(url).origin;
-    } catch {
-      return null;
-    }
-    // A declared dependency is not a leak. `FONT_ORIGINS` is two origins with
-    // a written reason and a check of its own; everything else is a hole.
-    return FONT_ORIGINS.includes(o) ? null : o;
-  };
   const count = (key) => into.set(key, (into.get(key) ?? 0) + 1);
 
   page.on('requestfinished', async (req) => {
     const key = foreign(req.url());
     if (!key) return;
-    // `requestfinished` fires for a request the stub fulfilled just as it does
-    // for one the network answered, so the URL alone cannot tell them apart —
-    // counting URLs reports every stub as a leak. `serverAddr()` is null when
-    // nothing was contacted, which is exactly the question being asked. (It is
-    // also null for a cached response; a fresh context has no disk cache, and
-    // the fetch that filled the memory cache was itself counted.)
     try {
       const res = await req.response();
       if (res && (await res.serverAddr())) count(key);
@@ -391,16 +356,9 @@ export function watchForLeaks(page, origin, into) {
       /* a response that cannot be read is not evidence of a network hop */
     }
   });
-  // A failed request reached for the network and did not get there, which is
-  // the same defect wearing a different hat: on a runner with no egress this
-  // is how the leak shows up. The exception is a request the page itself
-  // cancelled on an origin the stub answers: the walk flips the theme, and on
-  // a slow machine MapLibre drops the old theme's sprite sheet before the stub
-  // has replied. Nothing left the machine. Any other failure there still counts.
   page.on('requestfailed', (req) => {
     const key = foreign(req.url());
     if (!key) return;
-    if (key === SPRITE_ORIGIN && req.failure()?.errorText === 'net::ERR_ABORTED') return;
     count(key);
   });
 }
@@ -449,14 +407,15 @@ const PROBE_INIT = () => {
 /** Reads what the app published, or null on a page with no map. */
 export const PROBE = () => window.__sandtableMap ?? null;
 
-/** A context with the console wired up and, optionally, the bucket stubbed. */
+/** A context with the console wired up and, optionally, `/assets/*` stubbed. */
 async function newContext(browser, viewport, scheme, stub, base, leaks, fontHealth) {
   const ctx = await browser.newContext({ viewport, colorScheme: scheme, deviceScaleFactor: 1 });
   await ctx.addInitScript(PROBE_INIT);
   if (stub) await stubAssets(ctx);
   const page = await ctx.newPage();
-  if (leaks) watchForLeaks(page, new URL(base).origin, leaks);
-  if (fontHealth) watchFontHealth(page, fontHealth);
+  const origin = new URL(base).origin;
+  if (leaks) watchForLeaks(page, origin, leaks);
+  if (fontHealth) watchFontHealth(page, origin, fontHealth);
   const errs = [];
   page.on('console', (m) => m.type() === 'error' && errs.push(m.text().slice(0, 200)));
   page.on('pageerror', (e) => errs.push('PAGEERROR ' + String(e).slice(0, 200)));
@@ -1229,6 +1188,413 @@ export async function auditInteractiveStates(browser, opts = {}) {
       } catch (e) {
         out[key] = { error: String(e).slice(0, 300) };
       }
+    }
+  } finally {
+    await ctx.close();
+  }
+  return out;
+}
+
+/**
+ * Offline browser regression for native MapLibre 3D globe interactions
+ * (`sand-4ft.1`). Uses the actual built app and real globe style (with assets
+ * stubbed offline — zero tile/sprite egress) to verify:
+ *
+ *   1. Native globe style (`projection: { type: 'globe' }`, `graticule` layer,
+ *      `data-projection="globe"`, non-interactive `.mapview__vignette`).
+ *   2. Real WebGL hit-testing: clicks an actual rendered selectable feature on
+ *      the 3D globe canvas (`queryRenderedFeatures` → real `page.mouse.click`)
+ *      and verifies the matching dossier card opens.
+ *   3. Real antimeridian Pacific framing: verifies both the opening Pacific
+ *      campaign view and live `fitRegion([99, -12, -155, 52])` (triggered by
+ *      exiting the Oahu battle zoom-in) keep the camera centered over the
+ *      Pacific with Tokyo strictly left of Pearl Harbor inside the viewport.
+ *   4. Perspective-horizon occlusion parity against MapLibre's live globe
+ *      transform for points within the 90° near hemisphere yet beyond the
+ *      visible horizon at varying camera distance and pitch.
+ */
+export async function auditGlobeInteractions(browser, opts = {}) {
+  const {
+    base = 'http://localhost:4174',
+    stub = true,
+    leaks = null,
+    fontHealth = null,
+    settleMs = 1200,
+    shots = null,
+  } = opts;
+  const out = {};
+  const viewport = { width: 1440, height: 900 };
+  const { ctx, page, errs } = await newContext(
+    browser,
+    viewport,
+    'dark',
+    stub,
+    base,
+    leaks,
+    fontHealth,
+  );
+  const SELECTABLE = ['tally-markers', 'movement-tokens', 'commander-rings'];
+  const SELECTABLE_SOURCES = ['pack-tallies', 'pack-movement', 'pack-commanders'];
+  const waitGlobeReady = () =>
+    page.waitForFunction(
+      () => {
+        const map = window.__sandtableMapInstance;
+        return Boolean(
+          map &&
+          map.isStyleLoaded?.() &&
+          map.getProjection?.()?.type === 'globe' &&
+          map.getLayer?.('graticule'),
+        );
+      },
+      undefined,
+      { timeout: 15000, polling: 'raf' },
+    );
+
+  try {
+    // 1. Real native globe style + rendered feature hit-testing + initial Pacific framing
+    const selectKey = 'globe-selection__desktop__dark';
+    errs.length = 0;
+    try {
+      await open(page, base, 'globe-selection', '?pack=1941-pearl-harbor&t=1941-12-07T18:00:00Z');
+      await waitGlobeReady();
+      await page.waitForTimeout(settleMs);
+      await page
+        .waitForFunction(
+          ({ layerIds, sourceIds }) => {
+            const map = window.__sandtableMapInstance;
+            if (!map) return false;
+            const present = layerIds.filter((id) => map.getLayer(id));
+            if (present.length === 0) return false;
+            return sourceIds.some(
+              (src) =>
+                map.getSource(src) &&
+                map
+                  .querySourceFeatures(src)
+                  .some(
+                    (f) => present.includes(f.properties?.layer) && f.geometry?.type === 'Point',
+                  ),
+            );
+          },
+          { layerIds: SELECTABLE, sourceIds: SELECTABLE_SOURCES },
+          { timeout: 10000, polling: 'raf' },
+        )
+        .catch(() => {});
+
+      const problems = [];
+      const inspect = await page.evaluate(
+        ({ layerIds, sourceIds }) => {
+          const map = window.__sandtableMapInstance;
+          const region = document.querySelector('.mapview');
+          const vignette = document.querySelector('.mapview__vignette');
+          const canvas = map?.getCanvas?.();
+          const rect = canvas?.getBoundingClientRect?.();
+          const issues = [];
+
+          if (region?.getAttribute('data-projection') !== 'globe') {
+            issues.push({
+              kind: 'globe-interaction',
+              el: 'div.mapview',
+              detail: `expected data-projection="globe", got "${region?.getAttribute('data-projection')}"`,
+            });
+          }
+          if (!vignette || getComputedStyle(vignette).pointerEvents !== 'none') {
+            issues.push({
+              kind: 'globe-interaction',
+              el: 'div.mapview__vignette',
+              detail: 'war-room vignette missing or intercepts pointer events',
+            });
+          }
+          if (!map || map.getProjection?.()?.type !== 'globe' || !map.getLayer?.('graticule')) {
+            issues.push({
+              kind: 'globe-interaction',
+              el: 'canvas.maplibregl-canvas',
+              detail: 'native globe projection or graticule layer missing from loaded style',
+            });
+            return { issues, target: null };
+          }
+
+          // Verify initial Pacific framing crosses the antimeridian properly.
+          const center = map.getCenter();
+          const tokyo = map.project([139.7, 35.7]);
+          const pearl = map.project([-157.86, 21.31]);
+          const inPacific = center.lng > 99 || center.lng < -155;
+          const inside = (pt) =>
+            pt.x >= 0 && pt.x <= rect.width && pt.y >= 0 && pt.y <= rect.height;
+          if (!inPacific || !inside(tokyo) || !inside(pearl) || !(tokyo.x < pearl.x)) {
+            issues.push({
+              kind: 'globe-framing',
+              el: 'canvas.maplibregl-canvas',
+              detail: `opening Pacific globe misframed: center=(${center.lng.toFixed(1)},${center.lat.toFixed(1)}) tokyo=(${Math.round(tokyo.x)},${Math.round(tokyo.y)}) pearl=(${Math.round(pearl.x)},${Math.round(pearl.y)})`,
+            });
+          }
+
+          // Locate an unobstructed rendered selectable feature via point query
+          // (matching MapLibre's real pointer hit-test on the 3D globe).
+          const present = layerIds.filter((id) => map.getLayer(id));
+          const candidates = [];
+          for (const src of sourceIds) {
+            if (!map.getSource(src)) continue;
+            for (const f of map.querySourceFeatures(src)) {
+              if (present.includes(f.properties?.layer) && f.geometry?.type === 'Point') {
+                candidates.push(f);
+              }
+            }
+          }
+          let target = null;
+          for (const f of candidates) {
+            const id = f.properties?.id;
+            const coords = f.geometry.coordinates;
+            if (!id || !coords) continue;
+            const pt = map.project(coords);
+            if (pt.x < 24 || pt.x > rect.width - 24 || pt.y < 24 || pt.y > rect.height - 24)
+              continue;
+            const clientX = rect.left + pt.x;
+            const clientY = rect.top + pt.y;
+            if (document.elementFromPoint(clientX, clientY) !== canvas) continue;
+            const topHits = map.queryRenderedFeatures([pt.x, pt.y], { layers: present });
+            if (String(topHits[0]?.properties?.id) !== String(id)) continue;
+            target = { id: String(id), layer: String(f.properties.layer), clientX, clientY };
+            break;
+          }
+          if (!target) {
+            issues.push({
+              kind: 'globe-interaction',
+              el: 'canvas.maplibregl-canvas',
+              detail: `no clickable rendered feature found across ${candidates.length} globe candidates`,
+            });
+          }
+          return { issues, target };
+        },
+        { layerIds: SELECTABLE, sourceIds: SELECTABLE_SOURCES },
+      );
+
+      problems.push(...inspect.issues);
+
+      if (inspect.target) {
+        await page.mouse.click(inspect.target.clientX, inspect.target.clientY);
+        const opened = await page
+          .waitForFunction(
+            (expectedId) => {
+              const cardParam = new URLSearchParams(location.search).get('card');
+              const cardEl = document.querySelector('.card');
+              return cardParam === expectedId && Boolean(cardEl);
+            },
+            inspect.target.id,
+            { timeout: 5000 },
+          )
+          .then(() => true)
+          .catch(() => false);
+        if (!opened) {
+          const gotCard = await page.evaluate(() =>
+            new URLSearchParams(location.search).get('card'),
+          );
+          problems.push({
+            kind: 'globe-interaction',
+            el: 'canvas.maplibregl-canvas',
+            detail: `clicking rendered globe feature ${inspect.target.layer}:${inspect.target.id} did not open card (url card=${gotCard})`,
+          });
+        }
+      }
+
+      const probe = await page.evaluate(PROBE);
+      if (shots) await page.screenshot({ path: `${shots}/${selectKey}.png` });
+      out[selectKey] = record(errs, problems, stub, probe);
+    } catch (e) {
+      out[selectKey] = { error: String(e).slice(0, 300) };
+    }
+
+    // 2. Live antimeridian fitRegion (exiting Oahu zoom-in back to Pacific theatre)
+    //    + live MapLibre perspective-horizon occlusion parity.
+    const frameKey = 'globe-framing__desktop__dark';
+    errs.length = 0;
+    try {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await open(
+        page,
+        base,
+        'globe-framing',
+        '?pack=1941-pearl-harbor&t=1941-12-07T18:00:00Z&focus=1941-pearl-harbor:oahu',
+      );
+      await waitGlobeReady();
+      await page.waitForFunction(
+        () => {
+          const map = window.__sandtableMapInstance;
+          return Boolean(map && map.getZoom() > 6 && !map.isMoving());
+        },
+        undefined,
+        { timeout: 10000, polling: 'raf' },
+      );
+
+      // Exit Oahu zoom-in → triggers MapSurface's handle.fitRegion([99, -12, -155, 52])
+      await page.locator('.crumbs__exit').click();
+      await page.waitForFunction(
+        () => {
+          const map = window.__sandtableMapInstance;
+          return Boolean(map && map.getZoom() < 5 && !map.isMoving());
+        },
+        undefined,
+        { timeout: 10000, polling: 'raf' },
+      );
+      await page.evaluate(
+        () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+      );
+
+      const problems = await page.evaluate(() => {
+        const map = window.__sandtableMapInstance;
+        const issues = [];
+        if (!map) {
+          issues.push({
+            kind: 'globe-framing',
+            el: 'canvas.maplibregl-canvas',
+            detail: 'map instance missing after exiting Oahu zoom-in',
+          });
+          return issues;
+        }
+        const rect = map.getCanvas().getBoundingClientRect();
+        const center = map.getCenter();
+        const zoom = map.getZoom();
+        const tokyo = map.project([139.7, 35.7]);
+        const pearl = map.project([-157.86, 21.31]);
+        const inPacific = center.lng > 99 || center.lng < -155;
+        const inside = (pt) => pt.x >= 0 && pt.x <= rect.width && pt.y >= 0 && pt.y <= rect.height;
+        if (!inPacific || !inside(tokyo) || !inside(pearl) || !(tokyo.x < pearl.x)) {
+          issues.push({
+            kind: 'globe-framing',
+            el: 'canvas.maplibregl-canvas',
+            detail: `post-fitRegion Pacific globe misframed: z=${zoom.toFixed(2)} center=(${center.lng.toFixed(1)},${center.lat.toFixed(1)}) tokyo=(${Math.round(tokyo.x)},${Math.round(tokyo.y)}) pearl=(${Math.round(pearl.x)},${Math.round(pearl.y)})`,
+          });
+        }
+
+        // Verify the application's actual `projectOnMap` occlusion matches
+        // MapLibre's live vertical-perspective transform across unpitched,
+        // pitched, and rotated Pacific cameras. Fail explicitly if either
+        // hook is unavailable so this parity check can never silently skip.
+        const projectFn = window.__sandtableMapProject;
+        const transform = map.transform ?? map._camera?.transform;
+        if (typeof projectFn !== 'function') {
+          issues.push({
+            kind: 'globe-interaction',
+            el: 'canvas.maplibregl-canvas',
+            detail: 'application projection probe window.__sandtableMapProject missing',
+          });
+          return issues;
+        }
+        if (!transform || typeof transform.isLocationOccluded !== 'function') {
+          issues.push({
+            kind: 'globe-interaction',
+            el: 'canvas.maplibregl-canvas',
+            detail:
+              'MapLibre live transform.isLocationOccluded unavailable for horizon parity audit',
+          });
+          return issues;
+        }
+
+        const cameras = [
+          {
+            label: 'z3-unpitched',
+            cam: { center: [0, 0], zoom: 3, pitch: 0, bearing: 0 },
+            points: [
+              [0, 0],
+              [60, 0],
+              [75, 0],
+              [180, 0],
+            ],
+            expectOccluded: [[75, 0]],
+            expectVisible: [[60, 0]],
+          },
+          {
+            label: 'z2.5-pitched-north',
+            cam: { center: [0, 0], zoom: 2.5, pitch: 55, bearing: 0 },
+            points: [
+              [0, 0],
+              [0, 60],
+              [0, -60],
+            ],
+            expectOccluded: [[0, 60]],
+            expectVisible: [[0, -60]],
+          },
+          {
+            label: 'z2.8-pacific-pitched-rotated',
+            cam: { center: [175, 25], zoom: 2.8, pitch: 45, bearing: 35 },
+            points: [
+              [175, 25],
+              [139.7, 35.7],
+              [-157.86, 21.31],
+              [175, 78],
+              [-5, -25],
+            ],
+            expectOccluded: [[-5, -25]],
+            expectVisible: [
+              [139.7, 35.7],
+              [-157.86, 21.31],
+            ],
+          },
+        ];
+
+        let visibleChecked = 0;
+        let occludedChecked = 0;
+        for (const scenario of cameras) {
+          map.jumpTo(scenario.cam);
+          for (const [lng, lat] of scenario.points) {
+            const liveOccluded = Boolean(transform.isLocationOccluded({ lng, lat }));
+            const appProjected = projectFn([lng, lat]);
+            const appOccluded = appProjected === null;
+            if (liveOccluded) occludedChecked += 1;
+            else visibleChecked += 1;
+            if (appOccluded !== liveOccluded) {
+              issues.push({
+                kind: 'globe-interaction',
+                el: 'canvas.maplibregl-canvas',
+                detail: `${scenario.label} (${lng},${lat}): app projectOnMap occluded=${appOccluded} disagrees with live MapLibre transform occluded=${liveOccluded}`,
+              });
+            } else if (!liveOccluded && appProjected) {
+              const raw = map.project([lng, lat]);
+              const errPx = Math.hypot(appProjected[0] - raw.x, appProjected[1] - raw.y);
+              if (!Number.isFinite(errPx) || errPx > 0.5) {
+                issues.push({
+                  kind: 'globe-interaction',
+                  el: 'canvas.maplibregl-canvas',
+                  detail: `${scenario.label} (${lng},${lat}): app projectOnMap=(${appProjected[0].toFixed(1)},${appProjected[1].toFixed(1)}) disagrees with map.project=(${raw.x.toFixed(1)},${raw.y.toFixed(1)})`,
+                });
+              }
+            }
+          }
+          // Guard against a degenerate transform (e.g. silent Mercator fallback)
+          // where both sides trivially report visible everywhere.
+          for (const [lng, lat] of scenario.expectOccluded) {
+            if (!transform.isLocationOccluded({ lng, lat })) {
+              issues.push({
+                kind: 'globe-interaction',
+                el: 'canvas.maplibregl-canvas',
+                detail: `${scenario.label} (${lng},${lat}): expected live globe transform to occlude point beyond perspective horizon`,
+              });
+            }
+          }
+          for (const [lng, lat] of scenario.expectVisible) {
+            if (transform.isLocationOccluded({ lng, lat })) {
+              issues.push({
+                kind: 'globe-interaction',
+                el: 'canvas.maplibregl-canvas',
+                detail: `${scenario.label} (${lng},${lat}): expected live globe transform to keep point visible inside perspective horizon`,
+              });
+            }
+          }
+        }
+        if (visibleChecked === 0 || occludedChecked === 0) {
+          issues.push({
+            kind: 'globe-interaction',
+            el: 'canvas.maplibregl-canvas',
+            detail: `horizon audit did not exercise both visible (${visibleChecked}) and occluded (${occludedChecked}) points`,
+          });
+        }
+        return issues;
+      });
+
+      const probe = await page.evaluate(PROBE);
+      if (shots) await page.screenshot({ path: `${shots}/${frameKey}.png` });
+      out[frameKey] = record(errs, problems, stub, probe);
+    } catch (e) {
+      out[frameKey] = { error: String(e).slice(0, 300) };
     }
   } finally {
     await ctx.close();

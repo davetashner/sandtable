@@ -1,12 +1,16 @@
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec';
 import { describe, expect, it } from 'vitest';
 import {
+  DEFAULT_GLYPHS_URL,
   DEFAULT_SUPPRESS_RADIUS_M,
+  defaultSpriteUrl,
   filterToExpression,
   BASEMAP_SOURCE,
   buildStyle,
   DEFAULT_TILES_URL,
   DROPPED_LAYERS,
+  GRATICULE_LAYER_ID,
+  GRATICULE_SOURCE,
   MAP_PALETTE,
 } from './style.js';
 
@@ -84,7 +88,10 @@ describe('buildStyle', () => {
     expect(style.layers.length).toBeGreaterThan(30);
     expect(
       style.layers.every(
-        (l) => l.type === 'background' || (l as { source?: string }).source === BASEMAP_SOURCE,
+        (l) =>
+          l.type === 'background' ||
+          (l as { source?: string }).source === BASEMAP_SOURCE ||
+          (l as { source?: string }).source === GRATICULE_SOURCE,
       ),
     ).toBe(true);
     const bg = style.layers.find((l) => l.type === 'background') as {
@@ -152,5 +159,70 @@ describe('the coastline (sand-neh.31)', () => {
       return (l as { paint: Record<string, unknown> }).paint['line-color'];
     };
     expect(colour('light')).not.toBe(colour('dark'));
+  });
+});
+
+describe('globe projection, atmosphere and ocean graticule (sand-4ft.1)', () => {
+  it.each([
+    ['light', 'mercator'],
+    ['dark', 'mercator'],
+    ['light', 'globe'],
+    ['dark', 'globe'],
+  ] as const)('produces a valid MapLibre v8 style for %s / %s', (theme, projection) => {
+    expect(validateStyleMin(buildStyle({ theme, projection }))).toEqual([]);
+  });
+
+  it('sets native globe projection and war-room sky only when projection is globe', () => {
+    const mercator = buildStyle({ theme: 'light' });
+    expect(mercator.projection).toBeUndefined();
+    expect(mercator.sky).toBeUndefined();
+
+    const explicitMercator = buildStyle({ theme: 'dark', projection: 'mercator' });
+    expect(explicitMercator.projection).toBeUndefined();
+    expect(explicitMercator.sky).toBeUndefined();
+
+    const lightGlobe = buildStyle({ theme: 'light', projection: 'globe' });
+    expect(lightGlobe.projection).toEqual({ type: 'globe' });
+    expect(lightGlobe.sky).toBeDefined();
+
+    const darkGlobe = buildStyle({ theme: 'dark', projection: 'globe' });
+    expect(darkGlobe.projection).toEqual({ type: 'globe' });
+    expect(darkGlobe.sky).toBeDefined();
+    expect(darkGlobe.sky!['sky-color']).not.toBe(lightGlobe.sky!['sky-color']);
+  });
+
+  it('embeds a pure inline GeoJSON graticule above earth/water and below rivers, rails and labels', () => {
+    const style = buildStyle({ theme: 'light', projection: 'globe' });
+    const src = style.sources[GRATICULE_SOURCE] as {
+      type: string;
+      data: { type: string; features: unknown[] };
+    };
+    expect(src.type).toBe('geojson');
+    expect(src.data.type).toBe('FeatureCollection');
+    expect(src.data.features.length).toBeGreaterThan(40);
+    // Pure client-side data: no external URL.
+    expect('url' in src).toBe(false);
+
+    const water = style.layers.findIndex((l) => l.id === 'water');
+    const graticule = style.layers.findIndex((l) => l.id === GRATICULE_LAYER_ID);
+    const river = style.layers.findIndex((l) => l.id === 'water_river');
+    const rail = style.layers.findIndex((l) => l.id === 'roads_rail');
+    const firstSymbol = style.layers.findIndex((l) => l.type === 'symbol');
+
+    expect(graticule).toBeGreaterThan(water);
+    expect(graticule).toBeLessThan(river);
+    expect(graticule).toBeLessThan(rail);
+    expect(graticule).toBeLessThan(firstSymbol);
+  });
+
+  it('uses local self-hosted glyphs and same-origin sprites with zero external hosts', () => {
+    for (const theme of ['light', 'dark'] as const) {
+      const style = buildStyle({ theme, projection: 'globe' });
+      expect(style.glyphs).toBe(DEFAULT_GLYPHS_URL);
+      expect(style.sprite).toBe(defaultSpriteUrl(theme));
+      expect(String(style.sprite)).toMatch(new RegExp(`/map/sprites/${theme}$`));
+      expect(String(style.glyphs)).not.toContain('protomaps.github.io');
+      expect(String(style.sprite)).not.toContain('protomaps.github.io');
+    }
   });
 });

@@ -34,7 +34,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
-import type { BBox, Camera } from '../../packs/schema/index.js';
+import type { BBox, Camera, MapProjection } from '../../packs/schema/index.js';
 import { unwrapEast } from '../geo.js';
 import { SELECTABLE_LAYERS, syncPackLayers, type PackLayer } from '../layers/pack-layers.js';
 import { OWNS_KEYS } from '../shortcuts.js';
@@ -117,6 +117,8 @@ export interface MapViewProps {
    * extract. `src/engine/map/tiles.ts` builds it from the archive a pack names.
    */
   tilesUrl?: string;
+  /** Native MapLibre projection (`globe` for wide theatres; default `mercator`). */
+  projection?: MapProjection | undefined;
   /** The pack's own layers at this instant, drawn over the basemap. */
   layers?: readonly PackLayer[];
   /** Called once, when the style has loaded and the map can project. */
@@ -153,6 +155,7 @@ export function MapView({
   frontAt,
   theme,
   tilesUrl,
+  projection,
   layers = NO_LAYERS,
   onReady,
   onUserMove,
@@ -245,10 +248,15 @@ export function MapView({
     const container = containerRef.current;
     if (!container) return;
     ensureMapLibreConfigured();
-    const style = (styleFor ?? ((t, u) => buildStyle({ theme: t, ...(u ? { tilesUrl: u } : {}) })))(
-      activeTheme,
-      tilesUrl,
-    );
+    const style = (
+      styleFor ??
+      ((t, u) =>
+        buildStyle({
+          theme: t,
+          ...(u ? { tilesUrl: u } : {}),
+          ...(projection ? { projection } : {}),
+        }))
+    )(activeTheme, tilesUrl);
     const map = new MapLibreMap({
       container,
       style,
@@ -270,6 +278,9 @@ export function MapView({
     map.getCanvas().setAttribute('aria-label', CANVAS_LABEL);
     map.addControl(new ScaleControl({ maxWidth: 120, unit: 'metric' }), 'bottom-left');
     mapRef.current = map;
+    if (typeof window !== 'undefined' && window.__sandtableProbe === true) {
+      window.__sandtableMapInstance = map;
+    }
     // MapLibre puts the event that caused a move on `movestart`, and a move the
     // app asked for has none.
     map.on('movestart', (e) => {
@@ -327,6 +338,9 @@ export function MapView({
     return () => {
       mapRef.current = null;
       styleUp.current = false;
+      if (typeof window !== 'undefined' && window.__sandtableMapInstance === map) {
+        delete window.__sandtableMapInstance;
+      }
       map.remove();
     };
     // Mount once; camera/theme/borders changes are handled by the effects below.
@@ -341,16 +355,21 @@ export function MapView({
       firstStyle.current = false;
       return;
     }
-    const style = (styleFor ?? ((t, u) => buildStyle({ theme: t, ...(u ? { tilesUrl: u } : {}) })))(
-      activeTheme,
-      tilesUrl,
-    );
+    const style = (
+      styleFor ??
+      ((t, u) =>
+        buildStyle({
+          theme: t,
+          ...(u ? { tilesUrl: u } : {}),
+          ...(projection ? { projection } : {}),
+        }))
+    )(activeTheme, tilesUrl);
     styleUp.current = false;
     map.setStyle(style, { diff: false });
     // A zoom-in may swap the archive as well as the theme (a battle's own
     // `tiles`), so the verdict on the old one does not carry over: ask again.
     setBasemapMissing(false);
-  }, [activeTheme, tilesUrl, styleFor]);
+  }, [activeTheme, tilesUrl, projection, styleFor]);
 
   // Borders for the year, (re)added to every style that loads.
   useEffect(() => {
@@ -432,6 +451,7 @@ export function MapView({
       // (src/engine/shortcuts.ts, sand-pmz.4).
       {...{ [OWNS_KEYS]: '' }}
       data-theme={activeTheme}
+      data-projection={projection ?? 'mercator'}
     >
       {/* What the reader is looking at, when what they are looking at is not
           the ground: the archive this map wants is not in the bucket yet
@@ -454,6 +474,7 @@ export function MapView({
       {/* MapLibre owns this element and fills it with its own children; ours
           are siblings of it, not of the canvas. */}
       <div ref={containerRef} className="mapview__canvas" />
+      <div className="mapview__vignette" aria-hidden="true" />
     </div>
   );
 }

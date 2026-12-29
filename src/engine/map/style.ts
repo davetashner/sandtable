@@ -12,9 +12,24 @@
  * layers/places.ts. The palette below approximates src/styles/tokens.css
  * (MapLibre styles need literal colours).
  */
-import type { LayerSpecification, StyleSpecification, ExpressionSpecification } from 'maplibre-gl';
+import type {
+  LayerSpecification,
+  SkySpecification,
+  StyleSpecification,
+  ExpressionSpecification,
+} from 'maplibre-gl';
 import { layersWithPartialCustomTheme, type Theme } from 'protomaps-themes-base';
+import type { MapProjection } from '../../packs/schema/index.js';
+import { DEFAULT_GLYPHS_URL } from './glyphs.js';
+import {
+  GRATICULE_LAYER_ID,
+  GRATICULE_SOURCE,
+  graticuleGeoJSON,
+  graticuleLayer,
+} from './graticule.js';
 import { tilesUrlFor } from './tiles.js';
+
+export { DEFAULT_GLYPHS_URL, GRATICULE_LAYER_ID, GRATICULE_SOURCE };
 
 export type MapTheme = 'light' | 'dark';
 
@@ -120,10 +135,14 @@ export interface BuildStyleOptions {
   /** `pmtiles://…` URL of the archive. */
   tilesUrl?: string;
   theme?: MapTheme;
+  /** Native MapLibre projection (`globe` for wide theatres; default `mercator`). */
+  projection?: MapProjection;
   /** Label language (BCP 47). */
   lang?: string;
-  /** Glyphs (fonts) for labels; the default Protomaps PBF glyphs. */
+  /** Glyphs (fonts) for labels; defaults to client-side `pack-glyphs://` SDF glyphs. */
   glyphs?: string;
+  /** Sprite sheet base URL (absolute); defaults to same-origin `/map/sprites/<theme>`. */
+  sprite?: string;
   /**
    * Basemap city/town labels within `suppressRadiusM` of any of these points
    * are dropped — the pack labels those places itself (layers/places.ts), and
@@ -362,35 +381,91 @@ export function coastline(theme: MapTheme): LayerSpecification {
   } as LayerSpecification;
 }
 
-/** A complete MapLibre style: the PMTiles source + themed basemap layers. */
+/**
+ * Quiet war-room atmosphere for native 3D globe projection (`sand-4ft.1`):
+ * warm parchment horizon in light mode, deep slate rim in dark mode, fading
+ * smoothly away before local zoom levels.
+ */
+export function globeSky(theme: MapTheme): SkySpecification {
+  const dark = theme === 'dark';
+  return {
+    'sky-color': dark ? '#070b0e' : '#cbc09f',
+    'horizon-color': dark ? '#2c3942' : '#efe9d8',
+    'sky-horizon-blend': 0.5,
+    'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, dark ? 0.7 : 0.65, 5, 0.45, 7, 0],
+  };
+}
+
+/** Insert the graticule above ocean/earth/water fills and below rivers, rails, borders and labels. */
+function withGraticule(layers: LayerSpecification[], theme: MapTheme): LayerSpecification[] {
+  const layer = graticuleLayer(theme);
+  const waterIdx = layers.findIndex((l) => l.id === 'water');
+  const insertAt =
+    waterIdx >= 0
+      ? waterIdx + 1
+      : Math.max(
+          0,
+          layers.findIndex((l) => l.type === 'symbol'),
+        );
+  return [...layers.slice(0, insertAt), layer, ...layers.slice(insertAt)];
+}
+
+const FALLBACK_SPRITE_ORIGIN = 'https://sandtable.local';
+
+/**
+ * Same-origin sprite sheet URL for MapLibre (`sand-4ft.1`).
+ *
+ * MapLibre's sprite loader parses `sprite` with `new URL(...)`, so it requires
+ * an absolute URL. In the browser it resolves against `window.location.origin`
+ * and serves `public/map/sprites/<theme>{,@2x}.{json,png}` with zero external
+ * network requests.
+ */
+export function defaultSpriteUrl(theme: MapTheme, origin?: string): string {
+  const base =
+    origin ??
+    (typeof window !== 'undefined' && window.location?.origin && window.location.origin !== 'null'
+      ? window.location.origin
+      : FALLBACK_SPRITE_ORIGIN);
+  return `${base.replace(/\/$/, '')}/map/sprites/${theme}`;
+}
+
+/** A complete MapLibre style: the PMTiles source + graticule + themed basemap layers. */
 export function buildStyle(opts: BuildStyleOptions = {}): StyleSpecification {
   const theme = opts.theme ?? 'light';
   const tilesUrl = opts.tilesUrl ?? DEFAULT_TILES_URL;
-  const layers = suppressLocalityLabelsNear(
-    refineLayers(
-      layersWithPartialCustomTheme(
-        BASEMAP_SOURCE,
+  const layers = withGraticule(
+    suppressLocalityLabelsNear(
+      refineLayers(
+        layersWithPartialCustomTheme(
+          BASEMAP_SOURCE,
+          theme,
+          MAP_PALETTE[theme],
+          opts.lang ?? 'en',
+        ) as LayerSpecification[],
         theme,
-        MAP_PALETTE[theme],
-        opts.lang ?? 'en',
-      ) as LayerSpecification[],
-      theme,
+      ),
+      opts.suppressLocalityLabelsNear ?? [],
+      opts.suppressRadiusM,
     ),
-    opts.suppressLocalityLabelsNear ?? [],
-    opts.suppressRadiusM,
+    theme,
   );
+  const globe = opts.projection === 'globe';
   return {
     version: 8,
     name: `sandtable-${theme}`,
-    glyphs:
-      opts.glyphs ?? 'https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf',
-    sprite: `https://protomaps.github.io/basemaps-assets/sprites/v4/${theme}`,
+    glyphs: opts.glyphs ?? DEFAULT_GLYPHS_URL,
+    sprite: opts.sprite ?? defaultSpriteUrl(theme),
+    ...(globe ? { projection: { type: 'globe' }, sky: globeSky(theme) } : {}),
     sources: {
       [BASEMAP_SOURCE]: {
         type: 'vector',
         url: tilesUrl.startsWith('pmtiles://') ? tilesUrl : `pmtiles://${tilesUrl}`,
         attribution:
           '<a href="https://github.com/protomaps/basemaps">Protomaps</a> © <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>',
+      },
+      [GRATICULE_SOURCE]: {
+        type: 'geojson',
+        data: graticuleGeoJSON(),
       },
     },
     layers,

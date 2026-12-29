@@ -1,25 +1,85 @@
 /**
- * The pack's labels, set in the app's own typefaces (`sand-vys.12`).
+ * Client-side SDF glyph generator for MapLibre (`sand-vys.12`, extended to all
+ * map faces in `sand-4ft.1` for zero external network origins).
  *
  * MapLibre takes its letterforms as ranges of 256 signed-distance glyphs from
- * one URL per style, and ours is the Protomaps server, which has Noto and not
- * IBM Plex. The army names are Plex because the rest of the app is, and the
- * page has already loaded the face as a web font — so a range of Plex is drawn
- * here, on a canvas, and answered through MapLibre's own two hooks:
- * `transformRequest` picks these requests out, and a protocol answers them.
- * The basemap's labels are untouched, and nothing new crosses the network.
+ * `style.glyphs`. Both the pack's own labels (IBM Plex Sans / Mono) and the
+ * basemap's labels (Protomaps' Noto Sans stacks) are rasterised on demand from
+ * our self-hosted `/fonts/` webfonts through MapLibre's custom protocol
+ * (`pack-glyphs://{fontstack}/{range}`), so no font or glyph PBF ever crosses
+ * an external origin.
  */
 import TinySDF from '@mapbox/tiny-sdf';
 import type { RequestParameters } from 'maplibre-gl';
 import type { PackFont } from '../layers/pack-layers.js';
 
 export const GLYPH_PROTOCOL = 'pack-glyphs';
+export const DEFAULT_GLYPHS_URL = `${GLYPH_PROTOCOL}://{fontstack}/{range}`;
 
-const FACES: Record<PackFont, { family: string; fallback: string; weight: number }> = {
-  'IBM Plex Mono SemiBold': { family: 'IBM Plex Mono', fallback: 'monospace', weight: 600 },
-  'IBM Plex Sans Medium': { family: 'IBM Plex Sans', fallback: 'sans-serif', weight: 500 },
-  'IBM Plex Sans SemiBold': { family: 'IBM Plex Sans', fallback: 'sans-serif', weight: 600 },
+export interface GlyphFace {
+  readonly family: string;
+  readonly fallback: string;
+  readonly weight: number;
+  readonly style: 'normal' | 'italic';
+}
+
+const PACK_FACES: Record<PackFont, GlyphFace> = {
+  'IBM Plex Mono SemiBold': {
+    family: 'IBM Plex Mono',
+    fallback: 'monospace',
+    weight: 600,
+    style: 'normal',
+  },
+  'IBM Plex Sans Medium': {
+    family: 'IBM Plex Sans',
+    fallback: 'sans-serif',
+    weight: 500,
+    style: 'normal',
+  },
+  'IBM Plex Sans SemiBold': {
+    family: 'IBM Plex Sans',
+    fallback: 'sans-serif',
+    weight: 600,
+    style: 'normal',
+  },
 };
+
+const BASEMAP_FACES: Record<string, GlyphFace> = {
+  'Noto Sans Regular': {
+    family: 'IBM Plex Sans',
+    fallback: 'sans-serif',
+    weight: 400,
+    style: 'normal',
+  },
+  'Noto Sans Medium': {
+    family: 'IBM Plex Sans',
+    fallback: 'sans-serif',
+    weight: 500,
+    style: 'normal',
+  },
+  'Noto Sans Italic': {
+    family: 'IBM Plex Sans',
+    fallback: 'sans-serif',
+    weight: 400,
+    style: 'italic',
+  },
+};
+
+/** Resolve any requested MapLibre font stack to a local self-hosted face. */
+export function resolveFace(stack: string): GlyphFace {
+  const first = stack.split(',')[0]?.trim() ?? stack;
+  const known = (PACK_FACES as Record<string, GlyphFace>)[first] ?? BASEMAP_FACES[first];
+  if (known) return known;
+  const mono = /mono/i.test(first);
+  const italic = /italic/i.test(first);
+  const weight = /bold/i.test(first) ? 600 : /medium/i.test(first) ? 500 : 400;
+  return {
+    family: mono ? 'IBM Plex Mono' : 'IBM Plex Sans',
+    fallback: mono ? 'monospace' : 'sans-serif',
+    weight,
+    style: italic ? 'italic' : 'normal',
+  };
+}
 
 /** What a glyph server's ranges are drawn at, and the border round each glyph. */
 const FONT_SIZE = 24;
@@ -29,14 +89,17 @@ const BASELINE = 27;
 /** Glyphs drawn before the page is given a turn. */
 const BATCH = 32;
 
-const fontOf = (url: string): PackFont | undefined =>
-  (Object.keys(FACES) as PackFont[]).find((f) => url.includes(`/${f}/`));
+const packFontOf = (url: string): PackFont | undefined =>
+  (Object.keys(PACK_FACES) as PackFont[]).find((f) => url.includes(`/${f}/`));
 
-/** Sends a glyph request for one of the pack's faces here; leaves every other request alone. */
+/**
+ * Rewrites pack-font glyph requests when a caller supplies a custom HTTP
+ * `glyphs` template; leaves `pack-glyphs://` URLs and non-glyph requests alone.
+ */
 export function transformRequest(url: string, type?: string): RequestParameters | undefined {
-  if (type !== 'Glyphs') return undefined;
+  if (type !== 'Glyphs' || url.startsWith(`${GLYPH_PROTOCOL}://`)) return undefined;
   const plain = decodeURI(url);
-  const font = fontOf(plain);
+  const font = packFontOf(plain);
   const range = /(\d+-\d+)\.pbf/.exec(plain)?.[1];
   return font && range ? { url: `${GLYPH_PROTOCOL}://${font}/${range}` } : undefined;
 }
@@ -98,8 +161,8 @@ export function encodeGlyphs(name: string, range: string, glyphs: readonly Glyph
 const nextTurn = () => new Promise<void>((resolve) => setTimeout(resolve));
 
 /** Draw one range of one face. */
-async function drawRange(font: PackFont, first: number, last: number): Promise<Glyph[]> {
-  const { family, fallback, weight } = FACES[font];
+async function drawRange(font: string, first: number, last: number): Promise<Glyph[]> {
+  const { family, fallback, weight, style } = resolveFace(font);
   const chars: string[] = [];
   for (let id = first; id <= last; id++) {
     const char = String.fromCodePoint(id);
@@ -108,15 +171,15 @@ async function drawRange(font: PackFont, first: number, last: number): Promise<G
   }
   // A glyph drawn before its face arrives is the fallback's, and MapLibre keeps
   // it for good. A face that never arrives is not a reason to have no labels.
-  await document.fonts
-    ?.load(`${weight} ${FONT_SIZE}px "${family}"`, chars.join(''))
-    .catch(() => undefined);
+  const fontSpec = `${style === 'italic' ? 'italic ' : ''}${weight} ${FONT_SIZE}px "${family}"`;
+  await document.fonts?.load(fontSpec, chars.join('')).catch(() => undefined);
 
   const sdf = new TinySDF({
     fontSize: FONT_SIZE,
     buffer: BORDER,
     fontFamily: `"${family}", ${fallback}`,
     fontWeight: String(weight),
+    fontStyle: style,
   });
   const out: Glyph[] = [];
   for (const [i, char] of chars.entries()) {
@@ -142,9 +205,10 @@ const drawn = new Map<string, Promise<Uint8Array>>();
 export async function loadGlyphs({ url }: RequestParameters): Promise<{ data: ArrayBuffer }> {
   let range = drawn.get(url);
   if (!range) {
-    const [name, span] = decodeURI(url)
-      .slice(GLYPH_PROTOCOL.length + 3)
-      .split('/') as [PackFont, string];
+    const body = decodeURI(url).slice(GLYPH_PROTOCOL.length + 3);
+    const sep = body.lastIndexOf('/');
+    const name = body.slice(0, sep);
+    const span = body.slice(sep + 1);
     const [first, last] = span.split('-').map(Number) as [number, number];
     range = drawRange(name, first, last).then((glyphs) => encodeGlyphs(name, span, glyphs));
     drawn.set(url, range);
