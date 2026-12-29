@@ -48,7 +48,9 @@ app.
    control, and choosing an entry moves it to the level you have just entered
    (`sand-pmz.4.2`).
 4. **The map** — **what is on the map** (one stop; `Enter` opens the roster),
-   then the canvas, then its two zoom buttons and the attribution.
+   then the map's switches (day and night, spotlight, compare with history in a
+   counterfactual branch, dividers), then the canvas, then its two zoom buttons
+   and the attribution.
 5. **The cast** — one stop per portrait, in pack order.
 6. **The dossier** — where the beat has a recording, its narration player
    (play, position, speed, auto-advance; `sand-vys.15`), then the beat's picture (opens full size), its credit, the
@@ -111,7 +113,10 @@ at full size whatever its length.
 | `[` / `]`           | the previous / next beat, closing an open card                         | anywhere but a text field, a list or a tour |
 | `←` `→` `↑` `↓`     | pan the map                                                            | with the map focused                        |
 | `+` / `-`           | zoom the map                                                           | ”                                           |
+| `m`                 | take out the dividers, or put them away                                | anywhere but a text field or a list         |
+| `Enter`             | set a point of the dividers at the map's centre                        | with the map focused and the dividers out   |
 | `Escape`            | close the chapter index, the full-size view, the premise; leave a tour | in each                                     |
+| `Escape`            | put the dividers away, before it does any of those but a dialog        | while they are out                          |
 | `Space` / `→` / `←` | let a tour on, forward, back                                           | while a tour is running                     |
 | `↑` / `↓`           | raise or lower the dossier sheet                                       | on the sheet's handle, on a phone           |
 | `←` `→`             | move between events, or chapters                                       | in the timeline's markers or band row       |

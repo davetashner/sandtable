@@ -149,6 +149,21 @@ Plex Sans 400–600, Plex Mono 400–600) with system fallbacks.
   arrowhead, a range ring a fine dash, a tether a long dash without a head.
 - The spotlight does not dim them. They are there because of the moment.
 
+## The map's own tools
+
+- **Compare with history** (`sand-4ft.6`, `src/engine/layers/history.ts`) is
+  offered in a counterfactual branch. It draws where history had each formation
+  at the same instant, under everything the branch draws: a dashed ring with
+  nothing in it, a dotted line along the rest of the real route, both at 35%, and
+  a hairline from the ring to the token. Only what the branch changed is drawn.
+  It leaves `layers=history` in the URL.
+- **The dividers** (`src/engine/layers/measure.ts`) draw a brass great-circle
+  arc on a `--panel` casing, over everything. The card beside the switch gives
+  the distance in kilometres, statute and nautical miles, and how long it took
+  at the paces `pacesFor` holds for the campaign's year. Those are rules of
+  thumb for scale, and the card says so; a pack's sourced figures are its own.
+  A measurement is not part of the view, so it is not in the URL.
+
 ## Photographs
 
 The imagery policy is [ADR 0007](decisions/0007-imagery.md); how a photograph

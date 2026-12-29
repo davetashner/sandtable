@@ -1,0 +1,162 @@
+/* The cards the map's own tools open (sand-4ft.6): the key to the ghosts and
+   the reading of the dividers. Tokens only. */
+
+/* Beside the layer buttons, clear of the key at the top left. The stack itself
+   takes no presses, so the map between and around the cards is still the map. */
+.mapview__cards {
+  position: absolute;
+  z-index: 2;
+  top: 82px;
+  right: calc(10px + 32px + var(--space-2));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  width: 232px;
+  max-width: calc(100% - 10px - 32px - var(--space-2) - var(--space-4));
+  pointer-events: none;
+}
+
+.map-card {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+  pointer-events: auto;
+}
+
+.map-card p,
+.map-card ul {
+  margin: 0;
+}
+
+.map-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.map-card__title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.map-card__close {
+  appearance: none;
+  width: var(--target-min);
+  height: var(--target-min);
+  margin-right: calc(-1 * var(--space-2));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.map-card__close:hover {
+  color: var(--ink);
+}
+
+.map-card__distance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+}
+
+.map-card__distance strong {
+  font-size: var(--fs-lg);
+}
+
+.map-card__distance span,
+.map-card small,
+.map-card .map-card__note {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.map-card .map-card__paces {
+  margin-top: var(--space-1);
+  padding: var(--space-1) 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.map-card__paces li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 2px 0;
+}
+
+.map-card__paces small {
+  display: block;
+}
+
+.map-card__paces strong {
+  white-space: nowrap;
+}
+
+.map-card .map-card__note {
+  margin-top: var(--space-1);
+}
+
+/* No keyboard to speak of, and a map too small to spend three lines on it. */
+@media (pointer: coarse) {
+  .map-card .map-card__note[data-keys] {
+    display: none;
+  }
+}
+
+.map-card__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The ring as the map draws it: broken, and nothing inside. */
+.map-card__ghost {
+  flex: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px dashed var(--muted);
+  border-radius: 50%;
+}
+
+/* MapLibre sets a cursor on the canvas itself, for a token under the pointer. */
+.mapview__canvas--measuring .maplibregl-canvas {
+  cursor: crosshair !important;
+}
+
+/* The centre of the map, where Enter sets a point. Only while the keyboard is
+   on the map: a pointer has a cross of its own. */
+.mapview__centre {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 21px;
+  height: 21px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--brass), var(--brass)) center / 1px 100% no-repeat,
+    linear-gradient(var(--brass), var(--brass)) center / 100% 1px no-repeat;
+}
+
+.mapview:has(.maplibregl-canvas:focus-visible) .mapview__centre {
+  display: block;
+}

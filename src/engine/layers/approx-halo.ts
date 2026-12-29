@@ -25,8 +25,8 @@ const DASH = (2 * Math.PI * R) / 32;
 const PIXEL_RATIO = 2;
 
 /** The dashed ring in one colour, slightly let back so the token stays in front. */
-export function approxHalo(color: RGBA): MapImage {
-  const stroke = css([color[0], color[1], color[2], 200]);
+export function approxHalo(color: RGBA, alpha = 200): MapImage {
+  const stroke = css([color[0], color[1], color[2], alpha]);
   return {
     id: `approx-halo ${stroke}`,
     pixelRatio: PIXEL_RATIO,
