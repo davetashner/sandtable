@@ -74,6 +74,11 @@
       "archive": {
         "type": "string"
       },
+      "audio": {
+        "description": "cue:<slug> of a period recording of this document, with role \"archival\"",
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9._/-]*$"
+      },
       "links": {
         "type": "object",
         "properties": {

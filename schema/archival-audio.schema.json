@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sandtable.davetashner.com/schema/archival-audio.schema.json",
+  "title": "Sandtable archival-audio",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "beatId": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9._/-]*$",
+        "description": "Qualified entity id, e.g. 1914:marne or person:joffre-joseph"
+      },
+      "afterTurnId": {
+        "description": "The turn it follows, e.g. t002, or __end__ for the last",
+        "type": "string",
+        "minLength": 1
+      },
+      "afterTextMatch": {
+        "description": "Or words of that turn, the same as printed and as read aloud",
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "file": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_]([A-Za-z0-9 _.,()'&+-]*[A-Za-z0-9_)])?(\\/[A-Za-z0-9_]([A-Za-z0-9 _.,()'&+-]*[A-Za-z0-9_)])?)*$",
+        "description": "In the Audio Studio project's archival/ directory; never committed here"
+      },
+      "trimStartSec": {
+        "type": "number",
+        "minimum": 0
+      },
+      "trimDurationSec": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "vintageEq": {
+        "description": "Band-limit it to 110-7000 Hz; on unless this is false",
+        "type": "boolean"
+      },
+      "gainOffsetDb": {
+        "description": "Relative to the loudness of the narration; -1 when absent",
+        "type": "number",
+        "minimum": -24,
+        "maximum": 12
+      },
+      "fadeInSec": {
+        "type": "number",
+        "minimum": 0
+      },
+      "fadeOutSec": {
+        "type": "number",
+        "minimum": 0
+      },
+      "pauseBeforeSec": {
+        "type": "number",
+        "minimum": 0
+      },
+      "pauseAfterSec": {
+        "type": "number",
+        "minimum": 0
+      },
+      "title": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "speaker": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "date": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "ISO-8601 date-time with offset, e.g. 1914-08-04T08:00:00Z"
+          },
+          {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "description": "ISO-8601 date, e.g. 1914-08-04"
+          },
+          {
+            "type": "string",
+            "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+            "description": "Year or year-month, e.g. 1891 or 1914-08"
+          }
+        ],
+        "description": "When the recording was made"
+      },
+      "source": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "The archive or collection, as it is credited to the reader"
+      },
+      "archiveUrl": {
+        "type": "string",
+        "pattern": "^https:\\/\\/",
+        "description": "https:// page of the archive record"
+      },
+      "licence": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "The public-domain basis the archive record states"
+      },
+      "transcript": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "What is heard, verbatim, in the language spoken"
+      },
+      "language": {
+        "description": "BCP 47 of the transcript, e.g. de, ru",
+        "type": "string"
+      },
+      "translation": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "required": [
+      "id",
+      "beatId",
+      "file",
+      "title",
+      "speaker",
+      "date",
+      "source",
+      "archiveUrl",
+      "licence",
+      "transcript"
+    ],
+    "additionalProperties": false
+  }
+}

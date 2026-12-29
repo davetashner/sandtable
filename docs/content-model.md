@@ -403,6 +403,11 @@ casualties`), each a point `value` or a `low`–`high` range with its own
   recording plays: a camera, an entity to ring, an annotation to show, each at
   `atSec`), links and required `sources`. The body is Markdown; footnote
   references `[^herwig-2009]` must name one of the beat's sources by slug.
+- **ArchivalSplice** (`archival-audio.json`) — a historical recording to splice
+  into the narration of one beat: where it goes (`beatId`, and `afterTurnId` or
+  `afterTextMatch`), how it is cut, and its provenance. It is an instruction to
+  `npm run narration:export` and never ships. What the app reads is
+  `archivalClips` on the cue that comes back, which adds when each is heard.
 - **Person / Place / Source / Media** — shared registries. Places carry
   period and modern names; Sources are books, chapters, articles, official
   histories, archives, maps and web pages, and each declares a `tier` —
@@ -459,7 +464,9 @@ imagery policy on media manifests (flagged BLOCKED/UNVERIFIED/UNKNOWN/HOLD,
 colorized without saying so, Bundesarchiv without the credit string, no
 archive record), a beat or tour step narrated by a cue that is not narration,
 a score entry that names one that is, a narration cue that loops or does not
-say whose voice it is, and a media `used_by` entry naming an id that does not exist.
+say whose voice it is, a historical recording without its provenance, on
+anything but a stated public-domain basis, or outside the cue it is said to be in, a document's
+`audio` that is not an archival cue, and a media `used_by` entry naming an id that does not exist.
 
 That last one was a warning until the registry was swept clean of the
 placements that predated it (`sand-y0u.24`). Nothing renders from `used_by` —

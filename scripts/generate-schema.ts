@@ -12,7 +12,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { JSON_SCHEMAS } from '../src/packs/schema/files.js';
+import { JSON_SCHEMAS } from '../src/packs/schema/json-schemas.js';
 
 export const SCHEMA_DIR = 'schema';
 

@@ -464,6 +464,10 @@ optional forward `connections`.
   citation. Cross-pack links (`1870:sedan` → `1914:…`) are how the eras
   connect; the validator resolves them across all of `content/`.
 
+A document may also name a recording of itself from its own time: `audio`, a
+`cue:` id with `role: "archival"` (`content/shared/audio/README.md`). The card
+plays it when the reader asks.
+
 ### The receipt for a quotation
 
 A quotation is the one claim the validator cannot check by resolving anything,

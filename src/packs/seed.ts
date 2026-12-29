@@ -61,7 +61,6 @@ import {
   type PersonTrack as PersonTrackT,
   type ScoreEntry as ScoreEntryT,
 } from './schema/index.js';
-import { splitFrontMatter } from './validate/frontmatter.js';
 import { mark } from '../engine/perf.js';
 import { buildPackIndex, type PackIndex } from './pack-index.js';
 
@@ -127,9 +126,7 @@ function loadSeed(): SeedPack {
   const formations = Formation.array().parse(collection('formations.json'));
   const routes = Route.array().parse(collection('routes.json'));
   const beats: NarrativeBeat[] = contentBundle.beats
-    .map(({ file, text }) => ({ file, split: splitFrontMatter(text) }))
-    .filter((x): x is { file: string; split: NonNullable<typeof x.split> } => x.split !== null)
-    .map((x) => ({ ...BeatFrontMatter.parse(x.split.data), body: x.split.body, file: x.file }))
+    .map(({ file, data, body }) => ({ ...BeatFrontMatter.parse(data), body, file }))
     .sort((a, b) => Date.parse(a.from) - Date.parse(b.from));
   const sources = Source.array().parse(contentBundle.shared.sources);
   const places = Place.array().parse(contentBundle.shared.places);

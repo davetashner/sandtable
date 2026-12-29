@@ -8,13 +8,23 @@
  * every build and the immutable cache header is a lie.
  */
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import type { ContentBundle } from '../src/packs/content-bundle.js';
 import { SHARED_REGISTRY_DIRS } from '../src/packs/schema/files.js';
 import { readRegistry } from './lib/registry.js';
 import { validateContent } from '../src/packs/validate/validate.js';
+import { splitFrontMatter } from '../src/packs/validate/frontmatter.js';
 import { readContent } from './lib/read-content.js';
 import {
   SEED_PACK_ID,
@@ -33,9 +43,22 @@ describe('buildContentBundle', () => {
 
   it('carries every JSON collection in the era directory', () => {
     const onDisk = readdirSync(ERA)
-      .filter((f) => f.endsWith('.json') && f !== 'pack.json')
+      .filter((f) => f.endsWith('.json') && f !== 'pack.json' && f !== 'archival-audio.json')
       .sort();
     expect(Object.keys(bundle.collections).sort()).toEqual(onDisk);
+  });
+
+  it('leaves out the list of recordings to splice, which is for Audio Studio', () => {
+    const root = mkdtempSync(join(tmpdir(), 'sandtable-bundle-'));
+    try {
+      const era = join(root, 'eras', 'test');
+      mkdirSync(era, { recursive: true });
+      for (const name of ['pack.json', 'events.json', 'archival-audio.json'])
+        writeFileSync(join(era, name), '[]');
+      expect(Object.keys(buildContentBundle(root, 'test').collections)).toEqual(['events.json']);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('carries every beat and every schematic', () => {
@@ -43,7 +66,9 @@ describe('buildContentBundle', () => {
     const diagrams = readdirSync(join(ERA, 'diagrams')).filter((f) => f.endsWith('.svg'));
     expect(bundle.beats).toHaveLength(beats.length);
     expect(Object.keys(bundle.diagrams)).toHaveLength(diagrams.length);
-    expect(bundle.beats.every((b) => b.text.includes('---'))).toBe(true);
+    // Split here, so that the browser needs no YAML parser.
+    for (const { file, data, body } of bundle.beats)
+      expect({ data, body }).toEqual(splitFrontMatter(readFileSync(join(ERA, file), 'utf8')));
   });
 
   it('joins the shared registries and the generated manifests', () => {

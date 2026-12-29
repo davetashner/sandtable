@@ -27,6 +27,8 @@ export interface NarrationState {
   cue?: string | undefined;
   /** Seconds into it, published about four times a second. */
   time: number;
+  /** The player being heard. Starting another stops it, so voices never overlap. */
+  player?: HTMLAudioElement;
 }
 
 export interface NarrationChannel {
