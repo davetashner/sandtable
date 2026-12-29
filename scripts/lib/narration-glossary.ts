@@ -38,6 +38,7 @@ export const NARRATION_GLOSSARY: Readonly<Record<string, string>> = {
   Shōkaku: 'Shokaku',
   Sōryū: 'Soryu',
   Tōgō: 'Togo',
+  Tokyo: 'Toekio',
 
   // The Western Front (blended spellings without multi-hyphen slowdowns)
   Aisne: 'Ain',
