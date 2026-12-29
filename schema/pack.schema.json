@@ -110,6 +110,14 @@
         "port-arthur-z14"
       ]
     },
+    "projection": {
+      "description": "Map projection; omit for mercator",
+      "type": "string",
+      "enum": [
+        "mercator",
+        "globe"
+      ]
+    },
     "frontLine": {
       "description": "Shared front-line series to draw as the clock moves, e.g. \"western-front\" (content/shared/geo/front/<name>.geojson, sand-g80.1); omit for none",
       "type": "string",

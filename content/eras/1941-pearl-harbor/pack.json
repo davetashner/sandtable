@@ -10,6 +10,7 @@
   "borderYear": 1941,
   "tiles": "world-z6",
   "solarTerminator": true,
+  "projection": "globe",
   "camera": { "center": [-175.0, 30.0], "zoom": 2.6 },
   "sides": [
     {

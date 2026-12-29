@@ -77,6 +77,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
 import {
+  auditGlobeInteractions,
   auditInteractiveStates,
   LAUNCH_ARGS,
   newTimings,
@@ -130,6 +131,11 @@ const SEVERITY = {
   // Expanded disclosure content overflowed the 100dvh shell instead of
   // scrolling internally (sand-vys.6).
   'shell-overflow': 'structural',
+  // Native 3D globe style, hit-testing, or perspective horizon regression
+  // (`sand-4ft.1`).
+  'globe-interaction': 'structural',
+  // Native 3D globe antimeridian framing regression (`sand-4ft.1`).
+  'globe-framing': 'structural',
   // Under the 24×24px target floor. Fatal since sand-pmz.4, and only because
   // that bead wrote the rule down first: 24×24px with the two inline cases
   // WCAG names by name allowed on the baseline in writing
@@ -169,6 +175,7 @@ const EXIT = { clean: 0, breakage: 1, structural: 2, misconfigured: 3 };
 const BASELINE = fileURLToPath(new URL('./visual-baseline.json', import.meta.url));
 const SHOTS = opt('shots') ?? process.env.SHOTS ?? null;
 const UPDATE = flag('update');
+const GLOBE_ONLY = flag('globe');
 const SETTLE = Number(process.env.SETTLE ?? 1200);
 const CONCURRENCY = Number(process.env.CONCURRENCY ?? 2);
 
@@ -211,33 +218,52 @@ const timings = flag('timings') ? newTimings() : null;
  */
 const GL_ARGS = process.platform === 'darwin' ? ['--use-angle=metal'] : [];
 const browser = await chromium.launch({ args: [...LAUNCH_ARGS, ...GL_ARGS] });
-/** origin -> requests that left ours, the font origins aside (`sand-pmz.2.7`). */
+/** origin -> external requests that left ours (zero permitted, `sand-4ft.1`). */
 const leaks = new Map();
-/** 'ok'/'bad' counts for the declared font origins (`sand-pmz.2.7`). */
+/** Self-hosted `/fonts/*` request health (`ok`, `css`, `woff2`, `bad`). */
 const fontHealth = new Map();
-const report = await walk(browser, {
-  base,
-  stub: true,
-  reuse: true,
-  leaks,
-  fontHealth,
-  concurrency: CONCURRENCY,
-  settleMs: () => SETTLE,
-  shots: SHOTS,
-  timings,
-});
-Object.assign(
-  report,
-  await walkNarrated(browser, { base, stub: true, leaks, fontHealth, shots: SHOTS }),
-  await auditInteractiveStates(browser, {
-    base,
-    stub: true,
-    leaks,
-    fontHealth,
-    settleMs: SETTLE,
-    shots: SHOTS,
-  }),
-);
+const report = GLOBE_ONLY
+  ? await auditGlobeInteractions(browser, {
+      base,
+      stub: true,
+      leaks,
+      fontHealth,
+      settleMs: SETTLE,
+      shots: SHOTS,
+    })
+  : await walk(browser, {
+      base,
+      stub: true,
+      reuse: true,
+      leaks,
+      fontHealth,
+      concurrency: CONCURRENCY,
+      settleMs: () => SETTLE,
+      shots: SHOTS,
+      timings,
+    });
+if (!GLOBE_ONLY) {
+  Object.assign(
+    report,
+    await walkNarrated(browser, { base, stub: true, leaks, fontHealth, shots: SHOTS }),
+    await auditInteractiveStates(browser, {
+      base,
+      stub: true,
+      leaks,
+      fontHealth,
+      settleMs: SETTLE,
+      shots: SHOTS,
+    }),
+    await auditGlobeInteractions(browser, {
+      base,
+      stub: true,
+      leaks,
+      fontHealth,
+      settleMs: SETTLE,
+      shots: SHOTS,
+    }),
+  );
+}
 await browser.close();
 await server?.close();
 
@@ -367,9 +393,9 @@ const structural = group((p) => blocking(p.kind) && !allowed(p));
 const advisory = group((p) => SEVERITY[p.kind] === 'reported');
 
 /** Allowances that no longer occur — hygiene, never fatal. */
-const stale = previous.filter(
-  (a) => a.el !== '*' && !rolled.some((e) => e.kind === a.kind && e.el === a.el),
-);
+const stale = GLOBE_ONLY
+  ? []
+  : previous.filter((a) => a.el !== '*' && !rolled.some((e) => e.kind === a.kind && e.el === a.el));
 
 // ── output ─────────────────────────────────────────────────────────────────
 const secs = ((Date.now() - started) / 1000).toFixed(0);
@@ -416,31 +442,36 @@ console.log('\n    structural  a layout defect off scripts/visual-baseline.json'
 if (structural.length === 0) console.log('      ✓ none off the baseline');
 for (const row of structural) line(row);
 
-// ADR 0011 claimed the walk needed no network; it was wrong for a year
-// (`sand-pmz.2.7`), so both halves of the claim are now checked. One: nothing
-// but the declared font origins may be reached. Two: the fonts the audit
-// measures against must actually have arrived.
-console.log('\n    isolated   what the walk reached, and whether the type arrived');
+// Self-hosted fonts, sprites, and client-side SDF glyphs mean zero external
+// origins are permitted and no external hosts are stubbed. We also verify that
+// the self-hosted `/fonts/fonts.css` stylesheet and `.woff2` binaries actually
+// arrived so macOS and Linux audit identical typography.
+console.log('\n    isolated   what the walk reached, and whether the self-hosted type arrived');
 if (leaks.size === 0) {
-  console.log('      \u2713 nothing but Google Fonts, which is declared and checked below');
+  console.log(
+    '      \u2713 zero external network requests (self-hosted fonts, sprites, and local SDF glyphs)',
+  );
 } else {
   for (const [origin, n] of [...leaks.entries()].sort((a, b) => b[1] - a[1]))
     console.log(`      \u2717 ${origin}  \u00d7${n}`);
-  console.log('        An undeclared origin means the gate\u2019s answer depends on the');
-  console.log('        runner\u2019s egress. Stub it in stubAssets, or declare it in');
-  console.log('        FONT_ORIGINS with the reason (scripts/lib/visual-scenes.mjs).');
+  console.log('        Any external origin means the app or gate depends on');
+  console.log('        external egress. Self-host the asset or remove the fetch.');
 }
 const fontsOk = fontHealth.get('ok') ?? 0;
+const fontsCss = fontHealth.get('css') ?? 0;
+const fontsWoff2 = fontHealth.get('woff2') ?? 0;
 const fontsBad = fontHealth.get('bad') ?? 0;
-if (fontsOk > 0 && fontsBad === 0) {
-  console.log(`      \u2713 the webfonts arrived: ${fontsOk} request(s), none failed`);
+const fontsHealthy = fontsOk > 0 && fontsCss > 0 && fontsWoff2 > 0 && fontsBad === 0;
+if (fontsHealthy) {
+  console.log(
+    `      \u2713 self-hosted webfonts arrived: ${fontsCss} stylesheet(s), ${fontsWoff2} woff2 face(s), none failed`,
+  );
 } else {
-  console.log(`      \u2717 the webfonts did not arrive: ${fontsOk} ok, ${fontsBad} failed`);
-  console.log('        The audit measures boxes and the face sizes them, so a runner that');
-  console.log('        cannot reach Google Fonts measures its own fallback stack and');
-  console.log('        disagrees with a baseline recorded elsewhere. Stubbing them was');
-  console.log('        tried and is worse: the fallback is the machine\u2019s, so macOS and');
-  console.log('        ubuntu-latest disagree with each other. Not a finding about the app.');
+  console.log(
+    `      \u2717 self-hosted webfonts did not arrive: ${fontsCss} css, ${fontsWoff2} woff2, ${fontsBad} failed`,
+  );
+  console.log('        The audit measures boxes and the face sizes them, so missing');
+  console.log('        local fonts fall back to OS fonts that differ between macOS and Linux.');
 }
 
 // The probe reports on every run, clean or not: a probe that has silently
@@ -499,7 +530,7 @@ if (unclassified.length) {
 // checking nothing does not make the tier below it trustworthy.
 const code = breakage.length
   ? EXIT.breakage
-  : unclassified.length || probeMissing || leaks.size || fontsOk === 0 || fontsBad > 0
+  : unclassified.length || probeMissing || leaks.size || !fontsHealthy
     ? EXIT.misconfigured
     : structural.length
       ? EXIT.structural
@@ -517,6 +548,8 @@ if (REPORT) {
           blocking: { breakage: breakage.length, structural: structural.length },
           reported: advisory.reduce((n, e) => n + e.n, 0),
           unclassified,
+          leaks: Object.fromEntries(leaks),
+          fonts: Object.fromEntries(fontHealth),
         },
         blocking: { breakage, structural },
         reported: advisory,
@@ -538,7 +571,10 @@ if (code === EXIT.clean) {
   process.exit(EXIT.clean);
 }
 
-const n = code === EXIT.misconfigured ? unclassified.length : breakage.length + structural.length;
+const n =
+  code === EXIT.misconfigured
+    ? unclassified.length + leaks.size + (probeMissing ? 1 : 0) + (fontsHealthy ? 0 : 1)
+    : breakage.length + structural.length;
 console.log(
   `\n${n} blocking problem(s), exit ${code}. If a structural one is a deliberate design` +
     '\ndecision, add it to scripts/visual-baseline.json with a reason; otherwise fix it.',

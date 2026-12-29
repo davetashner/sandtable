@@ -1,28 +1,59 @@
 import { PbfReader } from 'pbf';
 import { describe, expect, it } from 'vitest';
 import { PACK_LAYERS } from '../layers/pack-layers.js';
-import { encodeGlyphs, transformRequest } from './glyphs.js';
+import { DEFAULT_GLYPHS_URL, encodeGlyphs, resolveFace, transformRequest } from './glyphs.js';
 import { buildStyle } from './style.js';
 
-describe('transformRequest', () => {
-  const ask = (font: string) =>
-    transformRequest(
-      buildStyle().glyphs!.replace('{fontstack}', font).replace('{range}', '256-511'),
-      'Glyphs',
-    );
+describe('local SDF glyphs (sand-vys.12, sand-4ft.1)', () => {
+  it('routes the default style directly through the client-side pack-glyphs protocol', () => {
+    const style = buildStyle();
+    expect(style.glyphs).toBe(DEFAULT_GLYPHS_URL);
+    expect(style.glyphs).not.toMatch(/https?:\/\//);
+    expect(transformRequest('pack-glyphs://IBM Plex Sans Medium/0-255', 'Glyphs')).toBeUndefined();
+  });
 
-  it('answers here for every face a pack layer is set in', () => {
-    const fonts = PACK_LAYERS.flatMap(
+  it('resolves every pack face and every basemap face to self-hosted local typography', () => {
+    const packFonts = PACK_LAYERS.flatMap(
       (l) => (l.layout as { 'text-font'?: string[] } | undefined)?.['text-font'] ?? [],
     );
-    expect(new Set(fonts).size).toBe(3);
-    for (const font of fonts) expect(ask(font)).toEqual({ url: `pack-glyphs://${font}/256-511` });
+    expect(new Set(packFonts).size).toBe(3);
+    for (const font of packFonts) {
+      const face = resolveFace(font);
+      expect(face.family).toMatch(/^IBM Plex (Sans|Mono)$/);
+    }
+    expect(resolveFace('Noto Sans Regular')).toEqual({
+      family: 'IBM Plex Sans',
+      fallback: 'sans-serif',
+      weight: 400,
+      style: 'normal',
+    });
+    expect(resolveFace('Noto Sans Medium')).toEqual({
+      family: 'IBM Plex Sans',
+      fallback: 'sans-serif',
+      weight: 500,
+      style: 'normal',
+    });
+    expect(resolveFace('Noto Sans Italic')).toEqual({
+      family: 'IBM Plex Sans',
+      fallback: 'sans-serif',
+      weight: 400,
+      style: 'italic',
+    });
+    // Unknown/fallback stacks resolve gracefully without throwing.
+    expect(resolveFace('Noto Sans Devanagari Regular v1')).toEqual({
+      family: 'IBM Plex Sans',
+      fallback: 'sans-serif',
+      weight: 400,
+      style: 'normal',
+    });
+  });
+
+  it('still rewrites custom HTTP glyph templates for pack faces and leaves non-glyph requests alone', () => {
+    const ask = (font: string) =>
+      transformRequest(`https://custom.example/fonts/${font}/256-511.pbf`, 'Glyphs');
     expect(ask('IBM%20Plex%20Sans%20Medium')?.url).toBe(
       'pack-glyphs://IBM Plex Sans Medium/256-511',
     );
-  });
-
-  it("leaves the basemap's faces, and everything that is not a glyph, alone", () => {
     expect(ask('Noto Sans Italic')).toBeUndefined();
     expect(transformRequest('https://x.test/IBM Plex Sans Medium/0-255.pbf', 'Tile')).toBe(
       undefined,

@@ -77,6 +77,10 @@ declare global {
     __sandtableProbe?: boolean;
     /** What the map drew, when `__sandtableProbe` asked for it. */
     __sandtableMap?: MapProbe;
+    /** Live MapLibre map instance for visual-gate interaction probes only. */
+    __sandtableMapInstance?: unknown;
+    /** Live application screen-projection function for visual-gate occlusion probes only. */
+    __sandtableMapProject?: (lngLat: [number, number]) => [number, number] | null;
   }
 }
 
