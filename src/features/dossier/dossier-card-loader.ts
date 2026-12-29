@@ -26,52 +26,19 @@ function set(next: CardViews) {
   for (const listener of listeners) listener();
 }
 
-/** Our stylesheets that failed while the views were being fetched. */
-const failedStyles = new Set<HTMLLinkElement>();
-
-/** A link's `error` does not bubble, but it can be captured. */
-function noteFailedStyle({ target }: Event) {
-  if (!(target instanceof HTMLLinkElement) || target.rel !== 'stylesheet') return;
-  if (new URL(target.href).origin === window.location.origin) failedStyles.add(target);
-}
-
-/**
- * Vite asks for each stylesheet once per page, so importing again after one has
- * failed would bring the card up unstyled. This asks for those again.
- */
-async function refetchFailedStyles(): Promise<void> {
-  // Every answer, not the first refusal: the next retry needs to know them all.
-  const answers = await Promise.allSettled(
-    [...failedStyles].map(
-      (link) =>
-        new Promise<void>((resolve, reject) => {
-          const again = link.cloneNode() as HTMLLinkElement;
-          again.addEventListener('load', () => resolve());
-          again.addEventListener('error', () => reject());
-          failedStyles.delete(link);
-          link.replaceWith(again);
-        }),
-    ),
-  );
-  if (answers.some((answer) => answer.status === 'rejected')) throw new Error('Styles missing');
-}
-
 /**
  * `try` around the awaited import, not `import().then(ok, failed)`: Vite moves a
  * chained `.then` inside its preload wrapper, where a stylesheet that fails to
- * load rejects before either handler is attached.
+ * load rejects before either handler is attached. Vite 8.4+ tracks failed CSS
+ * preload `<link>` elements itself and replaces them on the next `import()`.
  */
 async function fetchViews(): Promise<void> {
-  document.addEventListener('error', noteFailedStyle, true);
   try {
-    await refetchFailedStyles();
     const { DossierCard: Card } = await import('./DossierCard.js');
     set({ status: 'ready', Card });
   } catch {
     pending = undefined;
     set({ status: 'failed' });
-  } finally {
-    document.removeEventListener('error', noteFailedStyle, true);
   }
 }
 

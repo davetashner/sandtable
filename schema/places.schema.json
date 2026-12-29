@@ -80,6 +80,9 @@
             "maximum": 90
           }
         ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2,
         "description": "[lng, lat] in WGS 84"
       },
       "country": {
