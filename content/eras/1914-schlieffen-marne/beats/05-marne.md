@@ -7,6 +7,31 @@ to: 1914-09-10T00:00:00Z
 branch: 1914:historical
 media: media:scene/1914-marne-german-infantry/german-infantry-marne-colorized
 narration: cue:narration-1914-schlieffen-marne-marne
+mapCues:
+  - atSec: 0
+    camera: { center: [2.9, 49.15], zoom: 8 }
+    highlight: '1914:army-de-1'
+  - atSec: 9.1
+    camera: { center: [2.5, 48.95], zoom: 8.6 }
+    highlight: 'place:paris'
+  - atSec: 19.1
+    camera: { center: [2.77, 49.08], zoom: 8.6 }
+    highlight: '1914:army-fr-6'
+  - atSec: 28.6
+    camera: { center: [3.2, 49], zoom: 8.4 }
+  - atSec: 32.8
+    camera: { center: [3.03, 48.93], zoom: 8.3 }
+    highlight: '1914:bef'
+  - atSec: 38.7
+    camera: { center: [3.9, 48.8], zoom: 8.8 }
+  - atSec: 47.5
+    camera: { center: [5, 49.4], zoom: 6.4 }
+    highlight: 'place:luxembourg'
+  - atSec: 56.2
+    camera: { center: [3.33, 49.16], zoom: 7.8 }
+    highlight: '1914:army-de-2'
+  - atSec: 61.1
+    highlight: '1914:army-de-1'
 links:
   casualties: ['1914:casualties-marne']
   tech: ['1914:tech-aerial-reconnaissance']

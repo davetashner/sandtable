@@ -3,6 +3,7 @@ import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { schemaDescriptionsPlugin } from './scripts/lib/schema-descriptions.js';
 import { packBundlePlugin } from './scripts/lib/vite-plugin-pack.js';
 
 /**
@@ -31,7 +32,7 @@ export default defineConfig({
   // and served from the app's own origin, which is why it is not under
   // `/assets/` — that is the bucket, and the visual gate answers it from
   // inside the browser (ADR 0011, ADR 0018).
-  plugins: [react(), packBundlePlugin()],
+  plugins: [react(), packBundlePlugin(), schemaDescriptionsPlugin()],
   build: {
     target: 'es2022',
     sourcemap: true,

@@ -5,6 +5,19 @@ dateLabel: '25–26 November 1941'
 from: 1941-11-25T12:00:00Z
 to: 1941-11-27T00:00:00Z
 narration: cue:narration-1941-pearl-harbor-the-two-clocks
+mapCues:
+  - atSec: 0
+    camera: { center: [165, 42], zoom: 3.2 }
+  - atSec: 6.8
+    camera: { center: [149, 44.5], zoom: 5 }
+    highlight: 'place:hitokappu-bay'
+  - atSec: 21.6
+    camera: { center: [-168, 31], zoom: 2.8 }
+    highlight: 'place:pearl-harbor'
+  - atSec: 26.3
+  - atSec: 72.4
+    camera: { center: [153, 43.5], zoom: 4 }
+    highlight: '1941-pearl-harbor:event-striking-force-sails'
 links:
   events:
     [

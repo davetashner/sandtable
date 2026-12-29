@@ -284,6 +284,44 @@ describe('validateContent', () => {
       );
     });
 
+    describe('map cues', () => {
+      const withCues = (mapCues: unknown[], file = cue()) => {
+        const raw = withBeatCue(file);
+        const beat = raw.packs[0]!.beats[0]!;
+        beat.data = (beat.data as string).replace(
+          /^---\n/,
+          `---\nmapCues: ${JSON.stringify(mapCues)}\n`,
+        );
+        return messages(validateContent(raw));
+      };
+      const says = (text: string) => [expect.stringContaining(text)];
+
+      it('takes cues in order, inside the recording, and an empty one', () => {
+        expect(withCues([{ atSec: 0, highlight: '1914:marne' }, { atSec: 89 }])).toEqual([]);
+      });
+
+      it('refuses cues out of order or past the end', () => {
+        expect(withCues([{ atSec: 5 }, { atSec: 5 }])).toEqual(says('not after the cue before'));
+        expect(withCues([{ atSec: 90 }])).toEqual(says('past the end of the recording, at 90 s'));
+      });
+
+      it('refuses a camera off the map, and things the map cannot show', () => {
+        const camera = { center: [-120, 10], zoom: 4 };
+        expect(withCues([{ atSec: 0, camera }])).toEqual(says('camera.center is outside'));
+        expect(withCues([{ atSec: 0, highlight: 'cue:read-aloud' }])).toEqual(says('is a cue'));
+        expect(withCues([{ atSec: 0, annotationId: '1914:map-none' }])).toEqual(
+          says("is not one of this pack's"),
+        );
+      });
+
+      it('refuses cues with nothing to be timed against', () => {
+        const raw = fixture();
+        const beat = raw.packs[0]!.beats[0]!;
+        beat.data = (beat.data as string).replace(/^---\n/, '---\nmapCues: [{ atSec: 0 }]\n');
+        expect(messages(validateContent(raw))).toEqual(says('mapCues need a narration'));
+      });
+    });
+
     it('refuses music as narration, and narration as music', () => {
       expect(messages(validateContent(withBeatCue(cue({ role: 'cue' }))))).toEqual([
         expect.stringContaining('has role "cue", expected "narration"'),

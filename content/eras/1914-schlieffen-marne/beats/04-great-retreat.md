@@ -6,6 +6,33 @@ from: 1914-08-25T00:00:00Z
 to: 1914-09-02T00:00:00Z
 branch: 1914:historical
 narration: cue:narration-1914-schlieffen-marne-great-retreat
+mapCues:
+  - atSec: 0
+    camera: { center: [3.8, 49.8], zoom: 6.9 }
+  - atSec: 11.6
+    camera: { center: [2.6, 49.8], zoom: 8 }
+    highlight: 'place:amiens'
+  - atSec: 17.1
+    camera: { center: [3.5, 49.2], zoom: 6.9 }
+  - atSec: 26
+    camera: { center: [3.6, 50.05], zoom: 8.6 }
+    highlight: 'place:le-cateau'
+  - atSec: 29.5
+    camera: { center: [3.63, 49.95], zoom: 8.6 }
+    highlight: 'place:guise'
+  - atSec: 34.9
+    camera: { center: [4.7, 50.2], zoom: 6.2 }
+  - atSec: 43.9
+    highlight: 'place:antwerp'
+  - atSec: 51
+    camera: { center: [3.2, 49.78], zoom: 7.3 }
+    highlight: '1914:army-de-1'
+  - atSec: 57.5
+    camera: { center: [2.9, 49.5], zoom: 8 }
+    highlight: '1914:event-kluck-wheels-south-east'
+  - atSec: 61.9
+    camera: { center: [2.7, 49.1], zoom: 8 }
+    highlight: 'place:paris'
 links:
   casualties: ['1914:casualties-le-cateau', '1914:casualties-august-france']
   documents:

@@ -27,7 +27,9 @@ import {
   importProject,
   main,
   readEra,
+  projectTimings,
   readingDrift,
+  turnTimings,
   wireNarration,
   type Chapter,
   type ImportOptions,
@@ -450,7 +452,7 @@ describe('importProject', () => {
     const beats = join(root, 'eras', ERA, 'beats');
     for (const n of readdirSync(beats)) {
       const text = readFileSync(join(beats, n), 'utf8');
-      writeFileSync(join(beats, n), text.replace(/^narration:.*\n/m, ''));
+      writeFileSync(join(beats, n), text.replace(/^narration:.*\n(?:mapCues:\n(?: .*\n)+)?/m, ''));
     }
     from = join(root, 'project');
     exportProject({ era: ERA, out: from, root });
@@ -780,6 +782,66 @@ describe('importProject', () => {
     await expect(run()).rejects.toThrow(/no rendered chapters/);
     writeFileSync(join(from, 'project.json'), '{"sandtable":{"era":"1942-midway"}}');
     await expect(run()).rejects.toThrow(/not a project exported from/);
+  });
+});
+
+describe('turnTimings', () => {
+  const turns = [
+    { id: 't001', display_text: 'One. Two.', pause_before_s: 0, duration_s: 10, start_s: 3.5 },
+    { id: 't002', display_text: 'Three.', pause_before_s: 0.5, duration_s: 4, start_s: 14 },
+  ];
+  const starts = (meta: Parameters<typeof turnTimings>[0]) => turnTimings(meta).map((t) => t.start);
+
+  it('adds up the pauses and durations', () => {
+    const plain = turns.map(({ start_s: _start, ...t }) => t);
+    expect(turnTimings({ turns: plain })).toMatchObject([
+      { id: 't001', start: 0, end: 10, sentences: [{ start: 0 }, { start: 5.56, text: 'Two.' }] },
+      { id: 't002', start: 10.5, end: 14.5, text: 'Three.' },
+    ]);
+  });
+
+  it('counts a lead-in only where the imported master has one', () => {
+    expect(starts({ turns })).toEqual([3.5, 14]);
+    // Music mixed in: import takes the voice-only WAV, which has none.
+    expect(starts({ turns, sound_design: {} })).toEqual([0, 10.5]);
+  });
+
+  it('refuses a render with no durations', () => {
+    expect(() => turnTimings({ turns: [{ id: 't001' }] })).toThrow(/t001 has no duration_s/);
+    expect(() => turnTimings({})).toThrow(/no turns/);
+  });
+});
+
+describe('projectTimings', () => {
+  it('reads meta.json, writes nothing, and says when the render is not the recording', async () => {
+    const from = join(temp(), 'project');
+    exportProject({ era: ERA, out: from });
+    expect(() => projectTimings({ era: ERA, from })).toThrow(/no rendered chapters/);
+    const dir = join(from, 'renders', 'ch01');
+    mkdirSync(dir, { recursive: true });
+    const meta = (duration_s: number) =>
+      writeFileSync(
+        join(dir, 'meta.json'),
+        JSON.stringify({ turns: [{ id: 't001', display_text: 'One.', duration_s }] }),
+      );
+    const cue = readJson<Cue>(
+      `content/shared/audio/${cueSlug(ERA, `${ERA}:beat-the-two-clocks`)}/cue.json`,
+    );
+    meta(cue.duration);
+    const [ch01, ...others] = projectTimings({ era: ERA, from });
+    expect(others).toEqual([]);
+    expect(ch01).toMatchObject({ chapter: 'ch01', beat: `${ERA}:beat-the-two-clocks` });
+    expect(ch01).not.toHaveProperty('warning');
+
+    meta(cue.duration + 5);
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    await main(['timings', '--era', ERA, '--from', from, '--chapter', 'ch01']);
+    const printed = log.mock.calls.flat().join('\n');
+    log.mockRestore();
+    expect(printed).toMatch(/these are not its times/);
+    expect(printed).toMatch(/0\.00 {2}One\./);
+    expect(readdirSync(dir)).toEqual(['meta.json']);
+    expect(() => projectTimings({ era: ERA, from, chapters: ['ch99'] })).toThrow(/no ch99/);
   });
 });
 

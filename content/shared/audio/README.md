@@ -49,6 +49,9 @@ npm run audio -- --upload     # publish the derivatives, before merging
   `text` is the prose as printed; `spoken_override` is there when a speech model
   would misread it ("XVII Corps", "0755"). Names are respelled in the project's
   `glossary.json`, which starts from `scripts/lib/narration-glossary.ts`.
+- **Timings** (`npm run narration:timings -- --era 1941-pearl-harbor`) prints when
+  each paragraph of each render is spoken, for a beat's `mapCues`
+  (`docs/authoring.md` §5). It warns when the render is not the recording in use.
 - **Exporting again** after a beat changes rewrites that chapter only, and keeps
   its unchanged paragraphs with their retakes. `--force` discards script,
   glossary and settings edits made in Audio Studio. Renders are never touched.

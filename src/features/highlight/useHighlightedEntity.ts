@@ -13,6 +13,11 @@ export interface HighlightedEntity {
   links: Links | undefined;
 }
 
+export function entityOnMap(id: string | undefined): HighlightedEntity {
+  const found = id ? (packIndex.battles.get(id) ?? packIndex.events.get(id)) : undefined;
+  return { id, at: found && locationOf(found.id), links: found?.links };
+}
+
 /**
  * What the map should ring: whatever the reader is pointing at in the dossier,
  * or else the open card (sand-vys.5).
@@ -26,7 +31,5 @@ export interface HighlightedEntity {
 export function useHighlightedEntity(): HighlightedEntity {
   const hovered = useContext(HoveredEntityCtx);
   const { card } = useViewState();
-  const id = hovered ?? card;
-  const found = id ? (packIndex.battles.get(id) ?? packIndex.events.get(id)) : undefined;
-  return { id, at: found && locationOf(found.id), links: found?.links };
+  return entityOnMap(hovered ?? card);
 }

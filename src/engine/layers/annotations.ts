@@ -58,15 +58,19 @@ function unwrapped(path: readonly LngLat[]): LngLat[] {
   return path.map((p, i) => [lngs[i]!, p[1]]);
 }
 
-/** The annotations on the map at this instant, in this branch and this zoom-in. */
+/**
+ * The annotations on the map at this instant, in this branch and this zoom-in.
+ * `named` is one the narration is speaking of (sand-4ft.5), which is up whatever
+ * the clock says.
+ */
 export function annotationsAt(
   annotations: readonly MapAnnotation[],
-  at: { now: number; branch: string; focus?: string | undefined },
+  at: { now: number; branch: string; focus?: string | undefined; named?: string | undefined },
 ): MapAnnotation[] {
   return annotations.filter(
     (a) =>
-      (!a.from || Date.parse(a.from) <= at.now) &&
-      (!a.to || at.now < Date.parse(a.to)) &&
+      (a.id === at.named ||
+        ((!a.from || Date.parse(a.from) <= at.now) && (!a.to || at.now < Date.parse(a.to)))) &&
       (!a.branch || a.branch === at.branch) &&
       (!a.focus || a.focus === at.focus),
   );

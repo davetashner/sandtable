@@ -133,6 +133,8 @@ for `Space`, which presses its buttons instead of starting the clock.
 
 ### Where focus goes, and comes back
 
+- **Resume map sync**, which appears over the map when a reader moves it during a
+  narration, goes away when pressed and leaves the keyboard on the map's canvas.
 - **The chapter index** → enter a level and the breadcrumb's new level takes
   focus; choose a campaign beat, or press `Escape`, and it returns to the
   control that opened the list. Entering the

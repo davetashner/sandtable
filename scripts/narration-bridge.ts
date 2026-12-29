@@ -6,10 +6,15 @@
  *   npm run narration:import -- --era 1941-pearl-harbor \
  *     --from ~/Studio/projects/sandtable-1941-pearl-harbor --wire
  *
+ *   npm run narration:timings -- --era 1941-pearl-harbor --chapter ch01
+ *
  * Export writes an Audio Studio audiobook project: one chapter per beat, one
  * turn per paragraph. Audio Studio renders it, and somebody listens and asks
  * for retakes there. Import brings the finished masters back as `role:
  * "narration"` cues (ADR 0008) and runs `npm run audio` over them.
+ *
+ * Timings reads a render and prints when each paragraph and sentence is spoken,
+ * for a beat's `mapCues` (sand-4ft.5). It writes nothing.
  *
  * Three things it will not do:
  *
@@ -824,6 +829,10 @@ export async function importProject(
         fail(
           `${manifest} is not a reading of ${beat.meta.id} but of ${previous.used_by?.join(', ') || 'no beat it names'}; rename the beat, or move that cue`,
         );
+      if (beat.meta.mapCues && previous && previous.file !== file)
+        report.warnings.push(
+          `${id}: a new recording, and ${beat.meta.id} has mapCues timed to the old one; check them with narration:timings`,
+        );
       const directions = [...new Set(chapter.turns.map((t) => t.direction).filter(Boolean))];
       const cue = Cue.parse({
         id: `cue:${slug}`,
@@ -867,6 +876,131 @@ export async function importProject(
   return report;
 }
 
+// ------------------------------------------------------------------ timings
+
+/** One paragraph, in seconds from the start of the recording Sandtable plays. */
+export interface TurnTiming {
+  id: string;
+  start: number;
+  end: number;
+  text: string;
+  /**
+   * Its sentences. Audio Studio times whole turns, so where a sentence starts
+   * inside one is estimated from its share of the letters.
+   */
+  sentences: { start: number; text: string }[];
+}
+
+interface TimedTurn {
+  id?: string;
+  display_text?: string;
+  spoken_text?: string;
+  duration_s: number;
+  pause_before_s?: number;
+}
+
+interface TimedMeta {
+  sound_design?: unknown;
+  turns?: (Partial<TimedTurn> & { start_s?: number })[];
+}
+
+const hundredths = (s: number) => Math.round(s * 100) / 100;
+
+/** `[pause 0.42s]`, Audio Studio's own mark for a silence. */
+const INLINE_PAUSE = /\s*\[pause\s+[\d.]+\s*s?\]\s*/gi;
+
+/**
+ * When each turn of a render is spoken: the pauses and durations before it,
+ * added up.
+ *
+ * The render's own `start_s` counts whatever leads in to the master. When music
+ * was mixed in, import takes the voice-only WAV, which has no lead-in, so there
+ * the count starts at nothing (see `chooseMaster`).
+ */
+export function turnTimings(meta: TimedMeta): TurnTiming[] {
+  const turns = meta.turns ?? [];
+  if (!turns.length) fail('the render lists no turns');
+  const first = turns[0]!;
+  let at =
+    meta.sound_design || first.start_s === undefined
+      ? 0
+      : Math.max(0, first.start_s - (first.pause_before_s ?? 0));
+  return turns.map((t, i) => {
+    const id = t.id ?? `turn ${i + 1}`;
+    const { duration_s: duration, pause_before_s: pause = 0 } = t;
+    if (!Number.isFinite(duration) || !Number.isFinite(pause)) fail(`${id} has no duration_s`);
+    const start = at + pause;
+    at = start + duration!;
+    const text = (t.display_text ?? t.spoken_text ?? '').replace(INLINE_PAUSE, ' ').trim();
+    const parts = [...new Intl.Segmenter('en', { granularity: 'sentence' }).segment(text)];
+    return {
+      id,
+      start: hundredths(start),
+      end: hundredths(at),
+      text,
+      sentences: parts.map((p) => ({
+        start: hundredths(start + (duration! * p.index) / text.length),
+        text: p.segment.trim(),
+      })),
+    };
+  });
+}
+
+export interface ChapterTimings {
+  chapter: string;
+  beat: string;
+  turns: TurnTiming[];
+  /** Set when the published recording is not this render. */
+  warning?: string;
+}
+
+/** Every rendered chapter's timings. Reads only. */
+export function projectTimings(opts: {
+  era: string;
+  from?: string;
+  chapters?: string[];
+  root?: string;
+}): ChapterTimings[] {
+  const root = opts.root ?? 'content';
+  const era = readEra(opts.era, root);
+  const project = expandHome(opts.from ?? `~/Studio/projects/sandtable-${era.id}`);
+  const owner = readJson<ProjectMeta>(join(project, 'project.json'))?.sandtable?.era;
+  if (owner !== era.id) fail(`${project} is not a project exported from ${era.id}`);
+  const all = readChapters(project);
+  const unknown = opts.chapters?.filter((c) => !all.has(c)) ?? [];
+  if (unknown.length) fail(`${project} has no ${unknown.join(', ')}`);
+
+  const out: ChapterTimings[] = [];
+  for (const [chapter, { sandtable_beat_id: beat }] of all) {
+    if (opts.chapters && !opts.chapters.includes(chapter)) continue;
+    const dir = join(project, 'renders', chapter);
+    const meta = ['transcript.json', 'meta.json']
+      .map((n) => readJson<TimedMeta>(join(dir, n)))
+      .find((m) => m?.turns?.length);
+    if (!meta) continue;
+    let turns: TurnTiming[];
+    try {
+      turns = turnTimings(meta);
+    } catch (e) {
+      if (e instanceof BridgeError) fail(`${chapter}: ${e.message}`);
+      throw e;
+    }
+    const cue = readJson<Partial<Cue>>(
+      join(root, 'shared/audio', cueSlug(era.id, beat), CUE_MANIFEST),
+    );
+    const length = turns.at(-1)!.end;
+    const warning =
+      cue?.duration === undefined
+        ? 'not imported yet'
+        : Math.abs(cue.duration - length) > 0.25
+          ? `the recording in use runs ${cue.duration} s and this render ${length} s, so these are not its times`
+          : undefined;
+    out.push({ chapter, beat, turns, ...(warning ? { warning } : {}) });
+  }
+  if (!out.length) fail(`${project} has no rendered chapters yet`);
+  return out;
+}
+
 // ---------------------------------------------------------------------- CLI
 
 const USAGE = `usage:
@@ -876,7 +1010,9 @@ const USAGE = `usage:
   npm run narration:import -- --era <era> --from <dir> [--wire] [--chapter ch01 ...]
                               [--voice-note <whose, read or cloned, on whose consent>] [--no-audio]
       --wire names each cue in its beat's front matter
-      --no-audio skips the encode; run \`npm run audio\` afterwards`;
+      --no-audio skips the encode; run \`npm run audio\` afterwards
+  npm run narration:timings -- --era <era> [--from <dir>] [--chapter ch01 ...]
+      when each paragraph is spoken, for a beat's mapCues; ~ marks an estimate`;
 
 function required(value: string | undefined, flag: string): string {
   return value || fail(`${flag} is required\n${USAGE}`);
@@ -939,6 +1075,32 @@ export async function main(argv: string[]): Promise<void> {
     if (r.unrendered.length) console.log(`  not rendered yet: ${r.unrendered.join(', ')}`);
     for (const w of r.warnings) console.log(`  ! ${w}`);
     console.log('next: npm run audio -- --upload publishes the derivatives');
+  } else if (command === 'timings') {
+    const { values: v } = parse(() =>
+      parseArgs({
+        args,
+        options: {
+          era: { type: 'string' },
+          from: { type: 'string' },
+          chapter: { type: 'string', multiple: true },
+        },
+      }),
+    );
+    const chapters = projectTimings({
+      era: required(v.era, '--era'),
+      ...(v.from ? { from: v.from } : {}),
+      ...(v.chapter ? { chapters: v.chapter } : {}),
+    });
+    for (const c of chapters) {
+      console.log(`${c.chapter} ${c.beat}`);
+      if (c.warning) console.log(`  ! ${c.warning}`);
+      for (const t of c.turns) {
+        console.log(`  ${t.start.toFixed(2)}–${t.end.toFixed(2)} ${t.id}`);
+        t.sentences.forEach((s, i) =>
+          console.log(`    ${i ? '~' : ' '}${s.start.toFixed(2)}  ${s.text}`),
+        );
+      }
+    }
   } else fail(USAGE);
 }
 

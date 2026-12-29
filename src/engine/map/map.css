@@ -146,6 +146,35 @@
   outline-offset: -2px;
 }
 
+/* Offered while a narration plays on without the map (sand-4ft.5). Bottom
+   centre: clear of the scale at the left and the attribution at the right. */
+.mapview__resume {
+  appearance: none;
+  position: absolute;
+  z-index: 2;
+  bottom: calc(var(--space-4) + var(--target-min));
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: calc(var(--target-min) + 2px);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--brass-dim);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow);
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mapview__resume:hover {
+  color: var(--ink);
+}
+
 /* Compact map-layer toggles (day/night solar terminator, etc.) stacked cleanly
    below MapLibre's top-right zoom controls (32px wide, aligned on right: 10px). */
 .mapview__layer-ctrl {

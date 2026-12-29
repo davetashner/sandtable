@@ -5,6 +5,27 @@ dateLabel: '6–7 December 1941'
 from: 1941-12-06T22:00:00Z
 to: 1941-12-07T17:20:00Z
 narration: cue:narration-1941-pearl-harbor-the-run-in
+mapCues:
+  - atSec: 0
+    camera: { center: [-158, 28.5], zoom: 4.6 }
+    highlight: '1941-pearl-harbor:kido-butai'
+  - atSec: 18
+    camera: { center: [-157.97, 21.36], zoom: 10 }
+    highlight: 'place:pearl-harbor'
+  - atSec: 20.5
+    camera: { center: [-157.96, 21.364], zoom: 11.5 }
+    highlight: 'place:ford-island'
+  - atSec: 31.9
+    camera: { center: [-157.97, 21.36], zoom: 10 }
+    highlight: 'place:pearl-harbor'
+  - atSec: 40.3
+    camera: { center: [-158, 25], zoom: 4.8 }
+  - atSec: 46.9
+    highlight: 'place:pearl-harbor'
+  - atSec: 58.4
+  - atSec: 70.8
+    camera: { center: [-158, 23.4], zoom: 5.8 }
+    highlight: 'place:pearl-harbor'
 links:
   formations:
     [

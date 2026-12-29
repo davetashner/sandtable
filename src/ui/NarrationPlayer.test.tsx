@@ -1,6 +1,8 @@
 import axe from 'axe-core';
+import { Profiler } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useMapChoreography } from '../engine/map/choreography.js';
 import { NarrationContext, createNarrationChannel } from '../engine/narration-context.js';
 import type { AudioIndexEntry } from '../packs/audio-index.js';
 import { NarrationPlayer, type NarrationPlayerProps } from './NarrationPlayer.js';
@@ -81,6 +83,116 @@ describe('<NarrationPlayer>', () => {
     press('Pause narration');
     expect(channel.get().speaking).toBe(false);
     expect(screen.getByRole('button', { name: 'Listen to narration' })).toBeInTheDocument();
+  });
+
+  it('says which recording, and how far in, a few times a second at most', () => {
+    const { audio, channel } = setup();
+    let at = 0;
+    Object.defineProperty(audio(), 'currentTime', {
+      configurable: true,
+      get: () => at,
+      set: (to: number) => void (at = to),
+    });
+    press('Listen to narration');
+    expect(channel.get()).toMatchObject({ cue: 'cue:read-aloud', time: 0 });
+    const heard = vi.fn();
+    channel.subscribe(heard);
+    // One second of a browser that reports every frame.
+    for (let i = 1; i <= 60; i++) {
+      at = i / 60;
+      fireEvent.timeUpdate(audio());
+    }
+    expect(heard.mock.calls.length).toBeLessThanOrEqual(5);
+    expect(channel.get().time).toBeGreaterThan(0.75);
+    fireEvent.change(scrub(), { target: { value: '40' } });
+    expect(channel.get().time).toBe(40);
+  });
+
+  it('renders when the time it shows changes, not each time the element reports', () => {
+    const commits = vi.fn();
+    const { container } = render(
+      <Profiler id="player" onRender={commits}>
+        <NarrationPlayer entry={entry()} />
+      </Profiler>,
+    );
+    const audio = container.querySelector('audio')!;
+    let at = 0;
+    Object.defineProperty(audio, 'currentTime', {
+      configurable: true,
+      get: () => at,
+      set: (to: number) => void (at = to),
+    });
+    Object.defineProperty(audio, 'readyState', { value: 4 });
+    press('Listen to narration');
+    commits.mockClear();
+    // Three seconds of a browser that reports every frame.
+    for (let i = 1; i <= 180; i++) {
+      at = i / 60;
+      fireEvent.timeUpdate(audio);
+    }
+    expect(scrub()).toHaveValue('3');
+    // One a second, and React may look once more before it settles.
+    expect(commits.mock.calls.length).toBeLessThanOrEqual(6);
+    // A seek is not made to wait for the next report.
+    fireEvent.change(scrub(), { target: { value: '40' } });
+    expect(at).toBe(40);
+    expect(scrub()).toHaveValue('40');
+    expect(scrub()).toHaveAttribute('aria-valuetext', '0:40 of 1:35');
+  });
+
+  describe('and the map', () => {
+    const CUES = [{ atSec: 0, camera: { center: [1, 2] as [number, number], zoom: 4 } }];
+    function onMap() {
+      const channel = createNarrationChannel();
+      let camera: unknown;
+      function TheMap() {
+        camera = useMapChoreography({ narration: 'cue:read-aloud', mapCues: CUES }).camera;
+        return null;
+      }
+      const { container } = render(
+        <NarrationContext.Provider value={channel}>
+          <TheMap />
+          <NarrationPlayer entry={entry()} />
+        </NarrationContext.Provider>,
+      );
+      return { audio: container.querySelector('audio')!, camera: () => camera };
+    }
+
+    it('waits for the first sound, and holds its place while the voice buffers', () => {
+      slow = true;
+      const { audio, camera } = onMap();
+      press('Listen to narration');
+      fireEvent.waiting(audio);
+      fireEvent.change(scrub(), { target: { value: '20' } });
+      expect(camera()).toBeUndefined();
+      fireEvent.playing(audio);
+      expect(camera()).toBeDefined();
+      const there = camera();
+      fireEvent.waiting(audio);
+      expect(camera()).toBe(there);
+      // Pressed again, it waits again.
+      press('Pause narration');
+      press('Listen to narration');
+      expect(camera()).toBeUndefined();
+      fireEvent.playing(audio);
+      expect(camera()).toBeDefined();
+    });
+
+    it('never moves for a recording that fails, and waits for the retry to be heard', () => {
+      slow = true;
+      const { audio, camera } = onMap();
+      press('Listen to narration');
+      fireEvent.error(audio);
+      expect(camera()).toBeUndefined();
+      press('Listen to narration');
+      expect(camera()).toBeUndefined();
+      fireEvent.playing(audio);
+      expect(camera()).toBeDefined();
+      fireEvent.error(audio);
+      expect(camera()).toBeUndefined();
+      press('Listen to narration');
+      expect(camera()).toBeUndefined();
+    });
   });
 
   it('is named by the words on it, so it can be asked for by voice', () => {

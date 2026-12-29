@@ -399,7 +399,9 @@ casualties`), each a point `value` or a `low`–`high` range with its own
   for where the map goes when a reader steps to it (absent: a frame round the
   places, events and battles it links), pull quote, hero
   `media`, an optional `narration` (a `cue:` id with `role: "narration"`, a
-  recording of the beat), links and required `sources`. The body is Markdown; footnote
+  recording of the beat), optional `mapCues` (what the map does as that
+  recording plays: a camera, an entity to ring, an annotation to show, each at
+  `atSec`), links and required `sources`. The body is Markdown; footnote
   references `[^herwig-2009]` must name one of the beat's sources by slug.
 - **Person / Place / Source / Media** — shared registries. Places carry
   period and modern names; Sources are books, chapters, articles, official

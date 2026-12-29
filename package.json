@@ -32,6 +32,7 @@
     "audio": "tsx scripts/audio-pipeline.ts",
     "narration:export": "tsx scripts/narration-bridge.ts export",
     "narration:import": "tsx scripts/narration-bridge.ts import",
+    "narration:timings": "tsx scripts/narration-bridge.ts timings",
     "narration:publish": "tsx scripts/narration-publish.ts"
   },
   "keywords": [],
