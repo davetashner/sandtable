@@ -30,7 +30,15 @@
  * wants a WAV.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { basename, dirname, extname, join, relative } from 'node:path';
 import { Cue, type Cue as CueT } from '../src/packs/schema/index.js';
 import { CUE_MANIFEST } from '../src/packs/schema/files.js';
@@ -58,6 +66,7 @@ export const TARGET_TP = -1.5;
 export const TARGET_LRA = 14;
 
 const BUCKET = process.env['ASSETS_BUCKET'] ?? 'sandtable-assets-205074708100';
+const STACK_NAME = process.env['STACK_NAME'] ?? 'SandtableHosting';
 export function selectAwsProfile(
   envProfile: string | undefined,
   configuredProfiles: Iterable<string>,
@@ -82,6 +91,30 @@ function resolveAwsProfile(): string | undefined {
           .filter(Boolean)
       : [];
   return selectAwsProfile(undefined, configured);
+}
+
+function resolveDistributionId(env: NodeJS.ProcessEnv): string | undefined {
+  const fromEnv = (env['CLOUDFRONT_DISTRIBUTION_ID'] ?? '').trim();
+  if (fromEnv) return fromEnv;
+  const region = (env['AWS_REGION'] ?? 'us-east-1').trim();
+  const r = spawnSync(
+    'aws',
+    [
+      'cloudformation',
+      'describe-stacks',
+      '--region',
+      region,
+      '--stack-name',
+      STACK_NAME,
+      '--query',
+      "Stacks[0].Outputs[?OutputKey=='DistributionId'].OutputValue",
+      '--output',
+      'text',
+    ],
+    { encoding: 'utf8', env },
+  );
+  const out = (r.stdout ?? '').trim();
+  return r.status === 0 && out && out !== 'None' ? out : undefined;
 }
 
 export interface AudioSource {
@@ -301,7 +334,8 @@ export const UPLOAD_FILTERS = [
 async function buildOne(
   manifestPath: string,
   indexed: Map<string, AudioIndexEntry>,
-): Promise<{ entry: AudioIndexEntry; warnings: string[] }> {
+  force = false,
+): Promise<{ entry: AudioIndexEntry; warnings: string[]; cached?: boolean }> {
   const c: CueT = Cue.parse(JSON.parse(readFileSync(manifestPath, 'utf8')));
   const dir = dirname(manifestPath);
   const rel = relative(AUDIO_ROOT, dir).split('\\').join('/');
@@ -330,6 +364,37 @@ async function buildOne(
 
   if (!present) return { entry: carryEncode(entry, stem, indexed.get(c.id)), warnings };
 
+  const outDir = join(dir, DERIVED_DIR);
+  const opusPath = join(outDir, `${stem}.opus`);
+  const m4aPath = join(outDir, `${stem}.m4a`);
+  const prev = indexed.get(c.id);
+  const target = targetLufsFor(c.role);
+  if (
+    !force &&
+    prev &&
+    prev.present &&
+    prev.role === c.role &&
+    prev.mixDb === mixDb &&
+    prev.loudness &&
+    prev.loudness.targetLufs === target + mixDb &&
+    Math.abs(prev.loudness.outputLufs - prev.loudness.targetLufs) <= 1.5 &&
+    existsSync(opusPath) &&
+    existsSync(m4aPath)
+  ) {
+    const srcMtime = Math.max(statSync(master).mtimeMs, statSync(manifestPath).mtimeMs);
+    const outMtime = Math.min(statSync(opusPath).mtimeMs, statSync(m4aPath).mtimeMs);
+    if (outMtime >= srcMtime) {
+      const carried = carryEncode(entry, stem, prev);
+      if (carried.sources.length === 2) {
+        carried.sources = sourcesFor(rel, stem).map((s) => ({
+          ...s,
+          bytes: statSync(join(AUDIO_ROOT, s.src)).size,
+        }));
+        return { entry: carried, warnings, cached: true };
+      }
+    }
+  }
+
   const p = probe(master);
   if (Math.abs(p.duration - c.duration) > 0.5) {
     warnings.push(
@@ -338,61 +403,82 @@ async function buildOne(
     entry.duration = Number(p.duration.toFixed(2));
   }
 
-  const outDir = join(dir, DERIVED_DIR);
   mkdirSync(outDir, { recursive: true });
-  const target = targetLufsFor(c.role);
   const measured = measureLoudness(master, target);
+  const encodePair = (af: string) => {
+    const opusTmp = join(outDir, `.${stem}.tmp.opus`);
+    runCapturingStderr([
+      '-hide_banner',
+      '-nostats',
+      '-y',
+      '-i',
+      master,
+      '-af',
+      af,
+      '-c:a',
+      'libopus',
+      '-b:a',
+      `${OPUS_KBPS}k`,
+      '-vbr',
+      'on',
+      '-application',
+      'audio',
+      '-ar',
+      '48000',
+      '-f',
+      'ogg',
+      opusTmp,
+    ]);
+    renameSync(opusTmp, opusPath);
+
+    const m4aTmp = join(outDir, `.${stem}.tmp.m4a`);
+    runCapturingStderr([
+      '-hide_banner',
+      '-nostats',
+      '-y',
+      '-i',
+      master,
+      '-af',
+      af,
+      '-c:a',
+      'aac',
+      '-b:a',
+      `${AAC_KBPS}k`,
+      '-ar',
+      '48000',
+      '-movflags',
+      '+faststart',
+      '-f',
+      'ipod',
+      m4aTmp,
+    ]);
+    renameSync(m4aTmp, m4aPath);
+    return opusPath;
+  };
+
   const filter = loudnormFilter(measured, mixDb, target);
+  let opus = encodePair(filter);
 
-  const opus = join(outDir, `${stem}.opus`);
-  runCapturingStderr([
-    '-hide_banner',
-    '-nostats',
-    '-y',
-    '-i',
-    master,
-    '-af',
-    filter,
-    '-c:a',
-    'libopus',
-    '-b:a',
-    `${OPUS_KBPS}k`,
-    '-vbr',
-    'on',
-    '-application',
-    'audio',
-    '-ar',
-    '48000',
-    opus,
-  ]);
-
-  const m4a = join(outDir, `${stem}.m4a`);
-  runCapturingStderr([
-    '-hide_banner',
-    '-nostats',
-    '-y',
-    '-i',
-    master,
-    '-af',
-    filter,
-    '-c:a',
-    'aac',
-    '-b:a',
-    `${AAC_KBPS}k`,
-    '-ar',
-    '48000',
-    '-movflags',
-    '+faststart',
-    m4a,
-  ]);
+  const inputLufs = Number(measured.input_i);
+  let outputLufs = integratedLoudness(opus);
+  // Raw un-mastered narration WAVs can have isolated transient peaks that cap linear=true
+  // below the -16 LUFS target; apply exact makeup gain + transparent -1.5 dBFS peak limiter.
+  if (
+    c.role === 'narration' &&
+    Number.isFinite(outputLufs) &&
+    Math.abs(outputLufs - (target + mixDb)) > 1.0
+  ) {
+    const deltaDb = Number((target + mixDb - outputLufs).toFixed(2));
+    const trimmedFilter = `${filter},volume=${deltaDb}dB,alimiter=limit=0.84:attack=3:release=40:level=disabled`;
+    opus = encodePair(trimmedFilter);
+    outputLufs = integratedLoudness(opus);
+  }
 
   entry.sources = sourcesFor(rel, stem).map((s) => ({
     ...s,
     bytes: statSync(join(AUDIO_ROOT, s.src)).size,
   }));
 
-  const inputLufs = Number(measured.input_i);
-  const outputLufs = integratedLoudness(opus);
   entry.loudness = {
     inputLufs,
     outputLufs: Number.isFinite(outputLufs) ? Number(outputLufs.toFixed(1)) : inputLufs,
@@ -432,31 +518,36 @@ async function main() {
     return;
   }
 
-  const entries: AudioIndexEntry[] = [];
-  const allWarnings: string[] = [];
-  const indexed = new Map(readIndex()?.entries.map((e) => [e.id, e]));
-  for (const p of manifests) {
-    const { entry, warnings } = await buildOne(p, indexed);
-    entries.push(entry);
-    allWarnings.push(...warnings);
-    const how = entry.sources.length
-      ? `${entry.loudness ? `${entry.loudness.inputLufs} → ${entry.loudness.outputLufs} LUFS` : ''} · ${entry.sources.map((s) => `${s.bitrateKbps}k ${Math.round(s.bytes / 1024)}KB`).join(' · ')}`
-      : '(no local master)';
-    console.log(`${entry.present ? '✓' : '·'} ${entry.id} ${how}`);
+  const force = args.has('--force');
+  const uploadOnly = args.has('--upload-only');
+
+  if (!uploadOnly) {
+    const entries: AudioIndexEntry[] = [];
+    const allWarnings: string[] = [];
+    const indexed = new Map(readIndex()?.entries.map((e) => [e.id, e]));
+    for (const p of manifests) {
+      const { entry, warnings, cached } = await buildOne(p, indexed, force);
+      entries.push(entry);
+      allWarnings.push(...warnings);
+      const how = entry.sources.length
+        ? `${entry.loudness ? `${entry.loudness.inputLufs} → ${entry.loudness.outputLufs} LUFS` : ''} · ${entry.sources.map((s) => `${s.bitrateKbps}k ${Math.round(s.bytes / 1024)}KB`).join(' · ')}${cached ? ' (cached)' : ''}`
+        : '(no local master)';
+      console.log(`${entry.present ? '✓' : '·'} ${entry.id} ${how}`);
+    }
+
+    const index: AudioIndex = {
+      generatedAt: new Date().toISOString().slice(0, 10),
+      base: '/assets/audio/',
+      entries,
+    };
+    writeFileSync(INDEX_FILE, JSON.stringify(index, null, 2) + '\n');
+    console.log(
+      `wrote ${INDEX_FILE} (${entries.length} cues, ${entries.filter((e) => e.sources.length).length} encoded)`,
+    );
+    for (const w of allWarnings) console.log(`  ! ${w}`);
   }
 
-  const index: AudioIndex = {
-    generatedAt: new Date().toISOString().slice(0, 10),
-    base: '/assets/audio/',
-    entries,
-  };
-  writeFileSync(INDEX_FILE, JSON.stringify(index, null, 2) + '\n');
-  console.log(
-    `wrote ${INDEX_FILE} (${entries.length} cues, ${entries.filter((e) => e.sources.length).length} encoded)`,
-  );
-  for (const w of allWarnings) console.log(`  ! ${w}`);
-
-  if (args.has('--upload')) {
+  if (args.has('--upload') || uploadOnly) {
     const profile = resolveAwsProfile();
     console.log(
       `→ aws s3 sync ${AUDIO_ROOT} s3://${BUCKET}/audio (derivatives only${profile ? `, profile=${profile}` : ''})`,
@@ -479,6 +570,32 @@ async function main() {
       { stdio: 'inherit', env },
     );
     console.log('uploaded');
+
+    if (!args.has('--no-invalidate')) {
+      const distId = resolveDistributionId(env);
+      if (distId) {
+        console.log(`→ aws cloudfront create-invalidation (${distId}) /assets/audio/*`);
+        const invId = execFileSync(
+          'aws',
+          [
+            'cloudfront',
+            'create-invalidation',
+            '--distribution-id',
+            distId,
+            '--paths',
+            '/assets/audio/*',
+            '--query',
+            'Invalidation.Id',
+            '--output',
+            'text',
+          ],
+          { encoding: 'utf8', env },
+        ).trim();
+        console.log(`invalidated /assets/audio/* (${invId})`);
+      } else {
+        console.warn('! could not resolve CloudFront DistributionId — skipped invalidation');
+      }
+    }
   }
 }
 

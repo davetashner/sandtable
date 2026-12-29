@@ -31,7 +31,8 @@
     "media": "tsx scripts/media-pipeline.ts",
     "audio": "tsx scripts/audio-pipeline.ts",
     "narration:export": "tsx scripts/narration-bridge.ts export",
-    "narration:import": "tsx scripts/narration-bridge.ts import"
+    "narration:import": "tsx scripts/narration-bridge.ts import",
+    "narration:publish": "tsx scripts/narration-publish.ts"
   },
   "keywords": [],
   "author": "",
