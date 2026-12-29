@@ -4,7 +4,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClockProvider } from '../engine/ClockContext.js';
 import { resetTokenColors } from '../engine/layers/colors.js';
 import type { PackLayer } from '../engine/layers/pack-layers.js';
-import type { Branch, Camera, PersonTrack, Place, Side, Tally } from '../packs/schema/index.js';
+import type {
+  Branch,
+  Camera,
+  MapAnnotation,
+  PersonTrack,
+  Place,
+  Side,
+  Tally,
+} from '../packs/schema/index.js';
 
 // MapLibre needs WebGL; what is under test is the layers it would be handed.
 let drawn: readonly PackLayer[] = [];
@@ -171,6 +179,33 @@ describe('<MapSurface>', () => {
     expect(ring()).toBeDefined();
     rerender(surface());
     expect(ring()).toBeUndefined();
+  });
+
+  it('draws an annotation in its zoom-in only, in the theme’s colours, and says it (sand-4ft.4)', async () => {
+    paint('light', '#9a2e22', '#241f16', '#9a2e23');
+    const annotation: MapAnnotation = {
+      id: 'x:map-reach',
+      kind: 'rangeRing',
+      label: 'Radar reach',
+      center: [140, 30],
+      radiusKm: 100,
+      side: 'jp',
+      focus: 'x:battle',
+      sources: [],
+    };
+    const { rerender } = render(surface({ annotations: [annotation] }));
+    expect(drawn.some((l) => l.id === 'annotation-lines')).toBe(false);
+    expect(screen.queryByText('Radar reach')).toBeNull();
+
+    rerender(surface({ annotations: [annotation], focusId: 'x:battle' }));
+    expect(first('annotation-lines', 'color')).toBe('rgba(154, 46, 34, 1)');
+    expect(screen.getByText('Radar reach')).toBeInTheDocument();
+
+    await act(async () => {
+      paint('dark', '#d45b3f', '#e9e1cb', '#e0765e');
+      await Promise.resolve();
+    });
+    expect(first('annotation-lines', 'color')).toBe('rgba(212, 91, 63, 1)');
   });
 
   describe('the spotlight (sand-4ft.3)', () => {

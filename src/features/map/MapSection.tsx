@@ -121,6 +121,8 @@ export function MapSection() {
           projection={seed.pack.projection}
           focusRegion={focus?.region}
           focusTiles={focus?.tiles}
+          focusId={focus?.id}
+          annotations={seed.pack.annotations}
           places={seed.places}
           tallies={focus ? NO_TALLIES : seed.tallies}
           tracks={seed.tracks}

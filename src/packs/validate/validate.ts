@@ -57,6 +57,7 @@ import {
   type SupplyLine,
   type Tally,
   type Timetable,
+  type MapAnnotation,
   type PersonTrack as PersonTrackT,
   type Tour,
   type Vignette,
@@ -151,6 +152,7 @@ type Kind =
   | 'tour'
   | 'track'
   | 'branch'
+  | 'annotation'
   | 'formation'
   | 'route'
   | 'event'
@@ -564,6 +566,8 @@ function parsePack(ctx: Ctx, raw: RawPack): PackState | undefined {
     ctx.register(b.id, { kind: 'branch', path: raw.pack.path, pack: raw.dir });
     state.branchById.set(b.id, b);
   }
+  for (const a of pack.annotations ?? [])
+    ctx.register(a.id, { kind: 'annotation', path: raw.pack.path, pack: raw.dir });
   parseCollections(ctx, raw, state);
   parseBeats(ctx, raw, state);
   return state;
@@ -1061,6 +1065,32 @@ function checkSupply(ctx: Ctx, s: PackState, path: string, c: SupplyLine) {
         );
     }
   }
+}
+
+/** What is drawn on the map (sand-4ft.4): when, for whom, and where. */
+function checkAnnotation(
+  ctx: Ctx,
+  s: PackState,
+  path: string,
+  a: MapAnnotation,
+  sideIds: Set<string>,
+) {
+  const range = s.pack.timeRange;
+  for (const key of ['from', 'to'] as const)
+    if (a[key] && !within(range, a[key]))
+      ctx.error(path, `${key} (${a[key]}) is outside the pack timeRange`, a.id);
+  if (!(t(a.from ?? range.start) < t(a.to ?? range.end)))
+    ctx.error(path, 'from must precede to', a.id);
+  checkBranchRef(ctx, s, path, a.id, a.branch, true);
+  if (a.focus && !s.battles.some((b) => b.id === a.focus))
+    ctx.error(path, `focus ${a.focus} is not a battle in this pack`, a.id);
+  if (a.side && !sideIds.has(a.side))
+    ctx.error(path, `side "${a.side}" is not one of pack.sides`, a.id);
+  const region = s.battles.find((b) => b.id === a.focus)?.region ?? s.pack.region;
+  const points = a.kind === 'rangeRing' ? [a.center] : a.kind === 'corridor' ? a.polygon : a.path;
+  if (!points.some((p) => boxContains(region, p)))
+    ctx.error(path, `no part of it is inside the ${a.focus ? 'battle' : 'pack'} region`, a.id);
+  checkCitations(ctx, path, a.id, a.sources, true);
 }
 
 function checkFootnotes(
@@ -1942,6 +1972,8 @@ export function validateContent(raw: RawContent): Report {
     const { sideIds } = checkPack(ctx, s, prefixes);
     const range = s.pack.timeRange;
     const file = (k: string) => s.files[k] ?? `eras/${s.dir}/${k}`;
+    for (const a of s.pack.annotations ?? [])
+      checkAnnotation(ctx, s, `eras/${s.dir}/pack.json`, a, sideIds);
     for (const f of s.formations) checkFormation(ctx, s, file('formations.json'), f, sideIds);
     const seenRoute = new Set<string>();
     for (const r of s.routes) {

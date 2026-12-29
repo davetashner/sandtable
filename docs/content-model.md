@@ -342,6 +342,14 @@ generated JSON Schema; this is the intent of each.
   `comparisons` (a:b pairs drawn as bars). Rendered as a gauge beside the
   clocks, markers on the map as each entry happens, and a ledger card
   (`sand-1l0.19`). Required sources.
+- **MapAnnotation** (`pack.json`, `annotations`) — a fact about the campaign
+  that is nobody's position, drawn on the map (`sand-4ft.4`). Four kinds: a
+  `corridor` (a shaded `polygon`), a `vector` (a dashed `path` with a head), a
+  `rangeRing` (a `center` and a `radiusKm`, drawn as a true circle on the
+  globe) and a `tether` (a `path` of two points, railhead first). Each has a
+  `label` of at most 48 characters and may have a time window (`from`, `to`),
+  a `branch`, a `focus` and a `side`. Left out, `branch` and `focus` mean
+  everywhere. Required sources.
 - **SupplyLine** (`supply.json`) — rail against feet: an `army` formation and
   a `railhead` formation (kind `other`, its route the railhead creeping
   forward), a `thresholdKm` beyond which horse-drawn supply failed, a
@@ -437,7 +445,8 @@ a formation's `concentration.asOf` or `dissolved` outside the pack range or
 planned day or an actual date, duplicated, or dated before the origin,
 assumption footnotes that name no source, tally entries out of order, outside
 the range or naming formations/places that do not exist, negative comparison
-quantities, supply lines whose army or railhead has no historical route, casualty
+quantities, map annotations outside the pack range or region or naming an unknown
+branch, battle or side, supply lines whose army or railhead has no historical route, casualty
 figures without a value or range (or with low > high), naming a side that is
 not a pack side or a battle/event that does not exist, vignettes outside the
 pack range or with unknown people/places, footnotes in casualty and vignette

@@ -2131,3 +2131,44 @@ describe('quotation receipts', () => {
     );
   });
 });
+
+describe('map annotations (sand-4ft.4)', () => {
+  const ring = {
+    id: '1914:map-ring',
+    kind: 'rangeRing',
+    label: 'Eight kilometres',
+    center: [3.2, 48.95],
+    radiusKm: 8,
+    from: '1914-09-05T00:00:00Z',
+    to: '1914-09-06T00:00:00Z',
+    branch: '1914:historical',
+    focus: '1914:marne',
+    side: 'de',
+    sources: [{ source: 'source:herwig-2009' }],
+  };
+  const errorsFor = (change: object) => {
+    const raw = fixture();
+    (raw.packs[0]!.pack.data as Record<string, unknown>)['annotations'] = [{ ...ring, ...change }];
+    return validateContent(raw).errors.map((e) => e.message);
+  };
+
+  it('accepts one that is in order', () => {
+    expect(errorsFor({})).toEqual([]);
+  });
+
+  it.each([
+    [{ to: '1914-09-04T00:00:00Z' }, /from must precede to/],
+    [{ from: '1913-09-04T00:00:00Z' }, /outside the pack timeRange/],
+    [{ branch: '1914:nowhere' }, /branch 1914:nowhere is not defined/],
+    [{ focus: '1914:event-marne' }, /is not a battle in this pack/],
+    [{ side: 'jp' }, /side "jp" is not one of pack.sides/],
+    [{ center: [-158, 21] }, /inside the battle region/],
+    [{ sources: [] }, /at least one citation is required/],
+    [{ sources: [{ source: 'source:nobody' }] }, /source:nobody does not exist/],
+    [{ id: '1915:map-ring' }, /id must start with "1914:"/],
+    [{ id: '1914:marne' }, /duplicate id/],
+    [{ radiusKm: -1 }, /annotations\.0\.radiusKm/],
+  ])('refuses %j', (change, message) => {
+    expect(errorsFor(change)).toContainEqual(expect.stringMatching(message));
+  });
+});

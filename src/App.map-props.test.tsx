@@ -1,6 +1,7 @@
 import { render, waitFor } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import type { MapSurfaceProps } from './ui/MapSurface.js';
+import { haversineKm } from './engine/geo.js';
 import { seed } from './packs/seed.js';
 
 const received = vi.fn<(props: MapSurfaceProps) => void>();
@@ -22,4 +23,33 @@ it('hands the map the pack’s sides, which colour the commanders and name the r
   await waitFor(() => expect(received).toHaveBeenCalled(), { timeout: 8000 });
   expect(seed.pack.sides.length).toBeGreaterThan(0);
   expect(received.mock.lastCall![0].sides).toBe(seed.pack.sides);
+});
+
+it('hands the map the pack’s annotations, and which zoom-in is open', async () => {
+  window.history.replaceState(null, '', '/?t=1914-08-08T00:00:00Z&focus=1914:liege');
+  received.mockClear();
+  render(<App />);
+  await waitFor(() => expect(received).toHaveBeenCalled(), { timeout: 8000 });
+  expect(received.mock.lastCall![0].annotations).toBe(seed.pack.annotations);
+  expect(received.mock.lastCall![0].focusId).toBe('1914:liege');
+});
+
+it('draws the railhead tether as long as it says', () => {
+  const tether = seed.pack.annotations!.find((a) => a.kind === 'tether')!;
+  expect(tether.label).toContain('120 km');
+  expect(haversineKm(tether.path[0], tether.path[1])).toBeCloseTo(120, 0);
+});
+
+it('centres each Liège reach on the fort whose guns they are, until that fort falls', () => {
+  const liege = seed.battles.find((b) => b.id === '1914:liege')!;
+  const rings = seed.pack.annotations!.filter((a) => a.kind === 'rangeRing');
+  expect(rings).toHaveLength(4);
+  for (const ring of rings) {
+    const id = ring.id.replace('map-reach-', 'liege-fort-');
+    const [lng, lat] = liege.routes!.find((r) => r.formation === id)!.waypoints[0]!;
+    expect(ring.center).toEqual([lng, lat]);
+    expect(ring.to).toBe(liege.formations!.find((f) => f.id === id)!.dissolved);
+    expect(ring.radiusKm).toBe(8);
+    expect(ring.label).toContain('12 cm guns: 8 km');
+  }
 });
