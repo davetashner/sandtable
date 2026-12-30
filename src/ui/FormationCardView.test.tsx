@@ -190,6 +190,44 @@ describe('<FormationCardView>', () => {
     expect(screen.getByRole('figure', { name: 'British kit, 1914' })).toHaveTextContent('Rifle');
   });
 
+  it('links to the side uniforms-and-kit card when the side declares one', () => {
+    const kitOpened: string[] = [];
+    const sidesWithKit: Side[] = [
+      ...sides.slice(0, 1),
+      { ...sides[1]!, kit: '1914:tech-kit-britain-1914' },
+    ];
+    const kitLabeller = {
+      label: (id: string) =>
+        id === '1914:tech-kit-britain-1914'
+          ? 'British Expeditionary Force kit (1914): Khaki, SMLE'
+          : labels[id],
+      open: (id: string, kind: string) =>
+        kind === 'tech' ? () => kitOpened.push(id) : labeller.open(id, kind),
+    };
+    const { unmount } = render(
+      <FormationCardView
+        formation={bef}
+        sources={sources}
+        labeller={kitLabeller}
+        sides={sidesWithKit}
+      />,
+    );
+    const section = screen.getByRole('region', { name: 'Uniforms and kit' });
+    const btn = screen.getByRole('button', {
+      name: 'British Expeditionary Force kit (1914): Khaki, SMLE',
+    });
+    expect(section).toContainElement(btn);
+    fireEvent.click(btn);
+    expect(kitOpened).toEqual(['1914:tech-kit-britain-1914']);
+    unmount();
+
+    // Without `side.kit`, the section stays absent.
+    render(
+      <FormationCardView formation={bef} sources={sources} labeller={kitLabeller} sides={sides} />,
+    );
+    expect(screen.queryByRole('region', { name: 'Uniforms and kit' })).not.toBeInTheDocument();
+  });
+
   it('goes back to the narrative', () => {
     const onBack = vi.fn();
     render(

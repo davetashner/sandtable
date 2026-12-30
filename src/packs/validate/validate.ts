@@ -596,6 +596,7 @@ function checkPack(ctx: Ctx, s: PackState, allPrefixes: Map<string, string>) {
   for (const side of pack.sides) {
     if (sideIds.has(side.id)) ctx.error(path, `duplicate side ${side.id}`, pack.id);
     sideIds.add(side.id);
+    if (side.kit) ctx.ref(path, pack.id, side.kit, ['tech'], `sides[${side.id}].kit`);
   }
 
   const historical = pack.branches.filter((b) => b.kind === 'historical');
@@ -970,8 +971,20 @@ function checkCard(ctx: Ctx, path: string, c: TechCard | ScienceCard | Document)
   if ('author' in c && c.author.includes(':')) ctx.ref(path, c.id, c.author, ['person'], 'author');
   checkLinks(ctx, path, c.id, c.links);
   checkCitations(ctx, path, c.id, c.sources, true);
-  if ('body' in c) checkProseLinks(ctx, path, c.id, c.body, 'body');
-  if ('summary' in c) checkProseLinks(ctx, path, c.id, c.summary, 'summary');
+  if ('body' in c) {
+    checkProseLinks(ctx, path, c.id, c.body, 'body');
+    checkFootnotes(ctx, path, c.id, c.body, c.sources, 'body');
+  }
+  if ('summary' in c) {
+    checkProseLinks(ctx, path, c.id, c.summary, 'summary');
+    checkFootnotes(ctx, path, c.id, c.summary, c.sources, 'summary');
+  }
+  if ('specs' in c && c.specs) {
+    c.specs.forEach((spec, i) => {
+      checkProseLinks(ctx, path, c.id, spec.value, `specs[${i}].value`);
+      checkFootnotes(ctx, path, c.id, spec.value, c.sources, `specs[${i}].value`);
+    });
+  }
 }
 
 function checkCast(ctx: Ctx, path: string, c: CastEntry, sideIds: Set<string>) {

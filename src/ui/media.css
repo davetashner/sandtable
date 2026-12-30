@@ -156,6 +156,13 @@
   margin: 0 0 10px 14px;
 }
 
+/* Tall full-length artefacts (uniforms, standing kit) render uncropped so
+   headgear and lower garments stay in frame, with a width cap so the figure
+   does not swallow the dossier rail (sand-y0u.5). */
+.card__hero.media--contain {
+  max-width: 200px;
+}
+
 @media (max-width: 400px) {
   .card__hero.media--portrait {
     float: none;

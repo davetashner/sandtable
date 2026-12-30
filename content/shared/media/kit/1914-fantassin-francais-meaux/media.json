@@ -20,10 +20,11 @@
     "status": "not colorized, and must not be — this is a modern colour photograph of the garments themselves. It is the one picture in the pack that shows the 1914 French uniform in colour without the project inferring the colour, which is the entire reason it is here."
   },
   "content_policy": "ok, and now checked against the frame: a museum mannequin in a case, no casualties, no human remains. FRAME CONFIRMED 2026-08-29 (sand-y0u.7.1).",
-  "caption": "The French infantryman of 1914, in the collection of the Musée de la Grande Guerre du pays de Meaux: dark blue capote, red képi, madder-red trousers. No photograph in this pack shows those trousers in the field — the capote covers them, and by 1915 they were gone.",
+  "caption": "The French infantryman of 1914, in the collection of the Musée de la Grande Guerre du pays de Meaux: dark blue capote, red képi, madder-red trousers. Few period field photographs show those trousers clearly — the long capote covered them, and by 1915 they were gone.",
   "credit": "Photograph: Aubry Gérard, 2014, of an object in the Musée de la Grande Guerre du pays de Meaux; via Wikimedia Commons; CC BY-SA 4.0.",
   "used_by": [
-    "1914:tech-uniforms-1914"
+    "1914:tech-uniforms-1914",
+    "1914:tech-kit-france-1914"
   ],
   "focal_point": {
     "x": 0.5,

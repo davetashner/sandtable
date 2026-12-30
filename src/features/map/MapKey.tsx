@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useViewStateControls } from '../../engine/ClockContext.js';
-import { sideFormation } from '../../engine/formations.js';
+import { sideCard } from '../../engine/formations.js';
 import { packIndex, seed } from '../../packs/seed.js';
 import { SideKey } from '../../ui/SideKey.js';
 
@@ -12,14 +12,18 @@ const FORMATIONS = [...packIndex.formations.values()];
  */
 export function MapKey() {
   const controls = useViewStateControls();
-  // The key names sides; a formation card is one army's. Where a side put a
-  // single army in the field the entry opens it — the BEF, the Belgian Field
-  // Army — and where it put nine there is no card called "France", so the
-  // entry stays a swatch and a name (sand-y0u.29).
+  // Where a side declares a uniforms-and-kit card (`side.kit`), the legend
+  // opens it (sand-y0u.5); otherwise, where a side put a single army in the
+  // field the entry opens that formation (sand-y0u.29), and multi-army sides
+  // without a kit card stay a swatch and a name.
   const openSide = useCallback(
     (sideId: string) => {
-      const f = sideFormation(FORMATIONS, sideId);
-      return f ? { label: f.name, onClick: () => controls?.setCard(f.id) } : undefined;
+      const target = sideCard(packIndex.sides.get(sideId), FORMATIONS, (id) =>
+        packIndex.labels.get(id),
+      );
+      return target
+        ? { label: target.label, onClick: () => controls?.setCard(target.id) }
+        : undefined;
     },
     [controls],
   );

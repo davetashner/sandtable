@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Battle, Formation } from '../packs/schema/index.js';
-import { allFormations, sideFormation, subordinatesOf } from './formations.js';
+import type { Battle, Formation, Side } from '../packs/schema/index.js';
+import { allFormations, sideCard, sideFormation, subordinatesOf } from './formations.js';
 
 const f = (id: string, over: Partial<Formation> = {}): Formation => ({
   id,
@@ -69,6 +69,35 @@ describe('sideFormation', () => {
       f('1914:under', { side: 'xx', kind: 'army', parent: '1914:group' }),
     ];
     expect(sideFormation(withGroup, 'xx')?.id).toBe('1914:group');
+  });
+});
+
+describe('sideCard', () => {
+  it('opens the side kit card when declared, even for a multi-army side', () => {
+    const de: Side = {
+      id: 'de',
+      name: 'German Empire',
+      short: 'Germany',
+      kit: '1914:tech-kit-germany-1914',
+    };
+    expect(sideCard(de, campaign, () => 'German Army kit (1914)')).toEqual({
+      id: '1914:tech-kit-germany-1914',
+      label: 'German Army kit (1914)',
+    });
+  });
+
+  it('falls back to a single-army formation when no kit card is declared', () => {
+    const gb: Side = { id: 'gb', name: 'British Empire', short: 'Britain' };
+    expect(sideCard(gb, campaign)).toEqual({
+      id: '1914:bef',
+      label: '1914:bef',
+    });
+  });
+
+  it('returns undefined for a multi-army side with no kit card, or an unknown side', () => {
+    const de: Side = { id: 'de', name: 'German Empire', short: 'Germany' };
+    expect(sideCard(de, campaign)).toBeUndefined();
+    expect(sideCard(undefined, campaign)).toBeUndefined();
   });
 });
 

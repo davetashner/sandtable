@@ -16,7 +16,7 @@ import { PersonCardView } from '../../ui/PersonCardView.js';
 import { ScienceCardView } from '../../ui/ScienceCardView.js';
 import { SupplyCardView } from '../../ui/SupplyCardView.js';
 import { TallyCardView } from '../../ui/TallyCardView.js';
-import { TechCardView } from '../../ui/TechCardView.js';
+import { sideKitComparisons, TechCardView } from '../../ui/TechCardView.js';
 import { useTour } from '../tour/tour-context.js';
 import type { OpenCard } from '../view/useCard.js';
 import { useLabeller } from '../view/useLabeller.js';
@@ -73,10 +73,16 @@ export function DossierCard({ card }: { card: OpenCard }): ReactElement {
     case 'tech':
       return (
         <TechCardView
+          key={card.card.id}
           card={card.card}
           sources={seed.sources}
           labeller={labeller}
           resolveMedia={mediaById}
+          comparisons={sideKitComparisons(
+            seed.pack.sides,
+            (id) => packIndex.tech.get(id),
+            card.card,
+          )}
           onBack={onBack}
         />
       );

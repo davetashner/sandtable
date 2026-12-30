@@ -142,6 +142,31 @@
         "additionalProperties": false,
         "description": "A bounded comparison set of photographs on one axis (ADR 0014)"
       },
+      "specs": {
+        "description": "At-a-glance specification rows: uniform & colour, headgear, rifle, machine gun, field gun, load",
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Markdown"
+            }
+          },
+          "required": [
+            "label",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      },
       "links": {
         "type": "object",
         "properties": {

@@ -4,10 +4,15 @@
  * glyph on the timeline or a chip on a beat/event; deep-linked as ?card=<id>.
  */
 /* eslint-disable react-refresh/only-export-components -- card view + its labelling helpers live together */
+import { useState } from 'react';
+import { stripFootnotes } from '../engine/beats.js';
+import { sideToken } from '../engine/layers/colors.js';
 import type { MediaIndexEntry } from '../packs/media-index.js';
-import type { Links, Source, TechCard, TechField } from '../packs/schema/index.js';
+import type { Links, Side, Source, TechCard, TechField } from '../packs/schema/index.js';
 import { Card, type CardChip } from './Card.js';
+import { MediaFigure } from './MediaFigure.js';
 import { PlateSet, plateItems } from './PlateSet.js';
+import { Prose } from './Prose.js';
 
 export const TECH_FIELD_LABEL: Record<TechField, string> = {
   railways: 'Railways',
@@ -52,35 +57,276 @@ export function linksToChips(links: Links | undefined, labeller: EntityLabeller)
   return out;
 }
 
+export interface TechComparisonCard {
+  /** Peer tech card carrying structured `specs`. */
+  card: TechCard;
+  /** Short column/cell label, e.g. side short name ("Germany"). */
+  label: string;
+  /** Optional CSS custom-property name for a side colour swatch (e.g. "--army-1"). */
+  colorToken?: string | undefined;
+}
+
+/**
+ * Resolves the pack's side-by-side army kit comparison cards when `current` is
+ * either one of the sides' kit cards (`side.kit`) or an overview card that
+ * links all of them (`field === 'other'`). Era-agnostic: returns `[]` when a
+ * pack declares fewer than two side kit cards with structured `specs`.
+ */
+export function sideKitComparisons(
+  sides: readonly Side[],
+  resolveTech: (id: string) => TechCard | undefined,
+  current: TechCard,
+): TechComparisonCard[] {
+  const sideList = [...sides];
+  const entries: TechComparisonCard[] = [];
+  for (const side of sideList) {
+    if (!side.kit) continue;
+    const kitCard = resolveTech(side.kit);
+    if (!kitCard?.specs?.length) continue;
+    entries.push({
+      card: kitCard,
+      label: side.short ?? side.name,
+      colorToken: sideToken(side, sideList),
+    });
+  }
+  if (entries.length < 2) return [];
+  const isMember = entries.some((entry) => entry.card.id === current.id);
+  const linksAll =
+    current.field === 'other' &&
+    entries.every((entry) => current.links?.tech?.includes(entry.card.id));
+  return isMember || linksAll ? entries : [];
+}
+
+function collectSpecLabels(primary: TechCard, entries: readonly TechComparisonCard[]): string[] {
+  const seen = new Set<string>();
+  const labels: string[] = [];
+  const addFrom = (item: TechCard) => {
+    for (const spec of item.specs ?? []) {
+      if (!seen.has(spec.label)) {
+        seen.add(spec.label);
+        labels.push(spec.label);
+      }
+    }
+  };
+  addFrom(primary);
+  for (const entry of entries) addFrom(entry.card);
+  return labels;
+}
+
+function KitComparison({
+  current,
+  entries,
+  labeller,
+}: {
+  current: TechCard;
+  entries: readonly TechComparisonCard[];
+  labeller: EntityLabeller;
+}) {
+  const [selectedSpec, setSelectedSpec] = useState<string | null>(null);
+  const compareEntries = entries.filter((entry) => entry.card.specs && entry.card.specs.length > 0);
+  const specLabels = collectSpecLabels(current, compareEntries);
+  if (compareEntries.length < 2 || specLabels.length === 0) return null;
+
+  const activeSpec = selectedSpec && specLabels.includes(selectedSpec) ? selectedSpec : null;
+  const visibleLabels = activeSpec ? [activeSpec] : specLabels;
+  const specsByCard = new Map(
+    compareEntries.map((entry) => [
+      entry.card.id,
+      new Map((entry.card.specs ?? []).map((spec) => [spec.label, spec.value])),
+    ]),
+  );
+
+  return (
+    <section className="card__section card__compare" aria-label="Side-by-side comparison">
+      <h3>Side-by-side comparison</h3>
+      <ul className="card__compare-armies" aria-label="Compared">
+        {compareEntries.map((entry) => {
+          const isCurrent = entry.card.id === current.id;
+          const openPeer = !isCurrent ? labeller.open?.(entry.card.id, 'tech') : undefined;
+          const swatch = entry.colorToken ? (
+            <span
+              className="card__compare-swatch"
+              style={{ background: `var(${entry.colorToken})` }}
+              aria-hidden="true"
+            />
+          ) : null;
+          return (
+            <li key={entry.card.id}>
+              {isCurrent ? (
+                <span
+                  className="card__compare-army card__compare-army--current"
+                  aria-current="true"
+                >
+                  {swatch}
+                  {entry.label}
+                </span>
+              ) : openPeer ? (
+                <button
+                  type="button"
+                  className="card__compare-army card__compare-army--link"
+                  aria-label={`${entry.label} — open ${entry.card.title}`}
+                  onClick={openPeer}
+                >
+                  {swatch}
+                  {entry.label}
+                </button>
+              ) : (
+                <span className="card__compare-army">
+                  {swatch}
+                  {entry.label}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {specLabels.length > 1 && (
+        <div
+          className="card__compare-filters"
+          role="group"
+          aria-label="Filter comparison by specification"
+        >
+          <button
+            type="button"
+            className="card__compare-filter"
+            aria-pressed={activeSpec === null}
+            onClick={() => setSelectedSpec(null)}
+          >
+            All
+          </button>
+          {specLabels.map((label) => (
+            <button
+              key={label}
+              type="button"
+              className="card__compare-filter"
+              aria-pressed={activeSpec === label}
+              onClick={() => setSelectedSpec(activeSpec === label ? null : label)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="card__compare-rows">
+        {visibleLabels.map((label) => (
+          <div className="card__compare-row" key={label} role="group" aria-label={label}>
+            <h4 className="card__compare-spec">{label}</h4>
+            <div className="card__compare-grid">
+              {compareEntries.map((entry) => {
+                const raw = specsByCard.get(entry.card.id)?.get(label);
+                const isCurrent = entry.card.id === current.id;
+                return (
+                  <div
+                    key={entry.card.id}
+                    className="card__compare-cell"
+                    data-current={isCurrent ? 'true' : undefined}
+                  >
+                    <div className="card__compare-cell-head">
+                      {entry.colorToken && (
+                        <span
+                          className="card__compare-swatch"
+                          style={{ background: `var(${entry.colorToken})` }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="card__compare-cell-name">{entry.label}</span>
+                    </div>
+                    <div className="card__compare-cell-value">
+                      {raw ? (
+                        <Prose>{stripFootnotes(raw)}</Prose>
+                      ) : (
+                        <span className="card__compare-empty">—</span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export interface TechCardViewProps {
   card: TechCard;
   sources: Source[];
   labeller: EntityLabeller;
   /** Resolves a manifest id to the index entry a plate renders (ADR 0014). */
   resolveMedia?: ((id: string) => MediaIndexEntry | undefined) | undefined;
+  /** Peer tech cards with structured `specs` for a side-by-side comparison (sand-y0u.5). */
+  comparisons?: readonly TechComparisonCard[] | undefined;
   onBack?: () => void;
 }
 
-export function TechCardView({ card, sources, labeller, resolveMedia, onBack }: TechCardViewProps) {
+export function TechCardView({
+  card,
+  sources,
+  labeller,
+  resolveMedia,
+  comparisons,
+  onBack,
+}: TechCardViewProps) {
   const plates = card.plates;
+  const specs = card.specs;
+  const own = resolveMedia
+    ? (card.media ?? []).map((id) => resolveMedia(id)).find((e) => e)
+    : undefined;
+  // A tall full-length artefact (such as a standing uniform figure) loses its
+  // head and lower garments under a 3:2 band crop; show the whole figure at a
+  // capped width instead, and leave its colours untoned so the garments read.
+  const tallHero = own !== undefined && own.width > 0 && own.height / own.width > 1.5;
   return (
     <Card
+      key={card.id}
       eyebrow={`Technology · ${TECH_FIELD_LABEL[card.field]}`}
       title={card.title}
       meta={card.introduced.label}
-      summary={card.summary}
-      body={card.body}
+      summary={stripFootnotes(card.summary)}
+      body={card.body ? stripFootnotes(card.body) : undefined}
+      hero={
+        own && (
+          <MediaFigure
+            key={own.id}
+            entry={own}
+            width={tallHero ? 200 : 320}
+            fit={tallHero ? 'contain' : 'band'}
+            toned={!tallHero}
+            zoomable
+            className="card__hero"
+          />
+        )
+      }
       chips={linksToChips(card.links, labeller)}
       citations={card.sources}
       sources={sources}
       {...(onBack ? { onBack } : {})}
     >
+      {specs && specs.length > 0 && (
+        <section className="card__section" aria-label="At a glance">
+          <h3>At a glance</h3>
+          <dl className="card__specs">
+            {specs.map((spec) => (
+              <div className="card__spec" key={spec.label}>
+                <dt>{spec.label}</dt>
+                <dd>
+                  <Prose>{stripFootnotes(spec.value)}</Prose>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
       {plates && resolveMedia && (
         <PlateSet
           axis={plates.axis}
           items={plateItems(plates.items, resolveMedia)}
           {...(plates.fit ? { fit: plates.fit } : {})}
         />
+      )}
+      {comparisons && comparisons.length >= 2 && (
+        <KitComparison key={card.id} current={card} entries={comparisons} labeller={labeller} />
       )}
     </Card>
   );

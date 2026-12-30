@@ -131,6 +131,221 @@
   color: var(--muted);
 }
 
+/* At-a-glance specification list (sand-y0u.5): uniform, headgear, weapons,
+   and soldier's load on kit cards. Wraps cleanly in the 340px dossier rail
+   and on narrow phone sheets without horizontal overflow. */
+.card__specs {
+  margin: 6px 0 12px;
+  border-top: 1px solid var(--line);
+}
+
+.card__spec {
+  display: grid;
+  grid-template-columns: minmax(92px, 34%) 1fr;
+  gap: 2px var(--space-2);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.card__spec dt {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.card__spec dd {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--ink);
+  min-width: 0;
+}
+
+.card__spec dd p {
+  margin: 0;
+  color: inherit;
+}
+
+/* Side-by-side specification comparison (sand-y0u.5): compares structured
+   specs across peer army kit cards in one responsive grid — 1 column on
+   ultra-narrow screens, 2×2 in the 360–460px dossier rail and phone sheet,
+   and up to 4 across on wide viewports — with zero horizontal overflow. */
+.card__compare {
+  container-type: inline-size;
+  margin-top: var(--space-4);
+}
+
+.card__compare-armies {
+  margin: 6px 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card__compare-army {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--panel-2);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+}
+
+.card__compare-army--current {
+  border-color: var(--brass);
+  font-weight: 600;
+}
+
+.card__compare-army--link {
+  cursor: pointer;
+}
+
+.card__compare-army--link:hover {
+  border-color: var(--brass);
+}
+
+.card__compare-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.card__compare-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 var(--space-3);
+}
+
+.card__compare-filter {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+
+.card__compare-filter:hover {
+  color: var(--ink);
+  border-color: var(--brass-dim);
+}
+
+.card__compare-filter[aria-pressed='true'] {
+  background: var(--panel-2);
+  color: var(--ink);
+  border-color: var(--brass);
+}
+
+.card__compare-rows {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.card__compare-row {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+}
+
+.card__compare-spec {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--brass);
+  font-weight: 600;
+}
+
+.card__compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+@container (min-width: 300px) {
+  .card__compare-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 600px) {
+  .card__compare-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+}
+
+.card__compare-cell {
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  overflow-wrap: break-word;
+}
+
+.card__compare-cell[data-current='true'] {
+  border-color: var(--brass);
+  box-shadow: inset 2px 0 0 var(--brass);
+}
+
+.card__compare-cell-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.card__compare-cell-value {
+  min-width: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.card__compare-cell-value p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.card__compare-cell-value p + p {
+  margin-top: var(--space-1);
+}
+
+.card__compare-empty {
+  color: var(--muted);
+}
+
 /* footnotes section from remark-gfm (bios and narrative beats) */
 :is(.card__body, .dossier__body) .footnotes {
   margin-top: 14px;

@@ -127,3 +127,19 @@ export function withFootnotes(
   const also = uncited ? `\n\n_Also drawing on_${uncited}` : '';
   return `${beat.body}${also}\n\n${defs.join('\n')}\n`;
 }
+
+/**
+ * Strip inline `[^slug]` citation markers for surfaces whose sources already
+ * render in a dedicated list (e.g. a card's Sources block or At a glance
+ * specs), while preserving the markers in content JSON for validation.
+ */
+export function stripFootnotes(md: string): string {
+  return md.replace(
+    /[ \t]*(?:\[\^[^\]\s]+\](?!:)[ \t]*)+/g,
+    (match, offset: number, str: string) => {
+      const before = offset > 0 ? str[offset - 1] : '';
+      const after = str[offset + match.length] ?? '';
+      return before && after && !/[\s([{]/.test(before) && !/[\s.,;:!?)\]]/.test(after) ? ' ' : '';
+    },
+  );
+}
