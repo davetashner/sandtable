@@ -16,11 +16,14 @@ missing and came home with two of them.
 **What the second pass changed, in one paragraph.** The field-gun card can now
 be written and is: the German 7.7 cm FK 96 n.A. was found in the Australian War
 Memorial and the Belgian 75 mm mle 1905 in the Belgian artillery museum at
-Brasschaat, which are the two plates the first pass was short. The machine-gun
-card cannot: the MG 08, the Vickers and the Hotchkiss are all in the registry
-now, and no admissible Belgian Maxim exists to put beside them. The headgear
-card is exactly where it was — one Pickelhaube and nothing to compare it with.
-Four new manifests are in a card, three are waiting for one.
+Brasschaat, which are the two plates the first pass was short. The cross-army
+machine-gun comparison card still cannot be written: the MG 08, the Vickers and
+the Hotchkiss are all in the registry now (and now placed on the German, British
+and French per-army kit cards), while no admissible Belgian Maxim exists to put
+beside them. The headgear card is exactly where it was — one Pickelhaube and
+nothing to compare it with. All seven second-pass manifests are now placed on
+cards (four in the field-gun card and per-army cards, three on the per-army kit
+cards).
 
 ## The rule this pass worked to
 
@@ -58,18 +61,20 @@ variable, and it is rare to get one from the archive rather than from a crop.
 ## Coverage — the second pass's seven items
 
 Every one of these was read off the archive record itself on 2026-08-25, through
-the same MediaWiki API call and the same fields. Four of them are in the new
-field-gun card; three are waiting for a Belgian gun.
+the same MediaWiki API call and the same fields. Four of them are in the
+field-gun card (and per-army kit cards); the three machine guns are now placed
+on the German, British and French per-army kit cards, while a cross-army
+machine-gun comparison card still awaits a Belgian gun.
 
-| #   | Item                                 | Archive                                                         | Licence as recorded                      | In a card? |
-| --- | ------------------------------------ | --------------------------------------------------------------- | ---------------------------------------- | ---------- |
-| 8   | 7.7 cm Feldkanone 96 n.A.            | Australian War Memorial, Canberra, via Commons                  | CC BY 2.5 (attribution)                  | field guns |
-| 9   | Canon de 75 mm mle 1897              | National World War I Museum, Kansas City, via Commons           | Public domain (photographer's release)   | field guns |
-| 10  | Ordnance QF 18-pounder Mk II         | Imperial War Museum, London, via Commons                        | CC BY-SA 4.0 (attribution + share-alike) | field guns |
-| 11  | Canon de 75 mm mle 1905 TR (Belgium) | Gunfire Artilleriemuseum, Brasschaat, via Commons               | CC BY-SA 4.0 (attribution + share-alike) | field guns |
-| 12  | Maschinengewehr 08 on its sled mount | Braunschweigisches Landesmuseum, via Commons                    | Public domain                            | none yet   |
-| 13  | .303-inch Vickers, YORCM : CA78.a-c  | York Castle Museum / York Museums Trust (GLAMwiki), via Commons | CC BY-SA 4.0 (attribution + share-alike) | none yet   |
-| 14  | Hotchkiss mle 1914                   | Mémorial de Verdun, via Commons                                 | CC BY-SA 3.0 (attribution + share-alike) | none yet   |
+| #   | Item                                 | Archive                                                         | Licence as recorded                      | In a card?              |
+| --- | ------------------------------------ | --------------------------------------------------------------- | ---------------------------------------- | ----------------------- |
+| 8   | 7.7 cm Feldkanone 96 n.A.            | Australian War Memorial, Canberra, via Commons                  | CC BY 2.5 (attribution)                  | field guns, German kit  |
+| 9   | Canon de 75 mm mle 1897              | National World War I Museum, Kansas City, via Commons           | Public domain (photographer's release)   | field guns, French kit  |
+| 10  | Ordnance QF 18-pounder Mk II         | Imperial War Museum, London, via Commons                        | CC BY-SA 4.0 (attribution + share-alike) | field guns, British kit |
+| 11  | Canon de 75 mm mle 1905 TR (Belgium) | Gunfire Artilleriemuseum, Brasschaat, via Commons               | CC BY-SA 4.0 (attribution + share-alike) | field guns, Belgian kit |
+| 12  | Maschinengewehr 08 on its sled mount | Braunschweigisches Landesmuseum, via Commons                    | Public domain                            | German kit              |
+| 13  | .303-inch Vickers, YORCM : CA78.a-c  | York Castle Museum / York Museums Trust (GLAMwiki), via Commons | CC BY-SA 4.0 (attribution + share-alike) | British kit             |
+| 14  | Hotchkiss mle 1914                   | Mémorial de Verdun, via Commons                                 | CC BY-SA 3.0 (attribution + share-alike) | French kit              |
 
 Two things about items 8–11 that the rifle set did not have to say. They are
 **four museums and four photographers**, not one museum photographing four
@@ -166,8 +171,11 @@ Crown-copyright-expired rationale and is a good candidate for a beat.
   Maxim exists.** Belgium is one of the four armies this pack puts on the map,
   and a card headed "the machine gun of each army" with Belgium missing is not
   a comparison — it is three guns and a hole where the small army goes. The
-  three manifests are in the tree with no `used_by`, and the card can be written
-  the day the fourth turns up. What was looked at and refused is below.
+  three manifests are now placed on the German, British and French per-army kit
+  cards (`1914:tech-kit-germany-1914`, `1914:tech-kit-britain-1914`,
+  `1914:tech-kit-france-1914`), and the cross-army machine-gun comparison card
+  can be written the day the fourth turns up. What was looked at and refused is
+  below.
 - **Belgian and French headgear as objects (`sand-y0u.5.2`).** Unchanged, and
   looked for again. The Pickelhaube with its cover (item 2) still has no
   counterpart: no verified 1914 **French képi**, **British service dress cap**
@@ -188,6 +196,12 @@ Crown-copyright-expired rationale and is a good candidate for a beat.
   still has a large Commons category almost none of which is catalogued to the
   object. The Belgian rifle in the rifle set is still a Swedish museum's
   example.
+
+## Per-army kit cards, wired from the legend and formation tokens
+
+All fourteen kit images in `content/shared/media/kit/` and the four field-infantry scenes are now indexed and live in the assets bucket. Four per-army "who is who" cards (`1914:tech-kit-germany-1914`, `1914:tech-kit-france-1914`, `1914:tech-kit-britain-1914`, `1914:tech-kit-belgium-1914`) carry each army's hero photograph, structured six-row kit summary (uniform, headgear, rifle, machine gun, field gun, soldier's load), plate set, prose, and direct links to the other armies and `1914:tech-firepower-1914`. They are linked from `pack.sides[].kit`, so all four armies open from the map legend (`SideKey` / `MapKey`) and from every formation card (`FormationCardView`) opened by clicking a map token.
+
+The previously unplaced machine-gun plates — MG 08, Hotchkiss mle 1914 and Vickers Mk I — now sit on the German, French and British cards respectively. Belgium carries a three-plate set (infantry at Liège, Mauser m/1889 and 75 mm mle 1905 TR); a verified Belgian Maxim (`sand-y0u.5.4`) and standalone museum headgear for France, Britain and Belgium (`sand-y0u.5.2`) remain open photography upgrades rather than blockers.
 
 ## The formation card exists now, and still carries no plates
 

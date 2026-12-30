@@ -304,6 +304,9 @@ export const Side = z
       .string()
       .optional()
       .describe('"Central Powers" / "Entente" — drives the colour family'),
+    kit: Id.optional().describe(
+      'TechCard id for this army’s uniforms, weapons and field kit (sand-y0u.5)',
+    ),
   })
   .strict();
 
@@ -1090,6 +1093,20 @@ export const TechCard = z
     media: z.array(Id).optional(),
     /** The variants side by side: four field guns, three fuses (ADR 0014). */
     plates: PlateSet.optional(),
+    specs: z
+      .array(
+        z
+          .object({
+            label: z.string().min(1).max(32),
+            value: Markdown,
+          })
+          .strict(),
+      )
+      .min(1)
+      .optional()
+      .describe(
+        'At-a-glance specification rows: uniform & colour, headgear, rifle, machine gun, field gun, load',
+      ),
     links: Links.optional(),
     sources: Sources,
   })

@@ -2151,6 +2151,104 @@ describe('validateContent', () => {
     });
   });
 
+  describe('side kit cards and tech specs (sand-y0u.5)', () => {
+    it('accepts a valid side.kit reference and tech specs with footnotes and entity links', () => {
+      const raw = fixture();
+      const pack = raw.packs[0]!.pack.data as { sides: Record<string, unknown>[] };
+      pack.sides[0]!['kit'] = '1914:tech-kit-de';
+      raw.packs[0]!.collections['tech.json'] = {
+        path: 'eras/1914-test/tech.json',
+        data: [
+          {
+            id: '1914:tech-kit-de',
+            title: 'German Army kit (1914)',
+            field: 'other',
+            introduced: { label: 'August 1914' },
+            summary: 'Feldgrau and Pickelhaube.',
+            specs: [
+              { label: 'Uniform', value: '*Feldgrau* adopted 1907.[^herwig-2009]' },
+              { label: 'Army', value: 'Carried by [1st Army](1914:army-de-1).' },
+            ],
+            sources: [{ source: 'source:herwig-2009' }],
+          },
+        ],
+      };
+      expect(messages(validateContent(raw))).toEqual([]);
+    });
+
+    it('rejects a dangling or wrong-kind side.kit reference', () => {
+      const raw = fixture();
+      const pack = raw.packs[0]!.pack.data as { sides: Record<string, unknown>[] };
+      pack.sides[0]!['kit'] = '1914:tech-missing';
+      expect(messages(validateContent(raw))).toContainEqual(
+        expect.stringMatching(/sides\[de\]\.kit 1914:tech-missing does not exist/),
+      );
+
+      pack.sides[0]!['kit'] = '1914:army-de-1';
+      expect(messages(validateContent(raw))).toContainEqual(
+        expect.stringMatching(/sides\[de\]\.kit 1914:army-de-1 is a formation, expected tech/),
+      );
+    });
+
+    it('checks footnotes and entity links inside tech card specs', () => {
+      const raw = fixture();
+      raw.packs[0]!.collections['tech.json'] = {
+        path: 'eras/1914-test/tech.json',
+        data: [
+          {
+            id: '1914:tech-kit-de',
+            title: 'German Army kit (1914)',
+            field: 'other',
+            introduced: { label: 'August 1914' },
+            summary: 'Feldgrau.',
+            specs: [
+              { label: 'Uniform', value: 'Field-grey.[^unknown-source]' },
+              { label: 'Link', value: 'See [ghost](1914:tech-ghost).' },
+            ],
+            sources: [{ source: 'source:herwig-2009' }],
+          },
+        ],
+      };
+      const msgs = messages(validateContent(raw));
+      expect(msgs).toContainEqual(
+        expect.stringMatching(/specs\[0\]\.value footnote \[\^unknown-source\]/),
+      );
+      expect(msgs).toContainEqual(
+        expect.stringMatching(/specs\[1\]\.value link 1914:tech-ghost does not exist/),
+      );
+    });
+
+    it('rejects unknown footnotes in tech card summary and body', () => {
+      const raw = fixture();
+      raw.packs[0]!.collections['tech.json'] = {
+        path: 'eras/1914-test/tech.json',
+        data: [
+          {
+            id: '1914:tech-kit-de',
+            title: 'German Army kit (1914)',
+            field: 'other',
+            introduced: { label: 'August 1914' },
+            summary: 'Feldgrau adopted in 1907.[^unknown-summary]',
+            body: 'Issued across line regiments by 1910.[^herwig-2009] [^unknown-body]',
+            sources: [{ source: 'source:herwig-2009' }],
+          },
+        ],
+      };
+      const msgs = messages(validateContent(raw));
+      expect(msgs).toContainEqual(
+        expect.stringMatching(
+          /summary footnote \[\^unknown-summary\] is not one of the entity's sources/,
+        ),
+      );
+      expect(msgs).toContainEqual(
+        expect.stringMatching(
+          /body footnote \[\^unknown-body\] is not one of the entity's sources/,
+        ),
+      );
+      expect(msgs).not.toContainEqual(expect.stringMatching(/herwig-2009/));
+    });
+  });
+
   it('validates threads across packs', () => {
     const raw = fixture();
     (raw.threads[0]!.data as { steps: { beat: string }[] }).steps[1]!.beat = '1914:beat-x';

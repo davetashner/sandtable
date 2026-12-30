@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { NarrativeBeat } from '../packs/schema/index.js';
 import { seed } from '../packs/seed.js';
-import { beatPosition } from './beats.js';
+import { beatPosition, stripFootnotes } from './beats.js';
 
 const beat = (id: string, from: number, to: number, extra: Partial<NarrativeBeat> = {}) =>
   ({
@@ -55,5 +55,24 @@ describe('beatPosition', () => {
         expect(p.number, `${branch.id} ${focus}`).toBe(p.total);
       }
     expect(walked).toBeGreaterThan(50);
+  });
+});
+
+describe('stripFootnotes', () => {
+  it('removes inline citation markers without mangling spacing or definitions', () => {
+    expect(stripFootnotes('Forts fell.[^strachan-2001]')).toBe('Forts fell.');
+    expect(stripFootnotes('Field guns.[^a] [^b] Next sentence.')).toBe(
+      'Field guns. Next sentence.',
+    );
+    expect(stripFootnotes('In 1904;[^a] [^b] Belgium bought Krupp.')).toBe(
+      'In 1904; Belgium bought Krupp.',
+    );
+    expect(stripFootnotes('See [Mons](place:mons)[^a] for details.')).toBe(
+      'See [Mons](place:mons) for details.',
+    );
+    expect(stripFootnotes('Paragraph one.[^a]\n\nParagraph two.[^b]')).toBe(
+      'Paragraph one.\n\nParagraph two.',
+    );
+    expect(stripFootnotes('[^a]: Definition stays.')).toBe('[^a]: Definition stays.');
   });
 });

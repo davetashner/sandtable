@@ -17,7 +17,7 @@
  *
  * Era-agnostic: nothing here knows about 1914.
  */
-import type { Battle, Formation } from '../packs/schema/index.js';
+import type { Battle, Formation, Side } from '../packs/schema/index.js';
 
 /**
  * The kinds that can stand for a side in the field. A garrison cannot — three
@@ -54,6 +54,25 @@ export function sideFormation(
     (f) => f.side === sideId && !f.parent && FIELD_KINDS.has(f.kind),
   );
   return candidates.length === 1 ? candidates[0] : undefined;
+}
+
+/**
+ * What clicking a side in the map legend opens (sand-y0u.5, sand-y0u.29):
+ * when the side declares a uniforms-and-kit card (`side.kit`), that card
+ * answers for the whole army; otherwise fall back to the side's single
+ * top-level field formation when one exists.
+ */
+export function sideCard(
+  side: Side | undefined,
+  formations: readonly Formation[],
+  label?: (id: string) => string | undefined,
+): { id: string; label: string } | undefined {
+  if (!side) return undefined;
+  if (side.kit) {
+    return { id: side.kit, label: label?.(side.kit) ?? `${side.name} uniforms & kit` };
+  }
+  const f = sideFormation(formations, side.id);
+  return f ? { id: f.id, label: f.name } : undefined;
 }
 
 /** The formations immediately under one, in the pack's order. */

@@ -46,3 +46,23 @@ it('says so when they do not, keeps the way back, and tries again when asked', a
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
   expect(await screen.findByText('the card')).toBeInTheDocument();
 });
+
+it('remounts the card view when switching to another card of the same kind', async () => {
+  const { CardSlot } = await import('./CardSlot.js');
+  const first = { kind: 'tech', card: { id: '1914:tech-kit-germany-1914' } } as unknown as OpenCard;
+  const second = { kind: 'tech', card: { id: '1914:tech-kit-france-1914' } } as unknown as OpenCard;
+  const StubCard = ({ card: open }: { card: OpenCard }) => (
+    <article className="card">{open.card.id}</article>
+  );
+  const views = { status: 'ready' as const, Card: StubCard };
+
+  const { container, rerender } = render(<CardSlot card={first} views={views} />);
+  const firstArticle = container.querySelector('article.card')!;
+  firstArticle.scrollTop = 180;
+
+  rerender(<CardSlot card={second} views={views} />);
+  const secondArticle = container.querySelector('article.card')!;
+  expect(secondArticle).not.toBe(firstArticle);
+  expect(secondArticle.scrollTop).toBe(0);
+  expect(secondArticle).toHaveTextContent('1914:tech-kit-france-1914');
+});

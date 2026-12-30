@@ -102,6 +102,9 @@ export function FormationCardView({
   onBack,
 }: FormationCardViewProps) {
   const side = sides.find((s) => s.id === formation.side);
+  const kitId = side?.kit;
+  const kitLabel = kitId ? labeller.label(kitId) : undefined;
+  const kitOnClick = kitId ? labeller.open?.(kitId, 'tech') : undefined;
   const commanderName = formation.commander ? labeller.label(formation.commander) : undefined;
   const portrait = formation.commander ? portraitFor(formation.commander) : undefined;
   const strength = formation.strength;
@@ -139,6 +142,7 @@ export function FormationCardView({
 
   return (
     <Card
+      key={formation.id}
       eyebrow={`Formation · ${FORMATION_KIND_LABEL[formation.kind]}`}
       title={formation.name}
       meta={[
@@ -152,7 +156,16 @@ export function FormationCardView({
         .join(' — ')}
       summary={formation.summary}
       hero={
-        own && <MediaFigure entry={own} width={320} fit="band" zoomable className="card__hero" />
+        own && (
+          <MediaFigure
+            key={own.id}
+            entry={own}
+            width={320}
+            fit="band"
+            zoomable
+            className="card__hero"
+          />
+        )
       }
       chips={chips}
       citations={citationsOf(formation)}
@@ -169,6 +182,22 @@ export function FormationCardView({
             entity={formation.commander}
             {...(side ? { ring: `var(${sideToken(side, sides)})` } : {})}
           />
+        </section>
+      )}
+
+      {kitId && kitLabel && (
+        <section className="card__section" aria-label="Uniforms and kit">
+          <h3>Uniforms &amp; kit</h3>
+          <button
+            type="button"
+            className="card__chip"
+            data-kind="tech"
+            data-entity={kitId}
+            onClick={kitOnClick}
+            disabled={!kitOnClick}
+          >
+            {kitLabel}
+          </button>
         </section>
       )}
 

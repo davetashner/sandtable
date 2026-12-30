@@ -177,19 +177,22 @@
       "id": "de",
       "name": "German Empire",
       "short": "Germany",
-      "alliance": "Central Powers"
+      "alliance": "Central Powers",
+      "kit": "1914:tech-kit-germany-1914"
     },
     {
       "id": "fr",
       "name": "French Republic",
       "short": "France",
-      "alliance": "Entente"
+      "alliance": "Entente",
+      "kit": "1914:tech-kit-france-1914"
     },
     {
       "id": "gb",
       "name": "British Empire",
       "short": "Britain",
-      "alliance": "Entente"
+      "alliance": "Entente",
+      "kit": "1914:tech-kit-britain-1914"
     },
     {
       "id": "ru",
@@ -201,7 +204,8 @@
       "id": "be",
       "name": "Kingdom of Belgium",
       "short": "Belgium",
-      "alliance": "Entente"
+      "alliance": "Entente",
+      "kit": "1914:tech-kit-belgium-1914"
     }
   ],
   "branches": [
