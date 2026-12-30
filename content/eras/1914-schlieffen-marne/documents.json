@@ -503,5 +503,27 @@
         "note": "on how conciliatory the reply actually was"
       }
     ]
+  },
+  {
+    "id": "1914:document-kaiser-an-das-deutsche-volk-1914-08-06",
+    "title": "An das deutsche Volk: the Kaiser’s proclamation, 6 August 1914",
+    "date": "1914-08-06",
+    "author": "person:wilhelm-ii",
+    "kind": "proclamation",
+    "language": "de",
+    "excerpt": "Es muß denn das Schwert nun entscheiden. Mitten im Frieden überfällt uns der Feind. Darum auf zu den Waffen! Jedes Schwanken, jedes Zögern wäre Verrat am Vaterlande.",
+    "translation": "So the sword must now decide. In the midst of peace the enemy falls upon us. Up, then, to arms! Any wavering, any hesitation would be treason to the fatherland.",
+    "archive": "Printed in the Reichsanzeiger, 6 August 1914. The recording of Wilhelm II reading it was made on 10 January 1918 by Wilhelm Doegen.",
+    "audio": "cue:archival-1914-wilhelm-ii-an-das-deutsche-volk",
+    "links": {
+      "people": ["person:wilhelm-ii"],
+      "events": ["1914:event-invasion-of-belgium"]
+    },
+    "sources": [
+      {
+        "source": "source:ghdi-wilhelm-ii-1914",
+        "note": "the German text and the date of the recording; the translation was made for Sandtable"
+      }
+    ]
   }
 ]

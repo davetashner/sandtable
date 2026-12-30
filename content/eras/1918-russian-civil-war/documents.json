@@ -84,5 +84,32 @@
         "note": "the fifteen demands; Marxists Internet Archive text, without pagination"
       }
     ]
+  },
+  {
+    "id": "1918-russian-civil-war:document-lenin-appeal-to-the-red-army",
+    "title": "An Appeal to the Red Army",
+    "date": "1919-03",
+    "author": "person:lenin-vladimir",
+    "kind": "speech",
+    "language": "ru",
+    "excerpt": "Красная Армия сильна тем, что сознательно и единодушно идет в бой за крестьянскую землю, за власть рабочих и крестьян, за Советскую власть.",
+    "translation": "The Red Army is strong because it goes into battle consciously and with one mind, for the peasants' land, for the power of the workers and peasants, for Soviet power.",
+    "archive": "Gramophone recording made by Tsentropechat, the Soviet agency for distributing the press; the printed text is dated 29 March. The recording is Voice 4294 (DB4294), G. Robert Vincent Voice Library, Michigan State University Libraries.",
+    "audio": "cue:archival-1919-lenin-appeal-to-the-red-army",
+    "links": {
+      "people": ["person:lenin-vladimir"],
+      "events": ["1918-russian-civil-war:event-kolchak-offensive"]
+    },
+    "sources": [
+      {
+        "source": "source:wikisource-ru",
+        "note": "the Russian text, checked against the recording"
+      },
+      {
+        "source": "source:lenin-cw",
+        "pages": "vol. 29, pp. 244–245",
+        "note": "the English edition, which dates the recording to the end of March 1919; the translation here was made for Sandtable"
+      }
+    ]
   }
 ]

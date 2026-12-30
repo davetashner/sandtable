@@ -47,5 +47,17 @@
     "checkedBy": "Claude Opus 5 (agent), for sand-23b.57",
     "context": "en auf einen Übergang über die Seine unterhalb der Oisemündung und auf eine Einschließung von Paris zunächst auf der West- und Südfront einzurichten. Diese Vorbereitungen mögen getroffen werden, wie sie wollen, so werden wir uns überzeugen, daß wir für eine Fortsetzung der Operationen in dieser Richtung zu schwach sind. Wir werden die Erfahrung aller früheren Eroberer bestätigt finden, daß der Angriffskrieg sehr viele Kräfte erfordert und sehr viele verbraucht, daß diese ebenso beständig abnehmen, wie diejenigen des Verteidigers zunehmen, und alles dies ganz besonders in einem Lande, das von Festungen starrt. Die aktiven Korps müssen für die Schlacht unberührt erhalten bleiben und dürfen nicht für den Etappendienst, die Belagerung und Einschließung der Fe",
     "repeat": "agreed"
+  },
+  {
+    "id": "receipt:1914-an-das-deutsche-volk",
+    "quote": "Es muß denn das Schwert nun entscheiden. Mitten im Frieden überfällt uns der Feind. Darum auf zu den Waffen! Jedes Schwanken, jedes Zögern wäre Verrat am Vaterlande.",
+    "source": "source:ghdi-wilhelm-ii-1914",
+    "usedIn": ["1914:document-kaiser-an-das-deutsche-volk-1914-08-06"],
+    "how": "fetch",
+    "url": "https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/wilhelm-ii-rede-zum-kriegsbeginn-6-august-1914",
+    "checkedAt": "2026-12-29",
+    "checkedBy": "Claude Opus 5.6 (agent), for sand-4ft.10",
+    "context": "l rüsten. Man will nicht dulden, daß wir in entschlossener Treue zu unserem Bundesgenossen stehen, der um sein Ansehen als Großmacht kämpft und mit dessen Erniedrigung auch unsere Macht und Ehre verloren ist. Es muß denn das Schwert nun entscheiden. Mitten im Frieden überfällt uns der Feind. Darum auf zu den Waffen! Jedes Schwanken, jedes Zögern wäre Verrat am Vaterlande. Um Sein oder Nichtsein unseres Reiches handelt es sich, das unsere Väter sich neu gründeten. Um Sein oder Nichtsein deutscher Macht und deutschen Wesens. Wir werden uns wehren bis zum letzten Hauch von Mann und Roß. Und wir werden diesen Kampf bestehen, auch gegen eine Welt ",
+    "repeat": "agreed"
   }
 ]

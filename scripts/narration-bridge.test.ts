@@ -266,6 +266,8 @@ describe('exportProject', () => {
     beforeEach(() => {
       root = temp();
       cpSync(join('content/eras', ERA), join(root, 'eras', ERA), { recursive: true });
+      // The real era has recordings of its own to splice; each test lists the ones it means.
+      listSplices(root);
       out = join(root, 'project');
       exportProject({ era: ERA, out, root });
     });
@@ -710,6 +712,8 @@ describe('importProject', () => {
   beforeEach(() => {
     root = temp();
     cpSync(join('content/eras', ERA), join(root, 'eras', ERA), { recursive: true });
+    // The real era has recordings of its own to splice; each test lists the ones it means.
+    listSplices(root);
     // The real beats name their recordings; these start without, so wiring shows.
     const beats = join(root, 'eras', ERA, 'beats');
     for (const n of readdirSync(beats)) {

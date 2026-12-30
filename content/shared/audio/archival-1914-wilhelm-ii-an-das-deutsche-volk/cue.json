@@ -1,0 +1,32 @@
+{
+  "id": "cue:archival-1914-wilhelm-ii-an-das-deutsche-volk",
+  "title": "An das deutsche Volk (To the German People), read by Wilhelm II in 1918",
+  "file": "archival-1914-wilhelm-ii-an-das-deutsche-volk.wav",
+  "role": "archival",
+  "duration": 19.63,
+  "loop": false,
+  "provenance": {
+    "tool": "Recording by Wilhelm Doegen, 1918",
+    "generatedAt": "1918-01-10",
+    "licence": "Public domain: copyright expired"
+  },
+  "archivalClips": [
+    {
+      "id": "1914-wilhelm-ii-an-das-deutsche-volk",
+      "startSec": 0,
+      "endSec": 19.63,
+      "title": "An das deutsche Volk (To the German People), read by Wilhelm II in 1918",
+      "speaker": "Wilhelm II",
+      "date": "1918-01-10",
+      "source": "Wikimedia Commons; the recording held by the Deutsches Rundfunkarchiv",
+      "archiveUrl": "https://commons.wikimedia.org/wiki/File:Wilhelm_II_6-8-1914.ogg",
+      "licence": "Public domain: copyright expired",
+      "language": "de",
+      "transcript": "Es muß denn das Schwert nun entscheiden. Mitten im Frieden überfällt uns der Feind. Darum auf zu den Waffen! Jedes Schwanken, jedes Zögern wäre Verrat am Vaterlande.",
+      "translation": "So the sword must now decide. In the midst of peace the enemy falls upon us. Up, then, to arms! Any wavering, any hesitation would be treason to the fatherland."
+    }
+  ],
+  "credit": "Wilhelm II, recorded by Wilhelm Doegen, 10 January 1918. Deutsches Rundfunkarchiv, via Wikimedia Commons.",
+  "used_by": ["1914:document-kaiser-an-das-deutsche-volk-1914-08-06"],
+  "notes": "An extract from Wilhelm’s reading of the proclamation of 6 August 1914. Wikimedia Commons dates the file to 1914 and calls it a radio address; it is neither. German History in Documents and Images prints the date of recording as 10 January 1918, from the Deutsches Rundfunkarchiv, and the extract was matched by its spectrum to the recording there. The basis Commons gives is PD-old-auto-record-expired."
+}

@@ -1,18 +1,46 @@
 {
   "id": "cue:narration-1941-pearl-harbor-war-across-the-pacific",
   "title": "War across the Pacific",
-  "file": "narration-1941-pearl-harbor-war-across-the-pacific-b3f48b06.wav",
+  "file": "narration-1941-pearl-harbor-war-across-the-pacific-6a507047.wav",
   "role": "narration",
-  "duration": 70.49,
+  "duration": 99.27,
   "loop": false,
   "provenance": {
     "tool": "Audio Studio",
     "model": "VoxCPM2",
     "prompt": "The prose of 1941-pearl-harbor:beat-war-across-the-pacific, read as printed. Direction: measured documentary narration, unhurried and clear.",
     "voice": "Dave Tashner, cloned by VoxCPM2 from reference recordings Dave made, with the consent of Dave as owner of the voice",
-    "generatedAt": "2026-12-28",
-    "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software."
+    "generatedAt": "2026-12-30",
+    "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software. The archival recordings carry their own licences, under archivalClips."
   },
-  "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+  "archivalClips": [
+    {
+      "id": "fdr-date-which-will-live-in-infamy",
+      "startSec": 45.805,
+      "endSec": 59.905,
+      "title": "Roosevelt to Congress: “a date which will live in infamy”",
+      "speaker": "Franklin D. Roosevelt",
+      "date": "1941-12-08",
+      "source": "Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 6004 (NBC broadcast)",
+      "archiveUrl": "https://d.lib.msu.edu/vvl/3071",
+      "licence": "Public Domain Mark 1.0",
+      "transcript": "Yesterday, December 7, 1941—a date which will live in infamy—",
+      "language": "en"
+    },
+    {
+      "id": "fdr-last-night-japanese-forces-attacked",
+      "startSec": 61.205,
+      "endSec": 72.305,
+      "title": "Roosevelt to Congress: the attacks of the night before",
+      "speaker": "Franklin D. Roosevelt",
+      "date": "1941-12-08",
+      "source": "Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 6004 (NBC broadcast)",
+      "archiveUrl": "https://d.lib.msu.edu/vvl/3071",
+      "licence": "Public Domain Mark 1.0",
+      "transcript": "Last night Japanese forces attacked Hong Kong. Last night Japanese forces attacked Guam.",
+      "language": "en"
+    }
+  ],
+  "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable. Archival recordings: Roosevelt to Congress: “a date which will live in infamy” (Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 6004 (NBC broadcast)); Roosevelt to Congress: the attacks of the night before (Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 6004 (NBC broadcast)).",
   "used_by": ["1941-pearl-harbor:beat-war-across-the-pacific"]
 }

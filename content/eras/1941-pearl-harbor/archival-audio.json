@@ -1,0 +1,42 @@
+[
+  {
+    "id": "fdr-date-which-will-live-in-infamy",
+    "beatId": "1941-pearl-harbor:beat-war-across-the-pacific",
+    "afterTextMatch": "joint resolution declared that a state of war existed",
+    "file": "fdr-1941-12-08-msu-vvl-3071.wav",
+    "trimStartSec": 44.7,
+    "trimDurationSec": 14.1,
+    "vintageEq": true,
+    "gainOffsetDb": -1.0,
+    "fadeInSec": 0.3,
+    "fadeOutSec": 0.45,
+    "title": "Roosevelt to Congress: “a date which will live in infamy”",
+    "speaker": "Franklin D. Roosevelt",
+    "date": "1941-12-08",
+    "source": "Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 6004 (NBC broadcast)",
+    "archiveUrl": "https://d.lib.msu.edu/vvl/3071",
+    "licence": "Public Domain Mark 1.0",
+    "language": "en",
+    "transcript": "Yesterday, December 7, 1941—a date which will live in infamy—"
+  },
+  {
+    "id": "fdr-last-night-japanese-forces-attacked",
+    "beatId": "1941-pearl-harbor:beat-war-across-the-pacific",
+    "afterTextMatch": "joint resolution declared that a state of war existed",
+    "file": "fdr-1941-12-08-msu-vvl-3071.wav",
+    "trimStartSec": 221.6,
+    "trimDurationSec": 11.1,
+    "vintageEq": true,
+    "gainOffsetDb": -1.0,
+    "fadeInSec": 0.3,
+    "fadeOutSec": 0.45,
+    "title": "Roosevelt to Congress: the attacks of the night before",
+    "speaker": "Franklin D. Roosevelt",
+    "date": "1941-12-08",
+    "source": "Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 6004 (NBC broadcast)",
+    "archiveUrl": "https://d.lib.msu.edu/vvl/3071",
+    "licence": "Public Domain Mark 1.0",
+    "language": "en",
+    "transcript": "Last night Japanese forces attacked Hong Kong. Last night Japanese forces attacked Guam."
+  }
+]

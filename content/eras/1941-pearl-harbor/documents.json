@@ -88,5 +88,32 @@
         "note": "the ship's report; the excerpt is a selection, and the breaks between paragraphs mark what is omitted. The transcription drops the numbered-paragraph markers of the original, so none are shown"
       }
     ]
+  },
+  {
+    "id": "1941-pearl-harbor:document-day-of-infamy-address",
+    "title": "Address to Congress asking for a declaration of war on Japan",
+    "date": "1941-12-08",
+    "author": "person:roosevelt-franklin",
+    "kind": "speech",
+    "language": "en",
+    "excerpt": "Yesterday, December 7, 1941—a date which will live in infamy—the United States of America was suddenly and deliberately attacked by naval and air forces of the Empire of Japan. …\n\nYesterday the Japanese Government also launched an attack against Malaya.\n\nLast night Japanese forces attacked Hong Kong.\n\nLast night Japanese forces attacked Guam.\n\nLast night Japanese forces attacked the Philippine Islands. …\n\nNo matter how long it may take us to overcome this premeditated invasion, the American people in their righteous might will win through to absolute victory. …\n\nI ask that the Congress declare that since the unprovoked and dastardly attack by Japan on Sunday, December 7, 1941, a state of war has existed between the United States and the Japanese Empire.",
+    "archive": "SEN 77A-H1, Records of the United States Senate, Record Group 46, National Archives. The recording is Voice 6004 (DB6004), G. Robert Vincent Voice Library, Michigan State University Libraries.",
+    "audio": "cue:archival-1941-fdr-day-of-infamy-full",
+    "links": {
+      "people": ["person:roosevelt-franklin"],
+      "events": ["1941-pearl-harbor:event-united-states-declares-war"],
+      "places": ["place:washington-dc"]
+    },
+    "sources": [
+      {
+        "source": "source:nara-day-of-infamy-1941",
+        "note": "the National Archives Senate text, verbatim, with the elisions marked. Checked word for word against the broadcast, Roosevelt departs from it only in the salutation (omitting “and” before “of the House of Representatives”), which the recording’s transcript renders as heard"
+      },
+      {
+        "source": "source:peace-and-war-1943",
+        "pages": "839–840",
+        "note": "doc. 267, the text printed in the Department of State Bulletin, vol. V, p. 474, which differs from the spoken address in places"
+      }
+    ]
   }
 ]

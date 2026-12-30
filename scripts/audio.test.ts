@@ -634,4 +634,41 @@ describe('the cues in the tree', () => {
     // Loudness included: whatever came in, everything leaves at its role's.
     expect(indexProblems(cues, index)).toEqual([]);
   });
+
+  it('plays every recording an era lists in the reading of its beat', () => {
+    const eras = 'content/eras';
+    const cues = new Map(
+      dirs.map((d) => {
+        const c = Cue.parse(JSON.parse(readFileSync(join(AUDIO_ROOT, d, 'cue.json'), 'utf8')));
+        return [c.id, c] as const;
+      }),
+    );
+    const splices = readdirSync(eras).flatMap((era) => {
+      const file = join(eras, era, 'archival-audio.json');
+      return existsSync(file)
+        ? ArchivalSplice.array().parse(JSON.parse(readFileSync(file, 'utf8')))
+        : [];
+    });
+    expect(splices.length).toBeGreaterThan(0);
+    for (const s of splices) {
+      const reading = [...cues.values()].find(
+        (c) => c.role === 'narration' && c.used_by?.includes(s.beatId),
+      );
+      const heard = reading?.archivalClips?.find((c) => c.id === s.id);
+      expect(heard, `${s.id} is not in the narration of ${s.beatId}`).toMatchObject({
+        title: s.title,
+        speaker: s.speaker,
+        date: s.date,
+        archiveUrl: s.archiveUrl,
+        licence: s.licence,
+        transcript: s.transcript,
+      });
+      // The part heard is the part listed, whose transcript this is.
+      if (s.trimDurationSec !== undefined) {
+        expect(heard!.endSec - heard!.startSec).toBeCloseTo(s.trimDurationSec, 1);
+      }
+      // English, or with it.
+      expect(s.language === 'en' || Boolean(s.translation), s.id).toBe(true);
+    }
+  });
 });

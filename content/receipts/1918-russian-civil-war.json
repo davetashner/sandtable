@@ -24,5 +24,17 @@
     "context": "onenii i rasporiazhenii rabochego i krestian'skogo pravitel'stva, 1918, p. 789. The Council of People's Commissars, having heard the report of the Chairman of the All-Russian Extraordinary Commission for Combating Counter-revolution, Speculation and Crime about the activities of this Commission, finds: that in the present situation the safeguarding of the rear by means of terror is necessary; that it is necessary to send a greater number of responsible party comrades to the All-Russian Extraordinary Commission for Combating Counter-revolution, Speculation and Crime in order to strengthen its work and to introduce into it a more systematic character; that it is necessary to safeguard the Soviet Republic from class enemies by isolating them in concentration camps; that all persons associated with White Guard organizations, plots and rebellions are liable to be shot; that it is necessary to publish the names of all those shot and the reasons for shooting them. People's Commissar of Justice Kurskii Source: William Henry Chamberlin, The Russian Revolution, 1917-1921 (New York: T",
     "repeat": "agreed",
     "note": "Chamberlin's English translation as Seventeen Moments reproduces it. No page: the pack's README already records that the page numbers Seventeen Moments cites are to the New York edition of Chamberlin and do not correspond to the London edition this project read."
+  },
+  {
+    "id": "receipt:1919-lenin-appeal-to-the-red-army",
+    "quote": "Красная Армия сильна тем, что сознательно и единодушно идет в бой за крестьянскую землю, за власть рабочих и крестьян, за Советскую власть.",
+    "source": "source:wikisource-ru",
+    "usedIn": ["1918-russian-civil-war:document-lenin-appeal-to-the-red-army"],
+    "how": "fetch",
+    "url": "https://ru.wikisource.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BA_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B9_%D0%90%D1%80%D0%BC%D0%B8%D0%B8_(%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD)",
+    "checkedAt": "2026-12-29",
+    "checkedBy": "Claude Opus 5.6 (agent), for sand-4ft.10",
+    "context": " Армия сплотилась, поднялась, прогнала помещичьи войска и белогвардейских офицеров от Волги, отвоевала Ригу, отвоевала почти всю Украину, подходит к Одессе и к Ростову. Ещё немного усилий, ещё немного месяцев борьбы с врагом, и победа будет за нами. Красная Армия сильна тем, что сознательно и единодушно идет в бой за крестьянскую землю, за власть рабочих и крестьян, за Советскую власть. Красная Армия непобедима, ибо она объединила миллионы трудовых крестьян с рабочими, которые научились теперь бороться, научились товарищеской дисциплине, не падают духом, закаляются после небольших поражений, с",
+    "repeat": "agreed"
   }
 ]
