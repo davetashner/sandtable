@@ -1,16 +1,160 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "base": "/assets/audio/",
   "entries": [
+    {
+      "id": "cue:archival-1914-wilhelm-ii-an-das-deutsche-volk",
+      "dir": "archival-1914-wilhelm-ii-an-das-deutsche-volk",
+      "title": "An das deutsche Volk (To the German People), read by Wilhelm II in 1918",
+      "role": "archival",
+      "loop": false,
+      "mixDb": 0,
+      "credit": "Wilhelm II, recorded by Wilhelm Doegen, 10 January 1918. Deutsches Rundfunkarchiv, via Wikimedia Commons.",
+      "licence": "Public domain: copyright expired",
+      "archivalClips": [
+        {
+          "id": "1914-wilhelm-ii-an-das-deutsche-volk",
+          "startSec": 0,
+          "endSec": 19.63,
+          "title": "An das deutsche Volk (To the German People), read by Wilhelm II in 1918",
+          "speaker": "Wilhelm II",
+          "date": "1918-01-10",
+          "source": "Wikimedia Commons; the recording held by the Deutsches Rundfunkarchiv",
+          "archiveUrl": "https://commons.wikimedia.org/wiki/File:Wilhelm_II_6-8-1914.ogg",
+          "licence": "Public domain: copyright expired",
+          "transcript": "Es muß denn das Schwert nun entscheiden. Mitten im Frieden überfällt uns der Feind. Darum auf zu den Waffen! Jedes Schwanken, jedes Zögern wäre Verrat am Vaterlande.",
+          "language": "de",
+          "translation": "So the sword must now decide. In the midst of peace the enemy falls upon us. Up, then, to arms! Any wavering, any hesitation would be treason to the fatherland."
+        }
+      ],
+      "duration": 19.63,
+      "sources": [
+        {
+          "src": "archival-1914-wilhelm-ii-an-das-deutsche-volk/.derived/archival-1914-wilhelm-ii-an-das-deutsche-volk.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 221928
+        },
+        {
+          "src": "archival-1914-wilhelm-ii-an-das-deutsche-volk/.derived/archival-1914-wilhelm-ii-an-das-deutsche-volk.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 316656
+        }
+      ],
+      "present": true,
+      "loudness": {
+        "inputLufs": -25.15,
+        "outputLufs": -15.9,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:archival-1919-lenin-appeal-to-the-red-army",
+      "dir": "archival-1919-lenin-appeal-to-the-red-army",
+      "title": "An Appeal to the Red Army",
+      "role": "archival",
+      "loop": false,
+      "mixDb": 0,
+      "credit": "V. I. Lenin, end of March 1919. Tsentropechat gramophone recording, G. Robert Vincent Voice Library, Michigan State University Libraries (Voice 4294, Public Domain Mark 1.0).",
+      "licence": "Public Domain Mark 1.0",
+      "archivalClips": [
+        {
+          "id": "1919-lenin-appeal-to-the-red-army",
+          "startSec": 0,
+          "endSec": 263.8,
+          "title": "An Appeal to the Red Army",
+          "speaker": "Vladimir Lenin",
+          "date": "1919-03",
+          "source": "Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 4294 (Tsentropechat gramophone recording)",
+          "archiveUrl": "https://d.lib.msu.edu/vvl/2716",
+          "licence": "Public Domain Mark 1.0",
+          "transcript": "Товарищи красноармейцы! Капиталисты Англии, Америки, Франции ведут войну против России. Они мстят Советской рабочей и крестьянской республике за то, что она свергла власть помещиков и капиталистов и дала тем пример для всех народов земли. Капиталисты Англии, Франции, Америки помогают деньгами и военными припасами русским помещикам, которые ведут против Советской власти войска из Сибири, с Дона, Северного Кавказа, желая восстановить власть царя, власть помещиков, власть капиталистов. Нет. Этому не бывать. Красная Армия сплотилась, поднялась, прогнала помещичьи войска и белогвардейских офицеров от Волги, отвоевала Ригу, отвоевала почти всю Украину, подходит к Одессе и к Ростову. Ещё немного усилий, ещё немного месяцев борьбы с врагом, и победа будет за нами. Красная Армия сильна тем, что сознательно и единодушно идет в бой за крестьянскую землю, за власть рабочих и крестьян, за Советскую власть. Красная Армия непобедима, ибо она объединила миллионы трудовых крестьян с рабочими, которые научились теперь бороться, научились товарищеской дисциплине, не падают духом, закаляются после небольших поражений, смелее и смелее идут на врага, зная, что близко полное его поражение. Товарищи красноармейцы! Союз рабочих и крестьян в Красной Армии — прочен, тесен, нерасторжим. Кулаки и очень богатые крестьяне пытаются устраивать восстания против Советской власти, но их ничтожное меньшинство. Не надолго и редко удается им обмануть крестьян. Крестьяне знают, что только в союзе с рабочими одолеют они помещиков. Иногда называют себя коммунистами в деревнях худшие враги рабочего народа, насильники, прилипшие к власти ради корыстных целей и действующие обманом, позволяющие себе несправедливости и обиды против среднего крестьянина. Рабоче-крестьянское правительство твёрдо решило бороться с такими людьми и очистить от них деревню. Средний крестьянин не враг, а друг рабочего, друг Советской власти. К среднему крестьянину сознательные рабочие и действительно советские люди относятся как к товарищу. Средний крестьянин не грабит чужого труда, не наживается на чужой счет, как кулаки, средний крестьянин трудится сам, живёт своим трудом. Советская власть подавит кулаков, очистит деревню от тех, кто несправедливо относится к средним крестьянам, проведёт во что бы то ни стало союз рабочих со всем трудящимся крестьянством — и с беднейшим и с средним. Этот союз растёт во всём мире. Революция близится, нарастает везде. На днях она победила в Венгрии. В Венгрии установлена Советская власть — рабочее правительство. К этому неминуемо придут все народы. Товарищи красноармейцы! Стойте крепко, стойко, дружно! Смело вперёд против врага! За нами будет победа. Власть помещиков и капиталистов, сломленная в России, будет побеждена во всем мире!",
+          "language": "ru",
+          "translation": "Comrades, Red Army men! The capitalists of Britain, America and France are waging war on Russia. They are taking revenge on the Soviet workers' and peasants' republic because it overthrew the power of the landowners and capitalists and so set an example to all the peoples of the earth. The capitalists of Britain, France and America are helping, with money and war supplies, the Russian landowners who are leading troops against Soviet power from Siberia, the Don and the North Caucasus, wanting to restore the power of the tsar, the power of the landowners, the power of the capitalists. No. This shall not be. The Red Army has closed its ranks, has risen, has driven the landowners' troops and the White Guard officers from the Volga, has won back Riga, has won back almost all of Ukraine, and is drawing near to Odessa and Rostov. A little more effort, a few more months of struggle with the enemy, and victory will be ours. The Red Army is strong because it goes into battle consciously and with one mind, for the peasants' land, for the power of the workers and peasants, for Soviet power. The Red Army is invincible, for it has united millions of working peasants with the workers, who have now learned to fight, have learned comradely discipline, do not lose heart, are steeled by small defeats, and go more and more boldly against the enemy, knowing that his complete defeat is near. Comrades, Red Army men! The alliance of the workers and peasants in the Red Army is firm, close, indissoluble. The kulaks and the very rich peasants are trying to stage risings against Soviet power, but they are a tiny minority. Seldom, and not for long, do they manage to deceive the peasants. The peasants know that only in alliance with the workers will they overcome the landowners. Sometimes those who call themselves Communists in the villages are the worst enemies of the working people, bullies who have attached themselves to power for selfish ends and who act by deceit, allowing themselves injustices and wrongs against the middle peasant. The workers' and peasants' government has firmly decided to fight such people and to clear the villages of them. The middle peasant is not an enemy but a friend of the worker, a friend of Soviet power. Class-conscious workers and true Soviet people treat the middle peasant as a comrade. The middle peasant does not rob others of their labour and does not grow rich at others' expense, as the kulaks do; the middle peasant works for himself and lives by his own labour. Soviet power will crush the kulaks, will clear the villages of those who treat the middle peasants unjustly, and will carry through, come what may, the alliance of the workers with all the working peasantry, both the poorest and the middle. This alliance is growing all over the world. The revolution is approaching, it is growing everywhere. The other day it was victorious in Hungary. In Hungary Soviet power, a workers' government, has been established. All peoples will inevitably come to this. Comrades, Red Army men! Stand firm, steadfast, together! Forward boldly against the enemy! Victory will be ours. The power of the landowners and capitalists, broken in Russia, will be defeated throughout the world!"
+        }
+      ],
+      "duration": 263.8,
+      "sources": [
+        {
+          "src": "archival-1919-lenin-appeal-to-the-red-army/.derived/archival-1919-lenin-appeal-to-the-red-army.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 2991737
+        },
+        {
+          "src": "archival-1919-lenin-appeal-to-the-red-army/.derived/archival-1919-lenin-appeal-to-the-red-army.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 4270823
+        }
+      ],
+      "present": true,
+      "loudness": {
+        "inputLufs": -15.5,
+        "outputLufs": -16,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:archival-1941-fdr-day-of-infamy-full",
+      "dir": "archival-1941-fdr-day-of-infamy-full",
+      "title": "Roosevelt’s address to Congress, 8 December 1941",
+      "role": "archival",
+      "loop": false,
+      "mixDb": 0,
+      "credit": "Franklin D. Roosevelt, 8 December 1941. NBC broadcast recording, G. Robert Vincent Voice Library, Michigan State University Libraries (Voice 6004, Public Domain Mark 1.0).",
+      "licence": "Public Domain Mark 1.0",
+      "archivalClips": [
+        {
+          "id": "1941-fdr-day-of-infamy-full",
+          "startSec": 0,
+          "endSec": 438,
+          "title": "Roosevelt’s address to Congress, 8 December 1941",
+          "speaker": "Franklin D. Roosevelt",
+          "date": "1941-12-08",
+          "source": "Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 6004 (NBC broadcast)",
+          "archiveUrl": "https://d.lib.msu.edu/vvl/3071",
+          "licence": "Public Domain Mark 1.0",
+          "transcript": "Mr. Vice President, Mr. Speaker, members of the Senate, of the House of Representatives: Yesterday, December 7, 1941—a date which will live in infamy—the United States of America was suddenly and deliberately attacked by naval and air forces of the Empire of Japan. The United States was at peace with that Nation and, at the solicitation of Japan, was still in conversation with its Government and its Emperor looking toward the maintenance of peace in the Pacific. Indeed, one hour after Japanese air squadrons had commenced bombing in the American Island of Oahu, the Japanese Ambassador to the United States and his colleague delivered to our Secretary of State a formal reply to a recent American message. And while this reply stated that it seemed useless to continue the existing diplomatic negotiations, it contained no threat or hint of war or of armed attack. It will be recorded that the distance of Hawaii from Japan makes it obvious that the attack was deliberately planned many days or even weeks ago. During the intervening time the Japanese Government has deliberately sought to deceive the United States by false statements and expressions of hope for continued peace. The attack yesterday on the Hawaiian Islands has caused severe damage to American naval and military forces. I regret to tell you that very many American lives have been lost. In addition American ships have been reported torpedoed on the high seas between San Francisco and Honolulu. Yesterday the Japanese Government also launched an attack against Malaya. Last night Japanese forces attacked Hong Kong. Last night Japanese forces attacked Guam. Last night Japanese forces attacked the Philippine Islands. Last night the Japanese attacked Wake Island. And this morning the Japanese attacked Midway Island. Japan has, therefore, undertaken a surprise offensive extending throughout the Pacific area. The facts of yesterday and today speak for themselves. The people of the United States have already formed their opinions and well understand the implications to the very life and safety of our Nation. As Commander in Chief of the Army and Navy I have directed that all measures be taken for our defense. But always will our whole Nation remember the character of the onslaught against us. No matter how long it may take us to overcome this premeditated invasion, the American people in their righteous might will win through to absolute victory. I believe that I interpret the will of the Congress and of the people when I assert that we will not only defend ourselves to the uttermost but will make it very certain that this form of treachery shall never again endanger us. Hostilities exist. There is no blinking at the fact that our people, our territory, and our interests are in grave danger. With confidence in our armed forces—with the unbounding determination of our people—we will gain the inevitable triumph—so help us God. I ask that the Congress declare that since the unprovoked and dastardly attack by Japan on Sunday, December 7, 1941, a state of war has existed between the United States and the Japanese Empire.",
+          "language": "en"
+        }
+      ],
+      "duration": 438,
+      "sources": [
+        {
+          "src": "archival-1941-fdr-day-of-infamy-full/.derived/archival-1941-fdr-day-of-infamy-full.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 6317587
+        },
+        {
+          "src": "archival-1941-fdr-day-of-infamy-full/.derived/archival-1941-fdr-day-of-infamy-full.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 7089022
+        }
+      ],
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.59,
+        "outputLufs": -16,
+        "targetLufs": -16
+      }
+    },
     {
       "id": "cue:forty-days",
       "dir": "forty-days",
       "title": "The Clockwork Minute",
       "letter": "A",
       "role": "cue",
-      "duration": 139.2,
       "loop": true,
       "mixDb": 0,
+      "credit": "Music: “The Clockwork Minute”, generated with Suno for Sandtable, 2026.",
+      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
+      "key": "D minor",
+      "bpm": 60,
+      "duration": 139.2,
       "sources": [
         {
           "src": "forty-days/.derived/the-clockwork-minute.opus",
@@ -25,10 +169,6 @@
           "bytes": 2269991
         }
       ],
-      "credit": "Music: “The Clockwork Minute”, generated with Suno for Sandtable, 2026.",
-      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
-      "key": "D minor",
-      "bpm": 60,
       "present": true,
       "loudness": {
         "inputLufs": -14.38,
@@ -42,9 +182,13 @@
       "title": "Ground",
       "letter": "G",
       "role": "cue",
-      "duration": 229.2,
       "loop": true,
       "mixDb": 0,
+      "credit": "Music: “Ground”, generated with Suno for Sandtable, 2026.",
+      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
+      "key": "D (no third)",
+      "bpm": 50,
+      "duration": 229.2,
       "sources": [
         {
           "src": "ground/.derived/ground.opus",
@@ -59,10 +203,6 @@
           "bytes": 3726669
         }
       ],
-      "credit": "Music: “Ground”, generated with Suno for Sandtable, 2026.",
-      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
-      "key": "D (no third)",
-      "bpm": 50,
       "present": true,
       "loudness": {
         "inputLufs": -13.66,
@@ -76,9 +216,13 @@
       "title": "Iron and Rails",
       "letter": "D",
       "role": "cue",
-      "duration": 127.92,
       "loop": true,
       "mixDb": 0,
+      "credit": "Music: “Iron and Rails”, generated with Suno for Sandtable, 2026.",
+      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
+      "key": "D minor",
+      "bpm": 72,
+      "duration": 127.92,
       "sources": [
         {
           "src": "iron-and-rails/.derived/iron-and-rails.opus",
@@ -93,10 +237,6 @@
           "bytes": 2088422
         }
       ],
-      "credit": "Music: “Iron and Rails”, generated with Suno for Sandtable, 2026.",
-      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
-      "key": "D minor",
-      "bpm": 72,
       "present": true,
       "loudness": {
         "inputLufs": -13.18,
@@ -110,9 +250,13 @@
       "title": "The Long Road South",
       "letter": "E",
       "role": "cue",
-      "duration": 198.48,
       "loop": true,
       "mixDb": 0,
+      "credit": "Music: “The Long Road South”, generated with Suno for Sandtable, 2026.",
+      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
+      "key": "D minor",
+      "bpm": 54,
+      "duration": 198.48,
       "sources": [
         {
           "src": "long-road-south/.derived/the-long-road-south.opus",
@@ -127,10 +271,6 @@
           "bytes": 3222790
         }
       ],
-      "credit": "Music: “The Long Road South”, generated with Suno for Sandtable, 2026.",
-      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
-      "key": "D minor",
-      "bpm": 54,
       "present": true,
       "loudness": {
         "inputLufs": -16.45,
@@ -143,9 +283,11 @@
       "dir": "narration-1914-schlieffen-marne-aisne",
       "title": "Retreat to the Aisne",
       "role": "narration",
-      "duration": 46.66,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 46.66,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-aisne/.derived/narration-1914-schlieffen-marne-aisne-2940bf30.opus",
@@ -160,8 +302,6 @@
           "bytes": 740748
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.72,
@@ -174,9 +314,11 @@
       "dir": "narration-1914-schlieffen-marne-aisne-entrenchment",
       "title": "Digging in on the Aisne",
       "role": "narration",
-      "duration": 56,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 56,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-aisne-entrenchment/.derived/narration-1914-schlieffen-marne-aisne-entrenchment-dba54da4.opus",
@@ -191,8 +333,6 @@
           "bytes": 890029
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.7,
@@ -205,9 +345,11 @@
       "dir": "narration-1914-schlieffen-marne-armies-change-ends",
       "title": "The move to Flanders",
       "role": "narration",
-      "duration": 54.42,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 54.42,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-armies-change-ends/.derived/narration-1914-schlieffen-marne-armies-change-ends-6794117c.opus",
@@ -222,8 +364,6 @@
           "bytes": 865212
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.76,
@@ -236,9 +376,11 @@
       "dir": "narration-1914-schlieffen-marne-frontiers",
       "title": "The Battle of the Frontiers",
       "role": "narration",
-      "duration": 79.38,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 79.38,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-frontiers/.derived/narration-1914-schlieffen-marne-frontiers-cb3262c7.opus",
@@ -253,8 +395,6 @@
           "bytes": 1264654
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.66,
@@ -267,9 +407,11 @@
       "dir": "narration-1914-schlieffen-marne-gheluvelt",
       "title": "Gheluvelt and the end of the old army",
       "role": "narration",
-      "duration": 57.51,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 57.51,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-gheluvelt/.derived/narration-1914-schlieffen-marne-gheluvelt-fb8981d7.opus",
@@ -284,8 +426,6 @@
           "bytes": 917417
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.66,
@@ -298,9 +438,11 @@
       "dir": "narration-1914-schlieffen-marne-great-retreat",
       "title": "The Great Retreat and Kluck's turn east of Paris",
       "role": "narration",
-      "duration": 74.92,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 74.92,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-great-retreat/.derived/narration-1914-schlieffen-marne-great-retreat-ea803ca2.opus",
@@ -315,8 +457,6 @@
           "bytes": 1188023
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.84,
@@ -329,9 +469,11 @@
       "dir": "narration-1914-schlieffen-marne-last-corner-of-belgium",
       "title": "The last corner of Belgium",
       "role": "narration",
-      "duration": 50.85,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 50.85,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-last-corner-of-belgium/.derived/narration-1914-schlieffen-marne-last-corner-of-belgium-f5a99562.opus",
@@ -346,8 +488,6 @@
           "bytes": 808539
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.79,
@@ -360,9 +500,11 @@
       "dir": "narration-1914-schlieffen-marne-liege",
       "title": "Liège holds — for eleven days",
       "role": "narration",
-      "duration": 61.34,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 61.34,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-liege/.derived/narration-1914-schlieffen-marne-liege-ab3716c7.opus",
@@ -377,8 +519,6 @@
           "bytes": 978927
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.78,
@@ -391,9 +531,11 @@
       "dir": "narration-1914-schlieffen-marne-marne",
       "title": "The Battle of the Marne",
       "role": "narration",
-      "duration": 66.73,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 66.73,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-marne/.derived/narration-1914-schlieffen-marne-marne-528d4632.opus",
@@ -408,8 +550,6 @@
           "bytes": 1062741
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.86,
@@ -422,28 +562,44 @@
       "dir": "narration-1914-schlieffen-marne-mobilization",
       "title": "Mobilization and the march into Belgium",
       "role": "narration",
-      "duration": 53.59,
       "loop": false,
       "mixDb": 0,
-      "sources": [
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable. Archival recordings: An das deutsche Volk (To the German People), read by Wilhelm II in 1918 (Wikimedia Commons; the recording held by the Deutsches Rundfunkarchiv).",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software. The archival recordings carry their own licences, under archivalClips.",
+      "archivalClips": [
         {
-          "src": "narration-1914-schlieffen-marne-mobilization/.derived/narration-1914-schlieffen-marne-mobilization-0f79910d.opus",
-          "type": "audio/ogg; codecs=opus",
-          "bitrateKbps": 96,
-          "bytes": 893762
-        },
-        {
-          "src": "narration-1914-schlieffen-marne-mobilization/.derived/narration-1914-schlieffen-marne-mobilization-0f79910d.m4a",
-          "type": "audio/mp4; codecs=mp4a.40.2",
-          "bitrateKbps": 128,
-          "bytes": 853004
+          "id": "wilhelm-ii-an-das-deutsche-volk",
+          "startSec": 47.371,
+          "endSec": 59.971,
+          "title": "An das deutsche Volk (To the German People), read by Wilhelm II in 1918",
+          "speaker": "Wilhelm II",
+          "date": "1918-01-10",
+          "source": "Wikimedia Commons; the recording held by the Deutsches Rundfunkarchiv",
+          "archiveUrl": "https://commons.wikimedia.org/wiki/File:Wilhelm_II_6-8-1914.ogg",
+          "licence": "Public domain: copyright expired",
+          "transcript": "Es muß denn das Schwert nun entscheiden. Mitten im Frieden überfällt uns der Feind. Darum auf zu den Waffen!",
+          "language": "de",
+          "translation": "So the sword must now decide. In the midst of peace the enemy falls upon us. Up, then, to arms!"
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 82.84,
+      "sources": [
+        {
+          "src": "narration-1914-schlieffen-marne-mobilization/.derived/narration-1914-schlieffen-marne-mobilization-eac1aae2.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1299083
+        },
+        {
+          "src": "narration-1914-schlieffen-marne-mobilization/.derived/narration-1914-schlieffen-marne-mobilization-eac1aae2.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1321452
+        }
+      ],
       "present": true,
       "loudness": {
-        "inputLufs": -16.66,
+        "inputLufs": -16.58,
         "outputLufs": -16.1,
         "targetLufs": -16
       }
@@ -453,9 +609,11 @@
       "dir": "narration-1914-schlieffen-marne-reaching-north",
       "title": "The Race to the Sea",
       "role": "narration",
-      "duration": 54.21,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 54.21,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-reaching-north/.derived/narration-1914-schlieffen-marne-reaching-north-4c607b57.opus",
@@ -470,8 +628,6 @@
           "bytes": 860935
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.64,
@@ -484,9 +640,11 @@
       "dir": "narration-1914-schlieffen-marne-sambre-mons-retreat",
       "title": "Charleroi, Mons, and the order to fall back",
       "role": "narration",
-      "duration": 60.74,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 60.74,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-sambre-mons-retreat/.derived/narration-1914-schlieffen-marne-sambre-mons-retreat-d5f22a53.opus",
@@ -501,8 +659,6 @@
           "bytes": 964228
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.59,
@@ -515,9 +671,11 @@
       "dir": "narration-1914-schlieffen-marne-the-line",
       "title": "Seven hundred kilometres without a flank",
       "role": "narration",
-      "duration": 63.44,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 63.44,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-the-line/.derived/narration-1914-schlieffen-marne-the-line-a7a4f262.opus",
@@ -532,8 +690,6 @@
           "bytes": 1011063
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.53,
@@ -546,9 +702,11 @@
       "dir": "narration-1914-schlieffen-marne-the-sea-let-in",
       "title": "The sea let in",
       "role": "narration",
-      "duration": 57.41,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 57.41,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-the-sea-let-in/.derived/narration-1914-schlieffen-marne-the-sea-let-in-c1278fa7.opus",
@@ -563,8 +721,6 @@
           "bytes": 916103
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.7,
@@ -577,9 +733,11 @@
       "dir": "narration-1914-schlieffen-marne-twenty-second-august",
       "title": "22 August: the bloodiest day",
       "role": "narration",
-      "duration": 75.09,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 75.09,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-twenty-second-august/.derived/narration-1914-schlieffen-marne-twenty-second-august-d9bd00d6.opus",
@@ -594,8 +752,6 @@
           "bytes": 1191945
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.91,
@@ -608,9 +764,11 @@
       "dir": "narration-1914-schlieffen-marne-ultimatum-to-belgium",
       "title": "The ultimatum to Belgium",
       "role": "narration",
-      "duration": 53.93,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 53.93,
       "sources": [
         {
           "src": "narration-1914-schlieffen-marne-ultimatum-to-belgium/.derived/narration-1914-schlieffen-marne-ultimatum-to-belgium-d7fafd55.opus",
@@ -625,11 +783,56 @@
           "bytes": 860276
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -16.79,
+        "outputLufs": -16.2,
+        "targetLufs": -16
+      }
+    },
+    {
+      "id": "cue:narration-1918-russian-civil-war-the-year-of-the-whites",
+      "dir": "narration-1918-russian-civil-war-the-year-of-the-whites",
+      "title": "The White offensives of 1919",
+      "role": "narration",
+      "loop": false,
+      "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable. Archival recordings: An Appeal to the Red Army (Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 4294 (Tsentropechat gramophone recording)).",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software. The archival recordings carry their own licences, under archivalClips.",
+      "archivalClips": [
+        {
+          "id": "lenin-appeal-to-the-red-army",
+          "startSec": 31.931,
+          "endSec": 43.331,
+          "title": "An Appeal to the Red Army",
+          "speaker": "Vladimir Lenin",
+          "date": "1919-03",
+          "source": "Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 4294 (Tsentropechat gramophone recording)",
+          "archiveUrl": "https://d.lib.msu.edu/vvl/2716",
+          "licence": "Public Domain Mark 1.0",
+          "transcript": "Красная Армия сильна тем, что сознательно и единодушно идет в бой за крестьянскую землю, за власть рабочих и крестьян, за Советскую власть.",
+          "language": "ru",
+          "translation": "The Red Army is strong because it goes into battle consciously and with one mind, for the peasants' land, for the power of the workers and peasants, for Soviet power."
+        }
+      ],
+      "duration": 111.43,
+      "sources": [
+        {
+          "src": "narration-1918-russian-civil-war-the-year-of-the-whites/.derived/narration-1918-russian-civil-war-the-year-of-the-whites-5546ebc2.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1769780
+        },
+        {
+          "src": "narration-1918-russian-civil-war-the-year-of-the-whites/.derived/narration-1918-russian-civil-war-the-year-of-the-whites-5546ebc2.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1776371
+        }
+      ],
+      "present": true,
+      "loudness": {
+        "inputLufs": -16.7,
         "outputLufs": -16.2,
         "targetLufs": -16
       }
@@ -639,9 +842,11 @@
       "dir": "narration-1941-pearl-harbor-0755",
       "title": "The first wave over Oahu",
       "role": "narration",
-      "duration": 77.41,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 77.41,
       "sources": [
         {
           "src": "narration-1941-pearl-harbor-0755/.derived/narration-1941-pearl-harbor-0755-1426edb0.opus",
@@ -656,8 +861,6 @@
           "bytes": 1145864
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -24.61,
@@ -670,9 +873,11 @@
       "dir": "narration-1941-pearl-harbor-hypothetical-the-third-strike",
       "title": "Hypothetical: a third strike on the base",
       "role": "narration",
-      "duration": 91.32,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 91.32,
       "sources": [
         {
           "src": "narration-1941-pearl-harbor-hypothetical-the-third-strike/.derived/narration-1941-pearl-harbor-hypothetical-the-third-strike-10d69290.opus",
@@ -687,8 +892,6 @@
           "bytes": 1335386
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -25.48,
@@ -701,9 +904,11 @@
       "dir": "narration-1941-pearl-harbor-nagumo-turns-north",
       "title": "Nagumo turns north",
       "role": "narration",
-      "duration": 68.24,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 68.24,
       "sources": [
         {
           "src": "narration-1941-pearl-harbor-nagumo-turns-north/.derived/narration-1941-pearl-harbor-nagumo-turns-north-f756d2f3.opus",
@@ -718,8 +923,6 @@
           "bytes": 1013111
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -25.14,
@@ -732,9 +935,11 @@
       "dir": "narration-1941-pearl-harbor-one-oclock-in-washington",
       "title": "One o'clock in Washington",
       "role": "narration",
-      "duration": 84.5,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 84.5,
       "sources": [
         {
           "src": "narration-1941-pearl-harbor-one-oclock-in-washington/.derived/narration-1941-pearl-harbor-one-oclock-in-washington-773090b1.opus",
@@ -749,8 +954,6 @@
           "bytes": 1244397
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -25.26,
@@ -763,9 +966,11 @@
       "dir": "narration-1941-pearl-harbor-second-wave-over-oahu",
       "title": "Doris Miller and the second wave",
       "role": "narration",
-      "duration": 75.77,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 75.77,
       "sources": [
         {
           "src": "narration-1941-pearl-harbor-second-wave-over-oahu/.derived/narration-1941-pearl-harbor-second-wave-over-oahu-08acf06c.opus",
@@ -780,8 +985,6 @@
           "bytes": 1115606
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -25.25,
@@ -794,9 +997,11 @@
       "dir": "narration-1941-pearl-harbor-the-attack-on-pearl-harbor",
       "title": "The attack on Pearl Harbor",
       "role": "narration",
-      "duration": 80.15,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 80.15,
       "sources": [
         {
           "src": "narration-1941-pearl-harbor-the-attack-on-pearl-harbor/.derived/narration-1941-pearl-harbor-the-attack-on-pearl-harbor-f02e67e9.opus",
@@ -811,8 +1016,6 @@
           "bytes": 1182976
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -25.33,
@@ -825,9 +1028,11 @@
       "dir": "narration-1941-pearl-harbor-the-boat-from-hiryu",
       "title": "The boat from Hiryū",
       "role": "narration",
-      "duration": 68.95,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 68.95,
       "sources": [
         {
           "src": "narration-1941-pearl-harbor-the-boat-from-hiryu/.derived/narration-1941-pearl-harbor-the-boat-from-hiryu-a3a28d98.opus",
@@ -842,8 +1047,6 @@
           "bytes": 1030778
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -24.94,
@@ -856,9 +1059,11 @@
       "dir": "narration-1941-pearl-harbor-the-northern-route",
       "title": "The northern route",
       "role": "narration",
-      "duration": 70.83,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 70.83,
       "sources": [
         {
           "src": "narration-1941-pearl-harbor-the-northern-route/.derived/narration-1941-pearl-harbor-the-northern-route-ef1b0aeb.opus",
@@ -873,8 +1078,6 @@
           "bytes": 1051425
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -24.41,
@@ -887,9 +1090,11 @@
       "dir": "narration-1941-pearl-harbor-the-rest-of-the-day",
       "title": "From Malaya to Wake",
       "role": "narration",
-      "duration": 72.32,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 72.32,
       "sources": [
         {
           "src": "narration-1941-pearl-harbor-the-rest-of-the-day/.derived/narration-1941-pearl-harbor-the-rest-of-the-day-9dd8059b.opus",
@@ -904,8 +1109,6 @@
           "bytes": 1059569
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -24.81,
@@ -918,9 +1121,11 @@
       "dir": "narration-1941-pearl-harbor-the-run-in",
       "title": "The run south to Oahu",
       "role": "narration",
-      "duration": 75.43,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 75.43,
       "sources": [
         {
           "src": "narration-1941-pearl-harbor-the-run-in/.derived/narration-1941-pearl-harbor-the-run-in-62c978bb.opus",
@@ -935,8 +1140,6 @@
           "bytes": 1101351
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -26.1,
@@ -949,9 +1152,11 @@
       "dir": "narration-1941-pearl-harbor-the-six-months",
       "title": "Six months to Midway",
       "role": "narration",
-      "duration": 80.9,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 80.9,
       "sources": [
         {
           "src": "narration-1941-pearl-harbor-the-six-months/.derived/narration-1941-pearl-harbor-the-six-months-2202c703.opus",
@@ -966,8 +1171,6 @@
           "bytes": 1205446
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -24.81,
@@ -980,9 +1183,11 @@
       "dir": "narration-1941-pearl-harbor-the-two-clocks",
       "title": "The fleet sails before the American note",
       "role": "narration",
-      "duration": 76.75,
       "loop": false,
       "mixDb": 0,
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 76.75,
       "sources": [
         {
           "src": "narration-1941-pearl-harbor-the-two-clocks/.derived/narration-1941-pearl-harbor-the-two-clocks-f10d86e9.opus",
@@ -997,8 +1202,6 @@
           "bytes": 1139765
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
       "present": true,
       "loudness": {
         "inputLufs": -24.89,
@@ -1011,29 +1214,57 @@
       "dir": "narration-1941-pearl-harbor-war-across-the-pacific",
       "title": "War across the Pacific",
       "role": "narration",
-      "duration": 70.49,
       "loop": false,
       "mixDb": 0,
-      "sources": [
+      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable. Archival recordings: Roosevelt to Congress: “a date which will live in infamy” (Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 6004 (NBC broadcast)); Roosevelt to Congress: the attacks of the night before (Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 6004 (NBC broadcast)).",
+      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software. The archival recordings carry their own licences, under archivalClips.",
+      "archivalClips": [
         {
-          "src": "narration-1941-pearl-harbor-war-across-the-pacific/.derived/narration-1941-pearl-harbor-war-across-the-pacific-b3f48b06.opus",
-          "type": "audio/ogg; codecs=opus",
-          "bitrateKbps": 96,
-          "bytes": 1232657
+          "id": "fdr-date-which-will-live-in-infamy",
+          "startSec": 45.805,
+          "endSec": 59.905,
+          "title": "Roosevelt to Congress: “a date which will live in infamy”",
+          "speaker": "Franklin D. Roosevelt",
+          "date": "1941-12-08",
+          "source": "Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 6004 (NBC broadcast)",
+          "archiveUrl": "https://d.lib.msu.edu/vvl/3071",
+          "licence": "Public Domain Mark 1.0",
+          "transcript": "Yesterday, December 7, 1941—a date which will live in infamy—",
+          "language": "en"
         },
         {
-          "src": "narration-1941-pearl-harbor-war-across-the-pacific/.derived/narration-1941-pearl-harbor-war-across-the-pacific-b3f48b06.m4a",
-          "type": "audio/mp4; codecs=mp4a.40.2",
-          "bitrateKbps": 128,
-          "bytes": 1049116
+          "id": "fdr-last-night-japanese-forces-attacked",
+          "startSec": 61.205,
+          "endSec": 72.305,
+          "title": "Roosevelt to Congress: the attacks of the night before",
+          "speaker": "Franklin D. Roosevelt",
+          "date": "1941-12-08",
+          "source": "Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 6004 (NBC broadcast)",
+          "archiveUrl": "https://d.lib.msu.edu/vvl/3071",
+          "licence": "Public Domain Mark 1.0",
+          "transcript": "Last night Japanese forces attacked Hong Kong. Last night Japanese forces attacked Guam.",
+          "language": "en"
         }
       ],
-      "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable.",
-      "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software.",
+      "duration": 99.27,
+      "sources": [
+        {
+          "src": "narration-1941-pearl-harbor-war-across-the-pacific/.derived/narration-1941-pearl-harbor-war-across-the-pacific-6a507047.opus",
+          "type": "audio/ogg; codecs=opus",
+          "bitrateKbps": 96,
+          "bytes": 1579077
+        },
+        {
+          "src": "narration-1941-pearl-harbor-war-across-the-pacific/.derived/narration-1941-pearl-harbor-war-across-the-pacific-6a507047.m4a",
+          "type": "audio/mp4; codecs=mp4a.40.2",
+          "bitrateKbps": 128,
+          "bytes": 1458140
+        }
+      ],
       "present": true,
       "loudness": {
-        "inputLufs": -24.46,
-        "outputLufs": -17.3,
+        "inputLufs": -24.61,
+        "outputLufs": -16.9,
         "targetLufs": -16
       }
     },
@@ -1042,9 +1273,13 @@
       "dir": "northern-passage",
       "title": "The Northern Passage",
       "role": "cue",
-      "duration": 120.03,
       "loop": true,
       "mixDb": 0,
+      "credit": "Music: “The Northern Passage”, generated with ElevenLabs Music for Sandtable, 2026.",
+      "licence": "Generated with ElevenLabs Music v2.5 on a paid Higgsfield Plus plan (commercial use permitted for generated assets while subscribed). Generated by Dave Tashner for Sandtable.",
+      "key": "C minor",
+      "bpm": 60,
+      "duration": 120.03,
       "sources": [
         {
           "src": "northern-passage/.derived/the-northern-passage.opus",
@@ -1059,10 +1294,6 @@
           "bytes": 1944366
         }
       ],
-      "credit": "Music: “The Northern Passage”, generated with ElevenLabs Music for Sandtable, 2026.",
-      "licence": "Generated with ElevenLabs Music v2.5 on a paid Higgsfield Plus plan (commercial use permitted for generated assets while subscribed). Generated by Dave Tashner for Sandtable.",
-      "key": "C minor",
-      "bpm": 60,
       "present": true,
       "loudness": {
         "inputLufs": -17.54,
@@ -1075,9 +1306,13 @@
       "dir": "oahu-morning",
       "title": "Oahu, 7 December",
       "role": "cue",
-      "duration": 120.03,
       "loop": true,
       "mixDb": 0,
+      "credit": "Music: “Oahu, 7 December”, generated with ElevenLabs Music for Sandtable, 2026.",
+      "licence": "Generated with ElevenLabs Music v2.5 on a paid Higgsfield Plus plan (commercial use permitted for generated assets while subscribed). Generated by Dave Tashner for Sandtable.",
+      "key": "C minor",
+      "bpm": 74,
+      "duration": 120.03,
       "sources": [
         {
           "src": "oahu-morning/.derived/oahu-morning.opus",
@@ -1092,10 +1327,6 @@
           "bytes": 1944267
         }
       ],
-      "credit": "Music: “Oahu, 7 December”, generated with ElevenLabs Music for Sandtable, 2026.",
-      "licence": "Generated with ElevenLabs Music v2.5 on a paid Higgsfield Plus plan (commercial use permitted for generated assets while subscribed). Generated by Dave Tashner for Sandtable.",
-      "key": "C minor",
-      "bpm": 74,
       "present": true,
       "loudness": {
         "inputLufs": -19.79,
@@ -1108,9 +1339,13 @@
       "dir": "pacific-aftermath",
       "title": "Six Months to Midway",
       "role": "cue",
-      "duration": 120.03,
       "loop": true,
       "mixDb": 0,
+      "credit": "Music: “Six Months to Midway”, generated with ElevenLabs Music for Sandtable, 2026.",
+      "licence": "Generated with ElevenLabs Music v2.5 on a paid Higgsfield Plus plan (commercial use permitted for generated assets while subscribed). Generated by Dave Tashner for Sandtable.",
+      "key": "C minor",
+      "bpm": 54,
+      "duration": 120.03,
       "sources": [
         {
           "src": "pacific-aftermath/.derived/pacific-aftermath.opus",
@@ -1125,10 +1360,6 @@
           "bytes": 1944224
         }
       ],
-      "credit": "Music: “Six Months to Midway”, generated with ElevenLabs Music for Sandtable, 2026.",
-      "licence": "Generated with ElevenLabs Music v2.5 on a paid Higgsfield Plus plan (commercial use permitted for generated assets while subscribed). Generated by Dave Tashner for Sandtable.",
-      "key": "C minor",
-      "bpm": 54,
       "present": true,
       "loudness": {
         "inputLufs": -17.45,
@@ -1142,9 +1373,13 @@
       "title": "The Other Road",
       "letter": "H",
       "role": "cue",
-      "duration": 91.48,
       "loop": true,
       "mixDb": 0,
+      "credit": "Music: “The Other Road”, generated with Suno for Sandtable, 2026.",
+      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
+      "key": "D minor, detuned",
+      "bpm": 60,
+      "duration": 91.48,
       "sources": [
         {
           "src": "the-other-road/.derived/the-other-road.opus",
@@ -1159,10 +1394,6 @@
           "bytes": 1491268
         }
       ],
-      "credit": "Music: “The Other Road”, generated with Suno for Sandtable, 2026.",
-      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
-      "key": "D minor, detuned",
-      "bpm": 60,
       "present": true,
       "loudness": {
         "inputLufs": -15.44,
@@ -1176,9 +1407,13 @@
       "title": "The Turn",
       "letter": "F",
       "role": "cue",
-      "duration": 164,
       "loop": true,
       "mixDb": 0,
+      "credit": "Music: “The Turn”, generated with Suno for Sandtable, 2026.",
+      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
+      "key": "D minor → F major",
+      "bpm": 76,
+      "duration": 164,
       "sources": [
         {
           "src": "the-turn/.derived/the-turn.opus",
@@ -1193,10 +1428,6 @@
           "bytes": 2674111
         }
       ],
-      "credit": "Music: “The Turn”, generated with Suno for Sandtable, 2026.",
-      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
-      "key": "D minor → F major",
-      "bpm": 76,
       "present": true,
       "loudness": {
         "inputLufs": -13.92,
@@ -1210,9 +1441,13 @@
       "title": "Thirty-Seven Days",
       "letter": "B",
       "role": "cue",
-      "duration": 183.64,
       "loop": true,
       "mixDb": 0,
+      "credit": "Music: “Thirty-Seven Days”, generated with Suno for Sandtable, 2026.",
+      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
+      "key": "D minor",
+      "bpm": 60,
+      "duration": 183.64,
       "sources": [
         {
           "src": "thirty-seven-days/.derived/thirty-seven-days.opus",
@@ -1227,10 +1462,6 @@
           "bytes": 2975125
         }
       ],
-      "credit": "Music: “Thirty-Seven Days”, generated with Suno for Sandtable, 2026.",
-      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
-      "key": "D minor",
-      "bpm": 60,
       "present": true,
       "loudness": {
         "inputLufs": -15.53,
@@ -1244,9 +1475,13 @@
       "title": "Timetable",
       "letter": "C",
       "role": "cue",
-      "duration": 93.52,
       "loop": true,
       "mixDb": 0,
+      "credit": "Music: “Timetable”, generated with Suno for Sandtable, 2026.",
+      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
+      "key": "D dorian",
+      "bpm": 60,
+      "duration": 93.52,
       "sources": [
         {
           "src": "timetable/.derived/timetable.opus",
@@ -1261,10 +1496,6 @@
           "bytes": 1532071
         }
       ],
-      "credit": "Music: “Timetable”, generated with Suno for Sandtable, 2026.",
-      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
-      "key": "D dorian",
-      "bpm": 60,
       "present": true,
       "loudness": {
         "inputLufs": -15.14,
@@ -1277,9 +1508,13 @@
       "dir": "vignette-bed",
       "title": "Vignette",
       "role": "bed",
-      "duration": 64.44,
       "loop": true,
       "mixDb": -9,
+      "credit": "Music: “Vignette”, generated with Suno for Sandtable, 2026.",
+      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
+      "key": "D minor",
+      "bpm": 56,
+      "duration": 64.44,
       "sources": [
         {
           "src": "vignette-bed/.derived/vignette-bed.opus",
@@ -1294,10 +1529,6 @@
           "bytes": 1053184
         }
       ],
-      "credit": "Music: “Vignette”, generated with Suno for Sandtable, 2026.",
-      "licence": "Suno Pro plan, model v5.5: commercial use rights for songs made while subscribed (per the plan's terms as of August 2026). Generated by Dave Tashner for Sandtable.",
-      "key": "D minor",
-      "bpm": 56,
       "present": true,
       "loudness": {
         "inputLufs": -16.18,

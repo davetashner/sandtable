@@ -1,0 +1,34 @@
+{
+  "id": "cue:narration-1918-russian-civil-war-the-year-of-the-whites",
+  "title": "The White offensives of 1919",
+  "file": "narration-1918-russian-civil-war-the-year-of-the-whites-5546ebc2.m4a",
+  "role": "narration",
+  "duration": 111.43,
+  "loop": false,
+  "provenance": {
+    "tool": "Audio Studio",
+    "model": "VoxCPM2",
+    "prompt": "The prose of 1918-russian-civil-war:beat-the-year-of-the-whites, read as printed. Direction: measured documentary narration, unhurried and clear.",
+    "voice": "Dave Tashner, cloned by VoxCPM2 from reference recordings Dave made, with the consent of Dave as owner of the voice",
+    "generatedAt": "2026-12-30",
+    "licence": "Made by Dave Tashner for Sandtable from Dave's own voice, and used with consent. VoxCPM2 is Apache-2.0 software. The archival recordings carry their own licences, under archivalClips."
+  },
+  "archivalClips": [
+    {
+      "id": "lenin-appeal-to-the-red-army",
+      "startSec": 31.931,
+      "endSec": 43.331,
+      "title": "An Appeal to the Red Army",
+      "speaker": "Vladimir Lenin",
+      "date": "1919-03",
+      "source": "Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 4294 (Tsentropechat gramophone recording)",
+      "archiveUrl": "https://d.lib.msu.edu/vvl/2716",
+      "licence": "Public Domain Mark 1.0",
+      "transcript": "Красная Армия сильна тем, что сознательно и единодушно идет в бой за крестьянскую землю, за власть рабочих и крестьян, за Советскую власть.",
+      "language": "ru",
+      "translation": "The Red Army is strong because it goes into battle consciously and with one mind, for the peasants' land, for the power of the workers and peasants, for Soviet power."
+    }
+  ],
+  "credit": "Narration: the voice of Dave Tashner, cloned with VoxCPM2 in Audio Studio for Sandtable. Archival recordings: An Appeal to the Red Army (Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 4294 (Tsentropechat gramophone recording)).",
+  "used_by": ["1918-russian-civil-war:beat-the-year-of-the-whites"]
+}

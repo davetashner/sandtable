@@ -16,6 +16,7 @@ links:
       '1941-pearl-harbor:event-force-z-sunk',
     ]
   battles: ['1941-pearl-harbor:the-other-openings']
+  documents: ['1941-pearl-harbor:document-day-of-infamy-address']
   people: ['person:roosevelt-franklin']
   places:
     [
@@ -42,7 +43,7 @@ By midnight in Washington, as 7 December ended there, Japan had [opened its offe
 
 In the Philippines, news of the Hawaii raid had arrived about nine hours before Japanese bombers reached [Clark Field](place:clark-field). They still caught American aircraft on the ground. By the end of the day only seventeen of the Far East Air Force's thirty-five B-17s remained, and fifty-three P-40 fighters had been destroyed.[^morton-1953]
 
-On 8 December [Roosevelt](person:roosevelt-franklin) addressed Congress in [Washington](place:washington-dc), and a joint resolution declared that a state of war existed with the Empire of Japan.[^peace-and-war-1943]
+On 8 December [Roosevelt](person:roosevelt-franklin) [addressed Congress](1941-pearl-harbor:document-day-of-infamy-address) in [Washington](place:washington-dc), and a joint resolution declared that a state of war existed with the Empire of Japan.[^peace-and-war-1943]
 
 Early on 10 December about four hundred Japanese sailors landed on Guam, north of [Agana](place:agana). The island had no coastal guns and no aircraft, and its governor surrendered shortly after six in the morning.[^hough-ludwig-shaw-1958]
 

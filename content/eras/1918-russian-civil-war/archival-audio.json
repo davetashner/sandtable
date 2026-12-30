@@ -1,0 +1,23 @@
+[
+  {
+    "id": "lenin-appeal-to-the-red-army",
+    "beatId": "1918-russian-civil-war:beat-the-year-of-the-whites",
+    "afterTextMatch": "Lenin had recorded an appeal",
+    "file": "lenin-appeal-to-the-red-army-msu-vvl-2716.wav",
+    "trimStartSec": 68.4,
+    "trimDurationSec": 11.4,
+    "vintageEq": true,
+    "gainOffsetDb": -1.0,
+    "fadeInSec": 0.3,
+    "fadeOutSec": 0.45,
+    "title": "An Appeal to the Red Army",
+    "speaker": "Vladimir Lenin",
+    "date": "1919-03",
+    "source": "Michigan State University Libraries, G. Robert Vincent Voice Library, Voice 4294 (Tsentropechat gramophone recording)",
+    "archiveUrl": "https://d.lib.msu.edu/vvl/2716",
+    "licence": "Public Domain Mark 1.0",
+    "language": "ru",
+    "transcript": "Красная Армия сильна тем, что сознательно и единодушно идет в бой за крестьянскую землю, за власть рабочих и крестьян, за Советскую власть.",
+    "translation": "The Red Army is strong because it goes into battle consciously and with one mind, for the peasants' land, for the power of the workers and peasants, for Soviet power."
+  }
+]

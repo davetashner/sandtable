@@ -10,7 +10,7 @@ pack's contested points is
 [`docs/historiography-1918.md`](../../../docs/historiography-1918.md).
 
 Status: **seed** (`pack.json#status`). Twelve campaign beats, four chapters,
-thirty-nine events, two historiography cards, four documents, three vignettes,
+thirty-nine events, two historiography cards, five documents, three vignettes,
 one commander track and — deliberately — only ten routes. What is not here, and
 why, is at the bottom.
 

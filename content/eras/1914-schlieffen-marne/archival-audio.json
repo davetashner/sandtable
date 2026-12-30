@@ -1,0 +1,23 @@
+[
+  {
+    "id": "wilhelm-ii-an-das-deutsche-volk",
+    "beatId": "1914:beat-mobilization",
+    "afterTextMatch": "recording of Wilhelm reading it",
+    "file": "wilhelm-ii-an-das-deutsche-volk-1918.ogg",
+    "trimStartSec": 0,
+    "trimDurationSec": 12.6,
+    "vintageEq": true,
+    "gainOffsetDb": -1.0,
+    "fadeInSec": 0.3,
+    "fadeOutSec": 0.45,
+    "title": "An das deutsche Volk (To the German People), read by Wilhelm II in 1918",
+    "speaker": "Wilhelm II",
+    "date": "1918-01-10",
+    "source": "Wikimedia Commons; the recording held by the Deutsches Rundfunkarchiv",
+    "archiveUrl": "https://commons.wikimedia.org/wiki/File:Wilhelm_II_6-8-1914.ogg",
+    "licence": "Public domain: copyright expired",
+    "language": "de",
+    "transcript": "Es muß denn das Schwert nun entscheiden. Mitten im Frieden überfällt uns der Feind. Darum auf zu den Waffen!",
+    "translation": "So the sword must now decide. In the midst of peace the enemy falls upon us. Up, then, to arms!"
+  }
+]
