@@ -30,6 +30,8 @@ it('holds the place, with a way back, until the views arrive', async () => {
   await mount();
   expect(screen.getByRole('status')).toHaveTextContent('Loading the card');
   fireEvent.click(screen.getByRole('button', { name: /Back to the narrative/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+  expect(setCard).toHaveBeenCalledTimes(2);
   expect(setCard).toHaveBeenCalledWith(undefined);
   expect(await screen.findByText('the card')).toBeInTheDocument();
   expect(screen.queryByRole('status')).toBeNull();

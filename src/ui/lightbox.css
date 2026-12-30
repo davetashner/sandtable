@@ -18,11 +18,26 @@
   background: rgb(0 0 0 / 68%);
 }
 
+/* Pinned exit bar so Back and Close stay visible even when a tall image or
+   long caption scrolls inside the lightbox. */
+.lightbox__bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+  padding: 10px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
 .lightbox__inner {
   position: relative;
   display: grid;
   gap: 10px;
-  padding: 14px;
+  padding: 12px 14px 14px;
 }
 
 .lightbox__img {
@@ -59,21 +74,46 @@
   color: var(--ink);
 }
 
-.lightbox__close {
-  justify-self: end;
+.lightbox__back {
   appearance: none;
-  padding: 5px 12px;
-  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min, 32px);
+  padding: 4px 10px 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lightbox__back:hover {
+  text-decoration: underline;
+}
+
+.lightbox__close {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--target-min, 32px);
+  padding: 5px 14px;
+  border: 1px solid var(--brass-dim, var(--line));
   border-radius: var(--radius-pill, 999px);
   background: var(--panel-2);
-  color: var(--muted);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--fs-sm);
+  font-weight: 500;
   cursor: pointer;
 }
 
 .lightbox__close:hover {
-  color: var(--ink);
+  border-color: var(--brass);
+  background: var(--panel);
 }
 
 /* The image itself is the button in the card; it should read as one. */

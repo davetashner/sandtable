@@ -11,16 +11,28 @@ export function CardBack({ onBack }: { onBack: () => void }) {
   const previous = useContext(PreviousCardContext);
   if (!previous)
     return (
-      <button type="button" className="card__back" onClick={onBack}>
-        ← Back to the narrative
-      </button>
+      <div className="card__nav">
+        <button type="button" className="card__back" onClick={onBack}>
+          ← Back to the narrative
+        </button>
+        <button
+          type="button"
+          className="card__close"
+          onClick={onBack}
+          aria-label="Close"
+          title="Close card"
+        >
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
     );
   return (
-    <div className="card__trail">
+    <div className="card__nav card__trail">
       <button type="button" className="card__back" onClick={previous.onBack}>
         ← Back to {previous.label}
       </button>
       <button type="button" className="card__back card__back--story" onClick={onBack}>
+        <span aria-hidden="true">✕ </span>
         Return to story
       </button>
     </div>

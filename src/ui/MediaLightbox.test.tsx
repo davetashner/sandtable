@@ -125,4 +125,23 @@ describe('<MediaLightbox>', () => {
     expect(dialog.querySelector('.lightbox__subject')).toBeNull();
     expect(dialog.textContent).toContain('Original photograph: nobody.');
   });
+
+  it('closes the full-size view from either the Back or Close button', () => {
+    const close = vi.fn(function (this: HTMLDialogElement) {
+      this.removeAttribute('open');
+    });
+    HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
+      this.setAttribute('open', '');
+    } as unknown as () => void;
+    HTMLDialogElement.prototype.close = close as unknown as () => void;
+
+    render(<MediaFigure entry={entry} name="Sir John French" zoomable />);
+    fireEvent.click(screen.getByRole('button', { name: /full size/i }));
+    fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+    expect(close).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /full size/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(close).toHaveBeenCalledTimes(2);
+  });
 });
