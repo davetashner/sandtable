@@ -17,6 +17,23 @@
   animation: dossier-enter var(--dur-base) var(--ease-out);
 }
 
+/* Sticky top bar so Back and Close stay reachable while scrolling long cards
+   (such as uniform comparisons and plate sets). */
+.card__nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  margin: 0 0 10px;
+  padding: 2px 0 6px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
 /* The gap under it is a margin, not padding, so the 24px target floor
    (sand-pmz.4) is 24px of button rather than 16px of button and 8px of air. */
 .card__back {
@@ -26,13 +43,14 @@
   min-height: var(--target-min);
   border: 0;
   background: none;
-  margin: 0 0 8px;
+  margin: 0;
   padding: 0 8px 0 0;
   color: var(--brass);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   letter-spacing: var(--track-eyebrow);
   text-transform: uppercase;
+  text-align: left;
   cursor: pointer;
 }
 
@@ -40,18 +58,27 @@
   text-decoration: underline;
 }
 
-/* Two doors on one line, or two lines when the card behind has a long name. */
-.card__trail {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 var(--space-3);
-  margin: 0 0 8px;
+.card__close {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--panel-2);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 1;
+  cursor: pointer;
 }
 
-.card__trail .card__back {
-  margin: 0;
-  text-align: left;
+.card__close:hover {
+  border-color: var(--brass);
+  background: var(--panel);
 }
 
 .card__back--story {

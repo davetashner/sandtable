@@ -85,10 +85,16 @@ export function MediaLightbox({
 
   return (
     <dialog ref={ref} className="lightbox" aria-label={label} onClick={onBackdrop}>
-      <div className="lightbox__inner">
+      <div className="lightbox__bar">
+        <button type="button" className="lightbox__back" onClick={onClose}>
+          ← Back
+        </button>
         <button type="button" className="lightbox__close" onClick={onClose} autoFocus>
+          <span aria-hidden="true">✕ </span>
           Close
         </button>
+      </div>
+      <div className="lightbox__inner">
         <img
           className="lightbox__img"
           src={largestSrc(
