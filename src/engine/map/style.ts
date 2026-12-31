@@ -27,9 +27,24 @@ import {
   graticuleGeoJSON,
   graticuleLayer,
 } from './graticule.js';
+import {
+  HILLSHADE_LAYER_ID,
+  HILLSHADE_SOURCE,
+  TERRAIN_SOURCE,
+  terrainSource,
+  terrainSpec,
+  withHillshade,
+} from './terrain.js';
 import { tilesUrlFor } from './tiles.js';
 
-export { DEFAULT_GLYPHS_URL, GRATICULE_LAYER_ID, GRATICULE_SOURCE };
+export {
+  DEFAULT_GLYPHS_URL,
+  GRATICULE_LAYER_ID,
+  GRATICULE_SOURCE,
+  HILLSHADE_LAYER_ID,
+  HILLSHADE_SOURCE,
+  TERRAIN_SOURCE,
+};
 
 export type MapTheme = 'light' | 'dark';
 
@@ -134,6 +149,12 @@ export const MAP_PALETTE: Record<MapTheme, Partial<Theme>> = {
 export interface BuildStyleOptions {
   /** `pmtiles://…` URL of the archive. */
   tilesUrl?: string;
+  /** Optional `pmtiles://…` or plain URL of a self-hosted DEM archive (`sand-4ft.7`). */
+  terrainTilesUrl?: string;
+  /** Enable MapLibre 3D terrain extrusion when `terrainTilesUrl` is provided. */
+  terrain3d?: boolean;
+  /** Vertical exaggeration for 3D terrain (default `1.3`). */
+  terrainExaggeration?: number;
   theme?: MapTheme;
   /** Native MapLibre projection (`globe` for wide theatres; default `mercator`). */
   projection?: MapProjection;
@@ -433,7 +454,7 @@ export function defaultSpriteUrl(theme: MapTheme, origin?: string): string {
 export function buildStyle(opts: BuildStyleOptions = {}): StyleSpecification {
   const theme = opts.theme ?? 'light';
   const tilesUrl = opts.tilesUrl ?? DEFAULT_TILES_URL;
-  const layers = withGraticule(
+  const baseLayers = withGraticule(
     suppressLocalityLabelsNear(
       refineLayers(
         layersWithPartialCustomTheme(
@@ -449,13 +470,16 @@ export function buildStyle(opts: BuildStyleOptions = {}): StyleSpecification {
     ),
     theme,
   );
+  const layers = opts.terrainTilesUrl ? withHillshade(baseLayers, theme) : baseLayers;
   const globe = opts.projection === 'globe';
+  const hasTerrain = Boolean(opts.terrainTilesUrl);
   return {
     version: 8,
     name: `sandtable-${theme}`,
     glyphs: opts.glyphs ?? DEFAULT_GLYPHS_URL,
     sprite: opts.sprite ?? defaultSpriteUrl(theme),
     ...(globe ? { projection: { type: 'globe' }, sky: globeSky(theme) } : {}),
+    ...(hasTerrain && opts.terrain3d ? { terrain: terrainSpec(opts.terrainExaggeration) } : {}),
     sources: {
       [BASEMAP_SOURCE]: {
         type: 'vector',
@@ -467,6 +491,12 @@ export function buildStyle(opts: BuildStyleOptions = {}): StyleSpecification {
         type: 'geojson',
         data: graticuleGeoJSON(),
       },
+      ...(opts.terrainTilesUrl
+        ? {
+            [HILLSHADE_SOURCE]: terrainSource(opts.terrainTilesUrl),
+            ...(opts.terrain3d ? { [TERRAIN_SOURCE]: terrainSource(opts.terrainTilesUrl) } : {}),
+          }
+        : {}),
     },
     layers,
   };

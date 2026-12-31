@@ -140,6 +140,20 @@
           "port-arthur-z14"
         ]
       },
+      "terrainTiles": {
+        "description": "Self-hosted DEM PMTiles archive for this battle zoom-in, e.g. \"oahu-dem-z12\" or \"liege-meuse-dem-z12\" (sand-4ft.7); omit to inherit the pack’s terrainTiles",
+        "type": "string",
+        "enum": [
+          "central-europe-dem-z10",
+          "liege-meuse-dem-z12",
+          "argonne-meuse-dem-z12",
+          "oahu-dem-z12",
+          "guadalcanal-dem-z12",
+          "iwo-jima-dem-z13",
+          "okinawa-dem-z12",
+          "port-arthur-dem-z13"
+        ]
+      },
       "place": {
         "type": "string",
         "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9._/-]*$",

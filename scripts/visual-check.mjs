@@ -79,6 +79,7 @@ import { preview } from 'vite';
 import {
   auditGlobeInteractions,
   auditInteractiveStates,
+  auditTerrainDegradation,
   LAUNCH_ARGS,
   newTimings,
   rollUp,
@@ -136,6 +137,8 @@ const SEVERITY = {
   'globe-interaction': 'structural',
   // Native 3D globe antimeridian framing regression (`sand-4ft.1`).
   'globe-framing': 'structural',
+  // Self-hosted DEM terrain planned/missing archive silent degradation (`sand-4ft.7`).
+  'terrain-degradation': 'structural',
   // Under the 24×24px target floor. Fatal since sand-pmz.4, and only because
   // that bead wrote the rule down first: 24×24px with the two inline cases
   // WCAG names by name allowed on the baseline in writing
@@ -279,6 +282,14 @@ if (!GLOBE_ONLY) {
       leakDetails,
       fontHealth,
       fontFailures,
+      settleMs: SETTLE,
+      shots: SHOTS,
+    }),
+    await auditTerrainDegradation(browser, {
+      base,
+      stub: true,
+      leaks,
+      fontHealth,
       settleMs: SETTLE,
       shots: SHOTS,
     }),

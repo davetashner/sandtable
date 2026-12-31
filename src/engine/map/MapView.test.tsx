@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import { StrictMode, createRef } from 'react';
 import { easeInOut, MOTION } from '../../styles/motion.js';
 
 // jsdom has no WebGL: stub maplibre, keep the rest real.
@@ -11,8 +11,10 @@ class FakeMap {
   sources = new Map<string, unknown>();
   controls: unknown[] = [];
   flyTo = vi.fn();
+  easeTo = vi.fn();
   jumpTo = vi.fn();
   fitBounds = vi.fn();
+  setTerrain = vi.fn();
   setStyle = vi.fn();
   remove = vi.fn();
   constructor(public opts: Record<string, unknown>) {
@@ -103,10 +105,18 @@ vi.mock('pmtiles', () => ({
 }));
 
 import { circles, recede, type PackLayer } from '../layers/pack-layers.js';
+import {
+  DEFAULT_TERRAIN_EXAGGERATION,
+  HILLSHADE_LAYER_ID,
+  HILLSHADE_SOURCE,
+  TERRAIN_SOURCE,
+  resetTerrainProbeCache,
+  setTerrainArchiveStatusOverridesForTest,
+} from './terrain.js';
 import type { MapHandle as Handle } from './MapView.js';
 
 const { MapView } = await import('./MapView.js');
-const { setWorkerUrl } = await import('maplibre-gl');
+const { addProtocol, setWorkerUrl } = await import('maplibre-gl');
 
 const EMPTY_STYLE = () => ({ version: 8 as const, sources: {}, layers: [] });
 
@@ -137,6 +147,13 @@ describe('<MapView>', () => {
     // Production builds must not resolve the worker relative to the bundle
     // (maplibre-gl 6 default), but to the URL Vite emitted for it.
     expect(vi.mocked(setWorkerUrl)).toHaveBeenCalledWith('/app/maplibre-gl-worker-bundled.js');
+    // Registers the wrapped PMTiles protocol handler so missing raster DEM tiles
+    // settle as errors rather than hanging MapLibre's ImageRequest queue.
+    const pmtilesRegistration = vi
+      .mocked(addProtocol)
+      .mock.calls.find(([scheme]) => scheme === 'pmtiles');
+    expect(pmtilesRegistration).toBeDefined();
+    expect(typeof pmtilesRegistration?.[1]).toBe('function');
     // No reaching into MapLibre's private camera (sand-vys.12).
     expect('transform' in maps[0]!).toBe(false);
   });
@@ -837,5 +854,434 @@ describe('<MapView> globe projection and war-room vignette (sand-4ft.1)', () => 
       ],
       expect.anything(),
     );
+  });
+});
+
+describe('<MapView> self-hosted 3D terrain & shaded relief (sand-4ft.7)', () => {
+  const makeHeader = (tileType: number, addressedTiles: number) => {
+    const buf = new Uint8Array(127);
+    for (let i = 0; i < 7; i++) buf[i] = 'PMTiles'.charCodeAt(i);
+    buf[7] = 3;
+    const view = new DataView(buf.buffer);
+    view.setUint32(72, addressedTiles, true);
+    buf[99] = tileType;
+    return buf.buffer;
+  };
+
+  beforeEach(() => {
+    maps.length = 0;
+    resetTerrainProbeCache();
+  });
+
+  it('makes zero DEM requests and mounts nothing when terrainTilesUrl is omitted', () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const onTerrainAvailable = vi.fn();
+    render(
+      <MapView
+        camera={{ center: [4.2, 49.7], zoom: 6.3 }}
+        theme="light"
+        styleFor={EMPTY_STYLE}
+        onTerrainAvailable={onTerrainAvailable}
+      />,
+    );
+    const map = maps[0]!;
+    act(() => map.fire('style.load'));
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(map.getSource(HILLSHADE_SOURCE)).toBeUndefined();
+    expect(map.getSource(TERRAIN_SOURCE)).toBeUndefined();
+    expect(map.getLayer(HILLSHADE_LAYER_ID)).toBeUndefined();
+    expect(screen.getByRole('region', { name: 'Map' })).not.toHaveAttribute('data-terrain');
+    expect(onTerrainAvailable).toHaveBeenCalledWith(false);
+  });
+
+  it('gates planned manifest archives before fetching so zero requests or console errors occur', async () => {
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const onTerrainAvailable = vi.fn();
+
+    render(
+      <MapView
+        camera={{ center: [-157.96, 21.42], zoom: 10 }}
+        theme="light"
+        terrainTilesUrl="/assets/tiles/oahu-dem-z12.pmtiles"
+        terrain3d
+        onTerrainAvailable={onTerrainAvailable}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    const map = maps[0]!;
+    act(() => map.fire('style.load'));
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(onTerrainAvailable).toHaveBeenLastCalledWith(false);
+    expect(map.getSource(HILLSHADE_SOURCE)).toBeUndefined();
+    expect(map.getSource(TERRAIN_SOURCE)).toBeUndefined();
+    expect(map.getLayer(HILLSHADE_LAYER_ID)).toBeUndefined();
+    expect(screen.getByRole('region', { name: 'Map' })).not.toHaveAttribute('data-terrain');
+    expect(warnSpy).not.toHaveBeenCalled();
+    expect(errSpy).not.toHaveBeenCalled();
+    warnSpy.mockRestore();
+    errSpy.mockRestore();
+  });
+
+  it('degrades cleanly with zero console errors when an uploaded archive is stubbed offline or missing', async () => {
+    setTerrainArchiveStatusOverridesForTest({
+      'stub-dem': 'uploaded',
+      'missing-dem': 'uploaded',
+    });
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const onTerrainAvailable = vi.fn();
+    const stubMvtHeader = makeHeader(1, 0); // exact offline visual:check stub shape
+    const fetchMock = vi.fn(async (url: string) =>
+      url.includes('stub')
+        ? { ok: true, arrayBuffer: async () => stubMvtHeader }
+        : { ok: false, status: 404 },
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { rerender } = render(
+      <MapView
+        camera={{ center: [-157.96, 21.42], zoom: 10 }}
+        theme="light"
+        terrainTilesUrl="/assets/tiles/stub-dem.pmtiles"
+        terrain3d
+        onTerrainAvailable={onTerrainAvailable}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    const map = maps[0]!;
+    act(() => map.fire('style.load'));
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(onTerrainAvailable).toHaveBeenLastCalledWith(false);
+    expect(map.getSource(HILLSHADE_SOURCE)).toBeUndefined();
+    expect(map.getSource(TERRAIN_SOURCE)).toBeUndefined();
+    expect(map.getLayer(HILLSHADE_LAYER_ID)).toBeUndefined();
+    expect(screen.getByRole('region', { name: 'Map' })).not.toHaveAttribute('data-terrain');
+
+    onTerrainAvailable.mockClear();
+    rerender(
+      <MapView
+        camera={{ center: [-157.96, 21.42], zoom: 10 }}
+        theme="light"
+        terrainTilesUrl="/assets/tiles/missing-dem.pmtiles"
+        terrain3d
+        onTerrainAvailable={onTerrainAvailable}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(onTerrainAvailable).toHaveBeenLastCalledWith(false);
+    expect(map.getSource(TERRAIN_SOURCE)).toBeUndefined();
+    expect(warnSpy).not.toHaveBeenCalled();
+    expect(errSpy).not.toHaveBeenCalled();
+    warnSpy.mockRestore();
+    errSpy.mockRestore();
+  });
+
+  it('mounts DEM hillshade + 3D terrain when reachable, toggles 2D/3D, and drops cleanly on source error', async () => {
+    setTerrainArchiveStatusOverridesForTest({
+      'oahu-dem-z12': 'uploaded',
+      'liege-meuse-dem-z12': 'uploaded',
+    });
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const onTerrainAvailable = vi.fn();
+    const pngDemHeader = makeHeader(2, 64);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: true, arrayBuffer: async () => pngDemHeader })),
+    );
+
+    const { rerender } = render(
+      <MapView
+        camera={{ center: [-157.96, 21.42], zoom: 10 }}
+        theme="light"
+        terrainTilesUrl="/assets/tiles/oahu-dem-z12.pmtiles"
+        terrain3d
+        onTerrainAvailable={onTerrainAvailable}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    const map = maps[0]!;
+    act(() => map.fire('style.load'));
+
+    await vi.waitFor(() => expect(onTerrainAvailable).toHaveBeenCalledWith(true));
+    await vi.waitFor(() => expect(map.getSource(TERRAIN_SOURCE)).toBeDefined());
+    expect(map.getSource(HILLSHADE_SOURCE)).toBeDefined();
+    expect(map.getLayer(HILLSHADE_LAYER_ID)).toBeDefined();
+    expect(map.setTerrain).toHaveBeenLastCalledWith({
+      source: TERRAIN_SOURCE,
+      exaggeration: DEFAULT_TERRAIN_EXAGGERATION,
+    });
+    expect(screen.getByRole('region', { name: 'Map' })).toHaveAttribute('data-terrain', '3d');
+
+    // Switch to 2D: clears 3D mesh and removes 3D DEM source while keeping hillshade mounted
+    rerender(
+      <MapView
+        camera={{ center: [-157.96, 21.42], zoom: 10 }}
+        theme="light"
+        terrainTilesUrl="/assets/tiles/oahu-dem-z12.pmtiles"
+        terrain3d={false}
+        onTerrainAvailable={onTerrainAvailable}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    expect(map.setTerrain).toHaveBeenLastCalledWith(null);
+    expect(map.getSource(TERRAIN_SOURCE)).toBeUndefined();
+    expect(map.getSource(HILLSHADE_SOURCE)).toBeDefined();
+    expect(map.getLayer(HILLSHADE_LAYER_ID)).toBeDefined();
+    expect(screen.getByRole('region', { name: 'Map' })).toHaveAttribute('data-terrain', '2d');
+
+    // Runtime DEM source error on either 3D terrain or hillshade degrades cleanly with zero warnings
+    rerender(
+      <MapView
+        camera={{ center: [-157.96, 21.42], zoom: 10 }}
+        theme="light"
+        terrainTilesUrl="/assets/tiles/oahu-dem-z12.pmtiles"
+        terrain3d
+        onTerrainAvailable={onTerrainAvailable}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    expect(map.getSource(TERRAIN_SOURCE)).toBeDefined();
+    expect(map.getSource(HILLSHADE_SOURCE)).toBeDefined();
+
+    act(() => {
+      map.fire('error', { sourceId: TERRAIN_SOURCE, error: new Error('3d tile decode') });
+    });
+    expect(map.getSource(HILLSHADE_SOURCE)).toBeUndefined();
+    expect(map.getSource(TERRAIN_SOURCE)).toBeUndefined();
+    expect(map.getLayer(HILLSHADE_LAYER_ID)).toBeUndefined();
+    expect(onTerrainAvailable).toHaveBeenLastCalledWith(false);
+    expect(screen.queryByText(/basemap for this map is not on the table/i)).toBeNull();
+
+    // Switch to another reachable archive and confirm hillshade source error also degrades cleanly
+    rerender(
+      <MapView
+        camera={{ center: [5.57, 50.63], zoom: 10 }}
+        theme="light"
+        terrainTilesUrl="/assets/tiles/liege-meuse-dem-z12.pmtiles"
+        terrain3d
+        onTerrainAvailable={onTerrainAvailable}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    await vi.waitFor(() => expect(map.getSource(HILLSHADE_SOURCE)).toBeDefined());
+    expect(map.getSource(TERRAIN_SOURCE)).toBeDefined();
+
+    act(() => {
+      map.fire('error', { sourceId: HILLSHADE_SOURCE, error: new Error('hillshade tile decode') });
+    });
+    expect(map.getSource(HILLSHADE_SOURCE)).toBeUndefined();
+    expect(map.getSource(TERRAIN_SOURCE)).toBeUndefined();
+    expect(map.getLayer(HILLSHADE_LAYER_ID)).toBeUndefined();
+    expect(onTerrainAvailable).toHaveBeenLastCalledWith(false);
+    expect(screen.queryByText(/basemap for this map is not on the table/i)).toBeNull();
+    expect(warnSpy).not.toHaveBeenCalled();
+    warnSpy.mockRestore();
+  });
+
+  it('forwards pitch to fitRegion and uses easeTo for pitch-only transitions', () => {
+    const ref = createRef<Handle>();
+    render(
+      <MapView
+        ref={ref}
+        camera={{ center: [5.57, 50.63], zoom: 10 }}
+        theme="light"
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    const map = maps[0]!;
+    ref.current!.fitRegion([5.25, 50.45, 5.95, 50.85], { padding: 48, maxZoom: 11, pitch: 40 });
+    expect(map.fitBounds).toHaveBeenCalledWith(
+      [
+        [5.25, 50.45],
+        [5.95, 50.85],
+      ],
+      expect.objectContaining({ padding: 48, maxZoom: 11, pitch: 40 }),
+    );
+
+    ref.current!.flyTo({ pitch: 40, duration: 600 });
+    expect(map.easeTo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        pitch: 40,
+        duration: 600,
+        easing: easeInOut,
+        essential: true,
+      }),
+    );
+    expect(map.flyTo).not.toHaveBeenCalled();
+  });
+
+  it('survives React StrictMode double-mount without aborting or poisoning the terrain probe', async () => {
+    setTerrainArchiveStatusOverridesForTest({ 'oahu-dem-z12': 'uploaded' });
+    const onTerrainAvailable = vi.fn();
+    const pngDemHeader = makeHeader(2, 64);
+    let resolveFetch!: (value: { ok: true; arrayBuffer: () => Promise<ArrayBuffer> }) => void;
+    const fetchMock = vi.fn(
+      () =>
+        new Promise<{ ok: true; arrayBuffer: () => Promise<ArrayBuffer> }>((resolve) => {
+          resolveFetch = resolve;
+        }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(
+      <StrictMode>
+        <MapView
+          camera={{ center: [-157.96, 21.42], zoom: 10 }}
+          theme="light"
+          terrainTilesUrl="/assets/tiles/oahu-dem-z12.pmtiles"
+          terrain3d
+          onTerrainAvailable={onTerrainAvailable}
+          styleFor={EMPTY_STYLE}
+        />
+      </StrictMode>,
+    );
+
+    const activeMap = maps.at(-1)!;
+    act(() => activeMap.fire('style.load'));
+
+    // StrictMode ran effect -> cleanup (abort) -> effect synchronously; only one
+    // shared probe fetch should be in flight and not cancelled.
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      resolveFetch({ ok: true, arrayBuffer: async () => pngDemHeader });
+      await Promise.resolve();
+    });
+
+    await vi.waitFor(() => expect(onTerrainAvailable).toHaveBeenCalledWith(true));
+    await vi.waitFor(() => expect(activeMap.getSource(TERRAIN_SOURCE)).toBeDefined());
+    expect(activeMap.getSource(HILLSHADE_SOURCE)).toBeDefined();
+    expect(activeMap.getLayer(HILLSHADE_LAYER_ID)).toBeDefined();
+    expect(activeMap.setTerrain).toHaveBeenLastCalledWith({
+      source: TERRAIN_SOURCE,
+      exaggeration: DEFAULT_TERRAIN_EXAGGERATION,
+    });
+    expect(screen.getByRole('region', { name: 'Map' })).toHaveAttribute('data-terrain', '3d');
+  });
+
+  it('unmounts stale terrain and resets availability immediately while probing a replacement DEM archive', async () => {
+    setTerrainArchiveStatusOverridesForTest({
+      'oahu-dem-z12': 'uploaded',
+      'missing-battle-dem': 'uploaded',
+      'liege-meuse-dem-z12': 'uploaded',
+    });
+    const onTerrainAvailable = vi.fn();
+    const pngDemHeader = makeHeader(2, 64);
+    let resolveSecond!: (value: {
+      ok: boolean;
+      status?: number;
+      arrayBuffer?: () => Promise<ArrayBuffer>;
+    }) => void;
+    let resolveThird!: (value: {
+      ok: boolean;
+      status?: number;
+      arrayBuffer?: () => Promise<ArrayBuffer>;
+    }) => void;
+    const fetchMock = vi.fn((url: string) => {
+      if (url.includes('oahu-dem-z12')) {
+        return Promise.resolve({ ok: true, arrayBuffer: async () => pngDemHeader });
+      }
+      if (url.includes('missing-battle-dem')) {
+        return new Promise((resolve) => {
+          resolveSecond = resolve;
+        });
+      }
+      return new Promise((resolve) => {
+        resolveThird = resolve;
+      });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { rerender } = render(
+      <MapView
+        camera={{ center: [-157.96, 21.42], zoom: 10 }}
+        theme="light"
+        terrainTilesUrl="/assets/tiles/oahu-dem-z12.pmtiles"
+        terrain3d
+        onTerrainAvailable={onTerrainAvailable}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    const map = maps[0]!;
+    act(() => map.fire('style.load'));
+
+    await vi.waitFor(() => expect(onTerrainAvailable).toHaveBeenCalledWith(true));
+    await vi.waitFor(() => expect(map.getSource(TERRAIN_SOURCE)).toBeDefined());
+    expect(screen.getByRole('region', { name: 'Map' })).toHaveAttribute('data-terrain', '3d');
+
+    // Switch to a second named archive whose probe is still pending
+    onTerrainAvailable.mockClear();
+    rerender(
+      <MapView
+        camera={{ center: [5.57, 50.63], zoom: 10 }}
+        theme="light"
+        terrainTilesUrl="/assets/tiles/missing-battle-dem.pmtiles"
+        terrain3d
+        onTerrainAvailable={onTerrainAvailable}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+
+    // Previous battle's DEM, hillshade, 3D terrain, and availability must clear immediately
+    expect(map.getSource(HILLSHADE_SOURCE)).toBeUndefined();
+    expect(map.getSource(TERRAIN_SOURCE)).toBeUndefined();
+    expect(map.getLayer(HILLSHADE_LAYER_ID)).toBeUndefined();
+    expect(map.setTerrain).toHaveBeenLastCalledWith(null);
+    expect(screen.getByRole('region', { name: 'Map' })).not.toHaveAttribute('data-terrain');
+    expect(onTerrainAvailable).toHaveBeenCalledWith(false);
+
+    // Second archive resolves 404 -> remains unmounted and unavailable
+    await act(async () => {
+      resolveSecond({ ok: false, status: 404 });
+      await Promise.resolve();
+    });
+    expect(map.getSource(HILLSHADE_SOURCE)).toBeUndefined();
+    expect(map.getSource(TERRAIN_SOURCE)).toBeUndefined();
+    expect(onTerrainAvailable).toHaveBeenLastCalledWith(false);
+    expect(screen.getByRole('region', { name: 'Map' })).not.toHaveAttribute('data-terrain');
+
+    // Switch to a third reachable archive -> mounts once its own probe resolves
+    rerender(
+      <MapView
+        camera={{ center: [5.57, 50.63], zoom: 10 }}
+        theme="light"
+        terrainTilesUrl="/assets/tiles/liege-meuse-dem-z12.pmtiles"
+        terrain3d
+        onTerrainAvailable={onTerrainAvailable}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    expect(map.getSource(HILLSHADE_SOURCE)).toBeUndefined();
+    expect(map.getSource(TERRAIN_SOURCE)).toBeUndefined();
+
+    await act(async () => {
+      resolveThird({ ok: true, arrayBuffer: async () => pngDemHeader });
+      await Promise.resolve();
+    });
+    await vi.waitFor(() => expect(onTerrainAvailable).toHaveBeenLastCalledWith(true));
+    await vi.waitFor(() =>
+      expect(map.getSource(TERRAIN_SOURCE)).toEqual(
+        expect.objectContaining({ url: 'pmtiles:///assets/tiles/liege-meuse-dem-z12.pmtiles' }),
+      ),
+    );
+    expect(map.getSource(HILLSHADE_SOURCE)).toEqual(
+      expect.objectContaining({ url: 'pmtiles:///assets/tiles/liege-meuse-dem-z12.pmtiles' }),
+    );
+    expect(screen.getByRole('region', { name: 'Map' })).toHaveAttribute('data-terrain', '3d');
   });
 });

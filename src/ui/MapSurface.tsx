@@ -11,7 +11,15 @@
  * basemap's deference to the pack's own labels, the keyboard's copy of the
  * map, and what the camera is looking at.
  */
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from 'react';
 import { useClock, useViewState, useViewStateControls } from '../engine/ClockContext.js';
 import {
   annotationsAt,
@@ -48,9 +56,10 @@ import {
 } from '../engine/layers/places.js';
 import { projectOnMap } from '../engine/map/graticule.js';
 import { buildStyle, type MapTheme } from '../engine/map/style.js';
+import { BATTLE_PITCH_DEG, TERRAIN_LAYER } from '../engine/map/terrain.js';
 import { useMapChoreography, type ChoreographyInput } from '../engine/map/choreography.js';
 import { useMapTheme } from '../engine/map/useMapTheme.js';
-import { tilesUrlFor } from '../engine/map/tiles.js';
+import { terrainTilesUrlFor, tilesUrlFor } from '../engine/map/tiles.js';
 import { useMovementLayers, type MovementSource } from '../engine/layers/useMovementLayers.js';
 import { buildTallyLayers, tallyLabelCandidates, tallyMarkers } from '../engine/layers/tallies.js';
 import {
@@ -102,6 +111,8 @@ export interface MapSurfaceProps extends ChoreographyInput {
   region: BBox;
   /** Basemap archive the pack names (`pack.tiles`); omit for the default. */
   tiles?: string | undefined;
+  /** Optional self-hosted DEM archive the pack names (`pack.terrainTiles`, sand-4ft.7). */
+  terrainTiles?: string | undefined;
   /** Map projection (`pack.projection`); omit for mercator. */
   projection?: MapProjection | undefined;
   /** Battle extent while zoomed in. */
@@ -112,6 +123,8 @@ export interface MapSurfaceProps extends ChoreographyInput {
    * `central-pacific-z10` (ADR 0002). Omit to stay on the pack's.
    */
   focusTiles?: string | undefined;
+  /** Optional battle-scale DEM archive (`battle.terrainTiles`, sand-4ft.7). */
+  focusTerrainTiles?: string | undefined;
   /** Which zoom-in that is, for the annotations that belong to one. */
   focusId?: string | undefined;
   /** Gaps, lines of attack, ranges and supply lines (`pack.annotations`, sand-4ft.4). */
@@ -199,9 +212,11 @@ export function MapSurface({
   movement,
   region,
   tiles,
+  terrainTiles,
   projection,
   focusRegion,
   focusTiles,
+  focusTerrainTiles,
   focusId,
   annotations = NO_ANNOTATIONS,
   places = NO_PLACES,
@@ -248,6 +263,28 @@ export function MapSurface({
   const [showSolar, toggleSolar] = useLayerSwitch(SOLAR_LAYER, solarDefault);
   const [spotlightOn, toggleSpotlight] = useLayerSwitch(SPOTLIGHT_LAYER, true);
   const [compareOn, toggleCompare] = useLayerSwitch(HISTORY_LAYER, false);
+  const [terrain3d, toggleTerrain3d] = useLayerSwitch(TERRAIN_LAYER, true);
+  const [terrainAvailability, setTerrainAvailability] = useState<{
+    url: string | undefined;
+    available: boolean;
+  }>({ url: undefined, available: false });
+  const reducedMotion = useReducedMotion();
+  const terrainTilesUrl = useMemo(
+    () => terrainTilesUrlFor(focusRegion ? (focusTerrainTiles ?? terrainTiles) : terrainTiles),
+    [focusRegion, focusTerrainTiles, terrainTiles],
+  );
+  const handleTerrainAvailable = useCallback(
+    (available: boolean) => {
+      setTerrainAvailability({ url: terrainTilesUrl, available });
+    },
+    [terrainTilesUrl],
+  );
+  const terrainReady =
+    Boolean(terrainTilesUrl) &&
+    terrainAvailability.available &&
+    terrainAvailability.url === terrainTilesUrl;
+  const battlePitch = terrainReady && terrain3d && !reducedMotion ? BATTLE_PITCH_DEG : 0;
+  const targetPitch = focusRegion ? battlePitch : 0;
   const hypothetical = branch.kind === 'counterfactual';
   const solarLayers = useMemo(
     () => (showSolar ? buildTerminatorLayers(now, theme) : []),
@@ -424,7 +461,14 @@ export function MapSurface({
     onSelectCommander,
     onSelectTally,
   });
-  useMapFraming(handle, { region, focusRegion, cameraTarget, frame });
+  useMapFraming(handle, {
+    region,
+    focusRegion,
+    cameraTarget,
+    frame,
+    battlePitch,
+  });
+  useTerrainPitch(handle, focusRegion, targetPitch, reducedMotion);
   // After the framing, so that a cue wins over a fit in the same commit.
   useCameraTarget(handle, spoken.camera);
 
@@ -438,6 +482,9 @@ export function MapSurface({
       // (`sand-neh.32`).
       focusSpanDeg={focusRegion ? lngSpan(focusRegion) : undefined}
       tilesUrl={tilesUrl}
+      terrainTilesUrl={terrainTilesUrl}
+      terrain3d={terrain3d}
+      onTerrainAvailable={handleTerrainAvailable}
       projection={projection}
       frontSeries={frontSeries}
       frontAt={now}
@@ -448,7 +495,14 @@ export function MapSurface({
       onReady={(h) => {
         handle.current = h;
         follow(h);
-        if (focusRegion) h.fitRegion(focusRegion, { padding: 48, maxZoom: 11, duration: 0 });
+        if (focusRegion) {
+          h.fitRegion(focusRegion, {
+            padding: 48,
+            maxZoom: 11,
+            duration: 0,
+            pitch: targetPitch,
+          });
+        }
       }}
     >
       <MapObjects objects={objects} when={label.date} />
@@ -532,6 +586,25 @@ export function MapSurface({
                 stroke="currentColor"
                 strokeWidth="1.4"
                 strokeDasharray="2.1 2.09"
+              />
+            </svg>
+          </button>
+        )}
+        {terrainReady && (
+          <button
+            type="button"
+            className="mapview__layer-btn"
+            aria-label="3D terrain"
+            aria-pressed={terrain3d}
+            onClick={toggleTerrain3d}
+            title={terrain3d ? 'Switch to 2D shaded relief' : 'Switch to 3D terrain'}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M1.5 12.5 6 5l3 4.5 2-2.5 3.5 5.5H1.5Z"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinejoin="round"
               />
             </svg>
           </button>
@@ -1000,6 +1073,99 @@ function useCameraTarget(
 }
 
 /**
+ * Adjust camera pitch when 3D terrain availability or the 2D/3D toggle changes
+ * inside an active battle zoom-in (`sand-4ft.7`). Skips transitions when
+ * `focusRegion` itself changed on the same commit (because `useMapFraming`
+ * already applies the target pitch inside its `fitRegion` call), and defers
+ * pitch easing until `moveend` if an unrelated navigation animation (such as a
+ * 1400 ms `fitBounds`) is currently in flight so it never interrupts travel to
+ * the battle.
+ */
+function useTerrainPitch(
+  handle: RefObject<MapHandle | null>,
+  focusRegion: BBox | undefined,
+  targetPitch: number,
+  reducedMotion: boolean,
+) {
+  const prevPitch = useRef(0);
+  const prevFocus = useRef(focusRegion);
+  const pitchEasing = useRef(false);
+  const pitchGen = useRef(0);
+
+  useEffect(() => {
+    const focusChanged = prevFocus.current !== focusRegion;
+    prevFocus.current = focusRegion;
+    if (focusChanged) {
+      pitchEasing.current = false;
+      prevPitch.current = targetPitch;
+      return;
+    }
+    if (prevPitch.current === targetPitch) return;
+    const h = handle.current;
+    if (!h) {
+      prevPitch.current = targetPitch;
+      return;
+    }
+    const map = h.getMap?.();
+    let cancelled = false;
+    let clearPitchListener: (() => void) | undefined;
+
+    const apply = () => {
+      if (cancelled) return;
+      prevPitch.current = targetPitch;
+      const duration = reducedMotion ? 0 : 600;
+      const gen = ++pitchGen.current;
+      pitchEasing.current = false;
+      h.flyTo({ pitch: targetPitch, duration });
+      if (
+        duration > 0 &&
+        map &&
+        typeof map.isMoving === 'function' &&
+        map.isMoving() &&
+        typeof map.on === 'function' &&
+        typeof map.off === 'function'
+      ) {
+        pitchEasing.current = true;
+        const onPitchEnd = () => {
+          map.off('moveend', onPitchEnd);
+          if (pitchGen.current === gen) pitchEasing.current = false;
+        };
+        map.on('moveend', onPitchEnd);
+        clearPitchListener = () => {
+          map.off('moveend', onPitchEnd);
+        };
+      }
+    };
+
+    if (
+      map &&
+      typeof map.isMoving === 'function' &&
+      map.isMoving() &&
+      !pitchEasing.current &&
+      typeof map.on === 'function' &&
+      typeof map.off === 'function'
+    ) {
+      const onMoveEnd = () => {
+        map.off('moveend', onMoveEnd);
+        apply();
+      };
+      map.on('moveend', onMoveEnd);
+      return () => {
+        cancelled = true;
+        map.off('moveend', onMoveEnd);
+        clearPitchListener?.();
+      };
+    }
+
+    apply();
+    return () => {
+      cancelled = true;
+      clearPitchListener?.();
+    };
+  }, [handle, focusRegion, targetPitch, reducedMotion]);
+}
+
+/**
  * What the camera is looking at: the campaign region, the battle extent while
  * zoomed in, a tour's own camera over both, and the chapter a reader steps to.
  */
@@ -1010,14 +1176,21 @@ function useMapFraming(
     focusRegion,
     cameraTarget,
     frame,
+    battlePitch,
   }: {
     region: BBox;
     focusRegion: BBox | undefined;
     cameraTarget: (CameraTarget & { key: string }) | undefined;
     frame: MapFrame | undefined;
+    /** Pitch applied during battle zoom-ins (`BATTLE_PITCH_DEG` when 3D terrain is active, `0` when flat). */
+    battlePitch: number;
   },
 ) {
   const first = useRef(true);
+  const battlePitchRef = useRef(battlePitch);
+  useLayoutEffect(() => {
+    battlePitchRef.current = battlePitch;
+  }, [battlePitch]);
   useEffect(() => {
     if (first.current) {
       first.current = false;
@@ -1025,8 +1198,19 @@ function useMapFraming(
     }
     const h = handle.current;
     if (!h) return;
-    if (focusRegion) h.fitRegion(focusRegion, { padding: 48, maxZoom: 11 });
-    else h.fitRegion(region, { padding: 24, maxZoom: 8 });
+    if (focusRegion) {
+      h.fitRegion(focusRegion, {
+        padding: 48,
+        maxZoom: 11,
+        pitch: battlePitchRef.current,
+      });
+    } else {
+      h.fitRegion(region, {
+        padding: 24,
+        maxZoom: 8,
+        pitch: 0,
+      });
+    }
   }, [handle, focusRegion, region]);
 
   // A tour's camera wins over the region fit for as long as the step lasts.

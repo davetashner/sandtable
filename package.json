@@ -25,6 +25,7 @@
     "visual:review": "node scripts/visual-review.mjs",
     "schema": "tsx scripts/generate-schema.ts",
     "borders": "tsx scripts/fetch-borders.ts",
+    "terrain": "tsx scripts/fetch-terrain.ts",
     "front": "tsx scripts/build-front.ts",
     "tokens": "tsx scripts/generate-tokens.ts",
     "new-pack": "tsx scripts/new-pack.ts",

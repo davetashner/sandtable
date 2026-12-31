@@ -49,6 +49,13 @@ import { bordersMeaningful, fetchBorders, mountBorders, showBorders } from './bo
 import { fetchFront, mountFront, unmountFront, type FrontGeoJSON } from './front.js';
 import { GLYPH_PROTOCOL, loadGlyphs, transformRequest } from './glyphs.js';
 import { BASEMAP_SOURCE, buildStyle, type MapTheme } from './style.js';
+import {
+  createPmtilesProtocolHandler,
+  isTerrainSourceId,
+  mountTerrain,
+  probeTerrainArchive,
+  unmountTerrain,
+} from './terrain.js';
 import { useMapTheme } from './useMapTheme.js';
 import './map.css';
 import { mark } from '../perf.js';
@@ -62,7 +69,7 @@ function ensureMapLibreConfigured() {
   if (maplibreConfigured) return;
   setWorkerUrl(maplibreWorkerUrl);
   const protocol = new Protocol();
-  addProtocol('pmtiles', protocol.tile);
+  addProtocol('pmtiles', createPmtilesProtocolHandler(protocol));
   addProtocol(GLYPH_PROTOCOL, loadGlyphs);
   maplibreConfigured = true;
 }
@@ -79,7 +86,10 @@ export interface CameraTarget {
 /** What tours, zoom-ins and the dossier get to drive. */
 export interface MapHandle {
   flyTo(target: CameraTarget): void;
-  fitRegion(region: BBox, opts?: { padding?: number; duration?: number; maxZoom?: number }): void;
+  fitRegion(
+    region: BBox,
+    opts?: { padding?: number; duration?: number; maxZoom?: number; pitch?: number },
+  ): void;
   getMap(): MapLibreMap | null;
 }
 
@@ -112,6 +122,18 @@ export interface MapViewProps {
    * extract. `src/engine/map/tiles.ts` builds it from the archive a pack names.
    */
   tilesUrl?: string;
+  /**
+   * Optional `pmtiles://` or plain URL of a self-hosted DEM PMTiles archive
+   * (`sand-4ft.7`). Probed before mounting so missing or offline-stubbed
+   * archives degrade cleanly with zero console errors.
+   */
+  terrainTilesUrl?: string | undefined;
+  /** Enable MapLibre 3D terrain extrusion when `terrainTilesUrl` is reachable. */
+  terrain3d?: boolean | undefined;
+  /** Vertical exaggeration for 3D terrain (default `1.3`). */
+  terrainExaggeration?: number | undefined;
+  /** Called whenever reachability of `terrainTilesUrl` changes. */
+  onTerrainAvailable?: ((available: boolean) => void) | undefined;
   /** Native MapLibre projection (`globe` for wide theatres; default `mercator`). */
   projection?: MapProjection | undefined;
   /**
@@ -153,6 +175,10 @@ export function MapView({
   frontAt,
   theme,
   tilesUrl,
+  terrainTilesUrl,
+  terrain3d = false,
+  terrainExaggeration,
+  onTerrainAvailable,
   projection,
   layers = NO_LAYERS,
   onReady,
@@ -190,16 +216,23 @@ export function MapView({
    * console full of range requests that 404.
    */
   const [basemapMissing, setBasemapMissing] = useState(false);
+  /** The terrain URL currently confirmed reachable as a non-empty raster DEM archive. */
+  const [reachableTerrainUrl, setReachableTerrainUrl] = useState<string | undefined>(undefined);
+  /** Only active when the confirmed archive matches the currently requested `terrainTilesUrl`. */
+  const activeTerrainUrl =
+    terrainTilesUrl && reachableTerrainUrl === terrainTilesUrl ? reachableTerrainUrl : undefined;
   const activeTheme = theme ?? systemTheme;
 
   // The map is mounted once and outlives any one render, so its listener reads
   // the callback of the moment from here.
   const userMoveRef = useRef(onUserMove);
   const layersRef = useRef(layers);
+  const terrainAvailableRef = useRef(onTerrainAvailable);
   useLayoutEffect(() => {
     userMoveRef.current = onUserMove;
     layersRef.current = layers;
-  }, [onUserMove, layers]);
+    terrainAvailableRef.current = onTerrainAvailable;
+  }, [onUserMove, layers, onTerrainAvailable]);
 
   const handle = useMemo<MapHandle>(() => {
     return {
@@ -213,8 +246,12 @@ export function MapView({
           ...(t.pitch !== undefined ? { pitch: t.pitch } : {}),
           essential: true,
         };
+        // A pitch-only change stays where it is, so it eases on the same curve
+        // rather than taking the zoom arc a flight would.
+        const pitchOnly = t.center === undefined && t.zoom === undefined;
         const duration = motionDuration(t.duration ?? MOTION.duration.camera);
         if (duration === 0) map.jumpTo(opts);
+        else if (pitchOnly) map.easeTo({ ...opts, duration, easing: easeInOut });
         else map.flyTo({ ...opts, duration, curve: MOTION.cameraCurve, easing: easeInOut });
       },
       fitRegion(region, o = {}) {
@@ -238,6 +275,7 @@ export function MapView({
           duration,
           ...(duration > 0 ? { curve: MOTION.cameraCurve, easing: easeInOut } : {}),
           maxZoom: o.maxZoom ?? 12,
+          ...(o.pitch !== undefined ? { pitch: o.pitch } : {}),
           essential: true,
         });
       },
@@ -331,6 +369,14 @@ export function MapView({
       // `sourceId` rides along on anything a source fires (MapLibre attaches
       // it when the style adopts the source); it is not on the event's type.
       const sourceId = (e as { sourceId?: string }).sourceId;
+      if (isTerrainSourceId(sourceId)) {
+        // Optional DEM archive failed at runtime: drop back cleanly to flat 2D
+        // with zero console noise and without showing the missing-basemap notice.
+        unmountTerrain(map);
+        setReachableTerrainUrl(undefined);
+        terrainAvailableRef.current?.(false);
+        return;
+      }
       if (sourceId !== BASEMAP_SOURCE) {
         console.warn('[map]', e.error);
         return;
@@ -379,6 +425,46 @@ export function MapView({
     // `tiles`), so the verdict on the old one does not carry over: ask again.
     setBasemapMissing(false);
   }, [activeTheme, tilesUrl, projection, styleFor]);
+
+  // Optional self-hosted DEM terrain: probe the 127-byte PMTiles header first
+  // so missing or offline-stubbed archives never mount a broken raster-dem
+  // source or log console errors (`sand-4ft.7`). Changing between named DEM
+  // archives immediately clears availability and unmounts stale terrain while
+  // the new probe is pending.
+  useEffect(() => {
+    if (!terrainTilesUrl) {
+      setReachableTerrainUrl(undefined);
+      terrainAvailableRef.current?.(false);
+      return;
+    }
+    setReachableTerrainUrl((prev) => (prev === terrainTilesUrl ? prev : undefined));
+    terrainAvailableRef.current?.(false);
+    let cancelled = false;
+    const controller = new AbortController();
+    probeTerrainArchive(terrainTilesUrl, controller.signal).then((ok) => {
+      if (cancelled) return;
+      setReachableTerrainUrl(ok ? terrainTilesUrl : undefined);
+      terrainAvailableRef.current?.(ok);
+    });
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [terrainTilesUrl]);
+
+  // Mount or update DEM hillshade + optional 3D terrain on every loaded style.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !styleUp.current) return;
+    if (!activeTerrainUrl) {
+      unmountTerrain(map);
+      return;
+    }
+    mountTerrain(map, activeTerrainUrl, activeTheme, {
+      terrain3d,
+      ...(terrainExaggeration !== undefined ? { exaggeration: terrainExaggeration } : {}),
+    });
+  }, [styleEpoch, activeTerrainUrl, activeTheme, terrain3d, terrainExaggeration]);
 
   // Borders for the year, (re)added to every style that loads.
   useEffect(() => {
@@ -464,6 +550,7 @@ export function MapView({
       {...{ [OWNS_KEYS]: '' }}
       data-theme={activeTheme}
       data-projection={projection ?? 'mercator'}
+      data-terrain={activeTerrainUrl ? (terrain3d ? '3d' : '2d') : undefined}
     >
       {/* What the reader is looking at, when what they are looking at is not
           the ground: the archive this map wants is not in the bucket yet

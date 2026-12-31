@@ -11,7 +11,10 @@ import {
   DROPPED_LAYERS,
   GRATICULE_LAYER_ID,
   GRATICULE_SOURCE,
+  HILLSHADE_LAYER_ID,
+  HILLSHADE_SOURCE,
   MAP_PALETTE,
+  TERRAIN_SOURCE,
 } from './style.js';
 
 describe('filterToExpression', () => {
@@ -224,5 +227,99 @@ describe('globe projection, atmosphere and ocean graticule (sand-4ft.1)', () => 
       expect(String(style.glyphs)).not.toContain('protomaps.github.io');
       expect(String(style.sprite)).not.toContain('protomaps.github.io');
     }
+  });
+});
+
+describe('self-hosted 3D terrain & shaded relief (sand-4ft.7)', () => {
+  it.each([
+    ['light', false, 'mercator'],
+    ['dark', false, 'mercator'],
+    ['light', true, 'mercator'],
+    ['dark', true, 'mercator'],
+    ['dark', true, 'globe'],
+  ] as const)(
+    'produces a valid MapLibre v8 style for %s / 3d=%s / %s',
+    (theme, terrain3d, projection) => {
+      const style = buildStyle({
+        theme,
+        projection,
+        terrainTilesUrl: '/assets/tiles/oahu-dem-z12.pmtiles',
+        terrain3d,
+      });
+      expect(validateStyleMin(style)).toEqual([]);
+    },
+  );
+
+  it('omits DEM sources, hillshade layer, and 3D terrain when terrainTilesUrl is absent', () => {
+    const style = buildStyle({ theme: 'light', terrain3d: true });
+    expect(style.sources[HILLSHADE_SOURCE]).toBeUndefined();
+    expect(style.sources[TERRAIN_SOURCE]).toBeUndefined();
+    expect(style.layers.some((l) => l.id === HILLSHADE_LAYER_ID)).toBe(false);
+    expect(style.terrain).toBeUndefined();
+  });
+
+  it('mounts distinct raster-dem sources for themed hillshade and optional 3D terrain', () => {
+    const light2d = buildStyle({
+      theme: 'light',
+      terrainTilesUrl: '/assets/tiles/liege-meuse-dem-z12.pmtiles',
+      terrain3d: false,
+    });
+    const hillshadeSrc = light2d.sources[HILLSHADE_SOURCE] as {
+      type: string;
+      url: string;
+      encoding: string;
+      tileSize: number;
+    };
+    expect(HILLSHADE_SOURCE).not.toBe(TERRAIN_SOURCE);
+    expect(hillshadeSrc.type).toBe('raster-dem');
+    expect(hillshadeSrc.url).toBe('pmtiles:///assets/tiles/liege-meuse-dem-z12.pmtiles');
+    expect(hillshadeSrc.encoding).toBe('terrarium');
+    expect(hillshadeSrc.tileSize).toBe(256);
+    expect(light2d.sources[TERRAIN_SOURCE]).toBeUndefined();
+    expect(light2d.terrain).toBeUndefined();
+
+    const earth = light2d.layers.findIndex((l) => l.id === 'earth');
+    const hillshade = light2d.layers.findIndex((l) => l.id === HILLSHADE_LAYER_ID);
+    const water = light2d.layers.findIndex((l) => l.id === 'water');
+    const river = light2d.layers.findIndex((l) => l.id === 'water_river');
+    const firstSymbol = light2d.layers.findIndex((l) => l.type === 'symbol');
+    expect(hillshade).toBeGreaterThan(earth);
+    expect(hillshade).toBeLessThan(water);
+    expect(hillshade).toBeLessThan(river);
+    expect(hillshade).toBeLessThan(firstSymbol);
+    expect((light2d.layers[hillshade] as { source: string }).source).toBe(HILLSHADE_SOURCE);
+
+    const dark3d = buildStyle({
+      theme: 'dark',
+      terrainTilesUrl: '/assets/tiles/oahu-dem-z12.pmtiles',
+      terrain3d: true,
+      terrainExaggeration: 1.5,
+    });
+    expect(dark3d.terrain).toEqual({ source: TERRAIN_SOURCE, exaggeration: 1.5 });
+    expect(dark3d.sources[HILLSHADE_SOURCE] as { url: string; encoding: string }).toEqual(
+      expect.objectContaining({
+        url: 'pmtiles:///assets/tiles/oahu-dem-z12.pmtiles',
+        encoding: 'terrarium',
+      }),
+    );
+    expect(dark3d.sources[TERRAIN_SOURCE] as { url: string; encoding: string }).toEqual(
+      expect.objectContaining({
+        url: 'pmtiles:///assets/tiles/oahu-dem-z12.pmtiles',
+        encoding: 'terrarium',
+      }),
+    );
+    const darkHillshadeLayer = dark3d.layers.find((l) => l.id === HILLSHADE_LAYER_ID) as {
+      source: string;
+      paint: Record<string, unknown>;
+    };
+    expect(darkHillshadeLayer.source).toBe(HILLSHADE_SOURCE);
+    expect(darkHillshadeLayer.source).not.toBe(dark3d.terrain?.source);
+
+    const lightPaint = (light2d.layers[hillshade] as { paint: Record<string, unknown> }).paint;
+    const darkPaint = darkHillshadeLayer.paint;
+    expect(lightPaint['hillshade-shadow-color']).not.toBe(darkPaint['hillshade-shadow-color']);
+    expect(lightPaint['hillshade-highlight-color']).not.toBe(
+      darkPaint['hillshade-highlight-color'],
+    );
   });
 });

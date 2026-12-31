@@ -1,0 +1,90 @@
+{
+  "$comment": "Provenance for self-hosted DEM PMTiles archives a pack or battle may name in `terrainTiles` (sand-4ft.7). Hand-maintained: archives are built and uploaded offline by scripts/fetch-terrain.ts so the app makes zero external runtime requests. Names are mirrored by TERRAIN_TILE_ARCHIVES in src/packs/schema/tiles.ts and held in step by src/engine/map/tiles.test.ts.",
+  "dataset": "https://registry.opendata.aws/terrain-tiles/",
+  "sourceTemplate": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+  "encoding": "terrarium",
+  "licence": "Mapzen Terrain Tiles composite many open datasets, some public domain (3DEP, SRTM, GMTED2010, ETOPO1) and some under licences that require attribution (EU-DEM, Austria DGM, Environment Agency LIDAR). Terms per source: https://github.com/tilezen/joerd/blob/master/docs/attribution.md. Copy into self-hosted PMTiles; never hotlink at runtime.",
+  "attribution": "Terrain: Mapzen Terrain Tiles (AWS Open Data). 3DEP, SRTM and GMTED2010 courtesy of the U.S. Geological Survey; ETOPO1: U.S. National Oceanic and Atmospheric Administration; produced using Copernicus data and information funded by the European Union - EU-DEM layers; © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich; © Environment Agency copyright and/or database right 2015. All rights reserved.",
+  "servedFrom": "/assets/tiles/<name>.pmtiles",
+  "builtBy": "npm run terrain -- <name> [--upload]",
+  "updatedAt": "2026-12-29",
+  "statuses": {
+    "uploaded": "in the assets bucket; packs or battles naming it mount hillshade + 3D terrain",
+    "planned": "extent decided and not yet extracted/uploaded — naming it degrades cleanly to a flat 2D map with zero console errors until someone runs npm run terrain -- <name> --upload",
+    "retired": "retained in the bucket, no longer offered to packs"
+  },
+  "entries": [
+    {
+      "name": "central-europe-dem-z10",
+      "bbox": [-1.5, 42.0, 24.0, 56.0],
+      "minzoom": 4,
+      "maxzoom": 10,
+      "encoding": "terrarium",
+      "status": "planned",
+      "serves": "Western and Central Europe campaigns (1914, 1915): the Meuse valley, Ardennes, Argonne ridges, Vosges, Grand Couronné, and East Prussia."
+    },
+    {
+      "name": "liege-meuse-dem-z12",
+      "bbox": [5.25, 50.45, 5.95, 50.85],
+      "minzoom": 6,
+      "maxzoom": 12,
+      "encoding": "terrarium",
+      "status": "planned",
+      "serves": "Battle of Liège zoom-in: the Meuse river gorge, Vesdre and Ourthe valleys, and the twelve-fort ring."
+    },
+    {
+      "name": "argonne-meuse-dem-z12",
+      "bbox": [4.55, 48.6, 6.55, 49.45],
+      "minzoom": 6,
+      "maxzoom": 12,
+      "encoding": "terrarium",
+      "status": "planned",
+      "serves": "The Argonne forest ridges, Meuse heights around Verdun, and the Grand Couronné de Nancy."
+    },
+    {
+      "name": "oahu-dem-z12",
+      "bbox": [-158.35, 21.2, -157.6, 21.75],
+      "minzoom": 6,
+      "maxzoom": 12,
+      "encoding": "terrarium",
+      "status": "planned",
+      "serves": "Pearl Harbor Oahu zoom-in: the Koʻolau and Waiʻanae ranges funneling Japanese attack waves toward Pearl Harbor, Wheeler, Hickam, and Kaneohe."
+    },
+    {
+      "name": "guadalcanal-dem-z12",
+      "bbox": [159.6, -9.85, 160.35, -9.2],
+      "minzoom": 6,
+      "maxzoom": 12,
+      "encoding": "terrarium",
+      "status": "planned",
+      "serves": "Guadalcanal zoom-in: Edson's (Bloody) Ridge, Mount Austen, the Matanikau ridges, and Henderson Field."
+    },
+    {
+      "name": "iwo-jima-dem-z13",
+      "bbox": [141.26, 24.71, 141.42, 24.85],
+      "minzoom": 8,
+      "maxzoom": 13,
+      "encoding": "terrarium",
+      "status": "planned",
+      "serves": "Iwo Jima zoom-in: Mount Suribachi, the Motoyama plateau, and the landing beaches."
+    },
+    {
+      "name": "okinawa-dem-z12",
+      "bbox": [127.55, 26.0, 128.4, 26.9],
+      "minzoom": 6,
+      "maxzoom": 12,
+      "encoding": "terrarium",
+      "status": "planned",
+      "serves": "Okinawa zoom-in: the Shuri ridge line, Kakazu Ridge, Hacksaw Ridge, and the Hagushi beaches."
+    },
+    {
+      "name": "port-arthur-dem-z13",
+      "bbox": [121.14, 38.75, 121.42, 38.95],
+      "minzoom": 8,
+      "maxzoom": 13,
+      "encoding": "terrarium",
+      "status": "planned",
+      "serves": "Siege of Port Arthur zoom-in: 203 Metre Hill, the outer fort ridges, and the inner harbour."
+    }
+  ]
+}
