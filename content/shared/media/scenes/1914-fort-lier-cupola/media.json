@@ -19,7 +19,7 @@
   "colorization": {
     "status": "not colorized. Recommendation: leave as it is — a postcard halftone, and the subject is the hole, which reads better in monochrome."
   },
-  "content_policy": "ok — a wrecked gun turret with soldiers standing on it; no casualties in the archive description. The image review (sand-y0u.7) must confirm the frame before publication: this is a fort that was shelled, and the policy line is bodies, not damage.",
+  "content_policy": "ok, and now checked against the frame: ~20 German soldiers and one civilian posing on and around a breached armoured cupola in concrete rubble. NO HUMAN REMAINS ARE VISIBLE. FRAME CONFIRMED 2026-12-30 (sand-y0u.7).",
   "caption": "What a 42 cm shell did to an armoured cupola: Fort Lier, in the Antwerp ring, 30 September 1914, with German soldiers standing on the wreckage. The forts were designed against 21 cm guns.",
   "credit": "Original photograph: photographer not identified, 30 September 1914; Nationaal Archief, Bestanddeelnr 158-0536; CC0 / public domain.",
   "used_by": [
@@ -30,6 +30,19 @@
   "focal_point": {
     "x": 0.5,
     "y": 0.5
+  },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified (clears sand-y0u.7 content-policy gate): ~20 German soldiers and one civilian posing on a breached Fort Lier armoured cupola; NO HUMAN REMAINS VISIBLE. Rated medium as a commercially printed bilingual postcard rather than a negative."
   },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The single best illustration found for the siege-artillery card: it shows the effect rather than the gun, which is the argument the card is making. Fort Lier is Antwerp, not Liège — the caption says so."
 }

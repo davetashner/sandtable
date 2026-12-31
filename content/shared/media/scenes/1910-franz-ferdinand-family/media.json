@@ -2,7 +2,10 @@
   "$comment": "The family in 1910 — the private life behind the July Crisis chain's first link.",
   "id": "media:scene/1910-franz-ferdinand-family/franz-ferdinand-family-1910-colorized",
   "kind": "scene",
-  "people": ["person:franz-ferdinand-of-austria", "person:sophie-chotek"],
+  "people": [
+    "person:franz-ferdinand-of-austria",
+    "person:sophie-chotek"
+  ],
   "file": "franz-ferdinand-family-1910-colorized.png",
   "width": 1477,
   "height": 1065,
@@ -26,6 +29,22 @@
   "content_policy": "ok — a family group, no gore; the children are named in the record and long dead",
   "caption": "Franz Ferdinand, Sophie and their three children at home in 1910. Their marriage was morganatic and their children barred from the throne; it was their fourteenth wedding anniversary that took them to Sarajevo on 28 June 1914. Colorized (AI-assisted) from a public-domain photograph.",
   "credit": "Original photograph: Bain News Service, 1910; Library of Congress, George Grantham Bain Collection (LCCN 2014697443, ggbain.17181); no known restrictions on publication. Colorization: Sandtable, AI-assisted, 2026.",
-  "focal_point": { "x": 0.2, "y": 0.5 },
+  "focal_point": {
+    "x": 0.2,
+    "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "medium"
+    },
+    "notes": "Frame verified: LoC Bain glass negative LCCN 2014697443 (handwritten title 'FRANZ FERDINAND & FAMILY, 1910.' visible at top); pike-grey tunic and sailor suits plausible, dress and upholstery colours interpretive."
+  },
   "notes": "Supplied by Dave 2026-08-23 without a source. Matched to the Library of Congress Bain Collection record by title and year — the Commons copy of LCCN 2014697443 is titled 'Franz Ferdinand & family' and dated 1910, and this file's aspect ratio (1.387) is within cropping tolerance of the LoC negative's 1.369. The archive copy is a 5773 × 4216 glass-negative scan, so it is also the natural 'show original' target. Intended placement: the July Crisis chain and the Sarajevo backstory (sand-1l0.32)."
 }

@@ -31,5 +31,18 @@
     "x": 0.5,
     "y": 0.5
   },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: equipment confirmed from carriage — unmistakably the four-wheeled barrel wagon (Rohrwagen) of an Austro-Hungarian Škoda 30.5 cm Mörser M.11 with 6-hole steel wheels and Austro-Hungarian crew before Belgian stepped-gable brick buildings (LoC Bain LCCN 2014698051 / ggbain.17797)."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The archive title says \"Austrian siege gun\" and gives no model; the caption above names the Škoda 30.5 cm as the Austro-Hungarian type in Belgium in general terms rather than identifying the piece in frame. The image review (sand-y0u.7) should either confirm the model from the carriage or the caption should drop the number."
 }

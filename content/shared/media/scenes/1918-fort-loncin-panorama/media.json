@@ -29,5 +29,18 @@
     "x": 0.5,
     "y": 0.5
   },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified (sand-y0u.7.1 and 2026-12-30): LoC panorama (2007663088, Nov 1918); rubble and ditch wall with no human remains visible; needs crop of the black mounting surround before hero display."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Dated 1918 and captioned as such — it is the epilogue to the Liège beats, not an illustration of August 1914. TIFF master: the pipeline derives WebP from it, so the size is not a problem, but the download is large. CROP NEEDED (sand-y0u.7.1): the archive scan is a photograph OF the mounted print, so the panorama is a thin strip in a large black field — roughly the middle third of the height. Publish a crop of the print, not the scan."
 }

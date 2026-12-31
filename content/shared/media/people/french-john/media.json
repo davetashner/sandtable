@@ -34,5 +34,18 @@
     "x": 0.5,
     "y": 0.3
   },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "medium"
+    },
+    "notes": "Frame verified: dark-blue rendering is actually consistent with a British Field Marshal's ceremonial dark-blue tunic (gold oak-leaf stand collar) and blue greatcoat rather than khaki field dress, though not suitable for BEF field-kit cards; source is a period postcard."
+  },
   "notes": "Provided by Dave 2026-08-22. Uniform colour needs a second look before it appears on the kit cards (BEF = khaki)."
 }

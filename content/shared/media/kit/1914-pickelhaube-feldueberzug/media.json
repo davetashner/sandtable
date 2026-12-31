@@ -22,7 +22,25 @@
   "content_policy": "ok — a museum object on display; no casualties",
   "caption": "A Pickelhaube under its field cover, Braunschweigisches Landesmuseum, dated 1914–1916. Germany had gone over to field-grey in 1910 and then covered the helmet as well: the one thing the army did not intend to be seen was itself.",
   "credit": "Photograph: Daderot, 2014, of an object in the Braunschweigisches Landesmuseum; via Wikimedia Commons; public domain.",
-  "used_by": ["1914:tech-uniforms-1914"],
-  "focal_point": { "x": 0.5, "y": 0.5 },
+  "used_by": [
+    "1914:tech-uniforms-1914"
+  ],
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Brunswick Infantry Regiment No. 92 Pickelhaube with Totenkopf front plate visible under pulled-back field cover; modern museum photograph."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The museum's date range is 1914–1916 and the caption says so rather than claiming August 1914. The photographer's record notes that photography was unrestricted in the museum."
 }

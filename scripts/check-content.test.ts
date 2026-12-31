@@ -88,3 +88,91 @@ describe('check-content.sh on archival clips', () => {
     ]);
   });
 });
+
+describe('check-content.sh on media image-review metadata (sand-y0u.7)', () => {
+  function mediaComplaints(manifest: object): string[] {
+    const mediaRoot = mkdtempSync(join(tmpdir(), 'sandtable-media-check-'));
+    try {
+      const dir = join(mediaRoot, 'content/shared/media/scenes/test');
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, 'media.json'), JSON.stringify(manifest));
+      const { stdout } = spawnSync('bash', [resolve('scripts/check-content.sh')], {
+        cwd: mediaRoot,
+        encoding: 'utf8',
+        timeout: 20_000,
+      });
+      expect(stdout).toContain('3) no tracked image binaries');
+      return stdout
+        .split('\n')
+        .flatMap((l) => (l.includes('media.json: ') ? [l.split('media.json: ')[1]!] : []));
+    } finally {
+      rmSync(mediaRoot, { recursive: true, force: true });
+    }
+  }
+
+  const baseMedia = {
+    id: 'media:scene/test/photo',
+    file: 'photo.jpg',
+    width: 800,
+    height: 600,
+    colorized: false,
+    original: { licence: 'public domain', archive_url: 'https://example.org/item' },
+    colorization: { status: 'not colorized' },
+    content_policy: 'ok',
+    caption: 'A period photograph.',
+    credit: 'Archive; public domain.',
+  };
+
+  const okChecks = {
+    caption: 'high',
+    date: 'high',
+    identification: 'high',
+    provenance: 'high',
+    colorization: 'not_applicable',
+  };
+
+  it('passes a reviewed manifest with matching confidence and checks', () => {
+    expect(
+      mediaComplaints({
+        ...baseMedia,
+        confidence: 'high',
+        review: { reviewedOn: '2026-12-30', frameChecked: true, checks: okChecks },
+      }),
+    ).toEqual([]);
+  });
+
+  it('refuses invalid confidence, missing caveat notes, and contradicting checks', () => {
+    expect(mediaComplaints({ ...baseMedia, confidence: 'certain' })).toEqual([
+      'invalid .confidence (expected high, medium, low, or contested)',
+    ]);
+    expect(
+      mediaComplaints({
+        ...baseMedia,
+        confidence: 'low',
+        review: {
+          reviewedOn: '2026-12-30',
+          frameChecked: true,
+          checks: { ...okChecks, provenance: 'low' },
+        },
+      }),
+    ).toEqual([
+      'low or contested confidence requires .review.notes or .notes explaining the caveat',
+    ]);
+    expect(
+      mediaComplaints({
+        ...baseMedia,
+        colorized: true,
+        caption: 'A colorized photograph.',
+        confidence: 'high',
+        review: {
+          reviewedOn: '2026-12-30',
+          frameChecked: true,
+          checks: { ...okChecks, date: 'contested' },
+        },
+      }),
+    ).toEqual([
+      'colorized=true cannot have review.checks.colorization="not_applicable"',
+      'confidence cannot be "high" when a review check is "low" or "contested"',
+    ]);
+  });
+});

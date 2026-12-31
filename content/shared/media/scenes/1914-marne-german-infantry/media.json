@@ -21,7 +21,7 @@
     "author": "Dave Tashner / Sandtable",
     "method": "AI-assisted colorization from the public-domain original, 2026",
     "licence": "Sandtable project licence; underlying photograph public domain",
-    "status": "ok — label 'colorized (AI-assisted)'; documented colours: field-grey tunics with red piping, grey helmet covers, brown leather and packs, black-and-white Iron Cross ribbons, summer grass. Colour-check: the tunics read blue-grey rather than the greener feldgrau of 1914 — acceptable for a faded print, note for the image review (y0u.7)."
+    "status": "defect noted — label 'colorized (AI-assisted)'; documented colours: field-grey tunics with red piping, grey helmet covers, brown leather and packs, black-and-white Iron Cross ribbons, summer grass. Colour-check: AI colorization drifted the feldgrau tunics to bright blue rather than 1914 grey-green (sand-y0u.7)."
   },
   "content_policy": "ok — troops in position, no casualties shown",
   "caption": "German infantry in the long grass, rifles levelled, Pickelhauben under their grey covers — captioned as the Marne, September 1914, and possibly posed for the camera: two of the men already wear the Iron Cross. Colorized (AI-assisted) from a public-domain photograph.",
@@ -33,6 +33,19 @@
   "focal_point": {
     "x": 0.45,
     "y": 0.55
+  },
+  "confidence": "contested",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "contested",
+      "identification": "contested",
+      "provenance": "low",
+      "colorization": "low"
+    },
+    "notes": "Frame verified — classic staged/misdated case study: three rifles carry M1913/14 rod-type rifle grenades, two men wear full Iron Cross 2nd Class medals pinned on their chests (unlikely on enlisted men by early Sept 1914 and contrary to combat wear), range structures appear in the background, and AI colorization rendered feldgrau tunics bright blue. Caption already states the staging caveat."
   },
   "notes": "Provided by Dave 2026-08-22 (original: https://en.wikipedia.org/wiki/First_Battle_of_the_Marne#/media/File:German_soldiers_Battle_of_Marne_WWI.jpg). Caption the staging caveat wherever it is shown (y0u.7). Hero for the Marne campaign beat and the 5 September focus beat."
 }

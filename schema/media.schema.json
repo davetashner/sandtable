@@ -139,6 +139,107 @@
       ],
       "additionalProperties": false
     },
+    "confidence": {
+      "description": "Overall image-review confidence (high: archive record and frame verified; medium: minor caveat or partial provenance stated in caption; low: weak provenance or unconfirmed identification; contested: staging, date, or attribution disputed)",
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "contested"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "reviewedOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+          "description": "Date the image review was completed (YYYY-MM-DD)"
+        },
+        "frameChecked": {
+          "type": "boolean",
+          "description": "True only when the image pixels were visually inspected, not inferred from catalogue text"
+        },
+        "checks": {
+          "type": "object",
+          "properties": {
+            "caption": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low",
+                "contested"
+              ],
+              "description": "Caption accuracy against the frame and archive record"
+            },
+            "date": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low",
+                "contested"
+              ],
+              "description": "Exposure date accuracy (distinct from publication or upload date)"
+            },
+            "identification": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low",
+                "contested"
+              ],
+              "description": "Subject, place, unit, or equipment identification against sources and frame"
+            },
+            "provenance": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low",
+                "contested"
+              ],
+              "description": "Holding archive chain and misattributed stock-photo check"
+            },
+            "colorization": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low",
+                "contested",
+                "not_applicable"
+              ],
+              "description": "Plausibility and colour-only fidelity of a colorization, or not_applicable for uncolorized, autochrome, or modern photographs"
+            }
+          },
+          "required": [
+            "caption",
+            "date",
+            "identification",
+            "provenance",
+            "colorization"
+          ],
+          "additionalProperties": false
+        },
+        "notes": {
+          "description": "Key review findings, caveats, or follow-up actions",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "reviewedOn",
+        "frameChecked",
+        "checks"
+      ],
+      "additionalProperties": false,
+      "description": "Fact-check image review record (docs/fact-check.md, sand-y0u.7)"
+    },
     "notes": {
       "type": "string"
     }

@@ -20,9 +20,27 @@
     "status": "ok — label 'colorized (AI-assisted)'. Documented colours: the dark blue greatcoat and trousers of the Belgian line infantry before the 1915 change to khaki, the brown leather equipment, the oilcloth shako cover. The yellow regimental flash on two of the shakos is the colorizer's reading and is not matched to a reference — for the image review (sand-y0u.7)."
   },
   "content_policy": "ok — a firing line in action; no casualties and no dead in frame",
-  "caption": "Belgian infantry in the fighting line in the suburbs of Herstal, north-east of Liège, August 1914 — the dark blue greatcoat and oilcloth shako the army still wore in 1914. Colorized (AI-assisted) from a public-domain photograph.",
+  "caption": "Belgian infantry in the dark blue greatcoat and oilcloth shako of 1914, published in Le Miroir as a firing line in the suburbs of Herstal near Liège in August 1914 — though the tight prone line along an open road verge in full packs may show a manoeuvre or staged scene rather than combat. Colorized (AI-assisted) from a public-domain photograph.",
   "credit": "Original photograph: photographer not established; published in Le Miroir no. 38 (1914) and in 'The Great War in Images and Pictures' (Moscow, 1914); public domain. Colorization: Sandtable, AI-assisted, 2026.",
-  "used_by": ["1914:beat-liege-0806"],
-  "focal_point": { "x": 0.35, "y": 0.5 },
+  "used_by": [
+    "1914:beat-liege-0806"
+  ],
+  "focal_point": {
+    "x": 0.35,
+    "y": 0.5
+  },
+  "confidence": "contested",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "contested",
+      "provenance": "low",
+      "colorization": "medium"
+    },
+    "notes": "Frame verified: authentic August 1914 Belgian uniforms (dark-blue greatcoats, oilcloth shakos) and Mauser m/1889 rifles, but a tight prone line on an open road verge in full packs from Le Miroir / Velikaya voyna reads as staged or manoeuvre rather than live combat; yellow shako flashes are colorizer interpretation. Caption attributes the firing-line location and date to Le Miroir and discloses the staging uncertainty."
+  },
   "notes": "Supplied by Dave 2026-08-23. CAUTION for the image review (sand-y0u.7): the caption is the illustrated press's, not an archive record. Le Miroir and its Russian counterpart printed a great deal of posed and re-captioned material in 1914, and a firing line strung along an open road verge in full view, with packs still on, reads more like a demonstration or a manoeuvre than a fight. The uniforms and the rifles are right for the Belgian army in August 1914 and the place may well be Herstal; whether this is the defence of Liège or a photograph captioned as it is not established. The pack's caption therefore says where and when the publication places it and claims nothing about the moment."
 }

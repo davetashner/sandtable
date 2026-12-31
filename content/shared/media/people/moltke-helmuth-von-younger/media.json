@@ -31,6 +31,22 @@
     "1914:decision-1914-08-25-two-corps-east",
     "1914:decision-1914-09-04-halt-facing-paris"
   ],
-  "focal_point": { "x": 0.48, "y": 0.26 },
+  "focal_point": {
+    "x": 0.48,
+    "y": 0.26
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: 1906 E. Bieber portrait published in Die Woche on taking office; Prussian general's tunic, red piping and gold epaulettes plausibly colorized."
+  },
   "notes": "Provided by Dave on 2026-08-22. Pairs with the Schlieffen portrait (same studio, same year) — ideal for a side-by-side 'the author and the heir' moment in the prologue. Also wanted by a \"road to 1914\" learning thread when one is written."
 }

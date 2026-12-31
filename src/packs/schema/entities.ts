@@ -248,6 +248,42 @@ export const Place = z
 // Provisional — mirrors today's content/shared/media/**/media.json manifests
 // and tolerates extra keys; formalised (and made strict) by sand-y0u.2.
 
+export const MediaColorizationConfidence = z
+  .enum(['high', 'medium', 'low', 'contested', 'not_applicable'])
+  .describe(
+    'Plausibility and colour-only fidelity of a colorization, or not_applicable for uncolorized, autochrome, or modern photographs',
+  );
+
+export const MediaReview = z
+  .object({
+    reviewedOn: IsoDate.describe('Date the image review was completed (YYYY-MM-DD)'),
+    frameChecked: z
+      .boolean()
+      .describe(
+        'True only when the image pixels were visually inspected, not inferred from catalogue text',
+      ),
+    checks: z
+      .object({
+        caption: Confidence.describe('Caption accuracy against the frame and archive record'),
+        date: Confidence.describe(
+          'Exposure date accuracy (distinct from publication or upload date)',
+        ),
+        identification: Confidence.describe(
+          'Subject, place, unit, or equipment identification against sources and frame',
+        ),
+        provenance: Confidence.describe('Holding archive chain and misattributed stock-photo check'),
+        colorization: MediaColorizationConfidence,
+      })
+      .strict(),
+    notes: z
+      .string()
+      .min(1)
+      .optional()
+      .describe('Key review findings, caveats, or follow-up actions'),
+  })
+  .strict()
+  .describe('Fact-check image review record (docs/fact-check.md, sand-y0u.7)');
+
 export const Media = z.looseObject({
   $comment: z.string().optional(),
   id: Id.describe('media:<kind>/<slug>/<file-stem>'),
@@ -290,6 +326,10 @@ export const Media = z.looseObject({
     .object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) })
     .strict()
     .optional(),
+  confidence: Confidence.optional().describe(
+    'Overall image-review confidence (high: archive record and frame verified; medium: minor caveat or partial provenance stated in caption; low: weak provenance or unconfirmed identification; contested: staging, date, or attribution disputed)',
+  ),
+  review: MediaReview.optional(),
   notes: z.string().optional(),
 });
 
@@ -1516,6 +1556,8 @@ export type CasualtyFigure = z.infer<typeof CasualtyFigure>;
 export type CasualtyRecord = z.infer<typeof CasualtyRecord>;
 export type Vignette = z.infer<typeof Vignette>;
 export type Place = z.infer<typeof Place>;
+export type MediaColorizationConfidence = z.infer<typeof MediaColorizationConfidence>;
+export type MediaReview = z.infer<typeof MediaReview>;
 export type Media = z.infer<typeof Media>;
 export type PlateSet = z.infer<typeof PlateSet>;
 export type MapAnnotation = z.infer<typeof MapAnnotation>;

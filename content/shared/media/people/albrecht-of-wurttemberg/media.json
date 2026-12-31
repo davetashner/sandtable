@@ -26,5 +26,18 @@
     "1914:ardennes",
     "1914:beat-ardennes-0823"
   ],
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: pre-war Hirrlinger portrait reproduced in Daheim (16 Jan 1915); exact sitting year approximate (c. 1910) and source is a magazine halftone rather than a holding archive."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. A pre-war portrait used for a 1914 command — the caption states the command, not the date of the likeness."
 }

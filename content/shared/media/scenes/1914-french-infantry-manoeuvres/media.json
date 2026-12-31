@@ -33,5 +33,18 @@
     "x": 0.6,
     "y": 0.55
   },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: BnF Gallica Agence Rol photograph (btv1b6931787b) of the 1913 Grandes manœuvres — explicitly captioned as a peacetime exercise often miscaptioned as the Marne; plausible dark-blue capotes and red-banded képis."
+  },
   "notes": "Provided by Dave 2026-08-22 (original linked from the Marne Wikipedia article). Not a 1914 battle photograph: Commons and Gallica date it to the 1913 manoeuvres — caption the exercise wherever it is shown (y0u.7). Hero for the Battle of the Frontiers beat (the offensive à outrance in its pre-war dress)."
 }

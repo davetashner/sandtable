@@ -33,5 +33,18 @@
     "x": 0.52,
     "y": 0.3
   },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "medium"
+    },
+    "notes": "Frame verified: LoC Bain portrait (ggbain.17444); dark-blue dolman plausible, rated medium due to heavy AI upscaling from a 324x418 crop (replace with full LoC master before hero use)."
+  },
   "notes": "Provided by Dave 2026-08-22. Smallest source of the set (324 × 418) — the LoC master (ggbain.17444) must replace it in the pipeline."
 }

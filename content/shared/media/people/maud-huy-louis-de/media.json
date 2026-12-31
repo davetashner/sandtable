@@ -7,9 +7,9 @@
   "height": 1024,
   "colorized": false,
   "original": {
-    "description": "Portrait of General Louis de Maud’huy, from a Bain News Service negative.",
-    "photographer": "not named on the negative; published by Bain News Service",
-    "date": "1916 (Commons record)",
+    "description": "Studio portrait of General Louis de Maud’huy ('Cliché Pirou'), reproduced on a Bain News Service glass negative (3807-12).",
+    "photographer": "studio imprint 'Cliché Pirou' (bottom left); published by Bain News Service",
+    "date": "undated studio portrait; 1916 issue/catalogue year (Commons record)",
     "archive": "Library of Congress, via Wikimedia Commons",
     "archive_url": "https://commons.wikimedia.org/wiki/File:Louis_de_Maud'huy_in_1916.jpg",
     "file_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Louis%20de%20Maud'huy%20in%201916.jpg",
@@ -20,11 +20,24 @@
     "status": "not colorized. Recommendation: colorize — French general officer’s uniform; the race to the sea has no faces yet."
   },
   "content_policy": "ok — portrait, no gore",
-  "caption": "General Louis de Maud’huy, whose Tenth Army fought at Arras in the race northward in October 1914. Photographed in 1916.",
-  "credit": "Original photograph: Bain News Service, 1916; Library of Congress; public domain.",
+  "caption": "General Louis de Maud’huy, whose Tenth Army fought at Arras in the race northward in October 1914. Studio portrait by Pirou, undated; issued by Bain News Service in 1916.",
+  "credit": "Original photograph: studio portrait by Pirou, undated; issued by Bain News Service in 1916; Library of Congress; public domain.",
   "used_by": [
     "1914:beat-reaching-north",
     "1914:beat-armies-change-ends"
   ],
-  "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Dated two years after the beats it serves; the caption says so."
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "low",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Bain glass negative 3807-12 (visible top right) reproduces an undated studio portrait ('Cliché Pirou', bottom left) in full dress and bicorne — the studio imprint alone does not date the sitting, and 1916 is Bain's issue/catalogue year rather than the sitting year. Caption and credit distinguish the undated sitting from the 1916 issue."
+  },
+  "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Frame inspection (2026-12-30) read Bain glass negative 3807-12 (top right) and the 'Cliché Pirou' studio imprint (bottom left), showing that 1916 is Bain's issue year rather than the sitting date; the caption and credit distinguish the undated studio portrait from its 1916 issue."
 }

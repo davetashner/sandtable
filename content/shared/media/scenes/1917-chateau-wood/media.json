@@ -23,8 +23,24 @@
     "status": "ok — label 'colorized (AI-assisted)'. Documented colours: Australian khaki and Brodie helmets, waterlogged clay, bleached and blackened timber. The sky is the colorizer's invention — flag for the image review (sand-y0u.7)."
   },
   "content_policy": "ok — a landscape with living soldiers on a duckboard track; no casualties shown",
-  "caption": "Australian gunners on a duckboard track through what had been Chateau Wood, near Hooge in the Ypres salient, 29 October 1917. The wood is the ground itself, drowned. Colorized (AI-assisted) from a public-domain photograph.",
-  "credit": "Original photograph: Frank Hurley, 29 October 1917; Australian War Memorial E01220; public domain. Colorization: Sandtable, AI-assisted, 2026.",
-  "focal_point": { "x": 0.6, "y": 0.62 },
-  "notes": "Supplied by Dave 2026-08-23. The men are identified in the AWM record as an Australian 4th Division field artillery brigade party; named candidates include Gunner James Macrea Fulton (110 Battery, 10th Field Artillery Brigade), Lieutenant Anthony Devine and Sergeant Clive Stewart Smith. HISTORIOGRAPHICAL NOTE worth carrying into the Passchendaele pack rather than hiding here: although the AWM dates the exposure to 29 October 1917, Hurley's own diary places him elsewhere that day, and Hurley is the photographer who argued openly with Charles Bean about composite prints — the dispute over how far a war photograph may be arranged is part of this image's history. The caption states the AWM date and does not adjudicate."
+  "caption": "Australian gunners on a duckboard track through what had been Chateau Wood, near Hooge in the Ypres salient — dated 29 October 1917 in the Australian War Memorial record, though Frank Hurley's own diary puts the date in dispute. The wood is the ground itself, drowned. Colorized (AI-assisted) from a public-domain photograph.",
+  "credit": "Original photograph: Frank Hurley, dated 29 October 1917 in the Australian War Memorial record (E01220); public domain. Colorization: Sandtable, AI-assisted, 2026.",
+  "focal_point": {
+    "x": 0.6,
+    "y": 0.62
+  },
+  "confidence": "contested",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "contested",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "medium"
+    },
+    "notes": "Frame verified: AWM E01220 by Frank Hurley; restrained khaki and mud tones (blue sky interpretive). Rated contested because Hurley's diary conflicts with the AWM date (29 Oct 1917) and Hurley's composite-print controversy attaches to the series; caption attributes the date to the AWM record and discloses the dispute."
+  },
+  "notes": "Supplied by Dave 2026-08-23. The men are identified in the AWM record as an Australian 4th Division field artillery brigade party; named candidates include Gunner James Macrea Fulton (110 Battery, 10th Field Artillery Brigade), Lieutenant Anthony Devine and Sergeant Clive Stewart Smith. HISTORIOGRAPHICAL NOTE worth carrying into the Passchendaele pack rather than hiding here: although the AWM dates the exposure to 29 October 1917, Hurley's own diary places him elsewhere that day, and Hurley is the photographer who argued openly with Charles Bean about composite prints — the dispute over how far a war photograph may be arranged is part of this image's history. The caption attributes the date to the AWM record and discloses the diary dispute without adjudicating."
 }

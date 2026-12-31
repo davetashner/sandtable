@@ -26,5 +26,18 @@
     "1914:lorraine",
     "1914:beat-lorraine-0814"
   ],
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Library of Congress Bain portrait (ggbain.17063) of General Dubail in dark tunic and embroidered képi; negative undated so caption dates only the 1914 command."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The Commons title is the French spelling \"Augustin\"; the pack’s person is \"Auguste Dubail\" — the same man (1851–1934). The Library of Congress item ggbain.17063 has a far larger master than the Commons crop; fetch that instead if the card ever needs it."
 }

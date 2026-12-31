@@ -22,7 +22,25 @@
   "content_policy": "ok — a museum object on display; no casualties",
   "caption": "The Canon de 75 mm modèle 1897, the gun the French field artillery took to war and the best-known field gun in Europe in 1914, in the National World War I Museum, Kansas City.",
   "credit": "Photograph: Daderot, 2011, of an object in the National World War I Museum and Memorial, Kansas City; via Wikimedia Commons; public domain.",
-  "used_by": ["1914:tech-field-guns-1914"],
-  "focal_point": { "x": 0.5, "y": 0.5 },
+  "used_by": [
+    "1914:tech-field-guns-1914"
+  ],
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Canon de 75 mm mle 1897 in museum gallery, hydropneumatic recoil cylinder and shield clearly legible."
+  },
   "notes": "Verified 2026-08-25 against the Commons file record via the MediaWiki API (Artist, Credit, DateTimeOriginal, LicenseShortName, UsageTerms, AttributionRequired, Permission read from extmetadata). Identified as a candidate by the Phase-2 kit pass (docs/imagery-kit.md) and confirmed here against the record itself. One of four field-gun plates; unlike the rifle set, the four do not share a museum or a photographer, and each manifest says whose frame it is."
 }

@@ -29,5 +29,18 @@
     "x": 0.5,
     "y": 0.5
   },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "medium",
+      "provenance": "medium",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified (sand-y0u.7.1 and 2026-12-30): displaced armoured cupola in crater with one distant standing figure, no human remains visible; printed 1919 halftone plate naming neither the specific fort nor the date."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. CAUTION for the image review (sand-y0u.7): a plate in a victors’-eye illustrated history is a publication with a point of view, and neither the exact fort nor the exact date is on the record. The caption is written to say what the source is rather than to assert a place. The plate carries its own printed German caption, “Wirkung der 42-Zentimeter-Geschütze auf die Forts von Lüttich”, and a Presse-Centrale, Berlin credit — which is the framing the caption already gives it."
 }

@@ -70,7 +70,27 @@ check_manifests content/shared/media media.json '
     # Bundesarchiv images must carry the attribution string
     (if (.original.archive | tostring | test("^Bundesarchiv"))
         and (.credit | tostring | test("Bundesarchiv, Bild") | not)
-     then "Bundesarchiv image without the required \u0027Bundesarchiv, Bild …\u0027 credit string" else empty end)
+     then "Bundesarchiv image without the required \u0027Bundesarchiv, Bild …\u0027 credit string" else empty end),
+    # Image-review confidence and structured review block (sand-y0u.7)
+    (if has("confidence") and (.confidence | IN("high", "medium", "low", "contested") | not)
+     then "invalid .confidence (expected high, medium, low, or contested)" else empty end),
+    (if (.confidence == "low" or .confidence == "contested")
+        and (.review.notes | blank) and (.notes | blank)
+     then "low or contested confidence requires .review.notes or .notes explaining the caveat" else empty end),
+    (if has("review") then
+       (if has("confidence") | not then "review requires top-level .confidence" else empty end),
+       (if (.review.reviewedOn // "" | tostring | test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$") | not)
+        then "review.reviewedOn must be YYYY-MM-DD" else empty end),
+       (if (.review.frameChecked | type) != "boolean"
+        then "review.frameChecked must be a boolean" else empty end),
+       (if (.colorized == true) and (.review.checks.colorization == "not_applicable")
+        then "colorized=true cannot have review.checks.colorization=\"not_applicable\"" else empty end),
+       (if (.colorized == false) and (.review.checks.colorization != "not_applicable")
+        then "uncolorized image must have review.checks.colorization=\"not_applicable\"" else empty end),
+       (if .confidence == "high"
+           and ([.review.checks[]? | select(. == "low" or . == "contested")] | length > 0)
+        then "confidence cannot be \"high\" when a review check is \"low\" or \"contested\"" else empty end)
+     else empty end)
   ) | input_filename + ": " + .'
 
 echo "3) no tracked image binaries"

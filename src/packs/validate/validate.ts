@@ -1597,6 +1597,36 @@ function checkMedia(ctx: Ctx, m: MediaT, path: string) {
       "Bundesarchiv image without the required 'Bundesarchiv, Bild …' credit string",
       m.id,
     );
+  if (m.review) {
+    if (!m.confidence) ctx.error(path, 'review requires a top-level confidence rating', m.id);
+    if (m.colorized && m.review.checks.colorization === 'not_applicable')
+      ctx.error(
+        path,
+        'colorized=true cannot have review.checks.colorization="not_applicable"',
+        m.id,
+      );
+    if (!m.colorized && m.review.checks.colorization !== 'not_applicable')
+      ctx.error(
+        path,
+        'uncolorized image must have review.checks.colorization="not_applicable"',
+        m.id,
+      );
+    if (
+      m.confidence === 'high' &&
+      Object.values(m.review.checks).some((v) => v === 'low' || v === 'contested')
+    )
+      ctx.error(
+        path,
+        'confidence cannot be "high" when a review check is "low" or "contested"',
+        m.id,
+      );
+  }
+  if ((m.confidence === 'low' || m.confidence === 'contested') && !m.review?.notes && !m.notes)
+    ctx.error(
+      path,
+      'low or contested confidence requires review.notes or notes explaining the caveat',
+      m.id,
+    );
   // Provisional manifests predate the person registry: a dangling `person` is
   // still a warning until sand-y0u.2 formalizes the Media entity.
   if (m.person) ctx.ref(path, m.id, m.person, ['person'], 'person', 'warning');

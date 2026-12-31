@@ -29,5 +29,18 @@
     "x": 0.5,
     "y": 0.5
   },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified and inscribed text checked word-for-word against 1914:document-joffre-order-of-the-day-1914-09-06: matches except two minor monument variants — 'BATAILLE DONT DEPEND' (for 'd'où dépend') and 'A ATTAQUER ET REFOULER' (omitting the second 'à'), ending '6 SEPTEMBRE 1914'. Explicitly captioned as a monument plinth, not an archive scan."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. This is the ONE document image in the shot list, and it is a monument, not an archive scan — the caption is explicit about that, because a plinth is an interpretation of a document and the pack must not present it as a facsimile. Before it ships, the image review (sand-y0u.7) should compare the inscribed wording against the text the pack already cites in documents.json; if they differ, that difference is itself worth a beat. No archive facsimile of the July 1914 or August 1914 diplomatic documents was found under an admissible licence during this pass — see the gaps section of docs/imagery-phase-1.md."
 }

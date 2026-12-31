@@ -35,5 +35,18 @@
     "x": 0.5,
     "y": 0.22
   },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: dark-blue full-dress tunic and white-plumed bicorne plausibly colorized; rated medium because source is a small 1916 book reproduction upscaled during colorization."
+  },
   "notes": "Provided by Dave 2026-08-22. Source scan is small; acceptable for cards, seek a better scan before hero use."
 }

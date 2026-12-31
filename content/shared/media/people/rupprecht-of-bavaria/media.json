@@ -29,6 +29,22 @@
     "1914:lorraine",
     "1914:grand-couronne"
   ],
-  "focal_point": { "x": 0.5, "y": 0.22 },
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.22
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "medium"
+    },
+    "notes": "Frame verified: LoC Bain portrait by Bernhard Dittmar (ggbain.31339); Bavarian grey tunic with dark-blue embroidered collar/cuffs and gold epaulettes plausible; order ribbons interpretive."
+  },
   "notes": "Provided by Dave 2026-08-22. Pull the high-resolution LoC master (ggbain.31339) before hero use."
 }

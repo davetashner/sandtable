@@ -29,5 +29,18 @@
     "x": 0.5,
     "y": 0.5
   },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: halftone photograph by Robert Sennecke (Berlin) printed in 1919 showing German soldiers at field-kitchen meal in a Belgian street ('LEVURE' shop sign visible at left); no negative archive traced."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Named photographer (Robert Sennecke, a Berlin press photographer), which is better provenance than most of the German plates in this batch, though the holding archive of the negative is still unknown."
 }

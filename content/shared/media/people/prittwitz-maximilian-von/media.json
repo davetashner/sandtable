@@ -26,5 +26,18 @@
     "1914:tannenberg-east",
     "1914:beat-east-0820"
   ],
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Nicola Perscheid portrait (1915) wearing Iron Cross; modest 476x635 scan with no institutional archive number on Commons."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The Commons record notes third-party claims over the digitisation but licenses the work itself as public domain; the underlying photograph is unambiguously out of copyright (Perscheid d. 1930)."
 }

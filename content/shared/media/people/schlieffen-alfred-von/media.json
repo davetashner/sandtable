@@ -24,10 +24,26 @@
   },
   "content_policy": "ok — portrait, no gore",
   "caption": "Alfred Graf von Schlieffen (1833–1913), Chief of the German General Staff 1891–1906, author of the December 1905 memorandum. Colorized (AI-assisted) from a public-domain photograph.",
-  "credit": "Original photograph: public domain (archive to confirm). Colorization: Sandtable, AI-assisted, 2026.",
+  "credit": "Original photograph: Photo studio E. Bieber, 1906; Landesarchiv Baden-Württemberg, via Wikimedia Commons; public domain. Colorization: Sandtable, AI-assisted, 2026.",
   "used_by": [
     "1914:origins"
   ],
-  "focal_point": { "x": 0.5, "y": 0.28 },
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.28
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: 1906 E. Bieber portrait (Landesarchiv Baden-Württemberg via Commons); Prussian Dunkelblau full dress and gold epaulettes plausibly colorized; stale '(archive to confirm)' placeholder in credit replaced with verified archive line."
+  },
   "notes": "Provided by Dave on 2026-08-22 for the Phase 1 prologue and the Person card. Hero image candidate for the prologue beat. Also wanted by a 1905 memorandum pack and a \"road to 1914\" learning thread when those are written."
 }

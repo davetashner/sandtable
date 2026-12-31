@@ -21,8 +21,26 @@
   },
   "content_policy": "ok — a museum object on display; no casualties",
   "caption": "The Maschinengewehr 08 on its sled mount, the German heavy machine gun of 1914, in the Braunschweigisches Landesmuseum — a Maxim built under licence at Spandau.",
-  "used_by": ["1914:tech-kit-germany-1914"],
-  "focal_point": { "x": 0.5, "y": 0.5 },
+  "used_by": [
+    "1914:tech-kit-germany-1914"
+  ],
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: German MG 08 water-cooled Maxim on Schlitten 08 sled mount in Braunschweigisches Landesmuseum."
+  },
   "notes": "Verified 2026-08-25 against the Commons file record via the MediaWiki API (Artist, Credit, DateTimeOriginal, LicenseShortName, UsageTerms, AttributionRequired read from extmetadata). Now placed on `1914:tech-kit-germany-1914`; the separate cross-army machine-gun comparison card still awaits a verified Belgian Maxim (docs/imagery-kit.md).",
   "credit": "Photograph: Daderot, 2014, of an object in the Braunschweigisches Landesmuseum; via Wikimedia Commons; public domain."
 }

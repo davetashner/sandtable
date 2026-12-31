@@ -29,6 +29,22 @@
     "1914:army-fr-5",
     "1914:marne"
   ],
-  "focal_point": { "x": 0.45, "y": 0.28 },
+  "focal_point": {
+    "x": 0.45,
+    "y": 0.28
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: BnF Gallica Henri Manuel portrait (btv1b8453534w); horizon-blue tunic and Croix de guerre post-date 1914 and caption states so explicitly."
+  },
   "notes": "Provided by Dave 2026-08-22. Strong provenance (Gallica, 2222 × 3161). Horizon blue is anachronistic for 1914 — caption it when shown beside 1914 beats. Wanted again by a Salonika 1918 pack when one exists."
 }

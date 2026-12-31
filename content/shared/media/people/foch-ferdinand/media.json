@@ -29,6 +29,22 @@
     "1914:marne",
     "1914:vignette-foch-saint-gond"
   ],
-  "focal_point": { "x": 0.5, "y": 0.3 },
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.3
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: Nationaal Archief CC0 portrait (158-1095); authentic post-1915 horizon-blue colorization explicitly noted in caption."
+  },
   "notes": "Provided by Dave 2026-08-22. Excellent provenance (CC0, 2300 × 3266). Horizon blue is anachronistic for Sept 1914 — caption it when shown beside the Marne; fine for the Person card and 1918."
 }

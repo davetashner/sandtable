@@ -29,5 +29,18 @@
     "x": 0.5,
     "y": 0.5
   },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "low",
+      "identification": "medium",
+      "provenance": "medium",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Nationaal Archief CC0 bilingual postcard (158-1355) showing German soldiers in Pickelhauben and horses crossing the Scheldt by ferry/barge; archive dates only 1914–18 and caption claims no siege date."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. CAUTION for the image review (sand-y0u.7): the archive dates it \"between 1914 and 1918\", so it may postdate the siege of Antwerp; and the source is a commercially printed postcard, which is a publication, not a negative. The caption claims neither a date nor a moment."
 }

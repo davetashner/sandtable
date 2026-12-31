@@ -29,5 +29,18 @@
     "x": 0.5,
     "y": 0.5
   },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified (sand-y0u.7.1 and 2026-12-30): Dutch-labelled Spaarnestad plate of British soldier's clothing only; caption corrected in sand-y0u.7.1 to match the frame."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Dated 1915 by the archive, not 1914: the caption says the year and the card treats it as the pattern of load rather than as a photograph of the BEF in August 1914.\n\nCAPTION CORRECTED 2026-08-29 (sand-y0u.7.1), which is why the caution was there. The old caption said the plate itemised “the marching load — pack, haversack, entrenching tool, mess tin, water bottle, ammunition pouches, greatcoat”. Six of those seven are NOT in the picture. The frame is clothing only, and the plate's own Dutch labels say so: BRETELS, LIJFGORDEL, SOKKEN, PET, OVERJAS, SCHOENEN, BEENWIKKELS, OVERHEMD, VEST, BORSTROK, ONDERBROEK, BORSTLAP, JAS, BROEK, SJAWL, and the identity disc. The Spaarnestad record agrees — “a survey of the clothing”. Only the greatcoat was right.\n\nThe Dutch labels are not a misattribution: this is a Dutch archive's plate annotating an ENGLISH soldier's kit for Dutch readers, which is what the record says it is."
 }

@@ -30,5 +30,18 @@
     "x": 0.5,
     "y": 0.5
   },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified (sand-y0u.7.1 and 2026-12-30): genuine Armémuseum Mauser m/1889 twin profile, rated medium only because the Commons uploader cut out the grey museum background to white."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. CAUTION for the image review (sand-y0u.7): this is the one plate in the rifle set that is NOT an unaltered photograph — the uploader removed the background — and it will not sit visually beside the other three, which keep the museum's grey ground. It is here because it is the only Commons record of a Belgian Mauser m/1889 as a museum object; the alternatives were a three-plate set without Belgium, or a private collector's scan with no holding institution, which ADR 0007 puts out. Replace it with an unaltered photograph if one is found — the DigitaltMuseum record has one."
 }

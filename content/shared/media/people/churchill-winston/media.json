@@ -28,6 +28,22 @@
   "used_by": [
     "1914:belgium-antwerp"
   ],
-  "focal_point": { "x": 0.5, "y": 0.3 },
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.3
+  },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "medium"
+    },
+    "notes": "Frame verified: Trinity House dark-blue uniform and gold collar embroidery are plausible; medal ribbons are colorizer readings and provenance is a press editorial scan."
+  },
   "notes": "Provided by Dave 2026-08-22. Cross-era Person — the first shared/people entry that spans both world wars. Wanted again by the packs that do not exist yet — Gallipoli, and 1940; those placements belong to those packs when they are written."
 }

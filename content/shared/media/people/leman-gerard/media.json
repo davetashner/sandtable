@@ -27,6 +27,22 @@
   "used_by": [
     "1914:liege"
   ],
-  "focal_point": { "x": 0.5, "y": 0.25 },
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.25
+  },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "low",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: Belgian dark-blue general's uniform with gold sleeve knots plausibly colorized and 1918 post-captivity date stated in caption; rated medium because Commons upload comes via a blog with no holding archive cited."
+  },
   "notes": "Provided by Dave 2026-08-22. Provenance chain is a blog upload — acceptable as PD-anonymous but trace to an archive print for the pipeline."
 }

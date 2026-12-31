@@ -29,6 +29,22 @@
     "1914:frontiers-north",
     "1914:marne"
   ],
-  "focal_point": { "x": 0.55, "y": 0.25 },
+  "focal_point": {
+    "x": 0.55,
+    "y": 0.25
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "medium"
+    },
+    "notes": "Frame verified: Bildarchiv Austria Otto Mayer portrait (c. 1900 in full dress, explicitly stated in caption); tunic plausible, order ribbons interpretive."
+  },
   "notes": "Provided by Dave 2026-08-22. Photograph is ~14 years before the campaign; acceptable for the Person card with the date shown."
 }

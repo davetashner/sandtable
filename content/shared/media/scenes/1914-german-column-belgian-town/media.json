@@ -30,5 +30,18 @@
     "x": 0.5,
     "y": 0.5
   },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "medium",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Nationaal Archief CC0 photograph (22005 026) of German infantry marching in column with covered Pickelhauben and shouldered rifles; caption faithfully preserves the archive's uncertainty on location."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The archive’s own uncertainty about the country is carried through into the caption rather than tidied away — the town is not identified and must not be named. Fills the bead’s \"German columns in Belgium\" slot as well as any verified record allows."
 }
