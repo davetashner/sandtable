@@ -10,8 +10,8 @@
       [30.35, 59.408, "1917-09-12T12:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "The railway the corps was routed over - Velikiye Luki to Pskov, then the Pskov-Luga-Gatchina line towards Petrograd - at the stations the accounts name and at day resolution. It is a line, not a position: the corps moved as a couple of dozen separate trains strung out over that line for days, which is precisely why the soldiers' committees and the railwaymen were able to take it apart train by train, and why no single point on this path is where the corps was.",
-    "notes": "Drawn low deliberately. The pack knows which line the trains were on and roughly which day they were stopped; it does not know where any given echelon stood at any given hour, and the sources it can reach do not either.",
+    "derivation": "A simplified single path for a corps that advanced on three railway lines: the First Don Cossack Division from Pskov to Luga, the Ussuri Mounted Division through Pskov toward Narva and Yamburg, and the attached Caucasian Native Cavalry Division from Dno to Vyritsa. The path runs from Velikiye Luki through Pskov and Luga and ends at Vyritsa, at day resolution; no single division followed all of it. The corps travelled in separate troop trains strung along these lines over several days, which allowed railwaymen and Soviet committees to stall and disperse them train by train.",
+    "notes": "Marked low confidence because one path stands in for three lines of advance, and historical accounts establish the railways used and the approximate days the echelons halted, rather than exact hourly positions for individual trains.",
     "sources": [{ "source": "source:katkov-1980" }, { "source": "source:rabinowitch-1976" }]
   }
 ]

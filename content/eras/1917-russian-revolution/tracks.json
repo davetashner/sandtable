@@ -13,8 +13,8 @@
       [28.332, 57.8194, "1917-03-14T20:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "The stations the accounts name, at day and part-of-day resolution: Mogilev on the morning of 28 February (O.S.), Malaya Vishera in the small hours of 1 March where the train was turned back because the line ahead was in revolutionary hands, then back through Bologoye and round by Dno to Pskov, reached that evening. The hours between those points are nominal and the doubling-back is the shape of the path, not a set of timed positions. Times are written as local clock time on a Z label - see the pack README.",
-    "notes": "This is the journey the dynasty ended on: a train that could not reach the capital, diverted to the headquarters of the Northern Front, where the front commanders' telegrams were waiting.",
+    "derivation": "Named stations at day and part-of-day resolution: Mogilev on the morning of 28 February (O.S.), Malaya Vishera in the early hours of 1 March where revolutionary control of the line forced the train back, then back through Bologoye and round via Dno to Pskov that evening. Intermediate hours are nominal local clock times capturing the diversion rather than exact timetable points.",
+    "notes": "Unable to reach Petrograd or Tsarskoe Selo, the imperial train was diverted to Northern Front headquarters at Pskov, where telegrams from the front commanders awaited Nicholas II.",
     "sources": [{ "source": "source:figes-1996" }, { "source": "source:wade-2017" }]
   },
   {
@@ -29,8 +29,8 @@
       [13.6431, 54.5147, "1917-04-12T06:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Three points on a journey the German records date to the day: Zurich in the afternoon of 9 April (N.S.), the frontier at Gottmadingen that evening where the party changed into the German carriage, and Sassnitz on the Baltic on the 12th. The route between is the German main line through Singen, Frankfurt and Berlin; the straight segments drawn here are not the track. The departure time from Zurich is the one the accounts give; the rest of the hours are nominal.",
-    "notes": "The carriage was not literally sealed. Three of its four doors were locked and a chalk line on the floor marked the extraterritorial part off from the two German officers travelling in it, which is the arrangement the phrase describes.",
+    "derivation": "Three named points dated in German records: departure from Zurich on the afternoon of 9 April (N.S.), frontier crossing at Gottmadingen that evening into the German carriage, and arrival at Sassnitz on the Baltic on 12 April. The train followed the German main line through Singen, Frankfurt, and Berlin rather than straight segments; intermediate hours are nominal.",
+    "notes": "The carriage was not literally welded shut: three of its four doors were locked and a chalk line on the floor separated the extraterritorial Russian compartment from the two accompanying German officers.",
     "sources": [{ "source": "source:merridale-2016" }]
   },
   {
@@ -44,7 +44,7 @@
       [13.1569, 55.3753, "1917-04-12T14:00:00Z"]
     ],
     "confidence": "low",
-    "derivation": "The Sassnitz-Trelleborg train ferry, on 12 April (N.S.). The crossing is dated to the day; the hours here are nominal, morning to afternoon, and are marked low for that reason. The leg is written separately from the rail legs on either side of it because what carried him changed, and a ferry drawn as a railway is a false claim about the ground.",
+    "derivation": "The Sassnitz–Trelleborg Baltic train ferry crossing on 12 April (N.S.), dated to the day with nominal daytime hours.",
     "sources": [{ "source": "source:merridale-2016" }]
   },
   {
@@ -60,8 +60,8 @@
       [30.3561, 59.9556, "1917-04-16T23:10:00Z"]
     ],
     "confidence": "low",
-    "derivation": "Trelleborg to Stockholm overnight on 12-13 April (N.S.), north through Sweden to Haparanda on the 15th, across the frontier at Tornio and down through Finland to the Finland Station late on the 16th. The four points are the stages the accounts name; the days are theirs, the hours are nominal except the arrival, which the eyewitnesses put at about ten past eleven at night. The last leg is drawn straight and was not: it ran through Helsinki.",
-    "notes": "16 April (N.S.) is 3 April (O.S.), which is the date every Russian account gives. This is the pack's clearest case of the thirteen days: the same evening has two dates and both are correct.",
+    "derivation": "Trelleborg to Stockholm overnight on 12–13 April (N.S.), north through Sweden to Haparanda on 15 April, across the frontier at Tornio, and south through Finland via Helsinki to Petrograd's Finland Station late on 16 April. Eyewitnesses place the arrival around 11:10 p.m.; intermediate hours are nominal.",
+    "notes": "16 April (N.S.) corresponded to 3 April (O.S.) on the Russian calendar—two dates for the same evening.",
     "sources": [{ "source": "source:merridale-2016" }, { "source": "source:figes-1996" }]
   }
 ]

@@ -1,9 +1,9 @@
 ---
 id: 1917-russian-revolution:beat-february-ground
 title: 'Six kilometres of city'
-dateLabel: '23–27 February (O.S.) / 8–12 March (N.S.) 1917 (chapter)'
-from: 1917-03-08T00:00:00Z
-to: 1917-03-13T00:00:00Z
+dateLabel: '22 February – 3 March (O.S.) / 7–16 March (N.S.) 1917 (chapter)'
+from: 1917-03-07T00:00:00Z
+to: 1917-03-16T12:00:00Z
 branch: 1917-russian-revolution:historical
 focus: 1917-russian-revolution:february-petrograd
 links:
@@ -14,14 +14,8 @@ sources:
   - source: source:figes-1996
 ---
 
-The map has changed scale by three orders of magnitude and the story has not moved. Everything on this chapter's map is within an hour's walk of everything else.
+Every decisive turning point of the February Revolution occurred within roughly six kilometres of central Petrograd, all within an hour's walk of one another. Built across the Neva delta, the capital separated its industrial districts—Vyborg to the north, Narva and the [Putilov works](place:putilov-works) to the south-west—from the imperial ministries by channels of water. Official contingency plans for urban unrest therefore centred on closing the bridges, yet when textile strikes erupted on 23 February (O.S.) / 8 March (N.S.), crowds simply walked across the frozen Neva the next day and poured onto Nevsky Prospekt.[^hasegawa-1981]
 
-That is worth dwelling on, because it explains the shape of the February days better than any account of intentions does. Petrograd is a city built across a river delta, and in 1917 the working districts — Vyborg to the north, Narva and the [Putilov works](place:putilov-works) to the south-west — were separated from the government quarter by water. The authorities' plan for civil disorder was accordingly a plan about bridges. On 24 February the crowds walked over the ice, because it was February and the Neva was a road.
+Once demonstrators reached the centre, the confrontation moved directly beside the shops and ministries. On 26 February (O.S.), training detachments fired into crowds along the Nevsky and on [Znamenskaya Square](place:znamenskaya-square), killing dozens before withdrawing to their quarters.[^hasegawa-1981]
 
-Look at where the days go. The strike starts in the mills at the top of the map. It reaches the [Nevsky Prospekt](place:znamenskaya-square) — the one street in the city everybody uses — on the second day, and after that the demonstration is no longer in the workers' districts but in the government's. On the fourth day the shooting happens on the Nevsky and on Znamenskaya Square, in front of the shops, in the middle of the afternoon.
-
-And then the crucial fact of the geography, which is that the regiments were quartered in the middle of the city rather than outside it. The reserve battalions of the Guards were in barracks on the Liteiny and around the Tauride, packed four and five thousand men into buildings meant for a fraction of that, next door to the streets they had been ordered to clear.[^hasegawa-1981] They had watched the crowds for three days. They had been fired on by nobody. On the night of 26 February they went back to those barracks and argued, and in the morning the argument came out into the street.
-
-A garrison outside the city might have held. A garrison inside it, made of the wrong men — conscripts and recovered wounded rather than the regiments that had gone to the front in 1914 — was not a garrison at all; it was part of the crowd that happened to be indoors.[^figes-1996]
-
-By the evening of 27 February the only building on this map that still mattered was the [Tauride Palace](place:tauride-palace), where two bodies were forming in two wings. Everything else had already been decided by people walking.
+The city's own military geography then undid the government. Reserve battalions of the Guards were billeted right inside Petrograd—along the Liteiny and near the Tauride—with four or five thousand conscripts and convalescent soldiers crammed into barracks meant for far fewer.[^hasegawa-1981] Having watched unarmed workers for three days and fired on them on the fourth, soldiers argued through the night of 26 February and mutinied the next morning, turning an internal garrison into part of the crowd.[^figes-1996] By the evening of 27 February, power converged on two wings of the [Tauride Palace](place:tauride-palace), where the Duma Provisional Committee and the Petrograd Soviet formed side by side.
