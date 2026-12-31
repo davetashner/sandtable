@@ -57,6 +57,12 @@
   gap: var(--space-3);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-index__panel {
+    animation: panel-enter var(--dur-fast) var(--ease-out);
+  }
+}
+
 .chapter-index__section {
   display: grid;
   gap: var(--space-1);

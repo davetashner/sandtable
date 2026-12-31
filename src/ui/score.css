@@ -95,6 +95,12 @@
   box-shadow: var(--shadow);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .score__panel {
+    animation: panel-enter var(--dur-fast) var(--ease-out);
+  }
+}
+
 .score__cue {
   margin: 0;
   font-size: var(--fs-sm);

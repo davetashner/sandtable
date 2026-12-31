@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import { ClockProvider } from '../engine/ClockContext.js';
+import { describe, expect, it, vi } from 'vitest';
+import { act, render, screen } from '@testing-library/react';
+import { ClockProvider, useClockControls } from '../engine/ClockContext.js';
 import { DAY } from '../engine/clock.js';
 import type { Branch, NarrativeBeat, Source } from '../packs/schema/index.js';
 import { formatCitation, selectBeat, withFootnotes } from '../engine/beats.js';
+import { MOTION } from '../styles/motion.js';
 import { Dossier } from './Dossier.js';
 
 const START = Date.UTC(1914, 7, 2);
@@ -173,5 +174,71 @@ describe('<Dossier>', () => {
     expect(screen.getByRole('img', { name: 'Infantry in the grass' })).toBeInTheDocument();
     expect(screen.getByText(/Original photograph: German Army/)).toBeInTheDocument();
     expect(screen.getByText('Colorized (AI-assisted)')).toBeInTheDocument();
+  });
+
+  it('stamps data-entering for MOTION.duration.base on beat change, and skips it under reduced motion (sand-neh.4)', () => {
+    vi.useFakeTimers();
+    let reduced = false;
+    const originalMatchMedia = window.matchMedia;
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      writable: true,
+      value: (q: string) => ({
+        matches: q.includes('reduced-motion') && reduced,
+        media: q,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }),
+    });
+    let seek!: (t: number) => void;
+    function Seeker() {
+      const clock = useClockControls();
+      seek = clock.seek;
+      return null;
+    }
+    try {
+      const { unmount } = render(
+        <ClockProvider
+          range={{ start: START, end: END }}
+          initialNow={START + 3 * DAY}
+          syncUrl={false}
+        >
+          <Seeker />
+          <Dossier beats={beats} sources={sources} branch={historical} packTitle="Test pack" />
+        </ClockProvider>,
+      );
+      const aside = screen.getByRole('complementary', { name: 'Dossier' });
+      expect(aside).not.toHaveAttribute('data-entering');
+
+      act(() => seek(START + 25 * DAY));
+      expect(aside).toHaveAttribute('data-entering');
+      act(() => {
+        vi.advanceTimersByTime(MOTION.duration.base);
+      });
+      expect(aside).not.toHaveAttribute('data-entering');
+      unmount();
+
+      reduced = true;
+      render(
+        <ClockProvider
+          range={{ start: START, end: END }}
+          initialNow={START + 3 * DAY}
+          syncUrl={false}
+        >
+          <Seeker />
+          <Dossier beats={beats} sources={sources} branch={historical} packTitle="Test pack" />
+        </ClockProvider>,
+      );
+      const asideReduced = screen.getByRole('complementary', { name: 'Dossier' });
+      act(() => seek(START + 25 * DAY));
+      expect(asideReduced).not.toHaveAttribute('data-entering');
+    } finally {
+      Object.defineProperty(window, 'matchMedia', {
+        configurable: true,
+        writable: true,
+        value: originalMatchMedia,
+      });
+      vi.useRealTimers();
+    }
   });
 });

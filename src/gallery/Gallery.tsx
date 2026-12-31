@@ -43,6 +43,18 @@ const TYPE_SCALE = [
   ['--fs-xs', 'Instrument panel'],
 ] as const;
 
+/** Motion tokens (`src/styles/motion.ts`, `docs/motion.md`, `sand-neh.4`). */
+const MOTION_TOKENS = [
+  ['--dur-fast', 'Hover, tooltips, popovers, gauge updates'],
+  ['--dur-base', 'Panel entrances, bottom sheet, photo tone, spotlight'],
+  ['--dur-stagger', 'Opening headline per-line stagger'],
+  ['--dur-pulse', 'Highlight ring pulse (×2, then static)'],
+  ['--dur-camera', 'Map camera flight & region fit'],
+  ['--dur-camera-narrated', 'Narrated map choreography flight'],
+  ['--ease-out', 'UI transitions, panel entrances, pulse'],
+  ['--ease-in-out', 'Camera flights & spotlight crossfade'],
+] as const;
+
 const GROUNDS = ['bg', 'panel', 'panel-2'] as const;
 const INKS = ['ink', 'muted', 'brass', 'accent-red', 'french'] as const;
 
@@ -94,10 +106,11 @@ function Tokens() {
         {/* h2, not h3: the token sheet is a top-level section of the page in
             its own right, and an h3 straight after the h1 skips a level. */}
         <h2 className="specimen__title">Tokens</h2>
-        <p className="specimen__covers">src/styles/tokens.ts</p>
+        <p className="specimen__covers">src/styles/tokens.ts · src/styles/motion.ts</p>
         <p className="specimen__note">
-          The grounds text is guaranteed AA on, the inks that are guaranteed on them, and the type
-          scale. The bottom of the scale is the 11px floor, not a ratio (ADR 0010).
+          The grounds text is guaranteed AA on, the inks that are guaranteed on them, the type
+          scale, and the motion tokens (docs/motion.md). The bottom of the type scale is the 11px
+          floor, not a ratio (ADR 0010).
         </p>
       </header>
       <div className="specimen__panes">
@@ -126,6 +139,16 @@ function Tokens() {
                     <span className="tokens__size" style={{ fontSize: `var(${token})` }}>
                       {use} — 24 August 1914
                     </span>
+                    <span className="tokens__token">
+                      {token} · {shared[token.slice(2) as keyof typeof shared]}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <ul className="tokens__motion" aria-label="Motion tokens">
+                {MOTION_TOKENS.map(([token, role]) => (
+                  <li key={token}>
+                    <span className="tokens__motion-role">{role}</span>
                     <span className="tokens__token">
                       {token} · {shared[token.slice(2) as keyof typeof shared]}
                     </span>

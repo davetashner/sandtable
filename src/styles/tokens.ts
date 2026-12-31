@@ -12,6 +12,8 @@
  * instrument panel (dates, counters, eyebrows).
  */
 
+import { MOTION } from './motion.js';
+
 export type ThemeName = 'light' | 'dark';
 
 /** Colour tokens (hex). Names are the CSS variables without the leading `--`. */
@@ -127,14 +129,18 @@ export const shared = {
   // padding = 25.25), so the minimum is binding everywhere rather than inert,
   // which is the difference between a floor and a coincidence.
   'target-min': '26px',
-  // shape and motion
+  // shape and motion (derived from src/styles/motion.ts, sand-neh.4)
   radius: '10px',
   'radius-sm': '8px',
   'radius-pill': '999px',
-  'dur-fast': '120ms',
-  'dur-base': '260ms',
-  'dur-camera': '1400ms',
-  'ease-out': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+  'dur-fast': `${MOTION.duration.fast}ms`,
+  'dur-base': `${MOTION.duration.base}ms`,
+  'dur-stagger': `${MOTION.duration.stagger}ms`,
+  'dur-pulse': `${MOTION.duration.pulse}ms`,
+  'dur-camera': `${MOTION.duration.camera}ms`,
+  'dur-camera-narrated': `${MOTION.duration.cameraNarrated}ms`,
+  'ease-out': MOTION.easing.out,
+  'ease-in-out': MOTION.easing.inOut,
 } as const;
 
 /** Theme-specific non-colour tokens. */

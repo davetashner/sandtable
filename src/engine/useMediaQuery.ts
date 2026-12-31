@@ -3,6 +3,7 @@
  * returns false when matchMedia is unavailable.
  */
 import { useSyncExternalStore } from 'react';
+import { REDUCED_MOTION_QUERY } from '../styles/motion.js';
 
 export const BREAKPOINTS = {
   /** Map and dossier side by side. */
@@ -28,3 +29,6 @@ export function useMediaQuery(query: string): boolean {
 }
 
 export const usePhone = () => useMediaQuery(BREAKPOINTS.phone);
+
+/** Live subscription to `prefers-reduced-motion: reduce` (`sand-neh.4`). */
+export const useReducedMotion = () => useMediaQuery(REDUCED_MOTION_QUERY);

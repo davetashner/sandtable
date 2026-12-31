@@ -75,6 +75,12 @@
   box-shadow: var(--shadow);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .map-objects__panel {
+    animation: panel-enter var(--dur-fast) var(--ease-out);
+  }
+}
+
 .map-objects__when,
 .map-objects__hint {
   margin: 0;

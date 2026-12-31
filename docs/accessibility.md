@@ -394,26 +394,38 @@ container (`map.css`, offset `-2px`).
 
 ## Motion
 
+The full motion specification — durations, easings, token movement, path
+reveal, camera flights, and panel transitions — lives in
+[`docs/motion.md`](motion.md) (`sand-neh.4`), backed by
+`src/styles/motion.ts`.
+
 `prefers-reduced-motion: reduce` zeroes every animation and transition duration
-in one reset in `src/styles/global.css`. **Do not add a second one** — add the
-one-off `@media` block only where an effect is not a duration.
+and delay in one reset in `src/styles/global.css`. **Do not add a second one**
+— add a per-component `@media (prefers-reduced-motion: reduce)` block only
+where an effect is not a duration (such as dropping `backdrop-filter` or a
+vertical offset). Every `@keyframes` entrance animation is opt-in inside
+`@media (prefers-reduced-motion: no-preference)`.
 
 CSS cannot reach a WebGL camera, and a 1400ms map flight is the largest piece of
-motion in the app. `MapView`'s handle now checks the preference itself and jumps
-instead of flying — on a zoom-in, on the way back out, and on every camera a
-tour asks for. The check reads the query at call time rather than at mount, so
-changing the system setting takes effect on the next move.
+motion in the app. `MapView`'s handle checks `prefersReducedMotion()` via
+`motionDuration()` at call time and jumps instead of flying — on a zoom-in, on
+the way back out, on every camera a tour asks for, and on narrated choreography
+cues — and applies spotlight opacity changes in `0ms`. Reading the query at
+call time rather than at mount means changing the system setting takes effect on
+the next move.
 
 The same handle carries the move a beat asks for when the reader steps to it,
 and that one can be switched off outright: "Follow the story", beside the map's
 key, is a toggle button with `aria-pressed`. The ring round a highlighted entity
-pulses twice and then holds still; under reduced motion it only holds still.
-Pointing at a name by keyboard focus rings it exactly as hovering does.
+pulses twice (`MOTION.pulseCount`) and then holds still; under reduced motion it
+only holds still. Pointing at a name by keyboard focus rings it exactly as
+hovering does.
 
 Elsewhere: the opening sequence shows the whole premise at once rather than
-staging it, the tour's and the vignette's effects live inside
-`@media (prefers-reduced-motion: no-preference)` so they are opt-in, and the
-dossier's fade is a CSS animation the global reset already zeroes.
+staging it, portrait chips keep their brass ring without scaling up on hover,
+every surface and popover entrance (`panel-enter`, `opening-line`) lives inside
+`@media (prefers-reduced-motion: no-preference)`, and `Dossier` skips its beat
+entrance timer under `useReducedMotion()`.
 
 ## Type
 

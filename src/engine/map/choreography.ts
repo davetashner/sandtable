@@ -12,11 +12,12 @@
  */
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import type { Camera, MapCue } from '../../packs/schema/index.js';
+import { MOTION } from '../../styles/motion.js';
 import { useNarrationChannel } from '../narration-context.js';
 import type { CameraTarget } from './MapView.js';
 
-/** Slower than a step between chapters: the voice is still talking. */
-const FLIGHT_MS = 2400;
+/** Slower than a step between chapters: the voice is still talking (`--dur-camera-narrated`). */
+const FLIGHT_MS = MOTION.duration.cameraNarrated;
 
 /** The last cue at or before `sec`; -1 before the first. `cues` are in time order. */
 export function cueIndexAt(cues: readonly MapCue[], sec: number): number {

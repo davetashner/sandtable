@@ -30,6 +30,7 @@ import type {
   SymbolLayerSpecification,
 } from 'maplibre-gl';
 import type { MovementMode } from '../../packs/schema/index.js';
+import { MOTION } from '../../styles/motion.js';
 import type { RGBA } from './colors.js';
 import type { LabelPlacement } from './places.js';
 
@@ -278,8 +279,8 @@ type PackLayerSpec =
 const RECEDED = '-receded';
 /** How far the background steps back while something is in the spotlight. */
 export const RECEDED_OPACITY = 0.35;
-/** `--dur-base`, for paint that CSS cannot reach. */
-export const SPOTLIGHT_MS = 260;
+/** `--dur-base`, for paint that CSS cannot reach (`src/styles/motion.ts`). */
+export const SPOTLIGHT_MS = MOTION.duration.base;
 
 /**
  * Whether the spotlight can step a layer back: not the sun, nor the ring round

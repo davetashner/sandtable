@@ -18,6 +18,12 @@
   background: rgb(0 0 0 / 68%);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] {
+    animation: panel-enter var(--dur-base) var(--ease-out);
+  }
+}
+
 /* Pinned exit bar so Back and Close stay visible even when a tall image or
    long caption scrolls inside the lightbox. */
 .lightbox__bar {

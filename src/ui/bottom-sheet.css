@@ -69,9 +69,3 @@
 .sheet[data-detent='peek'] .sheet__body {
   overflow: hidden;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .sheet {
-    transition: none;
-  }
-}
