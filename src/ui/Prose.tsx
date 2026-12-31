@@ -2,12 +2,19 @@
  * Prose — the single place a Markdown string becomes DOM (sand-1l0.29).
  *
  * Every narrative surface renders through this so one rule holds everywhere:
- * a link whose target is an entity id opens that entity's card in the dossier
- * instead of navigating. Written as a real anchor with a working `href`, so a
- * reader can copy it, open it in a new tab, or middle-click it; a plain click
- * is intercepted and becomes a card change, which keeps the clock, branch and
- * zoom-in exactly where they were. A battle is the exception: it has no card,
- * so a link to one enters its zoom-in through the `focus` slot instead.
+ * a link whose target is an entity id routes according to what that entity is
+ * (`EntityLinkContext`, `sand-y1s`):
+ * - cards (people, formations, tech, science, documents, historiography,
+ *   decisions, causal links, sources, …) open in the dossier via `?card=<id>`;
+ * - battles enter their zoom-in via `?focus=<id>`, closing any open card;
+ * - events seek the clock to their timestamp (and enter/leave focus as needed),
+ *   closing any open card and highlighting the event on the map;
+ * - places frame and ring the location on the map without polluting `?card=`;
+ * - packs navigate to `?pack=<era>` so the browser loads that era's bundle.
+ *
+ * Every link is a real anchor with a working `href`, so a reader can copy it,
+ * open it in a new tab, or middle-click it; plain clicks on in-pack targets are
+ * intercepted in place so the clock, branch and zoom-in stay coherent.
  *
  * Raw HTML is never enabled (react-markdown escapes it) — the entity link is
  * ordinary Markdown link syntax, so authors need no HTML and the escaping
@@ -19,11 +26,11 @@ import remarkGfm from 'remark-gfm';
 import { useViewState, useViewStateControls } from '../engine/ClockContext.js';
 import { entityKind, isEntityHref } from '../engine/entity-links.js';
 import { formatViewState } from '../engine/url-state.js';
-import { IsBattleContext } from './battle-context.js';
+import { EntityLinkContext } from './entity-link-context.js';
 import './prose.css';
 
 export interface EntityLinkProps {
-  /** The entity id to open: a zoom-in for a battle, a card for anything else. */
+  /** The entity id to open: card, battle zoom-in, event moment, map place, or era pack. */
   id: string;
   /** Accessible name, when the children are not text (a portrait). */
   label?: string | undefined;
@@ -32,32 +39,80 @@ export interface EntityLinkProps {
 }
 
 /**
- * A link to an entity's card, or to a battle's zoom-in. Falls back to plain
- * navigation when no URL binding is present (a static render or a test without
- * a provider).
+ * A link to an entity routed by kind through `EntityLinkContext`. Falls back
+ * to plain navigation when no provider or URL binding is present (a static
+ * render or a test without a provider).
  */
 export function EntityLink({ id, label, className, children }: EntityLinkProps) {
   const controls = useViewStateControls();
   const slots = useViewState();
-  const battle = useContext(IsBattleContext)(id);
-  // Entering a battle closes any open card, which would otherwise cover it.
+  const route = useContext(EntityLinkContext)(id);
+  // Entering a battle or jumping to an event closes any open card, which would otherwise cover it.
   const { card: _card, pick: _pick, ...uncarded } = slots;
-  const href = formatViewState(battle ? { ...uncarded, focus: id } : { ...slots, card: id });
+
+  let href: string;
+  let dataKind: string;
+  switch (route.kind) {
+    case 'battle':
+      dataKind = 'battle';
+      href = formatViewState({ ...uncarded, focus: id });
+      break;
+    case 'event': {
+      dataKind = 'event';
+      const { focus: _focus, ...campaign } = uncarded;
+      href = formatViewState(
+        route.battle
+          ? { ...campaign, t: route.at, focus: route.battle }
+          : { ...campaign, t: route.at },
+      );
+      break;
+    }
+    case 'place':
+      dataKind = 'place';
+      href = `${formatViewState(slots)}#map`;
+      break;
+    case 'pack':
+      dataKind = 'pack';
+      href = formatViewState({ pack: route.pack });
+      break;
+    case 'card':
+      dataKind = entityKind(id);
+      href = formatViewState({ ...slots, card: id });
+      break;
+  }
+
   return (
     <a
       className={className ? `entity-link ${className}` : 'entity-link'}
-      data-kind={battle ? 'battle' : entityKind(id)}
+      data-kind={dataKind}
       data-entity={id}
       href={href}
       {...(label ? { 'aria-label': label } : {})}
       onClick={(e) => {
+        // Switching packs is a full page navigation so the target era bundle loads.
+        if (route.kind === 'pack') return;
         // Let the browser handle new-tab, download and modified clicks.
-        if (!controls || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        if (route.kind === 'place') {
+          if (!route.locate) return;
+          e.preventDefault();
+          route.locate();
+          return;
+        }
+        if (route.kind === 'event') {
+          if (!route.open) return;
+          e.preventDefault();
+          route.open();
+          return;
+        }
+        if (!controls) return;
         e.preventDefault();
-        if (battle) {
+        if (route.kind === 'battle') {
           controls.setCard(undefined);
           controls.setFocus(id);
-        } else controls.setCard(id);
+        } else {
+          controls.setCard(id);
+        }
       }}
     >
       {children}

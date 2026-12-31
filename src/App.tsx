@@ -29,12 +29,12 @@ import { TimelineSurface } from './features/timeline/TimelineSurface.js';
 import { TourProvider } from './features/tour/TourProvider.js';
 import { TourStart } from './features/tour/TourStart.js';
 import { RANGE, useFocus } from './features/view/view.js';
+import { EntityLinkProvider } from './features/view/EntityLinkProvider.js';
 import type { Battle } from './packs/schema/index.js';
-import { packIndex, seed } from './packs/seed.js';
+import { seed } from './packs/seed.js';
 import { BranchToggle } from './ui/BranchToggle.js';
 import { CopyLink } from './ui/CopyLink.js';
 import { ThemeToggle } from './ui/ThemeToggle.js';
-import { IsBattleContext } from './ui/battle-context.js';
 
 /** The tab, the history entry and the bookmark name the campaign, and the zoom-in. */
 function useDocumentTitle(focus: Battle | undefined) {
@@ -117,8 +117,6 @@ function AppShell() {
   );
 }
 
-const isBattle = (id: string) => packIndex.battles.has(id);
-
 export function App() {
   const [narration] = useState(createNarrationChannel);
   return (
@@ -130,9 +128,9 @@ export function App() {
               <FramingProvider>
                 <HighlightProvider>
                   <OpeningProvider>
-                    <IsBattleContext.Provider value={isBattle}>
+                    <EntityLinkProvider>
                       <AppShell />
-                    </IsBattleContext.Provider>
+                    </EntityLinkProvider>
                   </OpeningProvider>
                 </HighlightProvider>
               </FramingProvider>

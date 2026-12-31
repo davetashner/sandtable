@@ -19,8 +19,26 @@
  * Nothing about the bundle is trusted. `seed.ts` parses every field of it with
  * the schema, exactly as it did when the JSON was compiled in.
  */
-import { PACK_DEFAULT, PACK_INLINE, PACK_URLS } from 'virtual:sandtable-pack';
+import * as virtualPack from 'virtual:sandtable-pack';
 import { resolvePackUrl, type ContentBundle } from './content-bundle.js';
+
+const { PACK_DEFAULT, PACK_INLINE, PACK_URLS } = virtualPack;
+const packIds: Record<string, string> = 'PACK_IDS' in virtualPack ? virtualPack.PACK_IDS : {};
+
+/**
+ * The `?pack=` slug for a pack entity id (`1917-russian-revolution:pack` →
+ * `1917-russian-revolution`, `1915:pack` → `1915-attrition`,
+ * `1914:schlieffen-marne` → `1914-schlieffen-marne`). Undefined for anything
+ * that does not name a pack.
+ */
+export function packSlugFor(id: string): string | undefined {
+  if (id in packIds) return packIds[id];
+  if (id.endsWith(':pack')) {
+    const slug = id.slice(0, -':pack'.length);
+    if (slug in PACK_URLS || Object.keys(PACK_URLS).length === 0) return slug;
+  }
+  return undefined;
+}
 
 declare global {
   interface Window {

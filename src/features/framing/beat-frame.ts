@@ -30,3 +30,18 @@ export function frameForBeat(beat: NarrativeBeat): Framing {
     .filter((p): p is Point => p !== undefined);
   return { region: frameAround(points, theatre) ?? theatre };
 }
+
+/**
+ * Where the map goes when the reader clicks a place or event link in prose:
+ * framed inside the active battle's theatre if it falls there, else inside the
+ * campaign's theatre, else flown straight to the point (e.g. Washington D.C.
+ * from the Pacific pack).
+ */
+export function frameForPoint(point: Point, focusId?: string): Framing {
+  const focusTheatre = focusId ? packIndex.battles.get(focusId)?.region : undefined;
+  const inFocus = focusTheatre ? frameAround([point], focusTheatre) : undefined;
+  if (inFocus) return { region: inFocus };
+  const inPack = frameAround([point], seed.pack.region);
+  if (inPack) return { region: inPack };
+  return { camera: { center: point, zoom: Math.max(seed.pack.camera.zoom, 5) } };
+}

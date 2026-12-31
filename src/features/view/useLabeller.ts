@@ -1,9 +1,46 @@
 import { useMemo } from 'react';
 import { flushSync } from 'react-dom';
+import type { Clock } from '../../engine/clock.js';
 import { useClockControls, useViewStateControls } from '../../engine/ClockContext.js';
+import type { UrlBinding } from '../../engine/url-state.js';
 import type { Links } from '../../packs/schema/index.js';
 import { packIndex } from '../../packs/seed.js';
 import type { EntityLabeller } from '../../ui/TechCardView.js';
+
+/**
+ * Move the clock to an event's start instant, entering the battle whose
+ * sub-timeline holds it or leaving a battle whose clock does not.
+ *
+ * `seek` clamps to the clock's range, and `FocusController` swaps the range in
+ * an effect, so any focus change is flushed synchronously before seeking.
+ */
+export function seekToEvent(
+  id: string,
+  clock: Clock,
+  controls: Pick<UrlBinding, 'get' | 'setCard' | 'setFocus'> | null,
+  opts: { closeCard?: boolean } = {},
+): { ok: boolean; focus: string | undefined } {
+  const span = packIndex.spans.events.get(id);
+  if (!span) return { ok: false, focus: controls?.get().focus };
+  const battle = packIndex.battleOfEvent.get(id);
+  if (battle && !controls) return { ok: false, focus: undefined };
+  const { start, end } = clock.get().range;
+  const onThisClock = span.from >= start && span.from <= end;
+  const currentFocus = controls?.get().focus;
+  // A battle's event is seen from inside that battle; a campaign one only
+  // needs the reader to leave a battle whose clock lacks it.
+  const targetFocus = battle ?? (onThisClock ? currentFocus : undefined);
+  const needFocusChange = targetFocus !== currentFocus;
+  const needCardClear = Boolean(opts.closeCard && controls?.get().card !== undefined);
+  if (needFocusChange || needCardClear) {
+    flushSync(() => {
+      if (needCardClear) controls?.setCard(undefined);
+      if (needFocusChange) controls?.setFocus(targetFocus);
+    });
+  }
+  clock.seek(span.from);
+  return { ok: true, focus: targetFocus };
+}
 
 /** Labels and actions for entity ids, shared by cards and beat chips. */
 export function useLabeller(): EntityLabeller {
@@ -32,14 +69,7 @@ export function useLabeller(): EntityLabeller {
           // a battle's own clock cannot be reached.
           if (battle && !controls) return undefined;
           return () => {
-            const { start, end } = clock.get().range;
-            const onThisClock = span.from >= start && span.from <= end;
-            // A battle's event is seen from inside that battle; a campaign one
-            // only needs the reader to leave a battle whose clock lacks it.
-            // `seek` clamps to the range, and `FocusController` swaps the range
-            // in an effect, so the focus has to be committed before seeking.
-            if (battle || !onThisClock) flushSync(() => controls?.setFocus(battle));
-            clock.seek(span.from);
+            seekToEvent(id, clock, controls);
           };
         }
         return undefined;

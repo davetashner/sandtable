@@ -131,6 +131,81 @@ describe('framing the story', () => {
     expect(follow).toHaveAttribute('aria-pressed', 'true');
     expect(map.frame).toBeDefined();
   });
+
+  it('frames and highlights a place link without writing ?card= into the URL', async () => {
+    await open('/?t=1914-08-03T12:00:00Z');
+    // Even after the reader releases automatic following, clicking a place link still frames it.
+    act(() => map.onUserMove!());
+    const placeLink = dossier().querySelector<HTMLAnchorElement>('a[data-entity="place:liege"]')!;
+    expect(placeLink.getAttribute('data-kind')).toBe('place');
+    expect(placeLink.getAttribute('href')).not.toContain('card=');
+
+    fireEvent.click(placeLink, { button: 0 });
+    expect(new URLSearchParams(search()).has('card')).toBe(false);
+    expect(map.highlightedEntityId).toBe('place:liege');
+    const firstFrame = map.frame!;
+    expect(firstFrame.key).toContain('place:liege');
+    expect(firstFrame).toHaveProperty('region');
+
+    // Clicking the same place again generates a fresh frame request.
+    fireEvent.click(placeLink, { button: 0 });
+    expect(map.frame!.key).not.toBe(firstFrame.key);
+
+    // Stepping to the next beat clears the pinned place highlight.
+    fireEvent.click(screen.getByRole('button', { name: /^Next: / }));
+    expect(map.highlightedEntityId).toBeUndefined();
+  });
+
+  it('keeps an open card intact when clicking a place link inside it, and clears the pin on close', async () => {
+    await open('/?t=1914-08-10T00:00:00Z&card=1914:tech-tank-armour');
+    const amiens = dossier().querySelector<HTMLAnchorElement>('a[data-entity="place:amiens"]')!;
+    fireEvent.click(amiens, { button: 0 });
+    expect(new URLSearchParams(search()).get('card')).toBe('1914:tech-tank-armour');
+    expect(map.highlightedEntityId).toBe('place:amiens');
+    expect(map.frame!.key).toContain('place:amiens');
+
+    fireEvent.click(screen.getByRole('button', { name: '← Back to the narrative' }));
+    expect(new URLSearchParams(search()).has('card')).toBe(false);
+    expect(map.highlightedEntityId).toBeUndefined();
+  });
+
+  it('seeks the clock, closes the card, and highlights on the map when clicking an event link in prose', async () => {
+    await open('/?t=1914-08-10T00:00:00Z&card=1914:historiography-lanrezac-removal');
+    const evLink = dossier().querySelector<HTMLAnchorElement>(
+      'a[data-entity="1914:event-lanrezac-relieved"]',
+    )!;
+    expect(evLink.getAttribute('data-kind')).toBe('event');
+    const hrefParams = new URLSearchParams(evLink.getAttribute('href')!);
+    expect(hrefParams.get('t')).toBe('1914-09-03T17:00:00Z');
+    expect(hrefParams.has('card')).toBe(false);
+
+    fireEvent.click(evLink, { button: 0 });
+    const params = new URLSearchParams(search());
+    expect(params.has('card')).toBe(false);
+    expect(params.get('t')).toBe('1914-09-03T17:00:00Z');
+    expect(map.highlightedEntityId).toBe('1914:event-lanrezac-relieved');
+    expect(map.highlightedAt).toHaveLength(2);
+    expect(map.frame!.key).toContain('1914:event-lanrezac-relieved');
+  });
+
+  it('enters a battle zoom-in and seeks its clock when clicking a battle sub-event link in prose', async () => {
+    await open('/?t=1914-08-10T00:00:00Z&card=1914:historiography-langemarck-myth');
+    const evLink = dossier().querySelector<HTMLAnchorElement>(
+      'a[data-entity="1914:ypres-event-langemarck"]',
+    )!;
+    expect(evLink.getAttribute('data-kind')).toBe('event');
+    const hrefParams = new URLSearchParams(evLink.getAttribute('href')!);
+    expect(hrefParams.get('focus')).toBe('1914:ypres');
+    expect(hrefParams.has('card')).toBe(false);
+
+    fireEvent.click(evLink, { button: 0 });
+    await waitFor(() => expect(new URLSearchParams(search()).get('focus')).toBe('1914:ypres'));
+    const params = new URLSearchParams(search());
+    expect(params.has('card')).toBe(false);
+    expect(params.get('t')).toBe('1914-10-21T00:00:00Z');
+    expect(map.highlightedEntityId).toBe('1914:ypres-event-langemarck');
+    expect(map.highlightedAt).toHaveLength(2);
+  });
 });
 
 describe('a tour in the dossier', () => {

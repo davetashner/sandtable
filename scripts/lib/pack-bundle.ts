@@ -63,6 +63,20 @@ export function listPackIds(root: string): string[] {
 }
 
 /**
+ * Map each era's `pack.json#id` (`1917-russian-revolution:pack`,
+ * `1914:schlieffen-marne`) to the directory slug `?pack=` expects
+ * (`1917-russian-revolution`, `1914-schlieffen-marne`).
+ */
+export function packEntityIds(root: string, dirs: readonly string[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const dir of dirs) {
+    const raw = optionalJson(join(root, 'eras', dir, PACK_FILE)) as { id?: unknown } | undefined;
+    if (typeof raw?.id === 'string' && raw.id) out[raw.id] = dir;
+  }
+  return out;
+}
+
+/**
  * How much there is in an era, counted from the files the bundle carries, so
  * the atlas can tell a full campaign from two beats and a plan (`sand-vys.7`).
  */

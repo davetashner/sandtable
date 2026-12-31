@@ -179,7 +179,7 @@ export function useViewState(): Slots {
 
 export function useViewStateControls(): Pick<
   UrlBinding,
-  'setBranch' | 'setFocus' | 'setCard' | 'setPick' | 'setTour' | 'setLayer'
+  'get' | 'setBranch' | 'setFocus' | 'setCard' | 'setPick' | 'setTour' | 'setLayer'
 > | null {
   return useContext(ClockCtx)?.url ?? null;
 }

@@ -98,7 +98,11 @@ export function MapSection() {
   const highlighted = useHighlightedEntity();
   const beat = useActiveBeat(seed.beats, branch.id, focus?.id, packIndex.spans.beats);
   return (
-    <section className="surface surface--map" data-hypothetical={hypothetical || undefined}>
+    <section
+      id="map"
+      className="surface surface--map"
+      data-hypothetical={hypothetical || undefined}
+    >
       {hypothetical && <p className="hypothetical-ribbon">Hypothetical · {branch.title}</p>}
       {/* The two things laid over the map: the key to its colours, and the
           switch for its camera. A tour drives the camera itself, so the switch
