@@ -331,9 +331,22 @@ On 17 August [Lanrezac](person:lanrezac-charles) meets
   opened in a new tab.
 - **Link the first mention in a beat, not every mention.** A name underlined
   five times reads as a warning, not an invitation.
-- The same syntax works for anything with a card — `place:`, a document, a
-  battle, a tech card — so `[the ultimatum](1914:document-german-ultimatum-to-belgium-1914-08-02)`
-  is a link too. The validator rejects a target that does not exist.
+- The same Markdown link syntax works for any entity id — the app routes it
+  by kind, and the validator rejects any target that does not exist:
+  - **Entities with a dossier card** (`person:`, formations, documents, tech,
+    science, historiography, decisions, causal links, casualties, clocks,
+    tallies, supply, sources) open their card in the dossier (`?card=<id>`),
+    e.g. `[the ultimatum](1914:document-german-ultimatum-to-belgium-1914-08-02)`.
+  - **Places (`place:`)** have no dossier card: clicking one frames and rings
+    the place on the map without writing `?card=` to the URL or closing an
+    open card (place chips on cards behave the same way).
+  - **Battles** (`1914:marne`, `1941-pearl-harbor:oahu`) enter that zoom-in
+    (`?focus=<id>`), closing any open card.
+  - **Events** (`1914:event-…`) seek the clock to the event's timestamp
+    (entering or leaving a battle zoom-in as needed), closing any open card
+    and framing and ringing the event on the map.
+  - **Era packs** (`<era>:pack`, e.g. `1917-russian-revolution:pack`) navigate
+    to that era (`?pack=<era>`).
 - Only mark people the beat is actually about; they should be in the beat's
   `links.people` as well, which is what feeds the chips.
 - **Ambiguous surnames must be written out.** The registry holds two Moltkes

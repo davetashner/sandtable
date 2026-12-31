@@ -27,6 +27,14 @@ export interface BottomSheetProps {
   raiseFor?: string | undefined;
   raiseTo?: Detent;
   /**
+   * Lower the sheet to at most this detent whenever the value changes to a new
+   * non-empty key — locating a place or event on the map, say. At full or half
+   * height the sheet covers the centred point on a phone, so lowering to peek
+   * reveals the ringed location on the map (`sand-vys.18`).
+   */
+  lowerFor?: string | undefined;
+  lowerTo?: Detent;
+  /**
    * What the sheet is showing. When it changes the sheet scrolls back to the
    * top, so the next beat is not opened at the foot of the last (sand-vys.4).
    */
@@ -48,6 +56,8 @@ export function BottomSheet({
   peek = 'title',
   raiseFor,
   raiseTo = 'half',
+  lowerFor,
+  lowerTo = 'peek',
   contentKey,
   label = 'Dossier sheet',
   onDetent,
@@ -73,6 +83,18 @@ export function BottomSheet({
     lastRaise.current = raiseFor;
     setDetentState((d) => (ORDER.indexOf(d) < ORDER.indexOf(raiseTo) ? raiseTo : d));
   }, [raiseFor, raiseTo]);
+
+  // Symmetric: only ever lowers, and only when the key changes, so tapping a
+  // place or event link from full or half reveals the centred point on the map.
+  const lastLower = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!lowerFor || lowerFor === lastLower.current) {
+      lastLower.current = lowerFor;
+      return;
+    }
+    lastLower.current = lowerFor;
+    setDetentState((d) => (ORDER.indexOf(d) > ORDER.indexOf(lowerTo) ? lowerTo : d));
+  }, [lowerFor, lowerTo]);
 
   const body = useRef<HTMLDivElement>(null);
   useEffect(() => {
