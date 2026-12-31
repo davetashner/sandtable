@@ -19,7 +19,7 @@ import {
   TimeRange,
   When,
 } from './primitives.js';
-import { TileArchive } from './tiles.js';
+import { TerrainTileArchive, TileArchive } from './tiles.js';
 
 // ------------------------------------------------------------------ shared
 
@@ -791,6 +791,11 @@ export const Pack = z
       'Basemap archive this campaign is drawn on, by name — "central-pacific-z10", never a URL ' +
         '(content/shared/geo/tiles/manifest.json, ADR 0002); omit for the Central-Europe default',
     ),
+    terrainTiles: TerrainTileArchive.optional().describe(
+      'Self-hosted DEM PMTiles archive for shaded relief and 3D terrain, by name — ' +
+        '"central-europe-dem-z10", never a URL (content/shared/geo/tiles/terrain-manifest.json, ' +
+        'sand-4ft.7); omit for a flat 2D basemap',
+    ),
     projection: z
       .enum(['mercator', 'globe'])
       .optional()
@@ -1051,6 +1056,10 @@ export const Battle = z
     tiles: TileArchive.optional().describe(
       'Basemap archive for this zoom-in, when the campaign’s own archive does not reach this ' +
         'scale — an assault extract like "betio-z14" (ADR 0002); omit to keep the pack’s',
+    ),
+    terrainTiles: TerrainTileArchive.optional().describe(
+      'Self-hosted DEM PMTiles archive for this battle zoom-in, e.g. "oahu-dem-z12" or ' +
+        '"liege-meuse-dem-z12" (sand-4ft.7); omit to inherit the pack’s terrainTiles',
     ),
     place: Id.optional(),
     summary: Markdown,

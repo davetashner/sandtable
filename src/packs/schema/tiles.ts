@@ -59,3 +59,24 @@ export type TileArchive = z.infer<typeof TileArchive>;
  * move when `tiles` arrives, which is the whole reason the field is optional.
  */
 export const DEFAULT_TILE_ARCHIVE: TileArchive = 'central-europe-z10';
+
+/**
+ * Self-hosted Terrarium-encoded DEM PMTiles archives for hillshade and
+ * 3D terrain (`sand-4ft.7`). Closed list mirrored by
+ * `content/shared/geo/tiles/terrain-manifest.json` and built offline by
+ * `scripts/fetch-terrain.ts`; packs and battles that omit `terrainTiles` stay
+ * on a flat 2D basemap with zero DEM fetches.
+ */
+export const TERRAIN_TILE_ARCHIVES = [
+  'central-europe-dem-z10',
+  'liege-meuse-dem-z12',
+  'argonne-meuse-dem-z12',
+  'oahu-dem-z12',
+  'guadalcanal-dem-z12',
+  'iwo-jima-dem-z13',
+  'okinawa-dem-z12',
+  'port-arthur-dem-z13',
+] as const;
+
+export const TerrainTileArchive = z.enum(TERRAIN_TILE_ARCHIVES);
+export type TerrainTileArchive = z.infer<typeof TerrainTileArchive>;

@@ -110,6 +110,20 @@
         "port-arthur-z14"
       ]
     },
+    "terrainTiles": {
+      "description": "Self-hosted DEM PMTiles archive for shaded relief and 3D terrain, by name — \"central-europe-dem-z10\", never a URL (content/shared/geo/tiles/terrain-manifest.json, sand-4ft.7); omit for a flat 2D basemap",
+      "type": "string",
+      "enum": [
+        "central-europe-dem-z10",
+        "liege-meuse-dem-z12",
+        "argonne-meuse-dem-z12",
+        "oahu-dem-z12",
+        "guadalcanal-dem-z12",
+        "iwo-jima-dem-z13",
+        "okinawa-dem-z12",
+        "port-arthur-dem-z13"
+      ]
+    },
     "projection": {
       "description": "Map projection; omit for mercator",
       "type": "string",

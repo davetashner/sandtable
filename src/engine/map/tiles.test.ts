@@ -1,8 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_TILE_ARCHIVE, TILE_ARCHIVES, TileArchive } from '../../packs/schema/tiles.js';
+import {
+  DEFAULT_TILE_ARCHIVE,
+  TERRAIN_TILE_ARCHIVES,
+  TILE_ARCHIVES,
+  TerrainTileArchive,
+  TileArchive,
+} from '../../packs/schema/tiles.js';
 import { DEFAULT_TILES_URL } from './style.js';
-import { TILES_BASE, tilesUrlFor } from './tiles.js';
+import { TILES_BASE, terrainTilesUrlFor, tilesUrlFor } from './tiles.js';
 
 interface ManifestEntry {
   name: string;
@@ -53,6 +59,49 @@ describe('tile archives', () => {
       expect(e.bbox[0], e.name).toBeLessThan(e.bbox[2]);
       expect(e.bbox[1], e.name).toBeLessThan(e.bbox[3]);
       expect(e.maxzoom, e.name).toBeGreaterThan(0);
+      expect(e.serves, e.name).toBeTruthy();
+    }
+  });
+});
+
+interface TerrainManifestEntry {
+  name: string;
+  bbox: [number, number, number, number];
+  minzoom: number;
+  maxzoom: number;
+  encoding: 'terrarium';
+  status: 'uploaded' | 'planned' | 'retired';
+  serves: string;
+}
+
+const terrainManifest = JSON.parse(
+  readFileSync('content/shared/geo/tiles/terrain-manifest.json', 'utf8'),
+) as { entries: TerrainManifestEntry[] };
+
+describe('terrain DEM archives (sand-4ft.7)', () => {
+  it('resolves an archive name to the assets-bucket URL and returns undefined when omitted', () => {
+    expect(terrainTilesUrlFor(undefined)).toBeUndefined();
+    expect(terrainTilesUrlFor('oahu-dem-z12')).toBe('/assets/tiles/oahu-dem-z12.pmtiles');
+    expect(terrainTilesUrlFor('oahu-dem-z12')?.startsWith(TILES_BASE)).toBe(true);
+  });
+
+  it('refuses unknown archive names and raw URLs', () => {
+    expect(TerrainTileArchive.safeParse('oahu-dem-z12').success).toBe(true);
+    expect(TerrainTileArchive.safeParse('oahu-z13').success).toBe(false);
+    expect(TerrainTileArchive.safeParse('/assets/tiles/oahu-dem-z12.pmtiles').success).toBe(false);
+  });
+
+  it('stays in step with content/shared/geo/tiles/terrain-manifest.json', () => {
+    const offered = terrainManifest.entries
+      .filter((e) => e.status !== 'retired')
+      .map((e) => e.name);
+    expect(offered).toEqual([...TERRAIN_TILE_ARCHIVES]);
+    for (const e of terrainManifest.entries) {
+      expect(e.bbox, e.name).toHaveLength(4);
+      expect(e.bbox[1], e.name).toBeLessThan(e.bbox[3]);
+      expect(e.minzoom, e.name).toBeGreaterThanOrEqual(0);
+      expect(e.maxzoom, e.name).toBeGreaterThanOrEqual(e.minzoom);
+      expect(e.encoding, e.name).toBe('terrarium');
       expect(e.serves, e.name).toBeTruthy();
     }
   });

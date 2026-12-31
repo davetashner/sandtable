@@ -81,6 +81,11 @@ declare global {
     __sandtableMapInstance?: unknown;
     /** Live application screen-projection function for visual-gate occlusion probes only. */
     __sandtableMapProject?: (lngLat: [number, number]) => [number, number] | null;
+    /**
+     * Visual-gate-only overrides for terrain archive manifest statuses
+     * (`sand-4ft.7`). Ignored unless `__sandtableProbe === true`.
+     */
+    __sandtableTerrainStatusOverrides?: Record<string, 'uploaded' | 'planned' | 'retired'>;
   }
 }
 

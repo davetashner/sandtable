@@ -13,6 +13,7 @@
  * is a scene the gate walks the next time it runs.
  */
 import { mkdirSync } from 'node:fs';
+import { crc32, deflateSync } from 'node:zlib';
 
 const T0 = '1914-08-04T06:00:00Z';
 const T20 = '1914-08-24T12:00:00Z';
@@ -232,6 +233,104 @@ function emptyPmtiles() {
 }
 
 const PMTILES = emptyPmtiles();
+
+/**
+ * Build a minimal, spec-valid 1-tile Terrarium RGB PNG PMTiles v3 archive
+ * (`z0/0/0`, 256x256 sea-level elevation) for auditing the uploaded DEM path
+ * without external network access (`sand-4ft.7`).
+ */
+function minimalRasterDemPmtiles() {
+  const pngChunk = (type, data) => {
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(data.byteLength, 0);
+    const typeBuf = Buffer.from(type, 'ascii');
+    const crcBuf = Buffer.alloc(4);
+    crcBuf.writeUInt32BE(crc32(Buffer.concat([typeBuf, data])) >>> 0, 0);
+    return Buffer.concat([len, typeBuf, data, crcBuf]);
+  };
+  const width = 256;
+  const height = 256;
+  const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8; // bit depth
+  ihdr[9] = 2; // RGB
+  const rowBytes = 1 + width * 3;
+  const raw = Buffer.alloc(height * rowBytes);
+  for (let y = 0; y < height; y++) {
+    const rowStart = y * rowBytes;
+    raw[rowStart] = 0; // filter None
+    for (let x = 0; x < width; x++) {
+      // Terrarium sea-level RGB (128, 0, 0) -> 0 m elevation
+      raw[rowStart + 1 + x * 3] = 128;
+    }
+  }
+  const png = Buffer.concat([
+    sig,
+    pngChunk('IHDR', ihdr),
+    pngChunk('IDAT', deflateSync(raw)),
+    pngChunk('IEND', Buffer.alloc(0)),
+  ]);
+
+  const varint = (n) => {
+    const out = [];
+    let v = n;
+    while (v >= 0x80) {
+      out.push((v & 0x7f) | 0x80);
+      v = Math.floor(v / 0x80);
+    }
+    out.push(v);
+    return out;
+  };
+  // Single entry: tileId=0 (z=0,x=0,y=0), runLength=1, length=png.byteLength, offset=0 (+1 encoded)
+  const rootDir = Buffer.from([1, 0, 1, ...varint(png.byteLength), 1]);
+  const meta = Buffer.from(
+    JSON.stringify({
+      format: 'png',
+      encoding: 'terrarium',
+      minzoom: '0',
+      maxzoom: '0',
+      bounds: '-180,-85.05112878,180,85.05112878',
+    }),
+    'utf8',
+  );
+
+  const h = Buffer.alloc(127);
+  h.write('PMTiles', 0, 'ascii');
+  h.writeUInt8(3, 7);
+  const u64 = (v, at) => h.writeBigUInt64LE(BigInt(v), at);
+  const rootOffset = 127;
+  const metaOffset = rootOffset + rootDir.byteLength;
+  const tileOffset = metaOffset + meta.byteLength;
+  u64(rootOffset, 8);
+  u64(rootDir.byteLength, 16);
+  u64(metaOffset, 24);
+  u64(meta.byteLength, 32);
+  u64(tileOffset, 40); // leaf directories: empty
+  u64(0, 48);
+  u64(tileOffset, 56); // tile data
+  u64(png.byteLength, 64);
+  u64(1, 72); // addressedTilesCount
+  u64(1, 80); // tileEntriesCount
+  u64(1, 88); // tileContentsCount
+  h.writeUInt8(1, 96); // clustered
+  h.writeUInt8(1, 97); // internalCompression: none
+  h.writeUInt8(1, 98); // tileCompression: none
+  h.writeUInt8(2, 99); // tileType: PNG
+  h.writeUInt8(0, 100); // minZoom
+  h.writeUInt8(0, 101); // maxZoom
+  h.writeInt32LE(-1800000000, 102);
+  h.writeInt32LE(-850511287, 106);
+  h.writeInt32LE(1800000000, 110);
+  h.writeInt32LE(850511287, 114);
+  h.writeUInt8(0, 118); // centerZoom
+  h.writeInt32LE(0, 119); // centerLon
+  h.writeInt32LE(0, 123); // centerLat
+  return Buffer.concat([h, rootDir, meta, png]);
+}
+
+const DEM_PMTILES = minimalRasterDemPmtiles();
 
 /** Answer a `Range:` request honestly — the pmtiles client reads by range. */
 function serveRange(route, body, contentType) {
@@ -1684,6 +1783,512 @@ export async function auditGlobeInteractions(browser, opts = {}) {
   } finally {
     await ctx.close();
   }
+  return out;
+}
+
+/**
+ * Browser-level regression for self-hosted DEM terrain archives (`sand-4ft.7`).
+ *
+ * Isolates every scenario from production `terrain-manifest.json` statuses via
+ * the visual-gate-only `window.__sandtableTerrainStatusOverrides` hook (which
+ * is ignored unless `window.__sandtableProbe === true`) so flipping real
+ * archives from `"planned"` to `"uploaded"` after running
+ * `npm run terrain -- <name> --upload` never breaks this audit.
+ *
+ * Covers three distinct browser paths against `1941-pearl-harbor` (pack-level
+ * `central-europe-dem-z10` + battle zoom-in `oahu-dem-z12`), checking every
+ * cell against the unfiltered console stream (`stub: false`):
+ *
+ *   1. `terrain-planned-missing`: archives pinned to `"planned"` with 404 DEM
+ *      routes — verifies zero network requests hit `*-dem-*.pmtiles`, zero
+ *      console errors, and silent flat 2D degradation in both battle and
+ *      campaign views.
+ *   2. `terrain-uploaded-stub`: archives pinned to `"uploaded"` backed by the
+ *      offline empty MVT PMTiles stub (`visual:check`'s normal stub) — verifies
+ *      the runtime issues the 127-byte range probe, rejects the empty MVT
+ *      header cleanly, emits zero console errors, and degrades to flat 2D.
+ *   3. `terrain-uploaded-active`: archives pinned to `"uploaded"` backed by a
+ *      genuine minimal Terrarium PNG PMTiles v3 archive — verifies distinct
+ *      hillshade + 3D DEM sources mount with zero warnings/errors, pitched
+ *      battle zoom-in engages, the 3D toggle switches cleanly to 2D shaded
+ *      relief, and exiting to campaign view swaps to the pack DEM archive and
+ *      flattens pitch back to 0°.
+ */
+export async function auditTerrainDegradation(browser, opts = {}) {
+  const {
+    base = 'http://localhost:4174',
+    stub = true,
+    leaks = null,
+    fontHealth = null,
+    settleMs = 1200,
+    shots = null,
+  } = opts;
+  const out = {};
+  const viewport = { width: 1440, height: 900 };
+  const PACK_ARCHIVE = 'central-europe-dem-z10';
+  const BATTLE_ARCHIVE = 'oahu-dem-z12';
+  const OAHU_QS = '?pack=1941-pearl-harbor&t=1941-12-07T18:00:00Z&focus=1941-pearl-harbor:oahu';
+
+  const injectPackTerrain = async (ctx) => {
+    const state = { injectedPack: false, injectedBattle: false };
+    await ctx.route('**/pack/*.json', async (route) => {
+      const response = await route.fetch();
+      const json = await response.json();
+      if (json.id === '1941-pearl-harbor' && json.pack && typeof json.pack === 'object') {
+        json.pack.terrainTiles = PACK_ARCHIVE;
+        state.injectedPack = true;
+        const battles = json.collections?.['battles.json'];
+        if (Array.isArray(battles)) {
+          const oahu = battles.find((b) => b?.id === '1941-pearl-harbor:oahu');
+          if (oahu) {
+            oahu.terrainTiles = BATTLE_ARCHIVE;
+            state.injectedBattle = true;
+          }
+        }
+      }
+      await route.fulfill({ response, json });
+    });
+    return state;
+  };
+
+  const inspectFlat = (page, contextLabel) =>
+    page.evaluate((label) => {
+      const map = window.__sandtableMapInstance;
+      const issues = [];
+      if (!map) {
+        issues.push({
+          kind: 'terrain-degradation',
+          el: 'canvas.maplibregl-canvas',
+          detail: `${label}: map instance missing during terrain audit`,
+        });
+        return issues;
+      }
+      if (map.getSource('terrain-dem') || map.getSource('terrain-hillshade-dem')) {
+        issues.push({
+          kind: 'terrain-degradation',
+          el: 'canvas.maplibregl-canvas',
+          detail: `${label}: DEM source mounted when terrain should degrade flat`,
+        });
+      }
+      if (map.getLayer('terrain-hillshade')) {
+        issues.push({
+          kind: 'terrain-degradation',
+          el: 'canvas.maplibregl-canvas',
+          detail: `${label}: hillshade layer mounted when terrain should degrade flat`,
+        });
+      }
+      if (map.getTerrain?.()) {
+        issues.push({
+          kind: 'terrain-degradation',
+          el: 'canvas.maplibregl-canvas',
+          detail: `${label}: 3D terrain mesh enabled when terrain should degrade flat`,
+        });
+      }
+      const pitch = map.getPitch?.() ?? 0;
+      if (Math.abs(pitch) > 0.5) {
+        issues.push({
+          kind: 'terrain-degradation',
+          el: 'canvas.maplibregl-canvas',
+          detail: `${label}: expected unpitched 2D camera, got pitch=${pitch.toFixed(1)}°`,
+        });
+      }
+      const region = document.querySelector('.mapview');
+      if (region?.hasAttribute('data-terrain')) {
+        issues.push({
+          kind: 'terrain-degradation',
+          el: 'div.mapview',
+          detail: `${label}: unexpected data-terrain="${region.getAttribute('data-terrain')}"`,
+        });
+      }
+      if (document.querySelector('button[aria-label="3D terrain"]')) {
+        issues.push({
+          kind: 'terrain-degradation',
+          el: 'button.mapview__layer-btn',
+          detail: `${label}: 3D terrain toggle rendered despite unavailable terrain archive`,
+        });
+      }
+      if (document.querySelector('.mapview__notice')) {
+        issues.push({
+          kind: 'terrain-degradation',
+          el: 'p.mapview__notice',
+          detail: `${label}: missing-basemap banner shown when only optional terrain is unavailable`,
+        });
+      }
+      return issues;
+    }, contextLabel);
+
+  // ── 1. Planned archive path (isolated from production manifest) ──────────
+  {
+    const key = 'terrain-planned-missing__desktop__light';
+    const { ctx, page, errs } = await newContext(
+      browser,
+      viewport,
+      'light',
+      stub,
+      base,
+      leaks,
+      fontHealth,
+    );
+    const demRequests = [];
+    try {
+      await ctx.addInitScript(
+        (overrides) => {
+          window.__sandtableTerrainStatusOverrides = overrides;
+        },
+        { [PACK_ARCHIVE]: 'planned', [BATTLE_ARCHIVE]: 'planned' },
+      );
+      await ctx.route('**/assets/tiles/*-dem-*.pmtiles', (route) => {
+        demRequests.push(route.request().url());
+        return route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not Found' });
+      });
+      const inj = await injectPackTerrain(ctx);
+
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      errs.length = 0;
+      await open(page, base, 'terrain-planned-missing', OAHU_QS);
+      await page.waitForFunction(
+        () => {
+          const map = window.__sandtableMapInstance;
+          return Boolean(map && map.isStyleLoaded?.() && map.getZoom() > 6 && !map.isMoving());
+        },
+        undefined,
+        { timeout: 15000, polling: 'raf' },
+      );
+      await page.waitForTimeout(settleMs);
+
+      const problems = [];
+      if (!inj.injectedPack || !inj.injectedBattle) {
+        problems.push({
+          kind: 'terrain-degradation',
+          el: 'pack.json',
+          detail: `planned fixture injection failed (pack=${inj.injectedPack}, battle=${inj.injectedBattle})`,
+        });
+      }
+      problems.push(...(await inspectFlat(page, 'planned-battle')));
+
+      await page.locator('.crumbs__exit').click();
+      await page.waitForFunction(
+        () => {
+          const map = window.__sandtableMapInstance;
+          return Boolean(map && map.getZoom() < 5 && !map.isMoving());
+        },
+        undefined,
+        { timeout: 10000, polling: 'raf' },
+      );
+      await page.evaluate(
+        () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+      );
+      problems.push(...(await inspectFlat(page, 'planned-campaign')));
+
+      if (demRequests.length > 0) {
+        problems.push({
+          kind: 'terrain-degradation',
+          el: 'network',
+          detail: `unexpected network request(s) for planned DEM archive: ${demRequests.join(', ')}`,
+        });
+      }
+
+      const probe = await page.evaluate(PROBE);
+      if (shots) await page.screenshot({ path: `${shots}/${key}.png` });
+      out[key] = record(errs, problems, false, probe);
+    } catch (e) {
+      out[key] = { error: String(e).slice(0, 300) };
+    } finally {
+      await ctx.close();
+    }
+  }
+
+  // ── 2. Uploaded archive + offline MVT stub degradation path ──────────────
+  {
+    const key = 'terrain-uploaded-stub__desktop__light';
+    const { ctx, page, errs } = await newContext(
+      browser,
+      viewport,
+      'light',
+      stub,
+      base,
+      leaks,
+      fontHealth,
+    );
+    const demRequests = [];
+    try {
+      await ctx.addInitScript(
+        (overrides) => {
+          window.__sandtableTerrainStatusOverrides = overrides;
+        },
+        { [PACK_ARCHIVE]: 'uploaded', [BATTLE_ARCHIVE]: 'uploaded' },
+      );
+      await ctx.route('**/assets/tiles/*-dem-*.pmtiles', (route) => {
+        demRequests.push({
+          url: route.request().url(),
+          range: route.request().headers()['range'] ?? '',
+        });
+        return serveRange(route, PMTILES, 'application/octet-stream');
+      });
+      const inj = await injectPackTerrain(ctx);
+
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      errs.length = 0;
+      await open(page, base, 'terrain-uploaded-stub', OAHU_QS);
+      await page.waitForFunction(
+        () => {
+          const map = window.__sandtableMapInstance;
+          return Boolean(map && map.isStyleLoaded?.() && map.getZoom() > 6 && !map.isMoving());
+        },
+        undefined,
+        { timeout: 15000, polling: 'raf' },
+      );
+      await page.waitForTimeout(settleMs);
+
+      const problems = [];
+      if (!inj.injectedPack || !inj.injectedBattle) {
+        problems.push({
+          kind: 'terrain-degradation',
+          el: 'pack.json',
+          detail: `uploaded-stub fixture injection failed (pack=${inj.injectedPack}, battle=${inj.injectedBattle})`,
+        });
+      }
+      problems.push(...(await inspectFlat(page, 'uploaded-stub-battle')));
+
+      await page.locator('.crumbs__exit').click();
+      await page.waitForFunction(
+        () => {
+          const map = window.__sandtableMapInstance;
+          return Boolean(map && map.getZoom() < 5 && !map.isMoving());
+        },
+        undefined,
+        { timeout: 10000, polling: 'raf' },
+      );
+      await page.waitForTimeout(300);
+      problems.push(...(await inspectFlat(page, 'uploaded-stub-campaign')));
+
+      const probedBattle = demRequests.some(
+        (r) => r.url.includes(`${BATTLE_ARCHIVE}.pmtiles`) && r.range === 'bytes=0-126',
+      );
+      const probedPack = demRequests.some(
+        (r) => r.url.includes(`${PACK_ARCHIVE}.pmtiles`) && r.range === 'bytes=0-126',
+      );
+      if (!probedBattle || !probedPack) {
+        problems.push({
+          kind: 'terrain-degradation',
+          el: 'network',
+          detail: `expected 127-byte range probes for uploaded DEM archives (battle=${probedBattle}, pack=${probedPack})`,
+        });
+      }
+
+      const probe = await page.evaluate(PROBE);
+      if (shots) await page.screenshot({ path: `${shots}/${key}.png` });
+      out[key] = record(errs, problems, false, probe);
+    } catch (e) {
+      out[key] = { error: String(e).slice(0, 300) };
+    } finally {
+      await ctx.close();
+    }
+  }
+
+  // ── 3. Uploaded archive + genuine raster-DEM mounting & 3D toggle path ───
+  {
+    const key = 'terrain-uploaded-active__desktop__light';
+    const { ctx, page, errs } = await newContext(
+      browser,
+      viewport,
+      'light',
+      stub,
+      base,
+      leaks,
+      fontHealth,
+    );
+    const demRequests = [];
+    const terrainWarnings = [];
+    page.on('console', (m) => {
+      if (m.type() === 'warning' && /raster-dem|terrain|hillshade/i.test(m.text())) {
+        terrainWarnings.push(m.text().slice(0, 200));
+      }
+    });
+    try {
+      await ctx.addInitScript(
+        (overrides) => {
+          window.__sandtableTerrainStatusOverrides = overrides;
+        },
+        { [PACK_ARCHIVE]: 'uploaded', [BATTLE_ARCHIVE]: 'uploaded' },
+      );
+      await ctx.route('**/assets/tiles/*-dem-*.pmtiles', (route) => {
+        demRequests.push(route.request().url());
+        return serveRange(route, DEM_PMTILES, 'application/vnd.pmtiles');
+      });
+      const inj = await injectPackTerrain(ctx);
+
+      errs.length = 0;
+      await open(page, base, 'terrain-uploaded-active', OAHU_QS);
+      await page.waitForFunction(
+        () => {
+          const map = window.__sandtableMapInstance;
+          return Boolean(
+            map &&
+            map.isStyleLoaded?.() &&
+            map.getZoom() > 6 &&
+            map.getLayer('terrain-hillshade') &&
+            map.getTerrain?.() &&
+            map.getPitch() >= 35 &&
+            !map.isMoving(),
+          );
+        },
+        undefined,
+        { timeout: 15000, polling: 'raf' },
+      );
+
+      const problems = [];
+      if (!inj.injectedPack || !inj.injectedBattle) {
+        problems.push({
+          kind: 'terrain-degradation',
+          el: 'pack.json',
+          detail: `uploaded-active fixture injection failed (pack=${inj.injectedPack}, battle=${inj.injectedBattle})`,
+        });
+      }
+
+      problems.push(
+        ...(await page.evaluate(() => {
+          const map = window.__sandtableMapInstance;
+          const issues = [];
+          if (!map.getSource('terrain-hillshade-dem') || !map.getSource('terrain-dem')) {
+            issues.push({
+              kind: 'terrain-degradation',
+              el: 'canvas.maplibregl-canvas',
+              detail: 'expected distinct terrain-hillshade-dem and terrain-dem sources in 3D mode',
+            });
+          }
+          if (map.getTerrain?.()?.source !== 'terrain-dem') {
+            issues.push({
+              kind: 'terrain-degradation',
+              el: 'canvas.maplibregl-canvas',
+              detail: `expected terrain mesh bound to terrain-dem, got ${JSON.stringify(map.getTerrain?.())}`,
+            });
+          }
+          const region = document.querySelector('.mapview');
+          if (region?.getAttribute('data-terrain') !== '3d') {
+            issues.push({
+              kind: 'terrain-degradation',
+              el: 'div.mapview',
+              detail: `expected data-terrain="3d", got "${region?.getAttribute('data-terrain')}"`,
+            });
+          }
+          const btn = document.querySelector('button[aria-label="3D terrain"]');
+          if (!btn || btn.getAttribute('aria-pressed') !== 'true') {
+            issues.push({
+              kind: 'terrain-degradation',
+              el: 'button.mapview__layer-btn',
+              detail: 'expected pressed 3D terrain toggle button when uploaded DEM is active',
+            });
+          }
+          if (document.querySelector('.mapview__notice')) {
+            issues.push({
+              kind: 'terrain-degradation',
+              el: 'p.mapview__notice',
+              detail: 'unexpected missing-basemap banner with uploaded DEM active',
+            });
+          }
+          return issues;
+        })),
+      );
+
+      // Toggle 3D off -> 2D shaded relief flattens battle pitch and drops terrain-dem
+      await page.locator('button[aria-label="3D terrain"]').click();
+      await page.waitForFunction(
+        () => {
+          const map = window.__sandtableMapInstance;
+          return Boolean(
+            map && !map.getTerrain?.() && Math.abs(map.getPitch()) < 1 && !map.isMoving(),
+          );
+        },
+        undefined,
+        { timeout: 10000, polling: 'raf' },
+      );
+
+      problems.push(
+        ...(await page.evaluate(() => {
+          const map = window.__sandtableMapInstance;
+          const issues = [];
+          if (map.getSource('terrain-dem')) {
+            issues.push({
+              kind: 'terrain-degradation',
+              el: 'canvas.maplibregl-canvas',
+              detail: 'terrain-dem source remained mounted after toggling 3D terrain off',
+            });
+          }
+          if (!map.getSource('terrain-hillshade-dem') || !map.getLayer('terrain-hillshade')) {
+            issues.push({
+              kind: 'terrain-degradation',
+              el: 'canvas.maplibregl-canvas',
+              detail: 'hillshade source/layer missing after switching to 2D shaded relief',
+            });
+          }
+          const region = document.querySelector('.mapview');
+          if (region?.getAttribute('data-terrain') !== '2d') {
+            issues.push({
+              kind: 'terrain-degradation',
+              el: 'div.mapview',
+              detail: `expected data-terrain="2d" after toggling off, got "${region?.getAttribute('data-terrain')}"`,
+            });
+          }
+          return issues;
+        })),
+      );
+
+      // Re-enable 3D and exit battle zoom-in -> campaign view switches to pack DEM and stays flat (pitch 0)
+      await page.locator('button[aria-label="3D terrain"]').click();
+      await page.waitForFunction(
+        () => {
+          const map = window.__sandtableMapInstance;
+          return Boolean(map && map.getTerrain?.());
+        },
+        undefined,
+        { timeout: 10000, polling: 'raf' },
+      );
+      await page.locator('.crumbs__exit').click();
+      await page.waitForFunction(
+        (packArchive) => {
+          const map = window.__sandtableMapInstance;
+          const srcUrl = map?.getSource('terrain-hillshade-dem')?.url ?? '';
+          return Boolean(
+            map &&
+            map.getZoom() < 5 &&
+            Math.abs(map.getPitch()) < 1 &&
+            !map.isMoving() &&
+            srcUrl.includes(`${packArchive}.pmtiles`),
+          );
+        },
+        PACK_ARCHIVE,
+        { timeout: 15000, polling: 'raf' },
+      );
+
+      if (
+        !demRequests.some((u) => u.includes(`${BATTLE_ARCHIVE}.pmtiles`)) ||
+        !demRequests.some((u) => u.includes(`${PACK_ARCHIVE}.pmtiles`))
+      ) {
+        problems.push({
+          kind: 'terrain-degradation',
+          el: 'network',
+          detail: 'uploaded-active path did not fetch both battle and campaign DEM archives',
+        });
+      }
+      if (terrainWarnings.length > 0) {
+        problems.push({
+          kind: 'terrain-degradation',
+          el: 'console',
+          detail: `unexpected MapLibre DEM warning(s): ${terrainWarnings.join('; ')}`,
+        });
+      }
+
+      const probe = await page.evaluate(PROBE);
+      if (shots) await page.screenshot({ path: `${shots}/${key}.png` });
+      out[key] = record(errs, problems, false, probe);
+    } catch (e) {
+      out[key] = { error: String(e).slice(0, 300) };
+    } finally {
+      await ctx.close();
+    }
+  }
+
   return out;
 }
 

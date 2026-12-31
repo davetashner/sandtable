@@ -25,3 +25,13 @@ export const TILES_BASE = '/assets/tiles';
 export function tilesUrlFor(archive: string = DEFAULT_TILE_ARCHIVE): string {
   return `${TILES_BASE}/${archive}.pmtiles`;
 }
+
+/**
+ * The URL of an optional self-hosted DEM terrain archive by name, or undefined
+ * when none is configured (`sand-4ft.7`). Unlike basemap tiles, terrain has no
+ * default fallback so packs without `terrainTiles` stay flat with zero DEM
+ * requests.
+ */
+export function terrainTilesUrlFor(archive?: string): string | undefined {
+  return archive ? `${TILES_BASE}/${archive}.pmtiles` : undefined;
+}

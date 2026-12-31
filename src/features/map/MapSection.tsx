@@ -122,9 +122,11 @@ export function MapSection() {
           movement={movement}
           region={seed.pack.region}
           tiles={seed.pack.tiles}
+          terrainTiles={seed.pack.terrainTiles}
           projection={seed.pack.projection}
           focusRegion={focus?.region}
           focusTiles={focus?.tiles}
+          focusTerrainTiles={focus?.terrainTiles}
           focusId={focus?.id}
           annotations={seed.pack.annotations}
           places={seed.places}
