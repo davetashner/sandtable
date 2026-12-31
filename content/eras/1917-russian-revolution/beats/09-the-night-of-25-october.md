@@ -2,8 +2,8 @@
 id: 1917-russian-revolution:beat-the-night-of-25-october
 title: 'The night of 25 October'
 dateLabel: '25–26 October (O.S.) / 7–8 November (N.S.) 1917'
-from: 1917-11-06T00:00:00Z
-to: 1917-11-09T00:00:00Z
+from: 1917-11-07T00:00:00Z
+to: 1917-11-09T12:00:00Z
 branch: 1917-russian-revolution:historical
 camera: { center: [30.32, 59.94], zoom: 9.5 }
 links:
@@ -19,18 +19,12 @@ links:
 sources:
   - source: source:rabinowitch-1976
   - source: source:figes-1996
+  - source: source:medlin-1971
+    note: Krasnov's Cossacks and the failed advance on Petrograd
 ---
 
-It began in the small hours of 25 October (O.S.) and it looked like nothing. Detachments of soldiers, sailors and Red Guards walked to the bridges, the central telegraph, the telephone exchange, the state bank, the power station and the four railway termini, told the guards they were relieved, and were. The trams ran. The shops opened. The theatres played that evening. Most of Petrograd learned that the government had fallen by reading about it.[^rabinowitch-1976]
+Early on 25 October (O.S.) / 7 November (N.S.), Military Revolutionary Committee detachments quietly relieved guards at Petrograd's bridges, central telegraph, telephone exchange, state bank, power station, and railway termini. Across most of the city, trams ran, shops opened, and theatres played that evening.[^rabinowitch-1976] At ten in the morning the committee issued [To the Citizens of Russia!](1917-russian-revolution:document-to-the-citizens-of-russia), declaring the Provisional Government deposed while ministers still sat in the [Winter Palace](place:winter-palace).
 
-[Kerensky](person:kerensky-alexander) left the [Winter Palace](place:winter-palace) by car at about eleven in the morning, with an American embassy flag on it, to find troops at the front. He got as far as Pskov and found none that would come.
+Around eleven o'clock [Kerensky](person:kerensky-alexander) left the palace by car under an American embassy flag to fetch front-line troops. He found only a few hundred Cossacks under General Krasnov, whose advance failed outside the capital days later.[^medlin-1971] In Petrograd, the siege of the Winter Palace dragged into night as its defenders—cadets, a women's battalion, and a bicycle unit—gradually drifted away. Around 9:40 p.m. the cruiser *Aurora* fired a blank signal shot, and guns at the Peter and Paul Fortress later landed a few live rounds. Attackers entered side doors and arrested the ministers at about 2:10 a.m. on 26 October (O.S.), with two killed on the government side—unlike the mass assault Sergei Eisenstein filmed in 1927.[^figes-1996]
 
-The last building took until the small hours of the 26th, and it took that long mainly because the attackers were not certain how to attack it and the defenders were slowly going home. The Aurora fired a blank round at about twenty to ten as a signal. The Peter and Paul Fortress, whose guns were the plan's artillery, discovered on the night that they needed work, and eventually put two or three live rounds into the palace. Attackers had been walking in through unguarded side entrances for hours. At about ten past two the ministers were found in a first-floor dining room and arrested. Two men died on the government side.
-
-There was no storming. The one everybody can picture — the great human wave over the railings, the crowd flooding the square — was filmed by Eisenstein for the tenth anniversary in 1927, and by some accounts injured more people than the original.[^figes-1996]
-
-Down the road at [Smolny](place:smolny-institute) the Second All-Russian Congress of Soviets was in session while this went on. The Mensheviks and the Right SRs denounced what had been done in the Congress's name and walked out, which left the hall to the men who had done it.[^rabinowitch-1976] The Congress then passed the decree on peace and the decree on land and constituted a Council of People's Commissars.
-
-The land decree is worth a sentence of its own, because it explains why the countryside did not rise. It was not a Bolshevik programme at all: it adopted, almost word for word, the Socialist Revolutionary policy that had been endorsed by hundreds of peasant assemblies through the summer. The peasants were already taking the land. The decree told them they could keep it.[^figes-1996]
-
-Whether the whole of it was a revolution or a coup is the argument this pack refuses to settle for you. What can be said flatly is that the government of Russia fell in one night to a few thousand men, that hardly anybody defended it, and that the party which took it had been a discredited minority fourteen weeks earlier.
+At [Smolny](place:smolny-institute), the Second All-Russian Congress of Soviets opened overnight. Mensheviks and Right Socialist Revolutionaries walked out in protest, leaving the hall to Bolsheviks and Left SRs.[^rabinowitch-1976] Delegates passed [Lenin](person:lenin-vladimir)'s decrees on peace and land—adopting the SRs' agrarian programme to ratify peasant seizures—and formed the Council of People's Commissars, beginning Soviet rule and the [debate over October](1917-russian-revolution:historiography-october-coup-or-revolution).

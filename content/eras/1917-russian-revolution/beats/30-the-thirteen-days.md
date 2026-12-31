@@ -1,9 +1,9 @@
 ---
 id: 1917-russian-revolution:beat-the-thirteen-days
-title: 'Thirteen days that never happened'
-dateLabel: '24 January – 14 February (O.S./N.S.) 1918 (chapter, after the campaign)'
-from: 1918-02-05T00:00:00Z
-to: 1918-02-20T00:00:00Z
+title: 'Thirteen days deleted'
+dateLabel: '24 January – 14 February 1918 (epilogue)'
+from: 1918-01-20T00:00:00Z
+to: 1918-02-25T00:00:00Z
 focus: 1917-russian-revolution:epilogue-the-thirteen-days
 links:
   science: ['1917-russian-revolution:science-the-thirteen-days']
@@ -12,12 +12,8 @@ sources:
   - source: source:smith-2017
 ---
 
-Three months after it took power the new government abolished the calendar that both revolutions are named for.
+Three months after taking power, the Soviet government abolished the Julian calendar that had named both revolutions of 1917. On 24 January (O.S.) / 6 February (N.S.) 1918, the Council of People's Commissars adopted the Gregorian reform, and Lenin signed the decree two days later.[^figes-1996] When Wednesday, 31 January 1918 ended, the following morning became Thursday, 14 February 1918. The dates from 1 February through 13 February simply disappeared from Russian civil life.
 
-The Council of People's Commissars adopted the decree on 24 January (6 February) 1918 and Lenin signed it on the 26th. Its effect was arithmetical: the day after Wednesday 31 January 1918 was Thursday 14 February 1918. The first to the thirteenth of February 1918 did not occur. Nobody was born on them, nobody was married on them, nobody died on them, and no rent fell due.
+Russia had remained thirteen days behind Western Europe because it declined the Catholic Gregorian reform of 1582 and preserved the older leap-year rule under the Orthodox Church.[^smith-2017] Aligning the calendar with Western Europe and Russia's trading partners proved one of the least bloody decrees of the revolution, and one of the few never reversed.
 
-The reason given was that Russia should count time as almost all civilised peoples counted it, and that is more or less the whole of it: the Julian calendar was thirteen days behind the sun and behind everybody Russia traded with, argued with and was at war with, and the church that had kept it there no longer had the standing to keep it there. It is the least bloody decree of the revolution and one of the few that has never been reversed.
-
-What it leaves behind is the thing this pack is built around. Every date in the eight months you have just read has two forms. The strike of the women textile workers is 23 February and 8 March. The abdication is 2 March and 15 March. Lenin's train arrives on 3 April and on 16 April. The Winter Palace falls on the night of 25–26 October and on the night of 7–8 November. Neither date is wrong and neither is a translation of the other; they are two calendars over the same afternoon.
-
-And the names outlived the calendar that made them. A revolution in March is still called February, and a revolution in November is still called October, in Russian and in English and in every history written since — by a state that had deleted the calendar in question inside a hundred days. The [card on the thirteen days](1917-russian-revolution:science-the-thirteen-days) has the arithmetic.
+For the eight months of 1917, however, the double calendar left a lasting imprint on historical memory. Every turning point occurred on two valid dates simultaneously: the women's bread strike on 23 February / 8 March, the tsar's abdication on 2 March / 15 March, Lenin's return on 3 April / 16 April, and the fall of the Winter Palace on 25–26 October / 7–8 November.[^figes-1996] Even though the new state discarded the Julian calendar within a hundred days, both revolutions kept the Russian months in which they happened—[the arithmetic behind those thirteen days](1917-russian-revolution:science-the-thirteen-days) explains why February fell in March and October in November.

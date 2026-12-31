@@ -63,10 +63,12 @@ before the Winter Palace fell.
 
 ## What is in it
 
-- **Nine campaign beats** and three chapter beats: the bread queues and the
+- **Twelve campaign beats** and three chapter beats: the bread queues and the
   Putilov lockout; the garrison; dual power and Order No. 1; the abdication;
-  the sealed train and the April Theses; the June offensive and the July Days;
-  Kornilov; the Military Revolutionary Committee; the night of 25 October.
+  the sealed train and the April Theses; the April Crisis and First Coalition;
+  the June offensive and the July Days; Kerensky and the summer deadlock;
+  Kornilov; the autumn Bolshevik surge; the Military Revolutionary Committee;
+  the night of 25 October.
 - **Two street-scale chapters** (`february-petrograd`, `october-petrograd`)
   and one epilogue chapter (`epilogue-the-thirteen-days`, `window: "outside"`).
   This is the pack's structural point: the campaign map is the Russian Empire
@@ -99,9 +101,9 @@ towards Petrograd on a railway, and it is filed on the **Provisional
 Government's** side because that is whose army it was. Whether it was moving
 for that government or against it is the question the affair turns on, and the
 colour of a token is not the place to answer it. Its route is
-`confidence: "low"` and its derivation says why: the pack knows the line the
-trains were on and roughly which day they were stopped, and does not know where
-any echelon stood at any hour.
+`confidence: "low"` and its derivation says why: it draws one simplified path
+for a corps that advanced on three railway lines, and the pack knows roughly
+which day the trains were stopped but not where any echelon stood at any hour.
 
 ## The pace band
 
@@ -176,6 +178,11 @@ Trotsky's _History_ (Marxists Internet Archive), Lyandres on the German gold
 (open access, with real page numbers), Zeman's document collection (a
 third-party scan, cited by document number because the scan's text layer has no
 page numbers), and Lenin's _Collected Works_.
+
+Four short works were also opened, for dates and movements only and never
+quoted: a chapter of Krupskaya's _Reminiscences_, the _Collected Works_
+chronology of Lenin's life for 1917, Molyneux's chronology of the revolution,
+and Medlin's 1971 essay on Kerensky (for Krasnov's advance).
 
 **Consequences for the historiography cards.** The German-gold card is written
 to the full ADR 0017 bar: every position is quoted from a text that was read.

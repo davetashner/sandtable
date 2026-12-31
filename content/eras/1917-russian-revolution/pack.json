@@ -3,7 +3,7 @@
   "idPrefix": "1917-russian-revolution",
   "title": "1917: the Russian Revolution",
   "subtitle": "February to October, in a calendar thirteen days behind",
-  "summary": "Eight months in which a three-hundred-year monarchy, the government that replaced it, and the war all came apart in the same city. It begins with a bread queue on the Vyborg side and ends with a committee in a girls' school taking the telephone exchange. The map works at two scales that are three orders of magnitude apart: the Russian Empire, where an army of eleven million was dissolving, and about six kilometres of Petrograd, where everything that is remembered actually happened.\n\nRussia kept the Julian calendar until February 1918, thirteen days behind the West. That is why the February Revolution happened in March and the October Revolution in November, and it is the instrument this pack is built around: every instant stored here is Gregorian, and every date a reader sees carries the Russian date beside it.",
+  "summary": "Between February and October 1917, a three-hundred-year monarchy, the provisional regime that replaced it, and the Russian war effort all came apart in Petrograd. The crisis began with bread queues on the Vyborg side and ended with a Soviet committee at the Smolny Institute seizing the capital's telegraph and telephone exchanges. Events unfolded across two sharply different scales: the wider Russian Empire, where an eleven-million-man army was disintegrating, and roughly six kilometres of central Petrograd, where power changed hands twice.\n\nRussia kept the Julian calendar until February 1918, thirteen days behind Western Europe. Both revolutions carry the month in which they occurred on the Russian calendar, so February fell in March and October in November; dates are given in Old Style alongside their Gregorian equivalents.",
   "arc": "russia",
   "timeRange": { "start": "1917-03-07T00:00:00Z", "end": "1917-11-09T12:00:00Z" },
   "region": [7.0, 46.0, 42.0, 67.0],
@@ -41,7 +41,7 @@
       "id": "1917-russian-revolution:historical",
       "title": "What happened",
       "kind": "historical",
-      "summary": "The eight months as they ran: the bread queues, the garrison changing sides, the abdication, dual power, Lenin's return, the July Days, Kornilov, and the night of 25 October (O.S.).",
+      "summary": "Eight months of revolution: bread queues, garrison mutiny, abdication, dual power, Lenin's return, the First Coalition, the July Days, Kornilov's march, the autumn Soviet surge, and the night of 25 October (O.S.).",
       "sources": [{ "source": "source:figes-1996" }, { "source": "source:smith-2017" }]
     }
   ],
@@ -51,19 +51,19 @@
     "rail": {
       "sustained": 30,
       "limit": 50,
-      "note": "This pack's rail is the scheduled passenger express carrying individuals - Lenin's carriage from Zurich to the Finland Station, the imperial train from Mogilev to Pskov - and not an army entraining, which is what the 1914 default (15/30 km/h) is calibrated on. Merridale reconstructs the April journey stage by stage from the German, Swedish and Russian records: the party covered 500-800 km between the stops the record names, which is 15-27 km/h of straight-line displacement including border halts and a night in Stockholm. 30 is that sustained figure rounded; 50 is what a through express of 1917 could make over a leg without stopping, which nothing in this pack reaches.",
+      "note": "Rail movements here represent scheduled passenger expresses carrying individuals—Lenin's journey from Zurich to the Finland Station and the imperial train from Mogilev to Pskov—rather than troop trains carrying entire armies. Merridale reconstructs the April 1917 journey stage by stage from German, Swedish, and Russian records: the party covered 500–800 km between named stops, averaging 15–27 km/h of straight-line displacement including border halts and a night in Stockholm. Thirty km/h rounds that sustained figure; 50 km/h reflects a non-stop express leg of 1917.",
       "sources": [
         {
           "source": "source:merridale-2016",
-          "note": "the stage-by-stage timetable of the April 1917 journey; no pages - read as a whole rather than at page level, see the pack README"
+          "note": "stage-by-stage timetable of the April 1917 rail journey"
         }
       ]
     }
   },
   "sources": [
-    { "source": "source:figes-1996", "note": "the narrative backbone, 1891-1924" },
-    { "source": "source:smith-2017", "note": "the empire-wide social and economic frame" },
-    { "source": "source:fitzpatrick-2017", "note": "the short interpretive survey" },
+    { "source": "source:figes-1996", "note": "narrative synthesis, 1891–1924" },
+    { "source": "source:smith-2017", "note": "empire-wide social and economic context" },
+    { "source": "source:fitzpatrick-2017", "note": "interpretive survey" },
     { "source": "source:rabinowitch-1976", "note": "Petrograd from July to October, day by day" },
     { "source": "source:hasegawa-1981", "note": "the February days, hour by hour" }
   ],
@@ -74,7 +74,7 @@
       "The February Revolution happened in March.",
       "The October Revolution happened in November."
     ],
-    "lede": "Russia still kept the Julian calendar, thirteen days behind the West, and both revolutions are named for the month they happened in at home. Every instant in this pack is the Gregorian one; every date you read carries the Russian one beside it.[^figes-1996]",
+    "lede": "Russia kept the Julian calendar, thirteen days behind Western Europe, until February 1918. Both revolutions carry the month they occurred in on the Russian calendar; every date is paired with its Gregorian equivalent.[^figes-1996]",
     "camera": { "center": [30.32, 59.94], "zoom": 9.5 },
     "claim": {
       "label": "Why thirteen days?",

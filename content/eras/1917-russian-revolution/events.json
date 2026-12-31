@@ -6,12 +6,12 @@
     "kind": "political",
     "significance": "major",
     "place": "place:putilov-works",
-    "summary": "**22 February (O.S.) / 7 March (N.S.).** The management of the largest armaments plant in the capital answers a wage dispute in the gun shop by closing the works and putting some thirty thousand men on the street. The bread demonstrations begin the next day, and the locked-out Putilov men are already outside to join them. The hour is not recorded; the day is.",
+    "summary": "**22 February (O.S.) / 7 March (N.S.).** Management at Petrograd's largest armaments plant answered a wage dispute in the gun shop by locking out the entire workforce, putting roughly thirty thousand men onto the streets the day before the bread demonstrations began.",
     "links": { "places": ["place:putilov-works"] },
     "sources": [
       {
         "source": "source:hasegawa-1981",
-        "note": "the February days from the factory floor; no pages - see the pack README on what has and has not been read"
+        "note": "the February days from the factory floor"
       },
       { "source": "source:figes-1996" }
     ]
@@ -23,7 +23,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:petrograd",
-    "summary": "**23 February (O.S.) / 8 March (N.S.).** Women textile workers on the Vyborg side strike over bread and pull the metalworkers out with them. Nobody plans it: the socialist parties had asked for meetings, not a general strike, and the day the calendar makes International Women's Day in the West is an ordinary Thursday in Petrograd. By evening something like ninety thousand are out.\n\nThe coincidence of the two calendars is not decoration. The day is 8 March by the calendar the rest of Europe keeps, which is why the revolution that begins on it is remembered as an event of March everywhere except in Russia, where it was February.",
+    "summary": "**23 February (O.S.) / 8 March (N.S.).** Women textile workers on the Vyborg side struck over bread shortages and marched to nearby metalworks to bring the men out with them. No socialist party had planned a general strike, yet by evening roughly ninety thousand workers were on the streets.\n\nBecause Russia still used the Julian calendar, 23 February fell on 8 March in Western Europe, which is why International Women's Day and the start of Russia's February Revolution share the same afternoon.",
     "links": { "places": ["place:petrograd"] },
     "sources": [{ "source": "source:hasegawa-1981" }, { "source": "source:figes-1996" }]
   },
@@ -34,7 +34,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:petrograd",
-    "summary": "**27 February (O.S.) / 12 March (N.S.).** The Volynsky Regiment's training detachment refuses to parade, shoots its own officer and goes out into the streets to bring the other barracks with it. By the afternoon the Preobrazhensky, Litovsky, Moscow and Pavlovsky regiments have followed, the arsenal has been broken open and the Kresty prison emptied. The government has no force left in the capital.\n\nThis, not the bread queues, is the moment. A crowd that is not shot at is a demonstration; a crowd with the garrison inside it is a revolution.",
+    "summary": "**27 February (O.S.) / 12 March (N.S.).** The Volynsky Regiment's training detachment refused to parade, killed its commanding officer, and marched out to rally nearby barracks. By afternoon the Preobrazhensky, Litovsky, Moscow, and Pavlovsky battalions had joined the mutiny, the Liteiny arsenal stood open, Kresty prison was emptied, and the imperial cabinet had no reliable troops left in Petrograd.",
     "links": { "places": ["place:petrograd"] },
     "sources": [{ "source": "source:hasegawa-1981" }, { "source": "source:figes-1996" }]
   },
@@ -45,7 +45,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:tauride-palace",
-    "summary": "**27 February (O.S.) / 12 March (N.S.), evening.** In one wing of the Tauride Palace the Duma's members constitute a Provisional Committee; in another, released socialists and soldiers' delegates constitute the Petrograd Soviet of Workers' Deputies, joined within days by soldiers' deputies. Neither body was elected to do what it is about to do, and for the next eight months Russia has two governments in one building - one with the authority and one with the crowds.",
+    "summary": "**27 February (O.S.) / 12 March (N.S.), evening.** In one wing of the Tauride Palace, Duma deputies formed a Provisional Committee; in another, freed socialists and factory delegates convened the Petrograd Soviet of Workers' Deputies, soon joined by soldiers' representatives. For the next eight months Russia operated under dual power.",
     "links": { "places": ["place:tauride-palace"] },
     "sources": [{ "source": "source:figes-1996" }, { "source": "source:smith-2017" }]
   },
@@ -56,7 +56,7 @@
     "kind": "order",
     "significance": "major",
     "place": "place:tauride-palace",
-    "summary": "**1 March (O.S.) / 14 March (N.S.).** The Petrograd Soviet issues an order to the garrison: elect committees in every unit, put the unit's weapons under the committee's control, drop the honorifics and the saluting off duty - and obey the orders of the Duma's Military Commission only where they do not contradict the Soviet's.\n\nIt was written for the Petrograd garrison and for the week it was in, by men who feared the officers would take the regiments back. It was read at the front as a charter, and what it did to the discipline of an army of eleven million is the first great argument about 1917.",
+    "summary": "**1 March (O.S.) / 14 March (N.S.).** The Petrograd Soviet directed the capital's garrison to elect unit committees, place weapons under committee custody, end off-duty saluting and deferential honorifics, and obey the Duma's Military Commission only where its instructions did not conflict with the Soviet's.\n\nDrafted by garrison soldiers afraid their officers would reclaim control, the order spread rapidly to front-line armies and became one of the central controversies of 1917.",
     "links": {
       "places": ["place:tauride-palace"],
       "documents": ["1917-russian-revolution:document-order-no-1"]
@@ -65,12 +65,12 @@
   },
   {
     "id": "1917-russian-revolution:event-abdication",
-    "title": "Nicholas II abdicates, in a railway carriage at Pskov",
+    "title": "Nicholas II abdicates in a railway carriage at Pskov",
     "at": "1917-03-15T15:05:00Z",
     "kind": "political",
     "significance": "major",
     "place": "place:pskov",
-    "summary": "**2 March (O.S.) / 15 March (N.S.).** Told by his own front commanders, by telegram, that they could no longer answer for their armies, the Emperor renounces the throne for himself and - a few hours later, on a doctor's advice about his son's health - for his son as well, in favour of his brother Michael. Three hundred and four years of Romanov rule end in the saloon car of a train standing in a siding.\n\nThe document is not a manifesto and does not call itself one: its own title is **Akt**, an act. It is timed **15.05**, and that time is a convention rather than a fact - the final text was signed at about 11.40 that night, before Guchkov and Shulgin, and dated back to the hour of the decision. The instant stored here is the one the document carries, and the pack marks the discrepancy rather than choosing between them.",
+    "summary": "**2 March (O.S.) / 15 March (N.S.).** Advised to abdicate by his front commanders, whose replies reached Pskov by telegram, Nicholas II renounced the throne for himself and—after his physician warned about his son's health—for Alexei as well, naming his brother Michael as successor. Three hundred and four years of Romanov rule ended in a railway saloon.\n\nTitled *Akt* (an act rather than a manifesto), the document bears the time **15.05**, though Nicholas signed the revised text around 11:40 p.m. before Duma envoys Guchkov and Shulgin and back-dated it to the hour of his decision.",
     "links": {
       "people": ["person:nicholas-ii"],
       "places": ["place:pskov"],
@@ -85,7 +85,7 @@
     "kind": "political",
     "significance": "minor",
     "place": "place:petrograd",
-    "summary": "**3 March (O.S.) / 16 March (N.S.).** Michael, told by almost everyone in the room that the capital would not accept him and that his safety could not be guaranteed, declines to take the crown unless a Constituent Assembly offers it. Nobody ever does. The Provisional Government is now provisional in the exact sense: it holds power on loan from an assembly that has not been elected.",
+    "summary": "**3 March (O.S.) / 16 March (N.S.).** Warned by Duma and ministerial visitors that Petrograd would not accept another tsar and that his safety could not be assured, Grand Duke Michael declined the crown unless an elected Constituent Assembly offered it. The Provisional Government held office on loan until that assembly could meet.",
     "links": { "places": ["place:petrograd"] },
     "sources": [{ "source": "source:figes-1996" }, { "source": "source:wade-2017" }]
   },
@@ -96,7 +96,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:finland-station",
-    "summary": "**3 April (O.S.) / 16 April (N.S.), late evening.** Eight days out of Zurich, across Germany in a carriage the German government had every reason to speed on its way, Lenin steps off the train into a guard of honour of Kronstadt sailors and a welcome from the Soviet leaders he is about to break with. He does not answer the welcome in kind. The clock time is the one the accounts agree on to within a few minutes; the pack writes it as local time in Petrograd.",
+    "summary": "**3 April (O.S.) / 16 April (N.S.), late evening.** Eight days after leaving Zurich and crossing Germany in an extraterritorial railway carriage arranged with Berlin, Lenin stepped off the train into a guard of honour of Kronstadt sailors and a welcome from Soviet leaders he immediately set out to oppose.",
     "links": {
       "people": ["person:lenin-vladimir"],
       "places": ["place:finland-station"]
@@ -110,7 +110,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:tauride-palace",
-    "summary": "**4 April (O.S.) / 17 April (N.S.).** Lenin puts ten theses to a meeting of Bolsheviks at the Tauride Palace: no support for the Provisional Government, no continuation of the war, all power to the Soviets. His own party has spent six weeks doing the opposite, and the theses are voted down before they are adopted. They are printed in *Pravda* on 7 April (O.S.) over his signature alone, because the editorial board would not carry them as the party's line.",
+    "summary": "**4 April (O.S.) / 17 April (N.S.).** Lenin presented ten theses to Bolshevik delegates at the Tauride Palace: no support for the Provisional Government, an end to the war, and all power to the soviets. His own party had spent March pursuing moderation and initially voted the programme down; *Pravda* printed the text on 7 April (O.S.) over Lenin's signature alone.",
     "links": {
       "people": ["person:lenin-vladimir"],
       "places": ["place:tauride-palace"],
@@ -119,13 +119,38 @@
     "sources": [{ "source": "source:figes-1996" }, { "source": "source:smith-2017" }]
   },
   {
+    "id": "1917-russian-revolution:event-april-crisis",
+    "title": "Miliukov's note sparks the April Crisis",
+    "at": "1917-05-03T12:00:00Z",
+    "kind": "political",
+    "significance": "major",
+    "place": "place:petrograd",
+    "summary": "**20 April (O.S.) / 3 May (N.S.).** Publication of Foreign Minister Pavel Miliukov's diplomatic note pledging Russia to fight the war to a decisive victory brought armed soldiers and workers onto Petrograd's streets demanding his resignation. Street clashes between anti-war and pro-government crowds forced both Miliukov and War Minister Guchkov from office.",
+    "links": { "places": ["place:petrograd"] },
+    "sources": [{ "source": "source:wade-2017" }, { "source": "source:figes-1996" }]
+  },
+  {
+    "id": "1917-russian-revolution:event-first-coalition",
+    "title": "Moderate socialists enter the First Coalition",
+    "at": "1917-05-18T12:00:00Z",
+    "kind": "political",
+    "significance": "major",
+    "place": "place:petrograd",
+    "summary": "**5 May (O.S.) / 18 May (N.S.).** Reversing their March refusal to share cabinet office, moderate Menshevik and Socialist Revolutionary leaders joined Prince Lvov's Provisional Government, with Alexander Kerensky becoming Minister of War. Entering the cabinet tied the Soviet majority to an unpopular war while leaving the Bolsheviks as the main opposition outside government.",
+    "links": {
+      "people": ["person:kerensky-alexander"],
+      "places": ["place:petrograd"]
+    },
+    "sources": [{ "source": "source:wade-2017" }, { "source": "source:rabinowitch-1976" }]
+  },
+  {
     "id": "1917-russian-revolution:event-kerensky-offensive",
     "title": "The June offensive",
     "timeRange": { "start": "1917-07-01T00:00:00Z", "end": "1917-07-19T00:00:00Z" },
     "kind": "battle",
     "significance": "minor",
     "lngLat": [25.6, 49.55],
-    "summary": "**18 June - 6 July (O.S.) / 1 - 19 July (N.S.).** The Provisional Government's answer to the question of the war is to fight it: an offensive in Galicia, prepared by Kerensky's speeches as much as by the guns. It gains ground for a week, and then the counter-attack turns the retreat into a rout as whole units vote not to move. The revolution had promised the soldiers that the war would change; the offensive told them it would not, and the July Days follow it by ten days.\n\nThe campaign itself belongs to the eastern-front pack, not to this one; it is here because it is the hinge between the February settlement and the July crisis.",
+    "summary": "**18 June – 6 July (O.S.) / 1–19 July (N.S.).** Determined to uphold Russia's Allied commitments, the Provisional Government launched an offensive in Galicia backed by Kerensky's front-line speeches. After initial gains against Austro-Hungarian lines, the advance stalled as whole units held meetings and refused to move, eroding faith in the coalition ahead of the July crisis; when a German counteroffensive struck on 6 July (O.S.) / 19 July (N.S.), the Russian withdrawal collapsed into a rout.",
     "sources": [{ "source": "source:stone-1975" }, { "source": "source:figes-1996" }]
   },
   {
@@ -135,12 +160,26 @@
     "kind": "political",
     "significance": "major",
     "place": "place:petrograd",
-    "summary": "**3 - 5 July (O.S.) / 16 - 18 July (N.S.).** Machine-gunners, Kronstadt sailors and Vyborg workers come out armed and demand that the Soviet take the power it will not take. The Bolshevik leadership arrives late and spends the three days trying to be at the head of something it did not start and cannot stop. It ends in rain, in shooting on the Nevsky, and in the publication of documents accusing Lenin of being a German agent; Lenin goes into hiding in Finland and Trotsky goes to prison.\n\nWhether this was a rising the Bolsheviks led, a rising they were dragged into, or a rising they tried to head off is one of the pack's contested points.",
+    "summary": "**3–5 July (O.S.) / 16–18 July (N.S.).** Machine-gunners, Kronstadt sailors, and Vyborg workers marched armed through Petrograd demanding that the Soviet take power. Caught between militant activists and cautious leaders, the Bolshevik Central Committee struggled to restrain the crowd without disowning it. Rain, gunfire on Nevsky Prospekt, arriving front troops, and government accusations linking Lenin to German intelligence dispersed the rising.",
     "links": {
       "places": ["place:petrograd"],
       "historiography": ["1917-russian-revolution:historiography-german-gold"]
     },
     "sources": [{ "source": "source:rabinowitch-1976" }, { "source": "source:figes-1996" }]
+  },
+  {
+    "id": "1917-russian-revolution:event-moscow-state-conference",
+    "title": "The Moscow State Conference",
+    "timeRange": { "start": "1917-08-25T00:00:00Z", "end": "1917-08-28T23:00:00Z" },
+    "kind": "political",
+    "significance": "minor",
+    "place": "place:moscow",
+    "summary": "**12–15 August (O.S.) / 25–28 August (N.S.).** Seeking to rally national backing after becoming Minister-President, Kerensky summoned representatives of parties, soviets, business, and the officer corps to Moscow. Instead of forging consensus, the gathering highlighted the polarisation between conservatives cheering Supreme Commander Kornilov and Moscow workers staging a protest strike.",
+    "links": {
+      "people": ["person:kerensky-alexander", "person:kornilov-lavr"],
+      "places": ["place:moscow"]
+    },
+    "sources": [{ "source": "source:figes-1996" }, { "source": "source:wade-2017" }]
   },
   {
     "id": "1917-russian-revolution:event-kornilov-affair",
@@ -149,7 +188,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:petrograd",
-    "summary": "**27 August - 2 September (O.S.) / 9 - 15 September (N.S.).** The Supreme Commander sends a cavalry corps towards the capital; the Minister-President who had wanted troops sent declares him a rebel and dismisses him; Kornilov refuses to go. To stop the corps the government arms the Petrograd workers and releases the Bolsheviks it had gaoled in July. The corps never fights: railwaymen tear up the track and the soldiers' committees talk the trains to a stand short of the city.\n\nSeven weeks later the men who were armed to stop Kornilov take the Winter Palace.",
+    "summary": "**27 August – 2 September (O.S.) / 9–15 September (N.S.).** After a garbled mediation and teleprinter exchange over moving troops to Petrograd, Kerensky dismissed Supreme Commander Kornilov as a rebel; Kornilov refused to step down, and the 3rd Cavalry Corps, already ordered north, continued toward the capital. To halt the advance, the government freed jailed Bolsheviks and armed Petrograd workers. Railwaymen tore up track and Soviet agitators talked the troop trains to a standstill without a battle.",
     "links": {
       "people": ["person:kornilov-lavr", "person:kerensky-alexander"],
       "places": ["place:petrograd", "place:luga", "place:vyritsa"]
@@ -163,9 +202,23 @@
     "kind": "political",
     "significance": "minor",
     "place": "place:petrograd",
-    "summary": "**1 September (O.S.) / 14 September (N.S.).** With Kornilov under arrest and the government's authority gone, Kerensky proclaims a republic - a decision that was supposed to wait for the Constituent Assembly, taken by a directory of five because there was nobody left to object.",
+    "summary": "**1 September (O.S.) / 14 September (N.S.).** With Kornilov under arrest and cabinet authority severely weakened, Kerensky's five-man directory formally proclaimed Russia a republic without waiting for the Constituent Assembly.",
     "links": { "people": ["person:kerensky-alexander"], "places": ["place:petrograd"] },
     "sources": [{ "source": "source:figes-1996" }, { "source": "source:wade-2017" }]
+  },
+  {
+    "id": "1917-russian-revolution:event-trotsky-chairs-soviet",
+    "title": "Trotsky elected chairman of the Petrograd Soviet",
+    "at": "1917-10-08T12:00:00Z",
+    "kind": "political",
+    "significance": "major",
+    "place": "place:smolny-institute",
+    "summary": "**25 September (O.S.) / 8 October (N.S.).** Riding the post-Kornilov swing in factories and barracks that gave Bolsheviks majorities in both the Petrograd and Moscow Soviets, Leon Trotsky won election as chairman of the Petrograd Soviet, placing the capital's main revolutionary assembly under Bolshevik leadership.",
+    "links": {
+      "people": ["person:trotsky-leon"],
+      "places": ["place:smolny-institute"]
+    },
+    "sources": [{ "source": "source:rabinowitch-1976" }, { "source": "source:figes-1996" }]
   },
   {
     "id": "1917-russian-revolution:event-central-committee-votes",
@@ -174,9 +227,16 @@
     "kind": "decision",
     "significance": "major",
     "place": "place:petrograd",
-    "summary": "**10 October (O.S.) / 23 October (N.S.).** Lenin, back from Finland in a wig and clean-shaven, argues through the night in a flat on the Karpovka and carries the Central Committee ten votes to two. Zinoviev and Kamenev, the two, go on to say so in the press a week later. The resolution puts armed insurrection \"on the order of the day\" and fixes no date, which is the argument of the fortnight that follows.",
+    "summary": "**10 October (O.S.) / 23 October (N.S.).** Three days after moving secretly from Vyborg to Petrograd on 7 October (O.S.) / 20 October (N.S.), Lenin came to a flat on the Karpovka clean-shaven and in a wig, argued through the night, and carried the Bolshevik Central Committee ten votes to two. Zinoviev and Kamenev dissented and publicly opposed an uprising a week later; the resolution placed armed insurrection on the agenda without setting a date.",
     "links": { "people": ["person:lenin-vladimir"], "places": ["place:petrograd"] },
-    "sources": [{ "source": "source:rabinowitch-1976" }, { "source": "source:figes-1996" }]
+    "sources": [
+      { "source": "source:rabinowitch-1976" },
+      { "source": "source:figes-1996" },
+      {
+        "source": "source:krupskaya-1970",
+        "note": "'On the Eve of the Uprising', for the date of Lenin's return"
+      }
+    ]
   },
   {
     "id": "1917-russian-revolution:event-mrc-takes-the-garrison",
@@ -185,7 +245,7 @@
     "kind": "order",
     "significance": "major",
     "place": "place:smolny-institute",
-    "summary": "**20 - 24 October (O.S.) / 2 - 6 November (N.S.).** The Petrograd Soviet's Military Revolutionary Committee, set up in October on the argument that the government meant to move the garrison to the front, sends commissars to the units and the arsenals and instructs them that no order of the district command is valid without its counter-signature. By 24 October (O.S.) the garrison takes its orders from Smolny. The insurrection is largely over before it starts, and it is fought over telephone exchanges, bridges and railway stations rather than barricades.",
+    "summary": "**20–24 October (O.S.) / 2–6 November (N.S.).** Created by the Petrograd Soviet after the government tried to send garrison units to the front, the Military Revolutionary Committee dispatched commissars to regiments and arsenals and declared district military orders invalid without its counter-signature. By 24 October (O.S.) the garrison took its orders from Smolny.",
     "links": { "places": ["place:smolny-institute"] },
     "sources": [{ "source": "source:rabinowitch-1976" }, { "source": "source:trotsky-1932" }]
   },
@@ -196,7 +256,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:petrograd",
-    "summary": "**25 - 26 October (O.S.) / 7 - 8 November (N.S.).** Detachments of the Military Revolutionary Committee occupy the bridges, the telegraph, the telephone exchange, the state bank and the stations through the night and the following day, mostly without a shot. Kerensky leaves the city by car about eleven in the morning to look for troops. The Winter Palace, defended by cadets, a women's battalion and a bicycle unit, is entered in the small hours of the 26th and the ministers are arrested at about ten past two.\n\nTwo people were killed on the government side. The storming everyone can picture is Eisenstein's, filmed in 1927.",
+    "summary": "**25–26 October (O.S.) / 7–8 November (N.S.).** Detachments of the Military Revolutionary Committee occupied Petrograd's bridges, telegraph, telephone exchange, state bank, and rail termini with almost no fighting. Kerensky drove out of the city around 11 a.m. in search of front troops, and attackers entered the Winter Palace in the early hours of 26 October, arresting the ministers around 2:10 a.m. with two killed on the government side.",
     "links": {
       "places": ["place:winter-palace", "place:peter-and-paul-fortress"],
       "documents": ["1917-russian-revolution:document-to-the-citizens-of-russia"],
@@ -206,12 +266,12 @@
   },
   {
     "id": "1917-russian-revolution:event-second-congress-decrees",
-    "title": "The Second Congress of Soviets: the decrees on peace and land",
+    "title": "The Second Congress of Soviets: decrees on peace and land",
     "at": "1917-11-08T22:00:00Z",
     "kind": "political",
     "significance": "major",
     "place": "place:smolny-institute",
-    "summary": "**26 October (O.S.) / 8 November (N.S.).** The Second All-Russian Congress of Soviets, sitting at Smolny while the Winter Palace is being taken, hears the Mensheviks and Right SRs walk out in protest and then passes Lenin's decrees on peace and on land, and constitutes a government of People's Commissars. Land had been the Socialist Revolutionaries' programme for twenty years; the decree adopts it wholesale, which is one reason the countryside did not rise against the new government.",
+    "summary": "**26 October (O.S.) / 8 November (N.S.).** Meeting at Smolny while the Winter Palace fell, the Second All-Russian Congress of Soviets saw Mensheviks and Right Socialist Revolutionaries walk out in protest before adopting Lenin's decrees on peace and land and creating the Council of People's Commissars. By adopting the SRs' agrarian programme wholesale, the land decree ratified peasant seizures across the countryside.",
     "links": {
       "people": ["person:lenin-vladimir", "person:trotsky-leon"],
       "places": ["place:smolny-institute"]
