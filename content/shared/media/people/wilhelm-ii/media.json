@@ -19,11 +19,27 @@
     "author": "Dave Tashner / Sandtable",
     "method": "AI-assisted colorization from the public-domain original, 2026",
     "licence": "Sandtable project licence; underlying photograph public domain",
-    "status": "ok — label 'colorized (AI-assisted)'. Documented colours: the white tunic, gilt eagle helmet and black lacquered boots of the Garde du Corps; gold shoulder cords and aiguillette. Two things for the image review (sand-y0u.7): the individual stars and ribbon colours are the colorizer's reading rather than taken from a reference, and this colorization shows a wider framing than the Commons file recorded above, so it derives from a fuller reproduction of the same Reichard & Lindner sitting whose particular scan is not identified."
+    "status": "caveat noted — label 'colorized (AI-assisted)'. Documented colours: the white tunic, gilt eagle helmet and black lacquered boots of the Garde du Corps; gold shoulder cords and aiguillette. Review findings (sand-y0u.7): the Order of the Black Eagle sash is rendered black-and-cream instead of historical orange, the individual stars and ribbon colours are the colorizer's reading, and this wider framing derives from an unidentified scan of the 1905 Reichard & Lindner sitting."
   },
   "content_policy": "ok — studio portrait, no gore",
   "caption": "Wilhelm II in the white full dress of the Garde du Corps, photographed by the court photographers Reichard & Lindner in 1905 and sold as a postcard — the Kaiser as he wished to be seen. Colorized (AI-assisted) from a public-domain photograph.",
   "credit": "Original photograph: Reichard & Lindner, Berlin, 1905; published by Gustav Liersch & Co; Deutsches Historisches Museum via Wikimedia Commons; public domain. Colorization: Sandtable, AI-assisted, 2026.",
-  "focal_point": { "x": 0.5, "y": 0.16 },
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.16
+  },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "medium"
+    },
+    "notes": "Frame verified: Garde du Corps white tunic and gilt eagle helmet are accurate, but the colorizer rendered the Order of the Black Eagle sash black-and-cream instead of historical orange, and the wider framing comes from an unidentified scan of the 1905 Reichard & Lindner sitting."
+  },
   "notes": "Replaces the monochrome 284 × 747 Commons original filed in PR #64, which was too small to generate WebP variants or carry a card (sand-y0u.14). Colorized version provided by Dave 2026-08-23 at 936 × 1681."
 }

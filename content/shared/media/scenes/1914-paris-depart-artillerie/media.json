@@ -30,5 +30,18 @@
     "x": 0.5,
     "y": 0.5
   },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: BnF Agence Rol glass negative 41721 (ROL 41721 - K153883 on top margin); shows horse-drawn French artillery wagons and mounted officers on a Paris boulevard — no 75 mm gun barrel is visible in frame, and caption rightly names 'French field artillery' without claiming the wagon in frame is a 75."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The caption should not claim the guns in frame are 75s unless the image review confirms it — the archive record says \"artillerie\", not the model."
 }

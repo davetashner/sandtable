@@ -21,8 +21,26 @@
   },
   "content_policy": "ok — a museum object photographed on its own; no casualties",
   "caption": "The Hotchkiss mle 1914, the French heavy machine gun — gas-operated and air-cooled where the German and British guns were water-cooled Maxims. Collection of the Mémorial de Verdun.",
-  "used_by": ["1914:tech-kit-france-1914"],
-  "focal_point": { "x": 0.5, "y": 0.5 },
+  "used_by": [
+    "1914:tech-kit-france-1914"
+  ],
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Hotchkiss mle 1914 air-cooled heavy machine gun on tripod with Mémorial de Verdun placard; note August 1914 units also fielded the predecessor mle 1900."
+  },
   "notes": "Verified 2026-08-25 against the Commons file record via the MediaWiki API (Artist, Credit, DateTimeOriginal, LicenseShortName, UsageTerms, AttributionRequired, Permission read from extmetadata). Two better-known alternatives were passed over on identification rather than licence: the Musée de l'Armée files by Rama carry no object name in their description at all — only the file title asserts what is in the frame — and a card must not be captioned from a file name. A Springfield Armory Museum catalogue photograph (File:Hotchkiss model 1914 MG.jpg, public domain, serial 26634) has the better record but is only 629 × 480. A caution for the card: the mle 1914 is the pattern the French army fought most of the war with, and in August 1914 the machine-gun companies still had the mle 1900 alongside it. Now placed on `1914:tech-kit-france-1914`; the separate cross-army machine-gun comparison card still awaits a verified Belgian Maxim (docs/imagery-kit.md).",
   "credit": "Photograph: Jean-Frédéric (historicair), 2006, of an object in the collection of the Mémorial de Verdun; via Wikimedia Commons; CC BY-SA 3.0."
 }

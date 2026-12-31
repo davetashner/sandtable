@@ -31,5 +31,18 @@
     "x": 0.5,
     "y": 0.45
   },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: genuine 1914 BnF/Gallica autochrome by Jules Gervais-Courtellemont — true period colour showing sky-blue jacket, madder-red trousers, white sash and bay horse; must never be altered."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The most valuable single item in this shot list: a documentary colour photograph of a French soldier in September 1914. It should be shown beside a project colorization somewhere in the UI so a reader can see the difference between colour that was recorded and colour that was inferred (ADR 0007). MUST NOT be recolorized or \"corrected\"."
 }

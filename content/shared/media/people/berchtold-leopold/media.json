@@ -26,5 +26,18 @@
     "1914:july-crisis",
     "1914:document-austro-hungarian-ultimatum-1914-07-23"
   ],
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Bundesarchiv Bild 183-2004-1110-500 civilian portrait; post-war 1922 date is stated in caption; mandatory Bundesarchiv credit present."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Dated 1922 by the archive; the caption says so rather than letting a July 1914 placement imply a July 1914 likeness."
 }

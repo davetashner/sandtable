@@ -10,7 +10,7 @@
     "description": "Portrait of Paul Georg von Rennenkampf (1854–1918), Baltic German general in Russian service.",
     "photographer": "not identified in the record (\"Unknown author\")",
     "date": "circa 1910 (Commons record)",
-    "archive": "Wikimedia Commons; the record cites Gallica (Bibliothèque nationale de France) as the source",
+    "archive": "Bibliothèque nationale de France, Gallica (ark:/12148/btv1b6928839h), via Wikimedia Commons",
     "archive_url": "https://commons.wikimedia.org/wiki/File:Paul_Rennenkampff_(cropped).jpg",
     "file_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Rennenkampff%20(cropped).jpg",
     "original_dimensions": "852 × 1091",
@@ -21,10 +21,23 @@
   },
   "content_policy": "ok — portrait, no gore",
   "caption": "Paul von Rennenkampf, commander of the Russian First Army in East Prussia in August 1914 — the army that did not come to Samsonov’s help at Tannenberg.",
-  "credit": "Original photograph: photographer not identified, c. 1910; via Wikimedia Commons (record cites Gallica / Bibliothèque nationale de France); public domain.",
+  "credit": "Original photograph: photographer not identified, c. 1910; Bibliothèque nationale de France, Gallica (btv1b6928839h), via Wikimedia Commons; public domain.",
   "used_by": [
     "1914:tannenberg-east",
     "1914:beat-east-0831"
   ],
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified and Gallica ARK traced from Commons wikitext (ark:/12148/btv1b6928839h); photographer and exact date (c. 1910) remain unestablished in the catalogue."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The record names Gallica as the source but gives no ark identifier — for the image review (sand-y0u.7), the BnF item should be traced before this is used as a hero image."
 }

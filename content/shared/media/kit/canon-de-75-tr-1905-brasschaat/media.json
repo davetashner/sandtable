@@ -22,7 +22,25 @@
   "content_policy": "ok — a museum object on display; no casualties",
   "caption": "The Belgian 75 mm mle 1905 à tir rapide, a Krupp quick-firer built under licence, in the Gunfire Artilleriemuseum at Brasschaat. Belgium had it in the field batteries in 1914 and nothing modern behind them.",
   "credit": "Photograph: Paul Hermans, 2021, of an object in the Gunfire Artilleriemuseum, Brasschaat; via Wikimedia Commons; CC BY-SA 4.0.",
-  "used_by": ["1914:tech-field-guns-1914"],
-  "focal_point": { "x": 0.5, "y": 0.5 },
+  "used_by": [
+    "1914:tech-field-guns-1914"
+  ],
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Belgian 75 mm mle 1905 TR on single-trail 1914 carriage (not interwar TRA split-trail) in Brasschaat museum."
+  },
   "notes": "Verified 2026-08-25 against the Commons file record via the MediaWiki API (Artist, Credit, DateTimeOriginal, LicenseShortName, UsageTerms, AttributionRequired read from extmetadata). This is the Belgian field-gun plate the Phase-2 kit pass could not find, and it is also the first Belgian object in the registry that comes from a Belgian museum. The obvious alternative was refused on the date rather than the licence: File:TRA M1905 01.jpg (8000 × 6000, CC BY-SA 3.0) is the same gun in the Royal Museum of the Armed Forces and Military History, Brussels, but its record calls it a TRA — the articulated split-trail carriage Belgium adopted between the wars — so it is not the gun of August 1914 and would have been the same mistake as an M1915 tunic on a 1914 card."
 }

@@ -2,7 +2,10 @@
   "$comment": "Bundesarchiv CC-BY-SA 3.0 DE — the attribution string is mandatory and the colorization inherits share-alike.",
   "id": "media:scene/1905-wilhelm-nicholas-uniform-exchange/wilhelm-nicholas-1905-colorized",
   "kind": "scene",
-  "people": ["person:wilhelm-ii", "person:nicholas-ii"],
+  "people": [
+    "person:wilhelm-ii",
+    "person:nicholas-ii"
+  ],
   "file": "wilhelm-nicholas-1905-colorized.png",
   "width": 997,
   "height": 1578,
@@ -25,6 +28,22 @@
   "content_policy": "ok — two figures posed for a portrait, no gore",
   "caption": "Wilhelm II (left) in Russian uniform and his cousin Nicholas II in Prussian uniform, 1905 — the two emperors wearing each other's armies for the camera, nine years before those armies met. Colorized (AI-assisted) from a Bundesarchiv photograph.",
   "credit": "Original photograph: Bundesarchiv, Bild 183-R43302 / CC-BY-SA 3.0 (Allgemeiner Deutscher Nachrichtendienst — Zentralbild), 1905. Colorization: Sandtable, AI-assisted, 2026, under the same CC-BY-SA 3.0 licence.",
-  "focal_point": { "x": 0.5, "y": 0.35 },
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.35
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: Bundesarchiv Bild 183-R43302 (1905); Russian blue tunic with light-blue Order of St. Andrew sash on Wilhelm and Prussian Guards uniform on Nicholas are plausibly colorized; caption avoids claiming Björkö."
+  },
   "notes": "Provided by Dave 2026-08-23. The photograph is often associated with the two emperors' meeting at Björkö in July 1905; the Bundesarchiv record itself gives only the year, so the caption does not claim the occasion. Natural placement is the July Crisis chain (the Willy–Nicky correspondence, sand-1l0.23, shipped in PR #60) and the prologue; used_by is deliberately empty because the validator warns on ids that do not yet exist for a placement that has not been authored."
 }

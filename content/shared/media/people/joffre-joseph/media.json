@@ -20,7 +20,7 @@
     "author": "Dave Tashner / Sandtable",
     "method": "AI-assisted colorization from the public-domain original, 2026",
     "licence": "Sandtable project licence; underlying photograph public domain",
-    "status": "ok — label 'colorized (AI-assisted)'; documented colours: dark-blue/black general's tunic, gold oak-leaf képi embroidery, red Légion d'honneur ribbon, green-and-black Croix de guerre ribbon"
+    "status": "caveat noted — label 'colorized (AI-assisted)'; documented colours: dark-blue/black general's tunic, gold oak-leaf képi embroidery, red Légion d'honneur ribbon, green-and-black Croix de guerre ribbon. Review noted the Médaille militaire ribbon at left is rendered red rather than yellow with green edges (sand-y0u.7)."
   },
   "content_policy": "ok — portrait, no gore",
   "caption": "Joseph Joffre (1852–1931), Commander-in-Chief of the French armies 1914–1916 — author of Plan XVII and of the retreat and counterstroke that won the Marne. Colorized (AI-assisted) from a public-domain photograph.",
@@ -32,6 +32,22 @@
     "1914:marne",
     "1914:document-joffre-order-of-the-day-1914-09-06"
   ],
-  "focal_point": { "x": 0.5, "y": 0.3 },
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.3
+  },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "medium"
+    },
+    "notes": "Frame verified: BnF Gallica portrait (btv1b10336672j) in dark-blue tunic; colorization flaw noted — the Médaille militaire ribbon (left) is rendered red instead of yellow with green edges, and the Croix de guerre dates the sitting to 1915 or later."
+  },
   "notes": "Provided by Dave 2026-08-22. The photograph post-dates the 1914 campaign (Croix de guerre instituted April 1915); fine for the Person card and the Marne order of the day."
 }

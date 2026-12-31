@@ -22,7 +22,25 @@
   "content_policy": "ok — a museum object on display; no casualties",
   "caption": "The 7.7 cm Feldkanone 96 n.A., the German field gun of 1914, in the Australian War Memorial, Canberra — one of the pieces captured on the Western Front.",
   "credit": "Photograph: Bukvoed, 2007, of an object in the Australian War Memorial, Canberra; via Wikimedia Commons; CC BY 2.5.",
-  "used_by": ["1914:tech-field-guns-1914"],
-  "focal_point": { "x": 0.5, "y": 0.5 },
+  "used_by": [
+    "1914:tech-field-guns-1914"
+  ],
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: German 7.7 cm FK 96 n.A. on recoil carriage in the Australian War Memorial gallery."
+  },
   "notes": "Verified 2026-08-25 against the Commons file record via the MediaWiki API (Artist, Credit, DateTimeOriginal, LicenseShortName, UsageTerms, AttributionRequired, Permission read from extmetadata). This is the German field-gun plate the Phase-2 kit pass could not find: the candidate it refused (a collector's Flickr scan of an unposted postcard) had no holding institution, and this one names the museum and the sub-pattern — neuer Art, not the 1896 original — in the record itself. The photographer is a Commons regular, not the museum, which is the same footing as the Braunschweig Pickelhaube."
 }

@@ -31,6 +31,22 @@
     "1914:decision-1914-08-30-kluck-wheel",
     "1914:marne"
   ],
-  "focal_point": { "x": 0.5, "y": 0.22 },
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.22
+  },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: pre-war Prussian Dunkelblau full-dress tunic plausibly colorized; rated medium because source is a low-res private-collection postcard scan upscaled during colorization."
+  },
   "notes": "Provided by Dave 2026-08-22. Source scan is small (467 × 709); acceptable for cards, but seek a better scan before using as a hero image."
 }

@@ -21,10 +21,23 @@
   },
   "content_policy": "ok — portrait, no gore",
   "caption": "Max Hoffmann, the Eighth Army staff officer whose plan for the concentration against Samsonov became the battle of Tannenberg.",
-  "credit": "Original photograph: photographer not established, 1913; reproduced in E. O. Volkmann, \"Der große Krieg 1914–1918\" (Berlin, 1938); via Wikimedia Commons; public domain.",
+  "credit": "Original photograph: photographer not established (dated 1913 in the Wikimedia Commons record; wartime tunic makes the date doubtful); reproduced in E. O. Volkmann, \"Der große Krieg 1914–1918\" (Berlin, 1938); via Wikimedia Commons; public domain.",
   "used_by": [
     "1914:tannenberg-east",
     "1914:tech-wireless-signals"
   ],
+  "confidence": "low",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "low",
+      "identification": "high",
+      "provenance": "low",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: sitter is unmistakably Max Hoffmann, but provenance runs only through a 1938 book plate with 'M. Hoffmann' mislisted as artist, and the wartime feldgrau collar-patch tunic makes the Commons '1913' date doubtful. Credit attributes the date to the Commons record and notes the uncertainty."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. CAUTION for the image review (sand-y0u.7): the provenance runs through a 1938 book plate rather than an archive record, and the \"M. Hoffmann\" artist field is more likely the sitter than the photographer. The identification and the public-domain status are not in doubt; the photographer is."
 }

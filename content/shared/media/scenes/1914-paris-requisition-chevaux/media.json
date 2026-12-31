@@ -29,5 +29,18 @@
     "x": 0.5,
     "y": 0.5
   },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: BnF Agence Rol glass negative 41640 (ROL 41640 - K153811 on top margin); soldiers leading requisitioned horses along a Paris street, 2 August 1914."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Deliberate counterweight to the taxis card: it stops the motor-transport story reading as though 1914 armies were motorised."
 }

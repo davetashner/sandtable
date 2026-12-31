@@ -414,8 +414,12 @@ casualties`), each a point `value` or a `low`–`high` range with its own
   where it stands in the hierarchy of evidence (`primary`, `official-history`,
   `study`, `unit-history`, `memoir`, `general`, `reference`), which is what the
   bibliography groups by and what tells a reader whether the figure they are
-  reading came from an official history or from a memoir (`docs/sources.md`); Media manifests are the provisional
-  per-image records (`content/shared/media/README.md`) pending `sand-y0u.2`.
+  reading came from an official history or from a memoir (`docs/sources.md`);
+  Media manifests (`content/shared/media/README.md`) carry provenance, licence,
+  credit, caption, colorization metadata, optional `confidence`, and a
+  structured `review` block (`reviewedOn`, `frameChecked`, per-check ratings
+  for `caption`, `date`, `identification`, `provenance`, and `colorization`,
+  plus `notes`) recording the fact-check image review (`sand-y0u.7`).
 - **Thread** — a learning path: ordered steps of (pack, beat or instant,
   branch, connective note).
 

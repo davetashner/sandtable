@@ -19,6 +19,10 @@ This is the fact reviewer's checklist and the author's pre-flight. Story:
 - Every new source is in the registry with a `tier` and with `notes` (use and
   bias). Both are reader-facing: the tier is the group it appears under in the
   bibliography and the notes are the line printed beneath it (`sand-shn.5`).
+- Every new or revised `media.json` manifest records its image-review
+  `confidence` (`high`, `medium`, `low`, or `contested`) and structured `review`
+  block (`reviewedOn`, `frameChecked`, per-check ratings, and `notes` for any
+  caveat) after visually inspecting the image itself (`sand-y0u.7`).
 
 ## Reviewer checklist
 
@@ -75,15 +79,79 @@ Tick each in the PR; a failed item blocks the merge.
 
 ### Images
 
-- [ ] Manifest fields complete: archive, photographer, date, licence, credit,
-      caption, content-policy note; Bundesarchiv credit string present.
-- [ ] Caption's date, place and unit identification are supported; the
-      "misattributed stock photo" check has been done (reverse-image search
-      or archive record).
-- [ ] Colorized images are labelled, the original is linked, and the
-      colourisation is plausible (uniform colours, ribbons as documented);
-      nothing added or removed.
-- [ ] Content policy: no dead or mutilated bodies, no atrocity imagery.
+Image verification (`sand-y0u.7`) is mandatory for every `media.json` manifest
+added or modified in a PR. Many famous First World War photographs are
+misdated, re-captioned by the illustrated press, or staged behind the lines and
+sold as combat; the review must inspect the pixels as well as the catalogue.
+
+- [ ] **Manifest completeness & provenance:** archive, photographer (or explicit
+      "not identified"), date, licence, credit, caption and `content_policy`
+      are present; Bundesarchiv deposits carry the mandatory
+      `Bundesarchiv, Bild <number> / CC-BY-SA 3.0` credit string; no
+      `BLOCKED`/`UNVERIFIED`/`UNKNOWN`/`HOLD` flags remain. Read the full
+      archive page (or Wikimedia Commons wikitext and negative borders) for
+      missing ARKs and negative numbers rather than relying on summary metadata
+      alone. Distinguish primary negatives and institutional collections from
+      secondary reprints (postcards, book plates, illustrated weeklies, Flickr
+      or blog uploads).
+- [ ] **Frame inspection (`frameChecked: true`):** open and look at the image
+      itself — never approve a caption or `content_policy` from a catalogue
+      title alone. Confirm the medium (photograph vs wash drawing, engraving,
+      or museum mannequin) and verify every object, garment, weapon or
+      inscription named in the caption against what is actually in the frame
+      (see `sand-y0u.7.1` on the Spaarnestad clothing plate and `sand-y0u.7` on
+      the Liège roadblock drawing).
+- [ ] **Caption accuracy, date and unit/equipment identification:** distinguish
+      **exposure date** from **publication, catalogue or upload date** (a 1916
+      Bain copy of a pre-war studio print is not a 1916 sitting; a November
+      1914 periodical issue is not a November exposure). Check uniform and
+      decoration _termini post quem_ (1914 Iron Cross, 1915 French horizon
+      blue, 1915 Belgian khaki and Adrian helmet, 1916 German Stahlhelm). Cross-check
+      named units and brigades against the official orders of battle rather
+      than trusting archive captions blindly. Confirm equipment models from the
+      carriage or silhouette, and compare photographed inscriptions word for
+      word against `documents.json`.
+- [ ] **Misattributed stock photos & staged scenes:** treat dramatic "combat"
+      photographs from illustrated weeklies (_Le Miroir_, _Velikaya voyna_),
+      post-war histories (_Der Krieg 1914-19_) or unarchived websites as
+      suspect until verified. Watch for peacetime manoeuvres, post-war
+      commemorations, training-ground range fixtures, full parade medals worn
+      on tunics, or tight prone lines along open road verges in full packs.
+      State any staging or date caveat plainly in the caption and notes.
+- [ ] **Colorization plausibility & fidelity:** every colorized image sets
+      `colorized: true`, labels itself `colorized (AI-assisted)` in the
+      caption, links the archive record (or pairs `original.file` for in-place
+      toggle), and follows [ADR 0007](decisions/0007-imagery.md)'s colour-only
+      rule (nothing added, removed, or extended). Check documented colours
+      against period dress regulations — field-grey (_feldgrau_) must not drift
+      to bright blue, and plumes, sashes and medal ribbons (e.g. Austrian
+      general's green plume, orange Order of the Black Eagle sash, yellow-and-green
+      Médaille militaire ribbon) must either match reference or be flagged as
+      colorizer readings/defects. Autochromes and modern colour photographs
+      must never be colorized; colorizations of CC BY-SA originals inherit
+      share-alike.
+- [ ] **Content policy:** no dead or mutilated bodies, executions, or atrocity
+      imagery ([ADR 0007](decisions/0007-imagery.md)). Shelled fortifications
+      and war-grave sites must be visually confirmed clear of human remains
+      before publication.
+- [ ] **Confidence & review record:** record top-level `confidence` and a
+      `review` object (`reviewedOn`, `frameChecked`, `checks` for `caption`,
+      `date`, `identification`, `provenance` and `colorization`, plus `notes`)
+      in `media.json`:
+  - `high` — primary archive record and frame verified; caption, date,
+    identification and (if colorized) colour fidelity are consistent. Cannot be
+    assigned if any individual check is `low` or `contested`.
+  - `medium` — genuine period image with a minor caveat (partial or secondary
+    provenance, approximate/undated sitting, catalogue-vs-OOB discrepancy, or
+    interpretive/imperfect secondary colorization details) that the caption and
+    notes state honestly.
+  - `low` — weak provenance (no holding archive traced, Flickr/blog/book plate
+    only), unverified location/date, or non-photographic medium; requires
+    `review.notes` or `notes` explaining the caveat and should be traced or
+    replaced.
+  - `contested` — staging vs combat status, date, or unit attribution is
+    actively disputed in archive or historical literature; requires
+    `review.notes` or `notes` and an explicit caveat in the caption.
 
 ### People and places
 

@@ -26,5 +26,18 @@
     "1914:ardennes",
     "1914:beat-ardennes-0822"
   ],
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: E. Bieber portrait in 1st Life Hussars uniform (1912/13); low resolution (506x704) and secondary Huis Doorn reference without item number."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Low resolution (506 px wide) — good enough for a person card, not for a hero image."
 }

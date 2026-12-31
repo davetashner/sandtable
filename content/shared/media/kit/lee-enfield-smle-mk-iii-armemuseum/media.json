@@ -23,7 +23,25 @@
   "content_policy": "ok — a museum object photographed on its own; no casualties",
   "caption": "The Short Magazine Lee-Enfield Mk III: ten rounds, two chargers, a bolt worked without taking the hand off the grip. The rifle behind the fire the German infantry at Mons took for machine guns. Armémuseum, Stockholm.",
   "credit": "Photograph: Armémuseum (The Swedish Army Museum), Stockholm, AM.032056, via DigitaltMuseum and Wikimedia Commons; released into the public domain by the museum.",
-  "used_by": ["1914:tech-infantry-kit-1914"],
-  "focal_point": { "x": 0.5, "y": 0.5 },
+  "used_by": [
+    "1914:tech-infantry-kit-1914"
+  ],
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Armémuseum twin-profile photograph of Short Magazine Lee-Enfield Mk III (AM.032056)."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The record does not date the example, only the pattern; the caption claims the pattern and not the year of manufacture."
 }

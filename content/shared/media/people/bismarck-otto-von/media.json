@@ -25,6 +25,22 @@
   "content_policy": "ok — portrait, no gore",
   "caption": "Otto von Bismarck in 1890 — the year Wilhelm II dismissed him and let his treaty with Russia lapse. Colorized (AI-assisted) from a public-domain photograph.",
   "credit": "Original photograph: Jacques Pilartz, Cologne, 1890; Internet Archive Book Images via Wikimedia Commons; public domain. Colorization: Sandtable, AI-assisted, 2026.",
-  "focal_point": { "x": 0.45, "y": 0.24 },
+  "focal_point": {
+    "x": 0.45,
+    "y": 0.24
+  },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: black frock coat and white linen are plausibly colorized; rated medium because the source is a 1920 textbook halftone crop rather than an original print."
+  },
   "notes": "Provided by Dave 2026-08-23. Intended placement: the prologue's diplomatic origin — the alliance system that kept France and Russia apart, the dismissal of 1890, and the Franco-Russian alliance of 1894 that made the two-front problem the Schlieffen Plan was written to answer. used_by is deliberately empty until the prologue beats exist (sand-1l0.3), since the validator warns on ids that do not yet exist."
 }

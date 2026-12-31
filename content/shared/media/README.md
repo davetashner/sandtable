@@ -53,11 +53,22 @@ Person with a single portrait keeps the flat layout.
   `used_by` records intended placements; two manifests naming the same beat is
   a validator error, as is a Markdown image in a beat body. The beat's picture
   is its `media` hero slot, which is what renders the caption and the credit.
+- **Image review & confidence** ([`docs/fact-check.md`](../../../docs/fact-check.md),
+  `sand-y0u.7`). Every reviewed manifest carries a top-level `confidence`
+  (`high`, `medium`, `low`, or `contested`) and a `review` block recording
+  `reviewedOn`, `frameChecked` (true only after looking at the image itself),
+  per-dimension `checks` (`caption`, `date`, `identification`, `provenance`,
+  `colorization`), and `notes`. The validator refuses a `review` without
+  `confidence`, a `high` rating when any check is `low` or `contested`, a
+  `low`/`contested` rating without an explanatory note, or a mismatch between
+  `colorized` and `checks.colorization`.
 
 ## The Phase 1 shot list
 
 [`docs/imagery-phase-1.md`](../../../docs/imagery-phase-1.md) records what the
 1914 pack's imagery covers, what it still lacks, and what was rejected and why —
 including the licence and provenance calls that kept particular photographs out.
-Read it before going looking for images: the gaps are documented so nobody has to
-find them twice.
+[`docs/image-review-phase-1.md`](../../../docs/image-review-phase-1.md) records
+the visual fact-check review of all 90 Phase 1 / WWI manifests. Read both
+before going looking for images: the gaps and caveats are documented so nobody
+has to find them twice.

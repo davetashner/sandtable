@@ -34,5 +34,18 @@
     "x": 0.5,
     "y": 0.2
   },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "high"
+    },
+    "notes": "Frame verified (sand-y0u.9 and 2026-12-30): confirmed colour-only against Landesarchiv BW HStA Stuttgart M 703 R959N4 mourning-card print (desk, papers and map wall are in original); feldgrau tunic and red piping plausible."
+  },
   "notes": "Provided by Dave 2026-08-22. The single image in the set that needs a fidelity check before it is used — the scene looks richer than a 387 × 600 bust portrait would support."
 }

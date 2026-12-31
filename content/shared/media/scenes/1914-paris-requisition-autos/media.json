@@ -10,7 +10,7 @@
     "description": "The requisition of motor cars on the Esplanade des Invalides, Paris, 5 August 1914 — the Commons record reads \"Réquisition des automobiles sur l’Esplanade des Invalides, Paris le 5 août 1914.\"",
     "photographer": "Agence Rol (press agency; the operator is not named)",
     "date": "5 August 1914",
-    "archive": "Bibliothèque nationale de France, Agence Rol collection; digitised on Gallica, via Wikimedia Commons",
+    "archive": "Bibliothèque nationale de France, Agence Rol collection, reference Rol 41698; digitised on Gallica (btv1b6931137c), via Wikimedia Commons",
     "archive_url": "https://commons.wikimedia.org/wiki/File:R%C3%A9quisition_des_autos_1914.jpg",
     "file_url": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%A9quisition%20des%20autos%201914.jpg",
     "original_dimensions": "2762 × 2000",
@@ -21,13 +21,26 @@
   },
   "content_policy": "ok — cars parked on an esplanade, no gore",
   "caption": "Motor cars requisitioned on the Esplanade des Invalides, Paris, 5 August 1914 — a month before six hundred of the city’s taxis carried part of the 7th Division to the Ourcq.",
-  "credit": "Original photograph: Agence Rol, Paris, 5 August 1914; Bibliothèque nationale de France, via Gallica and Wikimedia Commons; public domain.",
+  "credit": "Original photograph: Agence Rol, Paris, 5 August 1914; Bibliothèque nationale de France, Rol 41698, via Gallica and Wikimedia Commons; public domain.",
   "used_by": [
     "1914:tech-motor-transport-taxis"
   ],
   "focal_point": {
     "x": 0.5,
     "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified and archive reference traced: Commons wikitext supplies Gallica ARK btv1b6931137c and negative top margin reads 'ROL 41698 - K153860'; rows of requisitioned motor cars before the Invalides, 5 August 1914."
   },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The best-attested period photograph found for the motor-transport card: it is the requisition itself, five weeks before the Marne, not a re-captioned museum exhibit. The Commons record gives no Rol reference number — trace the Gallica ark before this goes to print (sand-y0u.7)."
 }

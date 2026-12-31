@@ -32,6 +32,22 @@
     "1914:decision-1914-09-09-hentsch-retreat",
     "1914:marne"
   ],
-  "focal_point": { "x": 0.5, "y": 0.2 },
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.2
+  },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: Dührkoop portrait in feldgrau M1910 tunic with Pour le Mérite and red cap band (plausible colorization); dated c. 1916 in caption; source is Berliner Illustrirte Zeitung editorial scan."
+  },
   "notes": "Provided by Dave 2026-08-22. The only one of the German portraits in field-grey — useful contrast with Kluck's pre-war Dunkelblau on the uniforms & kit cards."
 }

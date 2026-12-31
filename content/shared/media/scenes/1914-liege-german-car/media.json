@@ -20,9 +20,27 @@
     "status": "ok — label 'colorized (AI-assisted)'. Documented colours: German field-grey, the black leather of the folded hood, the two cockades on the field cap — the black-white-red of the Reich and a state cockade. The particular state's colours on the lower cockade and the render of the buildings are the colorizer's reading rather than matched to a reference — for the image review (sand-y0u.7)."
   },
   "content_policy": "ok — two soldiers in a car with rifles; nothing is being fired at and no casualties are in frame",
-  "caption": "German soldiers in a motor car on a square in Liège, August 1914, rifles across the folded hood. The city was in German hands from 7 August while the twelve forts around it held out for another nine days. Colorized (AI-assisted) from a public-domain photograph.",
+  "caption": "German soldiers in a motor car on a square in Liège, 1914 (published in November 1914), rifles across the folded hood. The city was in German hands from 7 August while the twelve forts around it held out for another nine days. Colorized (AI-assisted) from a public-domain photograph.",
   "credit": "Original photograph: photographer not established; published in 'The Great War in Images and Pictures' (Moscow, 1914); public domain. Colorization: Sandtable, AI-assisted, 2026.",
-  "used_by": ["1914:beat-liege-0807"],
-  "focal_point": { "x": 0.4, "y": 0.45 },
+  "used_by": [
+    "1914:beat-liege-0807"
+  ],
+  "focal_point": {
+    "x": 0.4,
+    "y": 0.45
+  },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "medium",
+      "provenance": "low",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: two German soldiers aiming rifles over a car's folded black hood in a Belgian square (left soldier smiling slightly — posed in occupied Liège, not 'awaiting a Belgian attack'); plausible feldgrau and cockade colorization; source is a Nov 1914 Russian illustrated weekly."
+  },
   "notes": "Supplied by Dave 2026-08-23. The car is the point: Ludendorff took the citadel on 7 August by driving up to it, and this is what a German motor patrol in the captured city looked like. TWO THINGS FOR THE IMAGE REVIEW (sand-y0u.7): the 1 November 1914 date on the Commons record is the periodical issue, not the exposure — the Germans held the city from 7 August, so the photograph is August; and the periodical's 'awaiting a Belgian attack' is a Russian illustrated weekly's caption, not a record — the Belgian field army had left the city and the fighting that continued was the reduction of the forts outside it. The pack's caption says what is in the frame and leaves the periodical's story to this note."
 }

@@ -22,7 +22,25 @@
   "content_policy": "ok — a museum object on display; no casualties",
   "caption": "The Ordnance QF 18-pounder, the field gun of the British Expeditionary Force, in the Imperial War Museum, London. This gun fired 16,513 rounds on the Western Front before its barrel had to be relined.",
   "credit": "Photograph: Emőke Dénes, 2012, of an object in the Imperial War Museum, London; via Wikimedia Commons; CC BY-SA 4.0.",
-  "used_by": ["1914:tech-field-guns-1914"],
-  "focal_point": { "x": 0.5, "y": 0.5 },
+  "used_by": [
+    "1914:tech-field-guns-1914"
+  ],
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Ordnance QF 18-pounder Mk II in IWM gallery with placard; contributor CC BY-SA photograph (not IWM-licensed); modest 800x600 resolution noted."
+  },
   "notes": "Verified 2026-08-25 against the Commons file record via the MediaWiki API (Artist, Credit, DateTimeOriginal, LicenseShortName, UsageTerms, AttributionRequired, Permission read from extmetadata) and against the page wikitext for the gallery label and the licence templates. The one weakness is size: 800 × 600 is the smallest plate in the pack, and the full-size view will be modest. A 4288 × 2848 photograph of the Royal Artillery Museum's 18-pounder exists on Commons (File:18 pounder mark II QF field gun, British, 1915 (16857508220).jpg, CC BY-SA 2.0), but its record does not name the museum — only a Commons category added by a third party does — so it was not taken. Swap the two if that record is ever fixed."
 }

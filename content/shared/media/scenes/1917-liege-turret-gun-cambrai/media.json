@@ -33,5 +33,18 @@
     "x": 0.5,
     "y": 0.6
   },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: IWM Q 7823 (24 Nov 1917, Flesquières); converted Belgian 21 cm turret gun in timber emplacement with Gordon Highlanders in khaki and Tam o' Shanters; Cambrai 1917 date clearly stated in caption."
+  },
   "notes": "Provided by Dave 2026-08-22 (original linked from the Fortified position of Liège article). Date and place (Cambrai 1917) must stay in the caption wherever shown (y0u.7). Hero for the 'What Liège cost' focus beat."
 }

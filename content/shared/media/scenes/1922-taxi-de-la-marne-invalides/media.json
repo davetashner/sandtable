@@ -19,7 +19,7 @@
   "colorization": {
     "status": "not colorized. Recommendation: colorize — the Paris taxi livery of the period is documented, and this is the taxis card’s one chance at the actual vehicle."
   },
-  "content_policy": "ok — a car and three men, no gore",
+  "content_policy": "ok, and now checked against the frame: crowd of officers, officials and drivers around the flag-draped Renault taxi (862-G7); no gore. FRAME CONFIRMED 2026-12-30 (sand-y0u.7).",
   "caption": "A taxi de la Marne at the Invalides on 21 December 1922 with two of the drivers who drove that night, Étienne Germain and Louis Gouault, and General Malleterre. The photograph is of the commemoration, eight years after the run to the Ourcq.",
   "credit": "Original photograph: Agence Rol, Paris, 21 December 1922; Bibliothèque nationale de France, via Gallica and Wikimedia Commons; public domain.",
   "used_by": [
@@ -29,6 +29,19 @@
   "focal_point": {
     "x": 0.5,
     "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: BnF Agence Rol glass negative 80222 (ROL 80222 K181240 visible bottom left), 21 December 1922 commemoration at the Invalides around flag-draped Renault taxi 862-G7; caption explicitly states 1922 commemoration date."
   },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Deliberately dated 1922 in the caption. No photograph of the taxis actually loading on the night of 6/7 September 1914 was found in an archive record during this pass; three Commons files that turn up under \"taxi de la Marne 1914\" are a 2008 motor-show snapshot, a 2024 own-work upload and a museum exhibit, and all three were rejected. If the pack ever wants the night itself it will have to be the map and the text, not a photograph."
 }

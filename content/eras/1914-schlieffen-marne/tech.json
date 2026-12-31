@@ -1023,7 +1023,7 @@
       "label": "Kingdom of Belgium · August 1914"
     },
     "summary": "Belgium met the German invasion in August 1914 wearing nineteenth-century dark blue greatcoats and tall shakos, switching to khaki service dress only in 1915.[^mollo-1977] Beneath that older silhouette, Belgian line infantry carried the modern 7.65 mm Mauser m/1889 rifle built at Herstal outside [Liège](place:liege), supported by licensed Krupp 75 mm mle 1905 TR quick-firing field guns.[^hogg-weeks-1977] [^hogg-1998-allied-artillery]",
-    "body": "The Belgian field army was mid-way through a military reorganisation when German columns crossed the border on 4 August 1914. Its uniform belonged to the previous century — dark blue woollen greatcoat, dark trousers and shako — until wartime supply from Britain and France equipped the army on the Yser in khaki during 1915.[^mollo-1977] Yet its standard infantry rifle was thoroughly modern: Fabrique Nationale had been founded at Herstal outside [Liège](place:liege) in 1889 to manufacture the five-round charger-loaded Mauser m/1889, and German assault troops fought directly through that suburb on the night of 5–6 August.[^hogg-weeks-1977] [^herwig-2009]\n\nBelgian field batteries were likewise equipped with a current recoil-carriage quick-firer, the Krupp-designed Canon de 75 mm mle 1905 à tir rapide built under licence.[^hogg-1998-allied-artillery] The Belgian army's vulnerability lay in heavy ordnance and fortification: machine guns were scarce, field artillery lacked heavy howitzers, and Brialmont's concrete forts around [Liège](place:liege) and Namur had been engineered in the 1880s against 21 cm shells rather than the [42 cm siege howitzers](1914:tech-heavy-siege-artillery) that broke them in mid-August.[^herwig-2009] [^strachan-2001] For how rifle, machine-gun and quick-firing artillery fire shaped the opening month across all four armies, see [1914 firepower](1914:tech-firepower-1914).\n\nThe Herstal firing-line image above is modern colorized work inferred from documented dress regulations; the weapon plates below are museum objects alongside a period photograph of Belgian infantry at Liège.[^armemuseum-digitaltmuseum] [^field-gun-museum-records-1914]",
+    "body": "The Belgian field army was mid-way through a military reorganisation when German columns crossed the border on 4 August 1914. Its uniform belonged to the previous century — dark blue woollen greatcoat, dark trousers and shako — until wartime supply from Britain and France equipped the army on the Yser in khaki during 1915.[^mollo-1977] Yet its standard infantry rifle was thoroughly modern: Fabrique Nationale had been founded at Herstal outside [Liège](place:liege) in 1889 to manufacture the five-round charger-loaded Mauser m/1889, and German assault troops fought directly through that suburb on the night of 5–6 August.[^hogg-weeks-1977] [^herwig-2009]\n\nBelgian field batteries were likewise equipped with a current recoil-carriage quick-firer, the Krupp-designed Canon de 75 mm mle 1905 à tir rapide built under licence.[^hogg-1998-allied-artillery] The Belgian army's vulnerability lay in heavy ordnance and fortification: machine guns were scarce, field artillery lacked heavy howitzers, and Brialmont's concrete forts around [Liège](place:liege) and Namur had been engineered in the 1880s against 21 cm shells rather than the [42 cm siege howitzers](1914:tech-heavy-siege-artillery) that broke them in mid-August.[^herwig-2009] [^strachan-2001] For how rifle, machine-gun and quick-firing artillery fire shaped the opening month across all four armies, see [1914 firepower](1914:tech-firepower-1914).\n\nThe Herstal firing-line image above is modern colorized work inferred from documented dress regulations; the weapon plates below are museum photographs of the standard Belgian rifle and field gun.[^armemuseum-digitaltmuseum] [^field-gun-museum-records-1914]",
     "specs": [
       {
         "label": "Uniform",
@@ -1051,13 +1051,9 @@
       }
     ],
     "plates": {
-      "axis": "Belgian infantry and weapons, 1914",
+      "axis": "Belgian weapons, 1914",
       "fit": "band",
       "items": [
-        {
-          "media": "media:scene/1914-liege-belgian-roadblock/belgian-troops-block-a-road-1914",
-          "label": "Infantry at Liège"
-        },
         {
           "media": "media:kit/mauser-m1889-armemuseum/mauser-m1889",
           "label": "Mauser m/1889"

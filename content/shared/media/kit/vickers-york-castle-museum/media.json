@@ -20,9 +20,27 @@
     "status": "not colorized, and must not be — a modern colour photograph of the object, and the licence is share-alike."
   },
   "content_policy": "ok — a museum object photographed on its own; no casualties",
-  "caption": "The .303-inch Vickers, the British heavy machine gun of 1914, with its tripod, belt and condenser can. York Castle Museum, YORCM : CA78.a-c.",
-  "used_by": ["1914:tech-kit-britain-1914"],
-  "focal_point": { "x": 0.5, "y": 0.5 },
+  "caption": "The .303-inch Vickers, the British heavy machine gun of 1914, on its tripod with its steam condenser hose. York Castle Museum, YORCM : CA78.a-c.",
+  "used_by": [
+    "1914:tech-kit-britain-1914"
+  ],
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Vickers Mk I on tripod with flexible steam condenser hose; caption corrected from 'belt and condenser can' because neither belt nor can appears in the frame."
+  },
   "notes": "Verified 2026-08-25 against the Commons file record via the MediaWiki API (Credit, DateTimeOriginal, LicenseShortName, UsageTerms, AttributionRequired read from extmetadata) and against the page wikitext for the institution, the accession number and the credit line. The record names no individual photographer, which is why the credit is to the trust; Commons flags the file as having no machine-readable author for the same reason. Now placed on `1914:tech-kit-britain-1914`; the separate cross-army machine-gun comparison card still awaits a verified Belgian Maxim (docs/imagery-kit.md).",
   "credit": "Photograph: York Museums Trust (York Castle Museum), object YORCM : CA78.a-c; via Wikimedia Commons; CC BY-SA 4.0."
 }

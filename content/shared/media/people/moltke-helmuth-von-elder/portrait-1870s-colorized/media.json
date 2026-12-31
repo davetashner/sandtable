@@ -25,6 +25,22 @@
   "content_policy": "ok — studio portrait, no gore",
   "caption": "Helmuth von Moltke the Elder (1800–1891), Chief of the Prussian General Staff, photographed by Carl Günther in the 1870s. Colorized (AI-assisted) from a public-domain photograph.",
   "credit": "Original photograph: Carl Günther, 1870s; Bibliothèque nationale de France (Gallica), via Wikimedia Commons; public domain. Colorization: Sandtable, AI-assisted, 2026.",
-  "focal_point": { "x": 0.5, "y": 0.26 },
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.26
+  },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "medium"
+    },
+    "notes": "Frame verified: BnF Gallica Carl Günther portrait; dark-blue tunic plausible, but collar order enamel and eyes are colorizer choices on an upscaled crop."
+  },
   "notes": "Provided by Dave 2026-08-23. Intended placement: the Person card and the prologue's descent-of-doctrine pair (elder Moltke → Schlieffen → the younger Moltke); used_by is deliberately empty until the prologue beats exist (sand-1l0.3), since the validator warns on ids that do not yet exist. The upscale means the rendered image carries more apparent detail than the 410 × 549 source — do not read insignia from it."
 }

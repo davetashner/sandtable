@@ -13,14 +13,14 @@ sources — 1,620 citations.
 
 ## Result by section of the checklist
 
-| Section              | Result                                                        |
-| -------------------- | ------------------------------------------------------------- |
-| Claims and citations | Pass, with one standing exception (Liège) and one gap (pages) |
-| Contested points     | Pass                                                          |
-| Hypotheticals        | Pass                                                          |
-| Geodata              | Pass, two modelling defects filed                             |
-| Images               | Deferred to `sand-y0u.7`, which owns the image review         |
-| People and places    | Pass, after one correction                                    |
+| Section              | Result                                                                     |
+| -------------------- | -------------------------------------------------------------------------- |
+| Claims and citations | Pass, with one standing exception (Liège) and one gap (pages)              |
+| Contested points     | Pass                                                                       |
+| Hypotheticals        | Pass                                                                       |
+| Geodata              | Pass, two modelling defects filed                                          |
+| Images               | Pass, with low/contested caveats recorded (`docs/image-review-phase-1.md`) |
+| People and places    | Pass, after one correction                                                 |
 
 ### Claims and citations
 
@@ -267,6 +267,28 @@ day, Hentsch's staff car, the Paris taxis. Two defects, both filed as
   of the Marne are marching formations by default. Both routes say what they
   really were in their notes, so the content is honest and only the model is
   short.
+
+### Images
+
+Completed under `sand-y0u.7` (following the initial six-frame visual check in
+`sand-y0u.7.1`) and recorded in full in
+[`docs/image-review-phase-1.md`](image-review-phase-1.md). All 90 WWI and
+pre-1914 manifests (14 kit, 38 portraits, 38 scene manifests) were visually inspected
+(`frameChecked: true`) and rated with per-image `confidence` (`50 high`,
+`31 medium`, `5 low`, `4 contested`) and five-axis `review.checks` (`caption`,
+`date`, `identification`, `provenance`, `colorization`).
+
+The visual pass caught a misattributed wash drawing of German troops in motor
+lorries on the road to Liège that Wikimedia Commons had titled as "Belgian
+troops" (caption corrected and removed from `1914:tech-kit-belgium-1914`),
+tightened the Vickers machine-gun caption to match the frame, cleared Fort Lier
+of human remains, confirmed the Škoda 30.5 cm barrel wagon and Krupp 42 cm
+M-Gerät from their carriages, checked the Joffre statue inscription word for
+word against `documents.json`, traced missing Gallica ARKs and Agence Rol
+negative numbers off the glass plates, and flagged colorization defects on the
+Sarajevo plumes, the Marne German infantry tunics, Joffre's Médaille militaire
+ribbon, and the Order of the Black Eagle sash on Wilhelm II and Moltke the
+Elder.
 
 ### People and places
 

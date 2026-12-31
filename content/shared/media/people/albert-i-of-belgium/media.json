@@ -31,6 +31,22 @@
     "1914:belgium-antwerp",
     "1914:document-belgian-reply-1914-08-03"
   ],
-  "focal_point": { "x": 0.5, "y": 0.3 },
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.3
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: 1917 Speaight portrait in post-1915 khaki uniform and Adrian helmet (explicitly dated 1917 in caption); restrained, plausible colorization."
+  },
   "notes": "Provided by Dave 2026-08-22. ANACHRONISM NOTE for the uniforms & kit feature: in August 1914 the Belgian army still wore the dark-blue uniform and shako/bonnet de police; the khaki and Adrian helmet shown date from 1915. Good for the Person card; caption it honestly if shown beside 1914 beats."
 }

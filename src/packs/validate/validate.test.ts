@@ -1872,6 +1872,117 @@ describe('validateContent', () => {
     );
   });
 
+  it('enforces image-review confidence and review-block invariants (sand-y0u.7)', () => {
+    const base = {
+      id: 'media:scene/test/photo',
+      file: 'photo.jpg',
+      width: 800,
+      height: 600,
+      colorized: false,
+      original: { licence: 'public domain', archive_url: 'https://example.org/item' },
+      colorization: { status: 'not colorized' },
+      content_policy: 'ok',
+      caption: 'A period photograph.',
+      credit: 'Archive; public domain.',
+    };
+    const checks = {
+      caption: 'high',
+      date: 'high',
+      identification: 'high',
+      provenance: 'high',
+      colorization: 'not_applicable',
+    };
+
+    const okRaw = fixture();
+    okRaw.shared.media.push({
+      path: 'shared/media/scenes/test/media.json',
+      data: {
+        ...base,
+        confidence: 'high',
+        review: { reviewedOn: '2026-12-30', frameChecked: true, checks },
+      },
+    });
+    expect(validateContent(okRaw).errors).toEqual([]);
+
+    const badRaw = fixture();
+    badRaw.shared.media.push(
+      {
+        path: 'shared/media/scenes/no-conf/media.json',
+        data: {
+          ...base,
+          id: 'media:scene/no-conf/photo',
+          review: { reviewedOn: '2026-12-30', frameChecked: true, checks },
+        },
+      },
+      {
+        path: 'shared/media/scenes/col-mismatch/media.json',
+        data: {
+          ...base,
+          id: 'media:scene/col-mismatch/photo',
+          colorized: true,
+          caption: 'A colorized photograph.',
+          confidence: 'high',
+          review: { reviewedOn: '2026-12-30', frameChecked: true, checks },
+        },
+      },
+      {
+        path: 'shared/media/scenes/uncol-mismatch/media.json',
+        data: {
+          ...base,
+          id: 'media:scene/uncol-mismatch/photo',
+          confidence: 'high',
+          review: {
+            reviewedOn: '2026-12-30',
+            frameChecked: true,
+            checks: { ...checks, colorization: 'high' },
+          },
+        },
+      },
+      {
+        path: 'shared/media/scenes/high-contradiction/media.json',
+        data: {
+          ...base,
+          id: 'media:scene/high-contradiction/photo',
+          confidence: 'high',
+          review: {
+            reviewedOn: '2026-12-30',
+            frameChecked: true,
+            checks: { ...checks, provenance: 'low' },
+          },
+        },
+      },
+      {
+        path: 'shared/media/scenes/contested-silent/media.json',
+        data: {
+          ...base,
+          id: 'media:scene/contested-silent/photo',
+          confidence: 'contested',
+          review: {
+            reviewedOn: '2026-12-30',
+            frameChecked: true,
+            checks: { ...checks, date: 'contested' },
+          },
+        },
+      },
+    );
+    const msgs = messages(validateContent(badRaw));
+    expect(msgs).toContainEqual(expect.stringMatching(/review requires a top-level confidence/));
+    expect(msgs).toContainEqual(
+      expect.stringMatching(/colorized=true cannot have review\.checks\.colorization/),
+    );
+    expect(msgs).toContainEqual(
+      expect.stringMatching(/uncolorized image must have review\.checks\.colorization/),
+    );
+    expect(msgs).toContainEqual(
+      expect.stringMatching(
+        /confidence cannot be "high" when a review check is "low" or "contested"/,
+      ),
+    );
+    expect(msgs).toContainEqual(
+      expect.stringMatching(/low or contested confidence requires review\.notes or notes/),
+    );
+  });
+
   it('holds a beat to one picture: no second claim on it, and none dropped into the prose', () => {
     const raw = fixture();
     const manifest = (slug: string) => ({

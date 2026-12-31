@@ -30,5 +30,18 @@
     "x": 0.5,
     "y": 0.55
   },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified (sand-y0u.7.1 and 2026-12-30): standing museum mannequin in glass case at Meaux showing madder-red trousers, dark-blue capote and covered képi; museum lighting softens exact red hue and background reflections warrant future crop."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API (Artist, DateTimeOriginal, LicenseShortName, UsageTerms read from extmetadata). CAUTION for the image review (sand-y0u.7): the record does not say whether this is a dressed mannequin, a figure, or garments laid on a form, and the image was not viewed. Confirm before publication and tighten the caption; do not let it imply a photograph of a soldier. Fills — partly — the gap docs/imagery-phase-1.md records as 'French infantry in the red trousers, in the field': this is the artefact, not the field.\n\nFRAME CONFIRMED 2026-08-29 (sand-y0u.7.1), answering the question the bead asked: it is a MANNEQUIN — a full standing figure in a display case, in a walking pose — not garments laid out. The madder trousers, the dark blue capote and the covered képi are all clearly legible, so the card's use of it stands.\n\nTWO CAVEATS FOR WHOEVER LEANS ON IT FOR COLOUR. The light is the museum's, not daylight, so this is weaker as a true-colour reference for the pantalon rouge than 'the one true-colour view' suggests — it shows which garment was red, not precisely which red. And a crop is wanted: a German mannequin with a Pickelhaube, a white horse figure and the case's own reflections are all in shot behind it."
 }

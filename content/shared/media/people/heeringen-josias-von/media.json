@@ -27,5 +27,18 @@
     "1914:beat-lorraine-0820",
     "1914:beat-lorraine-0824"
   ],
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Nicola Perscheid portrait in full dress; low resolution (443x599) from editorial scan rather than archive master."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Same provenance pattern as the Bülow portrait already in the registry — a Getty editorial scan of a print whose photographer died in 1930. Low resolution."
 }

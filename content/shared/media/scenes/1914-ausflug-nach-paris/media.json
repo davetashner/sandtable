@@ -39,5 +39,18 @@
     "x": 0.55,
     "y": 0.45
   },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: chalked inscriptions ('Ausflug nach Paris / Auf Wiedersehn auf dem Boulevard') and 'Elsaß-Lothringen 33644 Gm' markings clearly legible; feldgrau uniforms and wagon plausibly colorized; rated medium pending holding-archive trace beyond greatwar.nl."
+  },
   "notes": "Provided by Dave 2026-08-22. Candidate hero for the opening sequence and the railways tech card — the chalked 'Ausflug nach Paris' is the thesis ('a timetable the world fell behind') stated by the men themselves. The wagon's Alsace-Lorraine marking ties it to the annexed provinces and the 1870 prequel. The print is widely reproduced; trace the holding archive (German federal or state photo collections) for the pipeline."
 }

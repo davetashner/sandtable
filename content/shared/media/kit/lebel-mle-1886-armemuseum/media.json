@@ -23,7 +23,25 @@
   "content_policy": "ok — a museum object photographed on its own; no casualties",
   "caption": "The Lebel mle 1886: the first smokeless-powder military rifle in the world, and by 1914 the oldest magazine system in the field — eight rounds in a tube under the barrel, fed one at a time. Armémuseum, Stockholm.",
   "credit": "Photograph: Armémuseum (The Swedish Army Museum), Stockholm, object 011024389339 on DigitaltMuseum, via Wikimedia Commons; CC BY-SA 3.0.",
-  "used_by": ["1914:tech-infantry-kit-1914"],
-  "focal_point": { "x": 0.5, "y": 0.5 },
+  "used_by": [
+    "1914:tech-infantry-kit-1914"
+  ],
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Armémuseum twin-profile photograph of Lebel mle 1886; caption avoids asserting sub-pattern M93."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The museum record does not distinguish the mle 1886 from the mle 1886 M93, so the caption and the card say mle 1886 and no more."
 }

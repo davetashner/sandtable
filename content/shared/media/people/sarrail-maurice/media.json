@@ -26,5 +26,18 @@
     "1914:marne",
     "1914:beat-guise-0830"
   ],
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: LoC Bain glass negative (3807-3 visible top right); negative undated so caption dates the command rather than the sitting."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The archive gives no date — the caption dates the command, not the photograph."
 }

@@ -33,5 +33,18 @@
     "x": 0.45,
     "y": 0.5
   },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: BnF Agence Rol negative 42920 (ink number visible at bottom), October 1914; officer on horseback receiving report before biplane; post-Marne date stated in caption."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. This is also the only photograph in the batch showing Langle de Cary; a separate portrait of him was rejected (see the shot-list note in docs/imagery-phase-1.md). The archive says October 1914 — after the Marne, not during it — so the placement on the reconnaissance card is the honest one and the Marne beat should use it only if the caption keeps the date."
 }

@@ -23,7 +23,25 @@
   "content_policy": "ok — a museum object photographed on its own; no casualties",
   "caption": "The Mauser Gewehr 98, the rifle the German infantry carried into Belgium: 7.9 mm, five rounds in an internal box magazine, loaded from a charger. Armémuseum, Stockholm.",
   "credit": "Photograph: Armémuseum (The Swedish Army Museum), Stockholm, object 011024391425 on DigitaltMuseum, via Wikimedia Commons; CC BY 4.0.",
-  "used_by": ["1914:tech-infantry-kit-1914"],
-  "focal_point": { "x": 0.5, "y": 0.5 },
+  "used_by": [
+    "1914:tech-infantry-kit-1914"
+  ],
+  "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: Armémuseum twin-profile studio photograph of Mauser Gewehr 98 on neutral grey ground."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API (Artist, Credit, LicenseShortName, UsageTerms, AttributionRequired read from extmetadata). One of four rifle plates photographed by the same museum in the same way — Gewehr 98, Lebel, SMLE, Mauser 1889 — which is what makes them a comparison rather than four pictures of rifles."
 }

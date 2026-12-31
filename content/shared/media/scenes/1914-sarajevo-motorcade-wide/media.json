@@ -23,10 +23,10 @@
     "author": "Dave Tashner / Sandtable",
     "method": "AI-assisted colorization from the public-domain original, 2026",
     "licence": "Sandtable project licence; underlying photograph public domain",
-    "status": "ok — label 'colorized (AI-assisted)'. Documented colours: the pike-grey Austro-Hungarian general officers' tunic, the green plume of a general's helmet, Sophie's white summer dress and hat, the dark lacquer of the car. The plume and facing colours are the colorizer's reading rather than matched to a reference — flag for the image review (sand-y0u.7)."
+    "status": "defect noted — label 'colorized (AI-assisted)'. Documented colours: the pike-grey Austro-Hungarian general officers' tunic, Sophie's white summer dress and hat, the dark lacquer of the car. A general's cock-feather plume (Hahnenfederbusch) was green, but this wide colorization rendered both Franz Ferdinand's and Potiorek's plumes brown; plume and facing colours need correction on any re-colorization (sand-y0u.7)."
   },
   "content_policy": "ok — the couple alive and in the car; the assassination itself is not shown and no such image belongs in the pack",
-  "caption": "Franz Ferdinand and Sophie in the open car at Sarajevo on 28 June 1914, the hood folded down and the route lined — minutes from the corner where Princip was standing. Colorized (AI-assisted) from a public-domain photograph.",
+  "caption": "Franz Ferdinand and Sophie in the open car at Sarajevo on 28 June 1914, the hood folded down and the route lined — catalogued by the Imperial War Museums as their departure from the City Hall, though the exact stage of the morning itinerary remains unconfirmed. Colorized (AI-assisted) from a public-domain photograph.",
   "credit": "Original photograph: photographer not identified, Sarajevo, 28 June 1914; Imperial War Museums Q 91848, via Wikimedia Commons; public domain. Colorization: Sandtable, AI-assisted, 2026.",
   "used_by": [
     "1914:beat-july-crisis"
@@ -34,6 +34,19 @@
   "focal_point": {
     "x": 0.62,
     "y": 0.42
+  },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "medium",
+      "provenance": "medium",
+      "colorization": "low"
+    },
+    "notes": "Frame verified — COLORIZATION DEFECT CAUGHT: manifest claimed green general's plumes, but the wide colorization rendered both Franz Ferdinand's and Potiorek's plumes brown. Also Count Harrach is seated inside rather than on the left running board, so the exact stage of the morning itinerary warrants confirmation beyond the IWM caption."
   },
   "notes": "Supplied by Dave 2026-08-23. IDENTIFICATION: matched to the IWM record by content — the car, the occupants and the building all correspond to Q 91848, the departure from Sarajevo City Hall. The framing here is wide and its aspect ratio differs from the IWM copy (this file 1.488 against the IWM copy's 1.233), so it derives from a different and less tightly cropped reproduction of the same exposure, whose particular scan is not identified. The sibling manifest holds the other framing. For the image review (sand-y0u.7): confirm the moment — several similar photographs were taken that morning, on the arrival at the City Hall as well as the departure. Intended placement: the July Crisis chain (sand-1l0.23, shipped in PR #60) and the Sarajevo backstory (sand-1l0.32, in flight)."
 }

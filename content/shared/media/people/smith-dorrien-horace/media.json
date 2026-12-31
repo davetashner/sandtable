@@ -26,5 +26,18 @@
     "1914:frontiers-north",
     "1914:beat-great-retreat"
   ],
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified: high-resolution LoC Harris & Ewing portrait (1913–17) in full British general officer's dress with white summer cap cover."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Smith-Dorrien is one of the larger gaps in the cast: Le Cateau is his decision and the pack has had no face for it."
 }

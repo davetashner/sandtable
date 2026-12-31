@@ -31,5 +31,18 @@
     "x": 0.5,
     "y": 0.5
   },
+  "confidence": "medium",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "high",
+      "identification": "high",
+      "provenance": "medium",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified (sand-y0u.7.1 and 2026-12-30): two-panel plate of shattered masonry and overturned cupola, no human remains visible; rated medium as a 1914 book-plate halftone (Der Völkerkrieg)."
+  },
   "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Low resolution and a printed-plate source; the Library of Congress panoramic of Loncin in this same shot list is the better picture of the place, and this is the better picture of the moment. A second candidate, \"Ruins of Fort Loucin in the Fortress of Liege 1914\" (Commons, credited to Imperial War Museums Q 45995), was rejected — see docs/imagery-phase-1.md."
 }

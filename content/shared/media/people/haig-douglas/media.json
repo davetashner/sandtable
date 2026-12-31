@@ -20,9 +20,27 @@
     "status": "ok — label 'colorized (AI-assisted)'. Documented colours: BEF khaki service dress, the brown leather of the Sam Browne and the field boots, the bay of the horse. The cap band and the medal ribbons are the colorizer's reading and are not matched to a reference — for the image review (sand-y0u.7)."
   },
   "content_policy": "ok — portrait on horseback, no gore",
-  "caption": "Sir Douglas Haig in September 1914, when he commanded I Corps of the British Expeditionary Force — in reserve at Mons, then the retreat, the Marne and the Aisne. Colorized (AI-assisted) from a public-domain press photograph.",
-  "credit": "Original photograph: Agence Rol, September 1914; Bibliothèque nationale de France, EST EI-13 (391), Rol 42304, via Gallica; public domain. Colorization: Sandtable, AI-assisted, 2026.",
-  "used_by": ["1914:cast-haig-douglas"],
-  "focal_point": { "x": 0.55, "y": 0.28 },
+  "caption": "Sir Douglas Haig, commander of I Corps of the British Expeditionary Force in September 1914 — in reserve at Mons, then the retreat, the Marne and the Aisne. Colorized (AI-assisted) from a public-domain press photograph issued by Agence Rol in September 1914.",
+  "credit": "Original photograph: Agence Rol (issued September 1914); Bibliothèque nationale de France, EST EI-13 (391), Rol 42304, via Gallica; public domain. Colorization: Sandtable, AI-assisted, 2026.",
+  "used_by": [
+    "1914:cast-haig-douglas"
+  ],
+  "focal_point": {
+    "x": 0.55,
+    "y": 0.28
+  },
+  "confidence": "high",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "medium",
+      "identification": "high",
+      "provenance": "high",
+      "colorization": "high"
+    },
+    "notes": "Frame verified: BnF Agence Rol negative 42304 visible in lower left; BEF khaki service dress, red cap band under white summer cover and brown leather plausibly colorized; minor medal-ribbon interpretation noted (white cover suggests a pre-war review photo issued by Rol in Sept 1914; caption and credit distinguish the Sept 1914 issue)."
+  },
   "notes": "Supplied by Dave 2026-08-23. The French catalogue title calls him 'général'; in September 1914 his substantive rank was Lieutenant-General and he commanded I Corps — the caption says the command rather than the rank, which is the part that matters here. He was promoted General in November 1914, took First Army in December 1914 and the BEF in December 1915. This is the registry's first portrait of Haig."
 }

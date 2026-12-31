@@ -7,7 +7,7 @@
   "height": 1456,
   "colorized": false,
   "original": {
-    "description": "Belgian troops blocking a road at Liège against the German advance, 1914, as reproduced in \"Der Krieg 1914-19 in Wort und Bild\".",
+    "description": "Period halftone wash drawing (not a photograph) depicting German troops in Pickelhauben on motor lorries halted before felled trees on the road to Liège, 1914, printed in \"Der Krieg 1914-19 in Wort und Bild\" under the caption \"Auf dem Wege nach Lüttich. Belgier haben die Landstraße gesperrt.\" (mistranslated in the Wikimedia Commons filename as \"Belgian troops\").",
     "photographer": "not attributed on the plate (\"No attribution\")",
     "date": "1914 (subject); the record gives the plate as 1919",
     "archive": "Wikimedia Commons; the record cites \"Der Krieg 1914-19 in Wort und Bild\", Deutsches Verlagshaus Bong & Co., Berlin, 1919",
@@ -17,11 +17,11 @@
     "licence": "public domain (Commons record: LicenseShortName \"Public domain\")"
   },
   "colorization": {
-    "status": "not colorized. Recommendation: leave as it is — the registry already has one colorized Belgian infantry photograph (Herstal), and a second would be a colour claim too many on a source this thin."
+    "status": "not colorized. Recommendation: leave as it is — this is a period halftone wash drawing of German lorries halted by felled trees, not a photograph."
   },
-  "content_policy": "ok — a barricade and troops, no gore",
-  "caption": "Belgian troops blocking a road at Liège, 1914 — as a German illustrated history printed it after the war.",
-  "credit": "Original photograph: photographer not attributed; published in \"Der Krieg 1914-19 in Wort und Bild\", Deutsches Verlagshaus Bong & Co., Berlin, 1919; via Wikimedia Commons; public domain.",
+  "content_policy": "ok, and now checked against the frame: a period wash drawing (not a photograph) of German soldiers on motor lorries stopped before felled trees; no casualties. FRAME CONFIRMED 2026-12-30 (sand-y0u.7).",
+  "caption": "German troops in motor lorries halted by felled trees on the road to Liège, 1914 — a period wash drawing printed in a German illustrated history after the war ('Auf dem Wege nach Lüttich. Belgier haben die Landstraße gesperrt.').",
+  "credit": "Original wash drawing: artist not attributed; published in \"Der Krieg 1914-19 in Wort und Bild\", Deutsches Verlagshaus Bong & Co., Berlin, 1919; via Wikimedia Commons; public domain.",
   "used_by": [
     "1914:liege"
   ],
@@ -29,5 +29,18 @@
     "x": 0.5,
     "y": 0.5
   },
-  "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. CAUTION for the image review (sand-y0u.7), the same one that attaches to the Herstal photograph already in the registry: the caption is a publisher’s, five years after the event, and 1914 illustrated histories re-captioned freely. Use only if the pack needs a second Belgian image at Liège."
+  "confidence": "low",
+  "review": {
+    "reviewedOn": "2026-12-30",
+    "frameChecked": true,
+    "checks": {
+      "caption": "high",
+      "date": "low",
+      "identification": "low",
+      "provenance": "low",
+      "colorization": "not_applicable"
+    },
+    "notes": "Frame verified — MAJOR MISATTRIBUTION CAUGHT: this is a halftone wash drawing/illustration, NOT a photograph, and the men in frame are GERMAN troops in Pickelhauben on motor lorries halted by felled trees ('Auf dem Wege nach Lüttich. Belgier haben die Landstraße gesperrt.'). The Commons filename mistranslated the caption as 'Belgian troops'. Description, caption, credit, and notes corrected, and image removed from the Belgian kit card."
+  },
+  "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. Frame inspection (2026-12-30, sand-y0u.7) established that this is a period halftone wash drawing — not a photograph — showing German troops in Pickelhauben on motor lorries halted by felled trees ('Auf dem Wege nach Lüttich. Belgier haben die Landstraße gesperrt.'); the Wikimedia Commons filename mistranslated the printed German caption as 'Belgian troops'. Removed from the Belgian kit card (1914:tech-kit-belgium-1914) and retained only as a documented German illustrated-history plate from 1919."
 }
