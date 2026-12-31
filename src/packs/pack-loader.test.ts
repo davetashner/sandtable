@@ -7,7 +7,7 @@
  * browser it is the only way the pack arrives.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { contentBundle, fetchContentBundle } from './pack-loader.js';
+import { contentBundle, fetchContentBundle, packSlugFor } from './pack-loader.js';
 
 describe('fetchContentBundle', () => {
   it('takes the request the boot script already started, without issuing another', async () => {
@@ -56,5 +56,15 @@ describe('the bundle the app boots from', () => {
     expect(contentBundle.shared.people).toBeInstanceOf(Array);
     expect(contentBundle.shared.media).toHaveProperty('entries');
     expect(contentBundle.shared.audio).toHaveProperty('entries');
+  });
+
+  it('resolves pack entity ids — including grandfathered prefixes — to their ?pack= slug', () => {
+    expect(packSlugFor('1917-russian-revolution:pack')).toBe('1917-russian-revolution');
+    expect(packSlugFor('1918-russian-civil-war:pack')).toBe('1918-russian-civil-war');
+    expect(packSlugFor('1941-pearl-harbor:pack')).toBe('1941-pearl-harbor');
+    expect(packSlugFor('1915:pack')).toBe('1915-attrition');
+    expect(packSlugFor('1914:schlieffen-marne')).toBe('1914-schlieffen-marne');
+    expect(packSlugFor('1914:marne')).toBeUndefined();
+    expect(packSlugFor('place:liege')).toBeUndefined();
   });
 });

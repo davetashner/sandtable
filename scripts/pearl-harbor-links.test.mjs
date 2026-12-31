@@ -13,9 +13,10 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 const ERA = '1941-pearl-harbor';
 
 vi.mock('virtual:sandtable-pack', async () => {
-  const { contentBundleJson } = await import('./lib/pack-bundle.js');
+  const { contentBundleJson, listPackIds, packEntityIds } = await import('./lib/pack-bundle.js');
   return {
     PACK_URLS: {},
+    PACK_IDS: packEntityIds('content', listPackIds('content')),
     PACK_DEFAULT: '1941-pearl-harbor',
     PACK_INDEX: '',
     PACK_INLINE: JSON.parse(contentBundleJson('content', '1941-pearl-harbor')),
@@ -112,7 +113,10 @@ describe('links in the 1941 narrative', () => {
     'still stops playback at the decision after a click on %s',
     async (place) => {
       const dossier = openBeforeDecision();
-      if (place) fireEvent.click(linkTo(dossier, place), { button: 0 });
+      if (place) {
+        fireEvent.click(linkTo(dossier, place), { button: 0 });
+        expect(params().has('card')).toBe(false);
+      }
       play();
       expect(
         await dossier.findByRole('heading', { name: DECISION.title }, { timeout: 4000 }),

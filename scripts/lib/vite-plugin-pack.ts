@@ -27,6 +27,7 @@ import {
   bundleFileName,
   contentBundleJson,
   listPackIds,
+  packEntityIds,
   packSummary,
   readArcs,
 } from './pack-bundle.js';
@@ -45,6 +46,8 @@ export function packBundlePlugin(id = SEED_PACK_ID): Plugin {
   let inline = false;
   /** Every era's bundle URL, keyed by era id — one entry before sand-shn.1. */
   let urls: Record<string, string> = { [id]: devBundlePath(id) };
+  /** Every era's `pack.json#id` → directory slug for `?pack=` links (`sand-y1s`). */
+  let entityIds: Record<string, string> = {};
   let emitted = false;
 
   const ids = () => {
@@ -69,18 +72,22 @@ export function packBundlePlugin(id = SEED_PACK_ID): Plugin {
       // Vitest drives Vite in `serve` mode with no HTTP server the page can
       // reach, so the bundle rides along in the virtual module instead.
       inline = Boolean(process.env.VITEST);
-      urls = Object.fromEntries(ids().map((p) => [p, devBundlePath(p)]));
+      const packDirs = ids();
+      urls = Object.fromEntries(packDirs.map((p) => [p, devBundlePath(p)]));
+      entityIds = packEntityIds(contentRoot, packDirs);
     },
     buildStart() {
       if (!isBuild || emitted) return;
       const next: Record<string, string> = {};
-      for (const packId of ids()) {
+      const packDirs = ids();
+      for (const packId of packDirs) {
         const source = json(packId);
         const fileName = bundleFileName(source, packId);
         next[packId] = '/' + fileName;
         this.emitFile({ type: 'asset', fileName, source });
       }
       urls = next;
+      entityIds = packEntityIds(contentRoot, packDirs);
       // The atlas reads this instead of every bundle: a few kilobytes an
       // era rather than a few hundred kilobytes.
       this.emitFile({
@@ -97,6 +104,7 @@ export function packBundlePlugin(id = SEED_PACK_ID): Plugin {
       if (moduleId !== RESOLVED) return undefined;
       return (
         `export const PACK_URLS = ${JSON.stringify(urls)};\n` +
+        `export const PACK_IDS = ${JSON.stringify(entityIds)};\n` +
         `export const PACK_DEFAULT = ${JSON.stringify(id)};\n` +
         `export const PACK_INDEX = ${JSON.stringify(PACK_INDEX_PATH)};\n` +
         `export const PACK_INLINE = ${inline ? json() : 'null'};\n`

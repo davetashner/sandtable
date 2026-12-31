@@ -12,6 +12,8 @@ export interface FramingState {
 export interface FramingActions {
   /** The reader has stepped to this beat. Moves nothing unless the map is following. */
   frameBeat: (beat: NarrativeBeat) => void;
+  /** The reader clicked a place or event link in prose: always moves the camera there. */
+  frameLocation: (id: string, point: [number, number], focusId?: string) => void;
   /** The reader has moved the map themselves, so it is theirs until they give it back. */
   release: () => void;
   /** Follow the story again, starting with this beat, or with whatever moves the map next. */
@@ -22,6 +24,7 @@ export const FramingCtx = createContext<FramingState>({ frame: undefined, follow
 /** Stable, so that the stepper and the strip do not re-render with the map's frame. */
 export const FramingActionsCtx = createContext<FramingActions>({
   frameBeat: () => {},
+  frameLocation: () => {},
   release: () => {},
   follow: () => {},
 });
