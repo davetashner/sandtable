@@ -108,7 +108,8 @@
         "1914:tech-kit-germany-1914",
         "1914:tech-kit-france-1914",
         "1914:tech-kit-britain-1914",
-        "1914:tech-kit-belgium-1914"
+        "1914:tech-kit-belgium-1914",
+        "1914:tech-medicine"
       ]
     },
     "sources": [
@@ -222,7 +223,7 @@
       "events": ["1914:event-first-ypres", "1914:event-continuous-front"],
       "places": ["place:ypres", "place:lille"],
       "science": ["1914:science-manifesto-of-the-93"],
-      "tech": ["1914:tech-firepower-1914"]
+      "tech": ["1914:tech-firepower-1914", "1914:tech-medicine"]
     },
     "sources": [
       {
@@ -364,6 +365,80 @@
       {
         "source": "source:haig-despatches-1919",
         "note": "final despatch warning that aeroplanes and tanks remained incapable of effective independent action without infantry and artillery"
+      }
+    ]
+  },
+  {
+    "id": "1914:tech-medicine",
+    "title": "Wartime medicine — triage, blood storage, facial surgery, shell shock and the 1918 influenza",
+    "field": "medicine",
+    "introduced": {
+      "at": "1914-10",
+      "label": "Mobile X-ray cars at the Marne and anti-tetanus serum ordered, September–October 1914"
+    },
+    "summary": "Artillery, [1914 firepower](1914:tech-firepower-1914) and fighting over manured farmland produced soil-contaminated wounds on an unprecedented scale, yet wartime medicine made many formerly fatal injuries survivable.[^macpherson-surgery-1-1922] Across France and Flanders (1914–1918), British hospitals admitted 1,988,969 wounded men, of whom 151,356 died of wounds—over 92 per cent survival among wounded who reached care—while battle deaths outnumbered disease and non-battle deaths by more than sixteen to one.[^mitchell-smith-1931] Staged triage, mobile X-rays, the Thomas splint, stored blood, facial reconstruction and forward psychiatry transformed trauma care before the 1918–1919 influenza pandemic became the war's last killer.[^taubenberger-morens-2006]",
+    "body": "Shell fragments drove mud, clothing and anaerobic bacteria into muscle, triggering lethal tetanus and gas gangrene in August–September 1914.[^macpherson-surgery-1-1922] In October 1914 British orders mandated 500 U.S.A. units of prophylactic anti-tetanic serum for every wounded soldier, and home-hospital tetanus fell from 9 cases per 1,000 wounded in September to 1.4 in December 1914.[^macpherson-surgery-1-1922] Across the whole war on the Western Front, official British estimates contrasted 1,265 actual tetanus deaths with 10,700 projected at the early-war rate—an estimated saving of 9,435 lives, credited chiefly to serum prophylaxis and in part to wound excision.[^macpherson-surgery-1-1922] To manage mass casualties, armies institutionalized *triage* (French *trier*, to sort): French military doctors sorted wounded into three severity categories so surgery focused on urgent, survivable cases.[^nakao-2017] British evacuation ran from aid posts and field ambulances to Casualty Clearing Stations—renamed from Clearing Hospitals in January 1915 and rebuilt on rail sidings as forward operating centres with reception, resuscitation and surgical wards.[^macpherson-surgery-1-1922] [^gray-1919] Primary wound excision, widespread by spring 1917, paired with Carrel–Dakin hypochlorite irrigation, sharply reduced sepsis and enabled primary or delayed wound closure.[^macpherson-surgery-1-1922] [^gray-1919]\n\nForward surgery required locating metal and fractured bone before operating, yet French hospitals began the war with almost no X-ray gear.[^curie-1921] Marie Curie organized an auxiliary service through the *Union des Femmes de France* and *Patronage National des Blessés*, deploying her first radiological car around [Paris](place:paris) during the September 1914 Marne influx.[^curie-1921] Replacing a separate generator set with a dynamo driven by the car's engine halved the generating set's weight and cost much less, so standard vehicles carried X-ray apparatus and darkrooms to forward hospitals.[^curie-1921] Curie personally equipped 18 radiological cars, the *Patronage* established roughly 200 fixed hospital posts, and from 1917 she trained about 150 female radiographers (*manipulatrices*) at the Institut du Radium.[^curie-1921] In 1917–1918 alone, French services examined an estimated 900,000 wounded in 1,100,000 X-ray examinations; Britain likewise fielded mobile X-ray vans from January 1915.[^curie-1921] [^macpherson-surgery-1-1922]\n\nEarly gunshot fractures of the femur carried roughly 80 per cent mortality—nearly 50 per cent at casualty clearing stations—as stretcher transport drove bone ends into vessels and deepened shock.[^gray-1919] Applying the Liverpool orthopaedic principles of Hugh Owen Thomas championed by Major-General Sir Robert Jones, British forces promoted fitting the Thomas knee splint over uniform trousers and boots as far forward as practicable—holding demonstrations at field ambulances and for divisional officers in 1916, then standardizing drill at army schools for divisional medical and ambulance personnel from late 1917.[^macpherson-surgery-2-1922] [^gray-1919] Colonel H. M. W. Gray recorded casualty clearing station mortality dropping to 15.6 per cent across 1,009 femur fractures (with 17.2 per cent amputations) during a spring 1917 battle.[^gray-1919] Across the full 1918 chain—clearing stations (17.5 per cent across 3,141 cases), British base hospitals in France (10.8 per cent across 5,025 cases) and Britain—official surgical returns placed total femur-fracture mortality near 30 per cent, largely driven by multiple wounds.[^macpherson-surgery-2-1922]\n\nTreating haemorrhagic shock forced advances in blood transfusion and storage. Pre-war direct artery-to-vein transfusion was slow and complex; from 1916 Canadian surgeons Edward Archibald (sodium citrate, September 1916) and Lawrence Bruce Robertson (syringe-cannula in the Second Army), joined in 1917 by American teams with paraffined Kimpton-Brown tubes, brought indirect transfusion to clearing-station resuscitation wards, where single units often gave a dozen transfusions daily by 1918.[^macpherson-surgery-1-1922] Typing donors under Moss's four groups identified Group IV (modern Group O) \"universal donors.\"[^macpherson-surgery-1-1922] Applying Peyton Rous and J. R. Turner's cold dextrose–sodium citrate preservation, Captain Oswald Robertson (U.S.A.) brought stored blood to a British Third Army clearing station at Cambrai in November 1917—where [tanks](1914:tech-tank-armour) first attacked en masse.[^macpherson-surgery-1-1922] Held in sawdust-insulated tin-lined iceboxes in dug-outs, the preserved blood was transfused up to 26 days after collection with results matching fresh blood; Captain Kenneth Walker, who used it at forward aid posts and advanced dressing stations, proved it could survive transport by carrying a bottle from [Arras](place:arras) to London without haemolysis, even though simpler fresh transfusion stayed standard in 1918.[^macpherson-surgery-1-1922]\n\nSteel helmets saved men from fatal skull wounds while increasing survivable facial trauma from splinters, sniper fire and petrol or cordite burns.[^macpherson-surgery-2-1922] In January 1916 Major Harold Gillies opened specialist face-and-jaw wards at Cambridge Hospital, Aldershot under Sir W. Arbuthnot Lane, drawing on French-front jaw work by Auguste Charles Valadier and Varaztad Kazanjian.[^gillies-1920] In 1917 the service moved to Queen's Hospital, Sidcup, where British, Canadian, Australian, New Zealand and, from 1918, American surgeons collaborated with dental specialist Captain William Kelsey Fry and Slade Professor Henry Tonks, whose pastel drawings documented reconstruction.[^gillies-1920] [^biernoff-2011] Between 1917 and 1925 Sidcup performed over 11,000 operations on some 5,000 servicemen, combining dental splints and rib-cartilage grafts with Gillies's tube-pedicle flap—rolling a raised skin strip into a closed cylinder to block infection while preserving its blood supply as it moved in stages onto the face.[^biernoff-2011] [^gillies-1920] [^macpherson-surgery-2-1922]\n\nBombardment and exhaustion produced mass psychiatric casualties alongside [poison gas](1914:tech-poison-gas-chemistry) and shell wounds. Breakdowns began during the 1914 retreat from [Mons](place:mons), and by December 1914 Boulogne hospitals evacuated 7 to 10 per cent of officers and 3 to 4 per cent of other ranks to Britain for nervous shock.[^macpherson-diseases-2-1923] In February 1915 Cambridge psychologist Charles Samuel Myers introduced the soldiers' phrase \"shell shock\" in *The Lancet*, initially weighing physical blast concussion before clinicians—including W. H. R. Rivers at Maghull and Craiglockhart—recognized psychological strain as primary.[^linden-jones-2014] Balancing care and discipline, the British Army accepted Myers's 1917 recommendation to restrict \"shell shock,\" tagging cases \"Not Yet Diagnosed (Nervous)\" (N.Y.D.N.) for forward neurological centres created after the Somme by Myers and neurologist Gordon Holmes.[^macpherson-diseases-2-1923] [^linden-jones-2014] Early forward care returned 65 per cent to duty in one major series and 91.4 per cent of 1,030 admissions in November 1917, though incomplete follow-up left relapse rates uncertain.[^macpherson-diseases-2-1923] Official estimates put British nervous casualties near 80,000 (including repeat admissions), with 65,000 veterans still pensioned in early 1921 and 50,000 a year later.[^macpherson-diseases-2-1923]\n\nWartime medicine's gains stopped short of the 1918–1919 H1N1 influenza pandemic, which struck in three waves—spring–summer 1918, a lethal October–November peak and early 1919—with its first large European epidemic occurring in Spain in May 1918.[^macpherson-diseases-1-1922] [^taubenberger-morens-2006] On the Western Front, British First Army alone admitted 36,473 cases to clearing stations between 18 May and 2 July 1918; after notification began on 5 October 1918, British armies in France logged 112,274 admissions and 5,483 deaths through early March 1919 (nearly 5 per cent fatality, peaking at 13,203 admissions week ending 2 November and 878 deaths week ending 9 November) while German forces weakened simultaneously.[^macpherson-diseases-1-1922] Worldwide, roughly one-third of humanity (about 500 million people) fell clinically ill, with case fatality exceeding 2.5 per cent versus under 0.1 per cent in other pandemics.[^taubenberger-morens-2006] Instead of the usual U-shaped age curve, 1918 produced a \"W-shaped\" curve peaking sharply among healthy adults aged 20 to 40—nearly half of all deaths—and killing roughly 50 million people globally, arguably up to 100 million on later reassessments.[^taubenberger-morens-2006]",
+    "links": {
+      "events": [
+        "1914:event-battle-of-the-frontiers",
+        "1914:event-battle-of-the-marne",
+        "1914:event-continuous-front"
+      ],
+      "places": ["place:paris", "place:mons", "place:arras"],
+      "tech": [
+        "1914:tech-firepower-1914",
+        "1914:tech-poison-gas-chemistry",
+        "1914:tech-tank-armour"
+      ]
+    },
+    "sources": [
+      {
+        "source": "source:macpherson-surgery-1-1922",
+        "note": "tetanus prophylaxis, CCS forward surgery, excision, Carrel-Dakin, X-ray vans and blood transfusion including Cambrai"
+      },
+      {
+        "source": "source:macpherson-surgery-2-1922",
+        "note": "Thomas splint forward adoption, 1918 full-chain femur mortality, steel helmets and Sidcup facial surgery"
+      },
+      {
+        "source": "source:mitchell-smith-1931",
+        "note": "BEF France and Flanders hospital admissions, >92% wound survival and battle versus disease deaths"
+      },
+      {
+        "source": "source:nakao-2017",
+        "note": "French etymology of triage (trier) and three-category casualty sorting in the First World War"
+      },
+      {
+        "source": "source:gray-1919",
+        "note": "CCS resuscitation, wound excision, forward Thomas splint technique and spring 1917 femur mortality drop"
+      },
+      {
+        "source": "source:curie-1921",
+        "note": "first Marne radiological car, engine-driven dynamos, 18 cars, ~200 posts, ~150 manipulatrices and 1917–18 totals"
+      },
+      {
+        "source": "source:gillies-1920",
+        "note": "Aldershot (Jan 1916), Valadier and Kazanjian, Sidcup teams, Kelsey Fry, Tonks, cartilage grafts and tube-pedicle flaps"
+      },
+      {
+        "source": "source:biernoff-2011",
+        "note": "Sidcup 1917–1925 totals (>11,000 operations on ~5,000 servicemen) and Henry Tonks's pastel drawings"
+      },
+      {
+        "source": "source:macpherson-diseases-2-1923",
+        "note": "Mons 1914 breakdowns, forward N.Y.D.N. centres, return-to-duty series, 80,000 estimate and pension counts"
+      },
+      {
+        "source": "source:linden-jones-2014",
+        "note": "Myers's Feb 1915 Lancet paper, W. H. R. Rivers at Maghull and Craiglockhart, and 1917 restriction to N.Y.D.N."
+      },
+      {
+        "source": "source:macpherson-diseases-1-1922",
+        "note": "1918–19 influenza waves, May 1918 Spanish outbreak, First Army summer cases and Oct 1918–Mar 1919 BEF totals"
+      },
+      {
+        "source": "source:taubenberger-morens-2006",
+        "note": "H1N1 global scale (~500 million ill), >2.5% case fatality, W-shaped age curve (20–40) and ~50–100 million deaths"
       }
     ]
   },
