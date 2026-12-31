@@ -8,6 +8,7 @@
  * that is one constant for a whole layer, so the opacity is feature state,
  * moved here a frame at a time.
  */
+import { easeInOut } from '../../styles/motion.js';
 import {
   RECEDED_OPACITY,
   RECEDING_SOURCES,
@@ -43,8 +44,6 @@ export interface SpotlightFade {
  * map, and the long frame that costs would otherwise use up the fade unseen.
  */
 const LONGEST_FRAME = 50;
-
-const ease = (t: number) => t * t * (3 - 2 * t);
 
 /** One per style: a new style has none of the last one's feature state. */
 export function createSpotlightFade(map: FadeHost): SpotlightFade {
@@ -84,7 +83,7 @@ export function createSpotlightFade(map: FadeHost): SpotlightFade {
       if (fade.opacity === fade.to) continue;
       fade.elapsed += passed;
       const t = Math.min(1, fade.elapsed / duration);
-      show(id, fade, t < 1 ? fade.from + (fade.to - fade.from) * ease(t) : fade.to);
+      show(id, fade, t < 1 ? fade.from + (fade.to - fade.from) * easeInOut(t) : fade.to);
       if (t < 1) moving = true;
       else if (fade.to === 1) arrived = true;
     }

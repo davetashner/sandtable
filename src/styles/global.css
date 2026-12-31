@@ -25,7 +25,25 @@ body {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Shared surface/panel entrance (sand-neh.4, docs/motion.md): a calm 4px
+   settle with zero overshoot. Components opt in inside
+   `@media (prefers-reduced-motion: no-preference)`. */
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -142,17 +160,11 @@ body {
   line-height: 0;
   text-decoration: none;
   opacity: 1;
-  transition: opacity 0.15s ease;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
 .brand__link:hover {
   opacity: 0.82;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brand__link {
-    transition: none;
-  }
 }
 
 .brand__wordmark {

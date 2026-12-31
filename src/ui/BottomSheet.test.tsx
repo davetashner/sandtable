@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { useMediaQuery } from '../engine/useMediaQuery.js';
+import { useMediaQuery, useReducedMotion } from '../engine/useMediaQuery.js';
+import { REDUCED_MOTION_QUERY } from '../styles/motion.js';
 import { BottomSheet, nextDetent } from './BottomSheet.js';
 
 describe('nextDetent', () => {
@@ -123,6 +124,31 @@ describe('useMediaQuery', () => {
       for (const fn of listeners) fn();
     });
     expect(screen.getByRole('status')).toHaveTextContent('phone');
+    vi.unstubAllGlobals();
+  });
+
+  it('useReducedMotion subscribes to prefers-reduced-motion changes (sand-neh.4)', () => {
+    const listeners = new Set<() => void>();
+    let reduced = false;
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      media: q,
+      get matches() {
+        return q === REDUCED_MOTION_QUERY && reduced;
+      },
+      addEventListener: (_: string, fn: () => void) => listeners.add(fn),
+      removeEventListener: (_: string, fn: () => void) => listeners.delete(fn),
+    }));
+    function Probe() {
+      const value = useReducedMotion();
+      return <output>{value ? 'reduce' : 'normal'}</output>;
+    }
+    render(<Probe />);
+    expect(screen.getByRole('status')).toHaveTextContent('normal');
+    reduced = true;
+    act(() => {
+      for (const fn of listeners) fn();
+    });
+    expect(screen.getByRole('status')).toHaveTextContent('reduce');
     vi.unstubAllGlobals();
   });
 });

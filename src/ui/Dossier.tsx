@@ -10,12 +10,14 @@
  * home for cards — tech, science, documents, decision points, causal chains
  * — which will mount here as modes rather than as new panels.
  */
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { withFootnotes } from '../engine/beats.js';
 import type { Spans } from '../engine/spans.js';
 import { useBeatPosition } from '../engine/useActiveBeat.js';
+import { useReducedMotion } from '../engine/useMediaQuery.js';
 import { BIBLIOGRAPHY_CARD } from '../engine/bibliography.js';
 import type { Branch, NarrativeBeat, Source, Vignette } from '../packs/schema/index.js';
+import { MOTION } from '../styles/motion.js';
 import { VignetteView } from './VignetteView.js';
 import './card.css';
 import { DiagramFigure } from './DiagramFigure.js';
@@ -101,19 +103,31 @@ export function Dossier({
   const heroSubject = hero && label ? subjectOf(hero, label) : undefined;
   const diagram = beat?.diagram && resolveDiagram ? resolveDiagram(beat.diagram.file) : undefined;
 
-  // Fade on beat change.
-  const [shown, setShown] = useState(beat?.id);
+  // Fade on beat change; skipped under prefers-reduced-motion (sand-neh.4).
+  const reduced = useReducedMotion();
+  const prevBeat = useRef(beat?.id);
   const [entering, setEntering] = useState(false);
   useEffect(() => {
-    if (beat?.id === shown) return;
-    setShown(beat?.id);
+    if (beat?.id === prevBeat.current) {
+      if (reduced) setEntering(false);
+      return;
+    }
+    prevBeat.current = beat?.id;
+    if (reduced) {
+      setEntering(false);
+      return;
+    }
     setEntering(true);
-    const t = window.setTimeout(() => setEntering(false), 260);
+    const t = window.setTimeout(() => setEntering(false), MOTION.duration.base);
     return () => window.clearTimeout(t);
-  }, [beat?.id, shown]);
+  }, [beat?.id, reduced]);
 
   return (
-    <aside className="dossier" aria-label="Dossier" data-entering={entering || undefined}>
+    <aside
+      className="dossier"
+      aria-label="Dossier"
+      data-entering={entering && !reduced ? true : undefined}
+    >
       <header className="dossier__head">
         <p className="dossier__eyebrow">
           {packTitle ? <span className="dossier__pack">{packTitle}</span> : null}

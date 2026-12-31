@@ -1,8 +1,12 @@
 # src/ui
 
 React components for the three surfaces (map chrome, dossier, timeline) and
-the controls — built from the design tokens in `src/styles/tokens.css` and the
-component library story (`sand-neh.3`). No literal colours or typefaces here.
+the controls — built from the design tokens in `src/styles/tokens.css`, the
+motion tokens in `src/styles/motion.ts` (`docs/motion.md`, `sand-neh.4`), and
+the component library story (`sand-neh.3`). No literal colours, typefaces,
+durations, or easings here: panel entrances opt in to `@keyframes panel-enter`
+inside `@media (prefers-reduced-motion: no-preference)`, and JS motion reads
+`MOTION` / `useReducedMotion()`.
 
 Photographs are `MediaFigure` (a plate: the picture with its caption and
 credit), `PortraitChip` (a face at name size) and `MediaLightbox` (the same

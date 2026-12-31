@@ -92,9 +92,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .entity-link,
   .portrait-name {
-    transition: none;
+    transform: translate(-50%, 0);
   }
 }
 

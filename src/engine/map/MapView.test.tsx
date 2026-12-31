@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
+import { easeInOut, MOTION } from '../../styles/motion.js';
 
 // jsdom has no WebGL: stub maplibre, keep the rest real.
 const maps: FakeMap[] = [];
@@ -324,7 +325,13 @@ describe('<MapView>', () => {
 
     ref.current!.flyTo({ center: [2.35, 48.86], zoom: 9 });
     expect(map.flyTo).toHaveBeenCalledWith(
-      expect.objectContaining({ center: [2.35, 48.86], zoom: 9 }),
+      expect.objectContaining({
+        center: [2.35, 48.86],
+        zoom: 9,
+        duration: MOTION.duration.camera,
+        curve: MOTION.cameraCurve,
+        easing: easeInOut,
+      }),
     );
     ref.current!.flyTo({ zoom: 5, duration: 0 });
     expect(map.jumpTo).toHaveBeenCalled();
@@ -334,7 +341,20 @@ describe('<MapView>', () => {
         [0, 47],
         [9, 52],
       ],
-      expect.objectContaining({ padding: 40 }),
+      expect.objectContaining({
+        padding: 40,
+        duration: MOTION.duration.camera,
+        curve: MOTION.cameraCurve,
+        easing: easeInOut,
+      }),
+    );
+    ref.current!.fitRegion([0, 47, 9, 52], { duration: 0 });
+    expect(map.fitBounds).toHaveBeenLastCalledWith(
+      [
+        [0, 47],
+        [9, 52],
+      ],
+      expect.not.objectContaining({ curve: expect.anything(), easing: expect.anything() }),
     );
   });
 
@@ -453,6 +473,10 @@ describe('<MapView>', () => {
       expect(map.fitBounds).toHaveBeenCalledWith(
         expect.anything(),
         expect.objectContaining({ duration: 0 }),
+      );
+      expect(map.fitBounds).not.toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({ curve: expect.anything() }),
       );
       delete (window as { matchMedia?: unknown }).matchMedia;
     });

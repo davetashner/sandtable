@@ -290,6 +290,29 @@
   line-height: var(--lh-tight);
 }
 
+.tokens__motion {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.tokens__motion li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--space-1);
+}
+
+.tokens__motion-role {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
 .tokens__token {
   flex: none;
   color: var(--brass);

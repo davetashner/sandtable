@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClockProvider } from '../engine/ClockContext.js';
 import { resetTokenColors } from '../engine/layers/colors.js';
 import type { PackLayer } from '../engine/layers/pack-layers.js';
+import { MOTION, REDUCED_MOTION_QUERY } from '../styles/motion.js';
 import type {
   Branch,
   Camera,
@@ -331,6 +332,52 @@ describe('<MapSurface>', () => {
         .features.map((f) => f.properties['text']);
       expect(labels).toContain('Honolulu');
       expect(labels).not.toContain('London');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('pulses a highlighted entity for MOTION.pulseCount cycles and skips the pulse under reduced motion (sand-neh.4)', () => {
+    const place = {
+      id: 'place:honolulu',
+      name: 'Honolulu',
+      kind: 'city',
+      lngLat: [-157.86, 21.31],
+    } as unknown as Place;
+    const frames: FrameRequestCallback[] = [];
+    let reduced = false;
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => frames.push(cb));
+    vi.stubGlobal('cancelAnimationFrame', vi.fn());
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: q === REDUCED_MOTION_QUERY && reduced,
+      media: q,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    const hasPulse = () => drawn.some((l) => l.id === 'highlight-pulse');
+    try {
+      const { unmount } = render(
+        surface({ places: [place], highlightedEntityId: 'place:honolulu' }),
+      );
+      act(() => {
+        frames.shift()!(0);
+      });
+      expect(hasPulse()).toBe(true);
+      act(() => {
+        frames.shift()!(MOTION.duration.pulse * 0.5);
+      });
+      expect(hasPulse()).toBe(true);
+      act(() => {
+        frames.shift()!(MOTION.duration.pulse * MOTION.pulseCount);
+      });
+      expect(hasPulse()).toBe(false);
+      expect(frames).toHaveLength(0);
+      unmount();
+
+      reduced = true;
+      render(surface({ places: [place], highlightedEntityId: 'place:honolulu' }));
+      expect(frames).toHaveLength(0);
+      expect(hasPulse()).toBe(false);
     } finally {
       vi.unstubAllGlobals();
     }

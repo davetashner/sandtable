@@ -280,9 +280,3 @@
     padding: var(--space-4);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .atlas__era {
-    transition: none;
-  }
-}

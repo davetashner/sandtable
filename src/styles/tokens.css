@@ -55,8 +55,12 @@
   --radius-pill: 999px;
   --dur-fast: 120ms;
   --dur-base: 260ms;
+  --dur-stagger: 70ms;
+  --dur-pulse: 700ms;
   --dur-camera: 1400ms;
+  --dur-camera-narrated: 2400ms;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
 }
 
 @media (prefers-color-scheme: dark) {

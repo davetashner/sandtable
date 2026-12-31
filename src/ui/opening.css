@@ -49,7 +49,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .opening__line {
     animation: opening-line var(--dur-base) var(--ease-out) backwards;
-    animation-delay: calc(var(--line, 0) * 70ms);
+    animation-delay: calc(var(--line, 0) * var(--dur-stagger));
   }
 }
 

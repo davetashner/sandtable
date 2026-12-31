@@ -6,7 +6,8 @@ slate blue for the other; Fraunces for display, IBM Plex Sans for reading,
 IBM Plex Mono for the instrument panel (dates, counters, eyebrows). The
 design-system epic is `sand-neh`; this page is the token reference
 (`sand-neh.1`). The information architecture is ADR 0006 (`sand-neh.5`); the
-map style is `sand-neh.2`; components are `sand-neh.3`; motion is `sand-neh.4`.
+map style is `sand-neh.2`; components are `sand-neh.3`; the motion language is
+[`docs/motion.md`](motion.md) (`sand-neh.4`).
 
 ## Where tokens live
 
@@ -105,10 +106,16 @@ Plex Sans 400–600, Plex Mono 400–600) with system fallbacks.
   `--space-4` 16 · `--space-5` 24 · `--space-6` 32.
 - Radii: `--radius` 10px (surfaces), `--radius-sm` 8px (controls),
   `--radius-pill` (chips, toggles). Shadow: `--shadow` per theme.
-- Motion: `--dur-fast` 120ms (hover), `--dur-base` 260ms (panel transitions),
-  `--dur-camera` 1400ms (map flights); `--ease-out`. Everything animated must
-  honour `prefers-reduced-motion` (the global reset zeroes durations; a map
-  flight is not a duration, so `MapView` checks the query itself and jumps).
+- Motion: `--dur-fast` 120ms (hover, popovers), `--dur-base` 260ms (panel
+  entrances, bottom-sheet detents, spotlight crossfade, photo tone),
+  `--dur-stagger` 70ms (opening headline lines), `--dur-pulse` 700ms (finite
+  two-pulse highlight beacon), `--dur-camera` 1400ms (map flights),
+  `--dur-camera-narrated` 2400ms (narrated choreography); `--ease-out` and
+  `--ease-in-out`. Defined once in `src/styles/motion.ts` and specified in
+  [`docs/motion.md`](motion.md) (`sand-neh.4`). Everything animated must honour
+  `prefers-reduced-motion` (entrance animations are opt-in under
+  `no-preference`, the global reset zeroes durations and delays, and WebGL /
+  JS motion reads `prefersReducedMotion()` or `useReducedMotion()`).
 - Targets: **nothing a reader operates is under 24×24px**, and the exceptions
   are the two WCAG names by name — a link inside a sentence, a footnote
   reference on one. `docs/accessibility.md` has the measurements and the

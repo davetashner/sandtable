@@ -118,6 +118,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .vignette {
-    animation: dossier-enter var(--dur-base) var(--ease-out);
+    animation: panel-enter var(--dur-base) var(--ease-out);
   }
 }

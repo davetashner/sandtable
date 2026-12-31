@@ -14,7 +14,12 @@
   scrollbar-gutter: stable;
   -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--card-fade)), transparent);
   mask-image: linear-gradient(180deg, #000 calc(100% - var(--card-fade)), transparent);
-  animation: dossier-enter var(--dur-base) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: panel-enter var(--dur-base) var(--ease-out);
+  }
 }
 
 /* Sticky top bar so Back and Close stay reachable while scrolling long cards

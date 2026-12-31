@@ -3,7 +3,7 @@ import { useViewStateControls } from '../../engine/ClockContext.js';
 import { movementSourceFor } from '../../engine/focus.js';
 import type { PortraitSource } from '../../engine/layers/portrait-icons.js';
 import { useActiveBeat } from '../../engine/useActiveBeat.js';
-import { useMediaQuery } from '../../engine/useMediaQuery.js';
+import { useReducedMotion } from '../../engine/useMediaQuery.js';
 import { largestSrc, portraitFor } from '../../packs/media-index.js';
 import type { Tally } from '../../packs/schema/index.js';
 import { packIndex, seed } from '../../packs/seed.js';
@@ -62,7 +62,7 @@ export function MapSection() {
   const { pos } = useTour();
   const setCard = controls?.setCard;
   const opening = useOpening();
-  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const reduced = useReducedMotion();
   const hypothetical = branch.kind === 'counterfactual';
   // A tour step may frame something closer than the region fit (sand-1l0.14);
   // before either, the opening settles the map on what the premise is about

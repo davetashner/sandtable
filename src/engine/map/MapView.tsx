@@ -34,6 +34,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
+import { easeInOut, MOTION, motionDuration } from '../../styles/motion.js';
 import type { BBox, Camera, MapProjection } from '../../packs/schema/index.js';
 import { unwrapEast } from '../geo.js';
 import {
@@ -51,18 +52,6 @@ import { BASEMAP_SOURCE, buildStyle, type MapTheme } from './style.js';
 import { useMapTheme } from './useMapTheme.js';
 import './map.css';
 import { mark } from '../perf.js';
-
-/**
- * A camera flight is motion, and the reader who asked for less of it means
- * this as much as a CSS transition (sand-pmz.4). The global reduced-motion
- * reset in `global.css` cannot reach a WebGL camera, so the handle checks for
- * itself and jumps instead of flying. Read at call time, not at mount, so the
- * setting takes effect the moment it is changed.
- */
-const reducedMotion = () =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** What a focused map canvas is called, and what its keys do. */
 const CANVAS_LABEL = 'Map — pan with the arrow keys, zoom with plus and minus';
@@ -224,8 +213,9 @@ export function MapView({
           ...(t.pitch !== undefined ? { pitch: t.pitch } : {}),
           essential: true,
         };
-        if (t.duration === 0 || reducedMotion()) map.jumpTo(opts);
-        else map.flyTo({ ...opts, duration: t.duration ?? 1400, curve: 1.3 });
+        const duration = motionDuration(t.duration ?? MOTION.duration.camera);
+        if (duration === 0) map.jumpTo(opts);
+        else map.flyTo({ ...opts, duration, curve: MOTION.cameraCurve, easing: easeInOut });
       },
       fitRegion(region, o = {}) {
         const map = mapRef.current;
@@ -242,9 +232,11 @@ export function MapView({
           [region[0], region[1]],
           [unwrapEast(region), region[3]],
         ];
+        const duration = motionDuration(o.duration ?? MOTION.duration.camera);
         map.fitBounds(bounds, {
           padding: o.padding ?? 40,
-          duration: reducedMotion() ? 0 : (o.duration ?? 1400),
+          duration,
+          ...(duration > 0 ? { curve: MOTION.cameraCurve, easing: easeInOut } : {}),
           maxZoom: o.maxZoom ?? 12,
           essential: true,
         });
@@ -457,7 +449,7 @@ export function MapView({
     const map = mapRef.current;
     if (!map || !styleUp.current) return;
     fadeRef.current ??= createSpotlightFade(map);
-    fadeRef.current.draw(layers, reducedMotion() ? 0 : SPOTLIGHT_MS);
+    fadeRef.current.draw(layers, motionDuration(SPOTLIGHT_MS));
   }, [styleEpoch, layers]);
 
   return (

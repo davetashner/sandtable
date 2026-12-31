@@ -53,10 +53,18 @@ button.portrait-chip__face:hover,
 button.portrait-chip__face:focus-visible,
 a.portrait-chip__face:hover,
 a.portrait-chip__face:focus-visible {
-  transform: scale(1.08);
   box-shadow:
     0 0 0 2px var(--panel),
     0 0 0 4px var(--brass);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button.portrait-chip__face:hover,
+  button.portrait-chip__face:focus-visible,
+  a.portrait-chip__face:hover,
+  a.portrait-chip__face:focus-visible {
+    transform: scale(1.08);
+  }
 }
 
 /* The brass ring is also what a selected chip wears, so focus keeps the
@@ -71,12 +79,6 @@ a.portrait-chip__face:focus-visible {
   box-shadow:
     0 0 0 2px var(--panel),
     0 0 0 4px var(--brass);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portrait-chip__face {
-    transition: none;
-  }
 }
 
 /* The at-rest tone (ADR 0012), on the same terms as a figure's: only where a

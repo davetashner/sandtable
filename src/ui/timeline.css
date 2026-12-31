@@ -332,6 +332,12 @@
   box-shadow: var(--shadow);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .timeline__cluster-popover {
+    animation: panel-enter var(--dur-fast) var(--ease-out);
+  }
+}
+
 .timeline__cluster-head {
   margin: 0 0 var(--space-1);
   padding: 0 4px var(--space-1);

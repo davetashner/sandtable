@@ -35,7 +35,8 @@ import {
   type SpotlightLinks,
 } from '../engine/layers/spotlight.js';
 import { layerOn } from '../engine/url-state.js';
-import { useMediaQuery } from '../engine/useMediaQuery.js';
+import { useReducedMotion } from '../engine/useMediaQuery.js';
+import { easeOut, MOTION } from '../styles/motion.js';
 import {
   DEFAULT_PLACE_KINDS,
   buildPlacesLayers,
@@ -169,9 +170,9 @@ export interface MapSurfaceProps extends ChoreographyInput {
 export type Framing = { camera: Camera } | { region: BBox };
 export type MapFrame = Framing & { key: string };
 
-/** One pulse of the highlight, and how many it makes before it holds still. */
-const PULSE_MS = 700;
-const PULSES = 2;
+/** One pulse of the highlight, and how many it makes before it holds still (`src/styles/motion.ts`). */
+const PULSE_MS = MOTION.duration.pulse;
+const PULSES = MOTION.pulseCount;
 
 /** Screen projection, or nothing while the map has not been drawn yet. */
 type Project = (lngLat: [number, number]) => [number, number] | null;
@@ -640,7 +641,7 @@ function useSpotlight(
  * the ring and no pulse.
  */
 function usePulse(key: string | undefined): number | undefined {
-  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const reduced = useReducedMotion();
   const [pulse, setPulse] = useState<number | undefined>(undefined);
   useEffect(() => {
     if (key === undefined || reduced) return;
@@ -652,7 +653,7 @@ function usePulse(key: string | undefined): number | undefined {
         setPulse(undefined);
         return;
       }
-      setPulse(t % 1);
+      setPulse(easeOut(t % 1));
       raf = requestAnimationFrame(step);
     });
     return () => {

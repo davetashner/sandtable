@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import type { MapCue } from '../../packs/schema/index.js';
+import { MOTION } from '../../styles/motion.js';
 import { NarrationContext, createNarrationChannel } from '../narration-context.js';
 import {
   cameraAt,
@@ -67,7 +68,10 @@ describe('useMapChoreography', () => {
   it('follows the voice, and a seek either way', () => {
     const { now, at } = setup();
     at(3);
-    expect(now()).toMatchObject({ camera: { center: [1, 30], key: '0' }, highlight: 'place:a' });
+    expect(now()).toMatchObject({
+      camera: { center: [1, 30], duration: MOTION.duration.cameraNarrated, key: '0' },
+      highlight: 'place:a',
+    });
     at(25);
     expect(now()).toMatchObject({ camera: { center: [2, 30], key: '2' }, highlight: undefined });
     at(11);

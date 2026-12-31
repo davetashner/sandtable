@@ -32,6 +32,12 @@
   pointer-events: auto;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .map-card {
+    animation: panel-enter var(--dur-fast) var(--ease-out);
+  }
+}
+
 .map-card p,
 .map-card ul {
   margin: 0;
