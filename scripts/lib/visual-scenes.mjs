@@ -281,6 +281,14 @@ export async function stubAssets(ctx) {
   });
 }
 
+function normalizeOrigin(value) {
+  try {
+    return new URL(value).origin;
+  } catch {
+    return value;
+  }
+}
+
 /**
  * Tracks whether the app's self-hosted webfonts (`/fonts/fonts.css` and
  * `/fonts/*.woff2`) actually arrived and loaded with HTTP 200 (`sand-pmz.2.7`,
@@ -290,19 +298,28 @@ export async function stubAssets(ctx) {
  * external font egress and the macOS/Linux fallback-font discrepancy
  * documented in `sand-pmz.2.7`; verifying that both the stylesheet and woff2
  * binaries arrive with non-empty 2xx responses guarantees typography is truly
- * audited rather than silently falling back to system fonts.
+ * audited rather than silently falling back to system fonts. Every failed
+ * `/fonts/*` request (including `requestfailed` aborts) increments `bad` and,
+ * when `details` is provided, records its HTTP status or `req.failure()` error
+ * text and path (`sand-za6`).
  */
-export function watchFontHealth(page, origin, health) {
+export function watchFontHealth(page, origin, health, opts = {}) {
+  const { details = null } = opts;
+  const ownOrigin = normalizeOrigin(origin);
   const fontPath = (url) => {
     try {
       const u = new URL(url);
-      if (u.origin !== origin || !u.pathname.startsWith('/fonts/')) return null;
+      if (u.origin !== ownOrigin || !u.pathname.startsWith('/fonts/')) return null;
       return u.pathname;
     } catch {
       return null;
     }
   };
   const bump = (key) => health.set(key, (health.get(key) ?? 0) + 1);
+  const recordFailure = (reason) => {
+    if (!details) return;
+    details.set(reason, (details.get(reason) ?? 0) + 1);
+  };
 
   page.on('requestfinished', async (req) => {
     const p = fontPath(req.url());
@@ -316,13 +333,21 @@ export function watchFontHealth(page, origin, health) {
       if (ok) {
         if (/\.css$/i.test(p)) bump('css');
         if (/\.woff2$/i.test(p)) bump('woff2');
+      } else {
+        const status = res ? `HTTP ${res.status()}` : 'no response';
+        const size = lenHeader !== undefined ? `, ${lenHeader}B` : '';
+        recordFailure(`requestfinished (${status}${size}) ${p}`);
       }
     } catch {
       /* unreadable after navigation is not a failure */
     }
   });
   page.on('requestfailed', (req) => {
-    if (fontPath(req.url())) bump('bad');
+    const p = fontPath(req.url());
+    if (!p) return;
+    const failure = req.failure();
+    bump('bad');
+    recordFailure(`requestfailed (${failure?.errorText ?? 'unknown'}) ${p}`);
   });
 }
 
@@ -331,27 +356,49 @@ export function watchFontHealth(page, origin, health) {
  * hermeticity is verified on every run rather than asserted in a document
  * (`sand-pmz.2.7`, tightened to zero external origins in `sand-4ft.1`).
  *
- * No external origin is stubbed or exempted: fonts, sprites, and glyphs are
- * self-hosted, so any external request is a genuine leak.
+ * No external origin is stubbed or exempted: fonts (`/fonts/*`), sprites
+ * (`/map/sprites/*`), and glyphs (`pack-glyphs://`) are all self-hosted, so
+ * navigation-aborted sprite fetches stay same-origin and never enter this
+ * watcher, while any external request (finished with `serverAddr()` or failed,
+ * including `net::ERR_ABORTED`) counts as a leak. When `details` is provided,
+ * each counted leak records its `requestfinished` status or
+ * `req.failure().errorText` and URL (`sand-za6`).
  */
-export function watchForLeaks(page, origin, into) {
+export function watchForLeaks(page, origin, into, opts = {}) {
+  const { details = null } = opts;
+  const ownOrigin = normalizeOrigin(origin);
   const foreign = (url) => {
-    if (!url || url.startsWith(origin) || url.startsWith('data:') || url.startsWith('blob:'))
-      return null;
+    if (!url || url.startsWith('data:') || url.startsWith('blob:')) return null;
     try {
-      return new URL(url).origin;
+      const parsed = new URL(url);
+      if (parsed.protocol === 'data:' || parsed.protocol === 'blob:') return null;
+      if (parsed.origin === ownOrigin) return null;
+      return parsed.origin;
     } catch {
       return null;
     }
   };
-  const count = (key) => into.set(key, (into.get(key) ?? 0) + 1);
+  const recordLeak = (key, reason) => {
+    into.set(key, (into.get(key) ?? 0) + 1);
+    if (!details) return;
+    let byReason = details.get(key);
+    if (!byReason) {
+      byReason = new Map();
+      details.set(key, byReason);
+    }
+    byReason.set(reason, (byReason.get(reason) ?? 0) + 1);
+  };
 
   page.on('requestfinished', async (req) => {
     const key = foreign(req.url());
     if (!key) return;
     try {
       const res = await req.response();
-      if (res && (await res.serverAddr())) count(key);
+      const addr = res ? await res.serverAddr() : null;
+      if (addr) {
+        const host = addr.ipAddress ? `, ${addr.ipAddress}` : '';
+        recordLeak(key, `requestfinished (HTTP ${res.status()}${host}) ${req.url()}`);
+      }
     } catch {
       /* a response that cannot be read is not evidence of a network hop */
     }
@@ -359,7 +406,8 @@ export function watchForLeaks(page, origin, into) {
   page.on('requestfailed', (req) => {
     const key = foreign(req.url());
     if (!key) return;
-    count(key);
+    const failure = req.failure();
+    recordLeak(key, `requestfailed (${failure?.errorText ?? 'unknown'}) ${req.url()}`);
   });
 }
 
@@ -408,14 +456,23 @@ const PROBE_INIT = () => {
 export const PROBE = () => window.__sandtableMap ?? null;
 
 /** A context with the console wired up and, optionally, `/assets/*` stubbed. */
-async function newContext(browser, viewport, scheme, stub, base, leaks, fontHealth) {
+async function newContext(
+  browser,
+  viewport,
+  scheme,
+  stub,
+  base,
+  leaks,
+  fontHealth,
+  { leakDetails = null, fontFailures = null } = {},
+) {
   const ctx = await browser.newContext({ viewport, colorScheme: scheme, deviceScaleFactor: 1 });
   await ctx.addInitScript(PROBE_INIT);
   if (stub) await stubAssets(ctx);
   const page = await ctx.newPage();
   const origin = new URL(base).origin;
-  if (leaks) watchForLeaks(page, origin, leaks);
-  if (fontHealth) watchFontHealth(page, origin, fontHealth);
+  if (leaks) watchForLeaks(page, origin, leaks, { details: leakDetails });
+  if (fontHealth) watchFontHealth(page, origin, fontHealth, { details: fontFailures });
   const errs = [];
   page.on('console', (m) => m.type() === 'error' && errs.push(m.text().slice(0, 200)));
   page.on('pageerror', (e) => errs.push('PAGEERROR ' + String(e).slice(0, 200)));
@@ -437,7 +494,8 @@ function record(errs, problems, stub, probe) {
  * scene, long settles, a screenshot of each. What a human reviews.
  */
 async function walkFaithful(browser, vpName, viewport, scheme, opts) {
-  const { base, scenes, settleMs, shots, stub, leaks, fontHealth } = opts;
+  const { base, scenes, settleMs, shots, stub, leaks, leakDetails, fontHealth, fontFailures } =
+    opts;
   const out = {};
   const { ctx, page, errs } = await newContext(
     browser,
@@ -447,6 +505,7 @@ async function walkFaithful(browser, vpName, viewport, scheme, opts) {
     base,
     leaks,
     fontHealth,
+    { leakDetails, fontFailures },
   );
   for (const [name, qs] of scenes) {
     const key = `${name}__${vpName}__${scheme}`;
@@ -561,7 +620,18 @@ async function settleResize(page) {
  * and it names one more cell than it strictly should while doing it.
  */
 async function walkMatrix(browser, scenes, unordered, opts) {
-  const { base, schemes, settleMs, shots, stub, timings, leaks, fontHealth } = opts;
+  const {
+    base,
+    schemes,
+    settleMs,
+    shots,
+    stub,
+    timings,
+    leaks,
+    leakDetails,
+    fontHealth,
+    fontFailures,
+  } = opts;
   const out = {};
   const viewports = [...unordered].sort((a, b) => a[1].width - b[1].width);
   const [[, firstViewport]] = viewports;
@@ -573,6 +643,7 @@ async function walkMatrix(browser, scenes, unordered, opts) {
     base,
     leaks,
     fontHealth,
+    { leakDetails, fontFailures },
   );
   for (const [name, qs] of scenes) {
     errs.length = 0;
@@ -689,7 +760,10 @@ const SHELL_COLLISIONS = () => {
  * cue on its way to the page. Each size is measured at rest and again with the
  * player's error message showing, which is the player at its tallest.
  */
-export async function walkNarrated(browser, { base, stub, leaks, fontHealth, shots }) {
+export async function walkNarrated(
+  browser,
+  { base, stub, leaks, leakDetails = null, fontHealth, fontFailures = null, shots },
+) {
   const out = {};
   const [, first] = NARRATED_VIEWPORTS[0];
   const { ctx, page, errs } = await newContext(
@@ -700,6 +774,7 @@ export async function walkNarrated(browser, { base, stub, leaks, fontHealth, sho
     base,
     leaks,
     fontHealth,
+    { leakDetails, fontFailures },
   );
   await ctx.route('**/pack/*.json', async (route) => {
     const response = await route.fetch();
@@ -790,7 +865,9 @@ export async function walk(browser, opts = {}) {
   if (shots) mkdirSync(shots, { recursive: true });
   // One map for the whole walk: origin -> how many requests left for it.
   const leaks = opts.leaks ?? null;
+  const leakDetails = opts.leakDetails ?? null;
   const fontHealth = opts.fontHealth ?? null;
+  const fontFailures = opts.fontFailures ?? null;
   const shared = {
     base,
     scenes,
@@ -801,7 +878,9 @@ export async function walk(browser, opts = {}) {
     stub,
     timings,
     leaks,
+    leakDetails,
     fontHealth,
+    fontFailures,
   };
 
   // The matrix walk shards by scene and covers every viewport off one load;
@@ -875,7 +954,9 @@ export async function auditInteractiveStates(browser, opts = {}) {
     base = 'http://localhost:4174',
     stub = false,
     leaks = null,
+    leakDetails = null,
     fontHealth = null,
+    fontFailures = null,
     settleMs = 1200,
     shots = null,
     viewports = INTERACTIVE_VIEWPORTS,
@@ -890,6 +971,7 @@ export async function auditInteractiveStates(browser, opts = {}) {
     base,
     leaks,
     fontHealth,
+    { leakDetails, fontFailures },
   );
   try {
     for (const [scene, qs, only] of CHAPTER_INDEX_SCENES) {
@@ -1214,7 +1296,9 @@ export async function auditGlobeInteractions(browser, opts = {}) {
     base = 'http://localhost:4174',
     stub = true,
     leaks = null,
+    leakDetails = null,
     fontHealth = null,
+    fontFailures = null,
     settleMs = 1200,
     shots = null,
   } = opts;
@@ -1228,6 +1312,7 @@ export async function auditGlobeInteractions(browser, opts = {}) {
     base,
     leaks,
     fontHealth,
+    { leakDetails, fontFailures },
   );
   // With the twins the spotlight draws receded features in (sand-4ft.3).
   const SELECTABLE = ['tally-markers', 'movement-tokens', 'commander-rings'].flatMap((id) => [
