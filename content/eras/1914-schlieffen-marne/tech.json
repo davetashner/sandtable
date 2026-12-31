@@ -66,6 +66,7 @@
     },
     "summary": "Unarmed observation aeroplanes — a few dozen on each side — gave the 1914 commanders a view the 1870 generals never had. British and French aviators reported Kluck's columns turning south-east across the front of Paris, Gallieni and Joffre acted on it, and the counterstroke on the Ourcq followed; in the East, German aircraft had already helped find the Russian armies before Tannenberg.",
     "body": "The aeroplane of August 1914 carried no weapon and, usually, no wireless; the observer came home and reported. It was enough. Royal Flying Corps pilots watching the German 1st Army from 31 August saw the columns marching south-east instead of toward Paris; French aviators confirmed it on 3 September, and Gallieni, Military Governor of Paris, used the reports to press Joffre for the attack that opened the Marne on the 5th.[^herwig-2009] Reconnaissance cut the other way too: Bülow's and Kluck's own aviators reported the gap between their armies filling with the BEF and the French 5th Army on 8–9 September, which is part of what Hentsch and Bülow were reacting to.[^herwig-2009] In East Prussia, German aircraft and the uncoded Russian wireless together told Hindenburg's staff where Samsonov's army was — the other side of the same revolution.[^strachan-2001] By 1915 the observer's camera and the wireless set would turn the reconnaissance flight into the map the artillery fought from.",
+    "counter": "1914:tech-aircraft-evolution",
     "links": {
       "events": ["1914:event-kluck-wheels-south-east", "1914:event-battle-of-the-marne"],
       "battles": ["1914:marne"],
@@ -74,7 +75,8 @@
         "person:joffre-joseph",
         "person:kluck-alexander-von",
         "person:hentsch-richard"
-      ]
+      ],
+      "tech": ["1914:tech-aircraft-evolution"]
     },
     "sources": [
       {
@@ -302,6 +304,66 @@
       {
         "source": "source:lupfer-1981",
         "note": "the German side of Cambrai as doctrine: the counter-attack ten days after the British surprise attack, the lessons drawn from it that winter, and anti-tank defence becoming 'of particular importance in light of the Cambrai experience'. A staff-college study written to draw lessons for the US Army; its operational judgements are conventional."
+      }
+    ]
+  },
+  {
+    "id": "1914:tech-aircraft-evolution",
+    "title": "Aircraft evolution — fighters, photo-mapping and the first strategic bombing",
+    "field": "aviation",
+    "introduced": {
+      "at": "1914-09-04",
+      "label": "Sir David Henderson requests armed fighting aeroplanes, 4 September 1914"
+    },
+    "summary": "In August 1914 aeroplanes flew unarmed on [reconnaissance](1914:tech-aerial-reconnaissance), returning home to report what their crews had seen. Within weeks, encounters in the air drove commanders to demand weapons: on 4 September 1914 Sir David Henderson wired London from Royal Flying Corps headquarters asking for \"efficient fighting machines\" able to carry machine guns.[^raleigh-1922] Once the Western Front froze into continuous trenches, both sides had to conduct reconnaissance, artillery observation and photographic mapping directly over defended enemy lines.[^neumann-1921] Between 1915 and 1918 military aviation divided into specialized fighters, observation aircraft, armoured ground-attack machines and long-range bombers, turning air superiority into a precondition for major offensives and opening the first sustained strategic bombing campaign against a capital city.[^jones-1928] [^jones-1935]",
+    "body": "Trench warfare ended cavalry scouting around open flanks and made aircraft the primary eyes of the artillery.[^neumann-1921] Early observers dropped written messages or fired signal flares; from 1915 British squadrons paired airborne wireless sets with squared maps and the \"clock code,\" taking each target as the centre of concentric rings from 10 to 500 yards with twelve o'clock at true north so observers could tap fall-of-shot corrections straight to the guns.[^raleigh-1922] [^jones-1928] Aerial photography matured alongside wireless ranging. In February 1915 British Nos. 2 and 3 Squadrons photographed the German trench system before Neuve-Chapelle to a depth of 700 to 1,500 yards, tracing the exposures onto 1:8,000 maps that governed both the infantry assault plan and the artillery orders.[^jones-1928] Observers at first held their cameras by hand, but mapping required truly vertical photographs, and cameras mounted on the aeroplane soon replaced hand-held ones while continuing to expose photographic plates.[^jones-1928] Both air services stitched overlapping vertical exposures into continuous photo-mosaics read for hidden batteries, mortar emplacements, buried cable trenches, wire belts and supply tracks.[^jones-1928] [^neumann-1921] Royal Flying Corps headquarters compiled statistics for the Battle of the Somme covering 1 July to 17 November 1916 and all of its squadrons on the Western Front, not only those over the battlefield: they took 19,000 photographs, made 420,000 prints and registered 8,612 artillery targets from the air, supported by 306 wireless-equipped aeroplanes and 542 ground stations.[^jones-1928]\n\nBecause artillery spotting and photographic mapping proved vital to ground operations, each side set out to clear the other's observers from the sky.[^jones-1928] [^neumann-1921] Early air combat relied on rifles, pistols and flexible mounts kept clear of the propeller until the summer of 1915, when German front-line units began receiving Anthony Fokker's single-seater monoplane fitted with a mechanical synchronizing gear—commonly termed an interrupter gear, though its engine-driven cam and push-rods positively fired the fixed machine gun whenever the revolving blades stood clear.[^jones-1928] The pilot aimed his whole aeroplane along the line of flight and maintained steady fire without changing ammunition drums.[^jones-1928] Met in numbers from October 1915, Fokker monoplanes dived from height onto slower Allied two-seaters such as the B.E.2c, triggering what became known as the Fokker scourge.[^jones-1928] On 14 January 1916 Royal Flying Corps headquarters responded with an order mandating formation flying: every reconnaissance aeroplane had to be escorted by at least three fighting machines flying \"in close formation,\" and the mission had to be broken off if any aircraft became detached.[^jones-1928] British pusher fighters with unobstructed forward arcs—the F.E.2b and the single-seat D.H.2—alongside the French Nieuport scout broke the Fokker ascendancy in the spring of 1916.[^jones-1928] Spurred by the Fokker's appearance, British designers produced three mechanical synchronizing gears—the Vickers, Scarff-Dibovsky and Arsiad—early in 1916: the first synchronized British tractor, a Vickers-geared Bristol Scout, reached the Royal Flying Corps on 25 March 1916, two weeks before an intact German Fokker gear fell into British hands in a forced landing on 8 April 1916, and the first full batch of synchronized tractors, Sopwith 1½ Strutter two-seaters, arrived in France on 24 May 1916.[^jones-1928]\n\nThe battles of [Verdun](place:verdun) and the Somme in 1916 demonstrated that air fighting existed to win freedom of movement for observation, photographic and artillery aircraft while denying it to the opponent.[^jones-1928] Major-General Hugh Trenchard and Commandant du Peuty of the French air service shaped an offensive doctrine that sent fighter patrols deep over German territory rather than tying squadrons to defensive line barrages, which German experience at Verdun showed were both porous and wasteful of reconnaissance machines.[^jones-1928] British air superiority on the Somme exposed German batteries and trenches to sustained air-directed fire, prompting Germany from August 1916 to group single-seat fighters into dedicated pursuit squadrons (*Jagdstaffeln*), organized around Oswald Boelcke's formation tactics and re-equipped with single-gun Halberstadt and twin-gun Albatros D-type biplanes.[^jones-1928] [^neumann-1921] [^gray-thetford-1970] Technical superiority swung back to Germany in the spring of 1917: during the Battle of [Arras](place:arras) in April, Albatros-equipped *Jagdstaffeln* inflicted the heaviest monthly casualties the Royal Flying Corps suffered in the war.[^jones-1931] Newer Allied fighters and growing numerical strength regained control later in 1917, while air operations widened into direct battlefield support—from organized low-level machine-gunning ahead of advancing infantry on the Scarpe on 11 May 1917 to the armoured low-altitude contact aircraft of 1918.[^jones-1931] [^neumann-1921] By the Battle of [Amiens](place:amiens) in August 1918, air superiority stood alongside logistics, artillery dominance, [tanks](1914:tech-tank-armour) and updated infantry tactics inside an integrated combined-arms system, though [Sir Douglas Haig](person:haig-douglas) cautioned in his final despatch that aeroplanes, like tanks, remained \"incapable of effective independent action\" without infantry and artillery.[^1914-1918-online-hundred-days] [^haig-despatches-1919]\n\nLong-range bombing developed on a parallel course. Germany's early raids against Britain relied on rigid airships, which carried heavy bomb loads but grew vulnerable once British home-defence fighters adopted explosive and incendiary ammunition in late 1916.[^jones-1931] [^jones-1935] In May 1917 German Heavy Bomber Squadron No. 3—equipped with twin-engine Gotha bombers—launched a daylight aeroplane campaign against England, whose first raid, on 25 May, killed 95 people and injured 195, most of them at Folkestone and Shorncliffe, before the squadron struck London in daylight on 13 June 1917.[^jones-1935] Fourteen Gothas of the main formation steered directly for the capital, and seventy-two bombs fell within a mile of Liverpool Street station in two minutes.[^jones-1935] The raid as a whole, including the aircraft that attacked Margate and Shoeburyness, left 162 dead and 432 injured on the ground, the heaviest casualties of any single bombing attack on England during the war: bombs killed 160 people and injured 414, and British anti-aircraft fire killed two and injured 18.[^jones-1935] The official history counted separately Captain C. H. C. Keevil, a Royal Flying Corps observer killed in combat with the Gothas over Ilford.[^jones-1935] Eighteen of the dead were children at Upper North Street Schools in Poplar.[^jones-1935] A second daylight attack hit London on 7 July (54 killed and 190 injured, including casualties from British anti-aircraft fire), before strengthening defences forced the bombers to end daylight raiding after 22 August and switch to moonlight night operations in September, later joined by multi-engine *Riesenflugzeuge* (\"Giants\").[^jones-1935] [^neumann-1921] Over the entire war, British official figures counted 51 airship raids (557 killed, 1,358 injured) and 52 aeroplane attacks dropping 2,772 bombs (857 killed, 2,058 injured).[^jones-1935] The strategic consequence outweighed the physical destruction: the raids drew fighter squadrons back from France and by June 1918 tied down 469 anti-aircraft guns, 622 searchlights and 376 home-defence aeroplanes in Britain.[^jones-1935] Lieutenant-General Jan Smuts's reports of July and August 1917 warned that \"London might through aerial warfare become part of the battle front\" and urged the creation of an independent Air Ministry and air service, leading directly to the formation of the Royal Air Force on 1 April 1918 and the Independent Force's bombing campaign against Germany.[^jones-1935] [^jones-1937] That force dropped 543 tons of bombs in 1918—220 tons of it aimed at German aerodromes rather than industrial targets—using largely makeshift bombers, while three four-engine Handley Page V/1500 aircraft capable of reaching Berlin stood ready at the armistice.[^jones-1937] Strategic bombing had yet to achieve decisive physical results in 1918, yet the doctrine, independent air institutions and layered air-defence networks of twentieth-century air warfare had already taken form.",
+    "links": {
+      "events": ["1914:event-continuous-front"],
+      "places": ["place:verdun", "place:arras", "place:amiens"],
+      "people": ["person:haig-douglas"],
+      "tech": [
+        "1914:tech-aerial-reconnaissance",
+        "1914:tech-wireless-signals",
+        "1914:tech-firepower-1914",
+        "1914:tech-tank-armour"
+      ]
+    },
+    "sources": [
+      {
+        "source": "source:raleigh-1922",
+        "note": "Sir David Henderson's 4 September 1914 telegram requesting machine-gun-armed fighting aeroplanes; early airborne wireless ranging and the clock-code system"
+      },
+      {
+        "source": "source:jones-1928",
+        "note": "Neuve-Chapelle 1:8,000 trench mapping from aerial photographs (February 1915); the change from hand-held to mounted plate cameras; photo-interpretation and squadron photographic sections; the Fokker monoplane and mechanical synchronizing gear; the 14 January 1916 formation-flying order; Allied pushers (F.E.2b, D.H.2), Nieuport scouts, British synchronizing gears (Vickers, Scarff-Dibovsky, Arsiad; Vickers-geared Bristol Scout on 25 March 1916 and Sopwith 1½ Strutters on 24 May 1916) and the intact Fokker capture on 8 April 1916; Trenchard and du Peuty's offensive doctrine; German Jagdstaffeln and the introduction of Halberstadt and twin-gun Albatros fighters; Appendix VIII air statistics for 1 July to 17 November 1916, which apply to all Royal Flying Corps squadrons on the Western Front"
+      },
+      {
+        "source": "source:jones-1931",
+        "note": "explosive and incendiary anti-airship ammunition in late 1916; Albatros-equipped Jagdstaffeln and Royal Flying Corps losses during April 1917 at Arras; organized low-level machine-gun support on the Scarpe on 11 May 1917"
+      },
+      {
+        "source": "source:jones-1935",
+        "note": "Gotha daylight raids on Folkestone and Shorncliffe (25 May 1917) and London (13 June and 7 July 1917); Appendix III division of the 13 June ground casualties between bombs and anti-aircraft fire, with Captain Keevil's death in aerial combat recorded separately; abandonment of daylight raiding after 22 August 1917; wartime totals for airship and aeroplane attacks on Britain; June 1918 home-defence diversion; Smuts's July 1917 Home Defence report"
+      },
+      {
+        "source": "source:jones-1937",
+        "note": "Smuts's 17 August 1917 report; creation of the Royal Air Force on 1 April 1918; Independent Force bombing totals (543 tons, 220 tons on aerodromes) and makeshift bombers; Handley Page V/1500 readiness at the armistice"
+      },
+      {
+        "source": "source:neumann-1921",
+        "note": "German-side account of trench warfare driving aircraft specialization, photo-mosaic mapping, Boelcke's fighter squadrons, armoured contact aircraft, R-type Giant bombers, and Battle Squadron No. 3's transition to night raids on England in September 1917"
+      },
+      {
+        "source": "source:gray-thetford-1970",
+        "note": "single-gun Spandau armament of the Halberstadt D.II and D.III versus the twin fixed Spandau guns of the Albatros D.I and D.II (pp. 39, 148–149)"
+      },
+      {
+        "source": "source:1914-1918-online-hundred-days",
+        "note": "air superiority alongside logistics, artillery dominance, tanks and infantry tactics in the Hundred Days combined-arms system"
+      },
+      {
+        "source": "source:haig-despatches-1919",
+        "note": "final despatch warning that aeroplanes and tanks remained incapable of effective independent action without infantry and artillery"
       }
     ]
   },

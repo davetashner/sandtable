@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import { Gallery } from './Gallery.js';
 import { NOT_IN_GALLERY, SECTIONS } from './specimens.js';
 
@@ -33,13 +33,21 @@ describe('component gallery', () => {
   // boundary a CI runner crosses (it took 5,240ms on one), so the budget is set
   // where it says "this got slow" rather than where it says "the box was busy".
   it('renders every specimen in both themes', { timeout: 30_000 }, () => {
-    render(<Gallery />);
+    const { container } = render(<Gallery />);
+    // Scan specimen landmarks once rather than calling getAllByLabelText in a
+    // loop, which re-walks `querySelectorAll('*')` across the whole gallery
+    // DOM on every specimen (O(specimens × nodes) in jsdom).
+    const labels = new Set(
+      Array.from(container.querySelectorAll('section.specimen[aria-label]'), (el) =>
+        el.getAttribute('aria-label'),
+      ),
+    );
     for (const spec of SECTIONS.flatMap((s) => s.specimens)) {
-      expect(screen.getAllByLabelText(spec.title).length).toBeGreaterThan(0);
+      expect(labels.has(spec.title), `missing specimen: ${spec.title}`).toBe(true);
     }
     // One pane per theme, plus the token sheet's pair.
-    expect(document.querySelectorAll('.pane[data-theme="light"]').length).toBe(
-      document.querySelectorAll('.pane[data-theme="dark"]').length,
+    expect(container.querySelectorAll('.pane[data-theme="light"]').length).toBe(
+      container.querySelectorAll('.pane[data-theme="dark"]').length,
     );
   });
 });
