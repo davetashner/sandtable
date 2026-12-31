@@ -139,7 +139,7 @@ function fixture(): RawContent {
     },
   ];
   const beat = (id: string, from: string, to: string, branch?: string) =>
-    `---\nid: ${id}\ntitle: ${id}\ndateLabel: label\nfrom: ${from}\nto: ${to}\n${branch ? `branch: ${branch}\n` : ''}sources:\n  - source: source:herwig-2009\n---\nBody text.[^herwig-2009]\n`;
+    `---\nid: ${id}\ntitle: ${id.split(':')[1] ?? id}\ndateLabel: label\nfrom: ${from}\nto: ${to}\n${branch ? `branch: ${branch}\n` : ''}sources:\n  - source: source:herwig-2009\n---\nBody text.[^herwig-2009]\n`;
   return {
     packs: [
       {

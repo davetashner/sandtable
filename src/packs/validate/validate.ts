@@ -66,6 +66,13 @@ import {
 import { cueProblems, provenanceProblems } from './archival.js';
 import { footnoteLabels, splitFrontMatter } from './frontmatter.js';
 import { PACE_CEILING, paceBandMessages, paceFindings, paceMessage } from './pace.js';
+import {
+  cueProseProblems,
+  mediaProseProblems,
+  packProseProblems,
+  sharedPeopleProseProblems,
+  threadProseProblems,
+} from './prose-hygiene.js';
 import { missingFragment, missingFromAny, parseReceiptBacklog } from './receipts.js';
 import type { RawContent, RawFile, RawPack } from './tree.js';
 
@@ -1645,6 +1652,8 @@ function checkMedia(ctx: Ctx, m: MediaT, path: string) {
         m.id,
       );
   }
+  for (const problem of mediaProseProblems(m, path))
+    ctx.error(problem.path, `${problem.field}: ${problem.finding.message}`, problem.id);
 }
 
 /**
@@ -1686,6 +1695,8 @@ function checkShared(ctx: Ctx, shared: ParsedContent['shared'], raw: RawContent)
     if (person.born && person.died && t(person.born) > t(person.died))
       ctx.error(path, 'born is after died', person.id);
   }
+  for (const problem of sharedPeopleProseProblems(shared.people, (id) => p(id, 'people')))
+    ctx.error(problem.path, `${problem.field}: ${problem.finding.message}`, problem.id);
   for (const place of shared.places)
     checkCitations(ctx, p(place.id, 'places'), place.id, place.sources, false);
   raw.shared.media.forEach((f, i) => {
@@ -1826,6 +1837,8 @@ function checkCue(ctx: Ctx, c: CueT, path: string) {
   // the cue registry is still being built. Promote it when it has one.
   for (const u of c.used_by ?? [])
     if (!ctx.index.has(u)) ctx.warn(path, `used_by ${u} does not exist yet`, c.id);
+  for (const problem of cueProseProblems(c, path))
+    ctx.error(problem.path, `${problem.field}: ${problem.finding.message}`, problem.id);
 }
 
 function checkThread(ctx: Ctx, path: string, th: ThreadT) {
@@ -1845,6 +1858,8 @@ function checkThread(ctx: Ctx, path: string, th: ThreadT) {
       ctx.warn(path, 'step has neither beat nor at; it will open the pack at its start', th.id);
   }
   checkCitations(ctx, path, th.id, th.sources, false);
+  for (const problem of threadProseProblems(th, path))
+    ctx.error(problem.path, `${problem.field}: ${problem.finding.message}`, problem.id);
 }
 
 // -------------------------------------------------------------- quotations
@@ -2120,6 +2135,8 @@ export function validateContent(raw: RawContent): Report {
       seenCast.add(c.person);
     }
     checkBeats(ctx, s);
+    for (const p of packProseProblems(s, s.files))
+      ctx.error(p.path, `${p.field}: ${p.finding.message}`, p.id);
     const source = raw.packs.find((p) => p.dir === s.dir);
     checkArchivalSplices(ctx, source?.collections[ARCHIVAL_AUDIO_FILE], s.dir);
   }

@@ -302,7 +302,7 @@ export interface Scaffold {
 }
 
 const PLACEHOLDER_SUMMARY =
-  'TODO — what this pack covers and what it is for, in a paragraph or two. ' +
+  'TODO — what this era covers and what it is for, in a paragraph or two. ' +
   'The summary is the first prose a reader meets and the last thing to write.';
 
 /**
