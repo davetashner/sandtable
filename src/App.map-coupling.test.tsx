@@ -169,6 +169,70 @@ describe('framing the story', () => {
     expect(map.highlightedEntityId).toBeUndefined();
   });
 
+  it('frames and rings a place when clicking its related chip on an open card', async () => {
+    await open('/?t=1914-08-10T00:00:00Z&card=1914:tech-heavy-siege-artillery');
+    const chip = dossier().querySelector<HTMLButtonElement>(
+      'button.card__chip[data-entity="place:liege"]',
+    )!;
+    expect(chip).not.toBeDisabled();
+    expect(chip.getAttribute('data-kind')).toBe('place');
+
+    fireEvent.click(chip);
+    expect(new URLSearchParams(search()).get('card')).toBe('1914:tech-heavy-siege-artillery');
+    expect(map.highlightedEntityId).toBe('place:liege');
+    expect(map.frame!.key).toContain('place:liege');
+  });
+
+  it('lowers a full-height phone sheet to peek when clicking a place link so the map is visible', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      media: q,
+      matches: q.includes('max-width'),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    try {
+      await open('/?t=1914-08-03T12:00:00Z');
+      const sheet = screen.getByRole('region', { name: 'Dossier sheet' });
+      const handle = screen.getByRole('button', { name: /^Dossier:/ });
+      fireEvent.keyDown(handle, { key: 'ArrowUp' });
+      fireEvent.keyDown(handle, { key: 'ArrowUp' });
+      expect(sheet).toHaveAttribute('data-detent', 'full');
+
+      const placeLink = dossier().querySelector<HTMLAnchorElement>('a[data-entity="place:liege"]')!;
+      fireEvent.click(placeLink, { button: 0 });
+      expect(sheet).toHaveAttribute('data-detent', 'peek');
+      expect(map.highlightedEntityId).toBe('place:liege');
+      expect(map.frame!.key).toContain('place:liege');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('lowers a half-height phone sheet to peek when tapping a place chip on an open card', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      media: q,
+      matches: q.includes('max-width'),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    try {
+      await open('/?t=1914-08-10T00:00:00Z&card=1914:tech-heavy-siege-artillery');
+      const sheet = screen.getByRole('region', { name: 'Dossier sheet' });
+      expect(sheet).toHaveAttribute('data-detent', 'half');
+
+      const chip = dossier().querySelector<HTMLButtonElement>(
+        'button.card__chip[data-entity="place:liege"]',
+      )!;
+      fireEvent.click(chip);
+      expect(sheet).toHaveAttribute('data-detent', 'peek');
+      expect(new URLSearchParams(search()).get('card')).toBe('1914:tech-heavy-siege-artillery');
+      expect(map.highlightedEntityId).toBe('place:liege');
+      expect(map.frame!.key).toContain('place:liege');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('seeks the clock, closes the card, and highlights on the map when clicking an event link in prose', async () => {
     await open('/?t=1914-08-10T00:00:00Z&card=1914:historiography-lanrezac-removal');
     const evLink = dossier().querySelector<HTMLAnchorElement>(

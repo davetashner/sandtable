@@ -6,6 +6,28 @@ import type { UrlBinding } from '../../engine/url-state.js';
 import type { Links } from '../../packs/schema/index.js';
 import { packIndex } from '../../packs/seed.js';
 import type { EntityLabeller } from '../../ui/TechCardView.js';
+import { useFramingActions } from '../framing/framing-context.js';
+import { useSetPinnedEntity, type PinnedEntity } from '../highlight/highlight-context.js';
+
+/**
+ * Frame and ring a place on the map without writing `?card=` or closing an open
+ * card (`sand-y1s`, `sand-vys.18`). Shared by prose `place:` links and place
+ * chips on cards.
+ */
+export function locatePlace(
+  id: string,
+  controls: Pick<UrlBinding, 'get'> | null,
+  frameLocation: (id: string, point: [number, number], focusId?: string) => void,
+  setPinned: (pin: PinnedEntity | undefined) => void,
+): (() => void) | undefined {
+  const place = packIndex.places.get(id);
+  if (!place) return undefined;
+  return () => {
+    const slots = controls?.get();
+    frameLocation(id, place.lngLat, slots?.focus);
+    setPinned({ id, card: slots?.card, focus: slots?.focus });
+  };
+}
 
 /**
  * Move the clock to an event's start instant, entering the battle whose
@@ -46,6 +68,8 @@ export function seekToEvent(
 export function useLabeller(): EntityLabeller {
   const controls = useViewStateControls();
   const clock = useClockControls();
+  const { frameLocation } = useFramingActions();
+  const setPinned = useSetPinnedEntity();
   return useMemo(
     () => ({
       label: (id) => packIndex.labels.get(id),
@@ -61,6 +85,7 @@ export function useLabeller(): EntityLabeller {
         )
           return () => controls?.setCard(id);
         if (kind === 'battles') return () => controls?.setFocus(id);
+        if (kind === 'places') return locatePlace(id, controls, frameLocation, setPinned);
         if (kind === 'events') {
           const span = packIndex.spans.events.get(id);
           if (!span) return undefined;
@@ -75,6 +100,6 @@ export function useLabeller(): EntityLabeller {
         return undefined;
       },
     }),
-    [controls, clock],
+    [controls, clock, frameLocation, setPinned],
   );
 }

@@ -9,6 +9,7 @@ import { BottomSheet } from '../../ui/BottomSheet.js';
 import { PreviousCardContext } from '../../ui/card-trail-context.js';
 import { Dossier } from '../../ui/Dossier.js';
 import { EntityScope } from '../highlight/EntityScope.js';
+import { useLocatedKey } from '../framing/framing-context.js';
 import { BeatNarration } from '../narration/BeatNarration.js';
 import { useTour } from '../tour/tour-context.js';
 import { useCard } from '../view/useCard.js';
@@ -37,6 +38,7 @@ export function DossierSurface() {
     sameItems,
   );
   const phone = usePhone();
+  const locatedKey = useLocatedKey();
   const { pos: tour } = useTour();
   const cardView = card && (
     <PreviousCardContext.Provider value={previousCard}>
@@ -80,6 +82,8 @@ export function DossierSurface() {
       initial="peek"
       peek={tour ? 'tall' : 'title'}
       raiseFor={cardKey}
+      lowerFor={locatedKey}
+      lowerTo="peek"
       contentKey={contentKey}
     >
       {scoped}

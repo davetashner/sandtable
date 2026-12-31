@@ -4,6 +4,7 @@ import { frameForBeat, frameForPoint } from './beat-frame.js';
 import {
   FramingActionsCtx,
   FramingCtx,
+  LocatedKeyCtx,
   type FramingActions,
   type FramingState,
 } from './framing-context.js';
@@ -17,23 +18,32 @@ type Action =
 interface State extends FramingState {
   /** Counts the frames, so stepping to the same beat twice is two requests. */
   count: number;
+  /** Key of the latest explicit `locate` request; unchanged by steps or pans. */
+  locatedKey: string | undefined;
 }
 
 function reduce(state: State, action: Action): State {
   if (action.type === 'release') return state.following ? { ...state, following: false } : state;
   if (action.type === 'locate') {
     const count = state.count + 1;
+    const key = `${action.id}#${count}`;
     return {
       ...state,
       count,
-      frame: { ...frameForPoint(action.point, action.focusId), key: `${action.id}#${count}` },
+      locatedKey: key,
+      frame: { ...frameForPoint(action.point, action.focusId), key },
     };
   }
   if (action.type === 'step' && !state.following) return state;
   const { beat } = action;
   if (!beat) return { ...state, following: true };
   const count = state.count + 1;
-  return { following: true, count, frame: { ...frameForBeat(beat), key: `${beat.id}#${count}` } };
+  return {
+    ...state,
+    following: true,
+    count,
+    frame: { ...frameForBeat(beat), key: `${beat.id}#${count}` },
+  };
 }
 
 /**
@@ -44,7 +54,12 @@ function reduce(state: State, action: Action): State {
  * place or event link always moves the camera to show it.
  */
 export function FramingProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(reduce, { frame: undefined, following: true, count: 0 });
+  const [state, dispatch] = useReducer(reduce, {
+    frame: undefined,
+    following: true,
+    count: 0,
+    locatedKey: undefined,
+  });
   const actions = useMemo<FramingActions>(
     () => ({
       frameBeat: (beat) => dispatch({ type: 'step', beat }),
@@ -56,7 +71,9 @@ export function FramingProvider({ children }: { children: ReactNode }) {
   );
   return (
     <FramingActionsCtx.Provider value={actions}>
-      <FramingCtx.Provider value={state}>{children}</FramingCtx.Provider>
+      <LocatedKeyCtx.Provider value={state.locatedKey}>
+        <FramingCtx.Provider value={state}>{children}</FramingCtx.Provider>
+      </LocatedKeyCtx.Provider>
     </FramingActionsCtx.Provider>
   );
 }

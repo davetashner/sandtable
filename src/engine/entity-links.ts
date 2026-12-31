@@ -1,12 +1,13 @@
 /**
- * Entity references inside prose (sand-1l0.29).
+ * Entity references inside prose (sand-1l0.29, sand-y1s).
  *
  * A Markdown link whose target is an entity id — `[Joffre](person:joffre-joseph)`
- * — points at that entity's card rather than at a URL. The id is named
- * explicitly instead of matched from the text on purpose: the 1914 registry
- * already holds two Moltkes and two Wilhelms, and a surname matcher would
- * mislink them. Era-agnostic — the same rule carries places, documents,
- * battles and formations, so nothing here knows about 1914.
+ * — points at that entity rather than at an external URL, and `EntityLinkContext`
+ * routes it by kind (dossier card, battle zoom-in, event timestamp, map place, or
+ * another era pack). The id is named explicitly instead of matched from the text
+ * on purpose: the 1914 registry already holds two Moltkes and two Wilhelms, and a
+ * surname matcher would mislink them. Era-agnostic — nothing here knows about
+ * 1914.
  */
 
 /** Link targets that are ordinary web links, never entity ids. */

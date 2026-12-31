@@ -21,6 +21,12 @@ export interface FramingActions {
 }
 
 export const FramingCtx = createContext<FramingState>({ frame: undefined, following: true });
+/**
+ * Key of the last explicit place/event locate (`frameLocation`), separate from
+ * `FramingCtx` so phone sheets can lower to show the map without re-rendering
+ * on pans, zooms or beat steps (`sand-vys.18`).
+ */
+export const LocatedKeyCtx = createContext<string | undefined>(undefined);
 /** Stable, so that the stepper and the strip do not re-render with the map's frame. */
 export const FramingActionsCtx = createContext<FramingActions>({
   frameBeat: () => {},
@@ -30,4 +36,5 @@ export const FramingActionsCtx = createContext<FramingActions>({
 });
 
 export const useFraming = () => useContext(FramingCtx);
+export const useLocatedKey = () => useContext(LocatedKeyCtx);
 export const useFramingActions = () => useContext(FramingActionsCtx);

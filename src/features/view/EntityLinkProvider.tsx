@@ -6,7 +6,7 @@ import { EntityLinkContext, type EntityRoute } from '../../ui/entity-link-contex
 import { locationOf } from '../framing/beat-frame.js';
 import { useFramingActions } from '../framing/framing-context.js';
 import { useSetPinnedEntity } from '../highlight/highlight-context.js';
-import { seekToEvent } from './useLabeller.js';
+import { locatePlace, seekToEvent } from './useLabeller.js';
 
 /**
  * Resolves entity links inside `Prose` against the loaded pack (`sand-y1s`).
@@ -50,18 +50,10 @@ export function EntityLinkProvider({ children }: { children: ReactNode }) {
         }
 
         if (id.startsWith('place:')) {
-          const place = packIndex.places.get(id);
+          const locate = locatePlace(id, controls, frameLocation, setPinned);
           return {
             kind: 'place',
-            ...(place
-              ? {
-                  locate: () => {
-                    const slots = controls?.get();
-                    frameLocation(id, place.lngLat, slots?.focus);
-                    setPinned({ id, card: slots?.card, focus: slots?.focus });
-                  },
-                }
-              : {}),
+            ...(locate ? { locate } : {}),
           };
         }
 

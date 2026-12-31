@@ -90,6 +90,81 @@ describe('<BottomSheet> raiseFor', () => {
   });
 });
 
+describe('<BottomSheet> lowerFor', () => {
+  const sheet = () => document.querySelector('.sheet')!;
+
+  it('lowers a full sheet to peek when a place is located so the ringed point clears the sheet', () => {
+    const { rerender } = render(<BottomSheet initial="full">body</BottomSheet>);
+    expect(sheet().getAttribute('data-detent')).toBe('full');
+    rerender(
+      <BottomSheet initial="full" lowerFor="place:liege#1">
+        body
+      </BottomSheet>,
+    );
+    expect(sheet().getAttribute('data-detent')).toBe('peek');
+  });
+
+  it('lowers a half sheet (such as an open card) to peek when a place is located', () => {
+    const { rerender } = render(
+      <BottomSheet raiseFor="tech:1914:tech-heavy-siege-artillery">body</BottomSheet>,
+    );
+    expect(sheet().getAttribute('data-detent')).toBe('half');
+    rerender(
+      <BottomSheet raiseFor="tech:1914:tech-heavy-siege-artillery" lowerFor="place:liege#1">
+        body
+      </BottomSheet>,
+    );
+    expect(sheet().getAttribute('data-detent')).toBe('peek');
+  });
+
+  it('respects a custom lowerTo detent without lowering sheets already at or below it', () => {
+    const { rerender } = render(
+      <BottomSheet initial="full" lowerTo="half">
+        body
+      </BottomSheet>,
+    );
+    rerender(
+      <BottomSheet initial="full" lowerFor="place:liege#1" lowerTo="half">
+        body
+      </BottomSheet>,
+    );
+    expect(sheet().getAttribute('data-detent')).toBe('half');
+  });
+
+  it('does not raise a peek sheet when locating a place', () => {
+    const { rerender } = render(<BottomSheet initial="peek">body</BottomSheet>);
+    rerender(
+      <BottomSheet initial="peek" lowerFor="place:liege#1">
+        body
+      </BottomSheet>,
+    );
+    expect(sheet().getAttribute('data-detent')).toBe('peek');
+  });
+
+  it('leaves a reader alone who drags the sheet back up until a new locate arrives', () => {
+    const { rerender } = render(
+      <BottomSheet initial="full" lowerFor="place:liege#1">
+        body
+      </BottomSheet>,
+    );
+    expect(sheet().getAttribute('data-detent')).toBe('peek');
+    fireEvent.keyDown(screen.getByRole('button', { name: /dossier/i }), { key: 'ArrowUp' });
+    expect(sheet().getAttribute('data-detent')).toBe('half');
+    rerender(
+      <BottomSheet initial="full" lowerFor="place:liege#1">
+        body
+      </BottomSheet>,
+    );
+    expect(sheet().getAttribute('data-detent')).toBe('half');
+    rerender(
+      <BottomSheet initial="full" lowerFor="place:liege#2">
+        body
+      </BottomSheet>,
+    );
+    expect(sheet().getAttribute('data-detent')).toBe('peek');
+  });
+});
+
 describe('<BottomSheet> peek', () => {
   it('stands taller at rest when it is asked to', () => {
     const { rerender } = render(<BottomSheet>body</BottomSheet>);

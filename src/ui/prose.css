@@ -3,8 +3,9 @@
  * hover or focus (sand-1l0.30). Tokens only.
  */
 
-/* A name in the narrative that opens a card. Two cues, so colour is never
-   the only one: the brass ink and a dotted underline that goes solid. */
+/* An entity reference in the narrative (card, zoom-in, event, map place, or
+   era pack). Two cues, so colour is never the only one: the brass ink and a
+   dotted underline that goes solid. */
 .entity-link {
   color: var(--brass);
   text-decoration: none;
