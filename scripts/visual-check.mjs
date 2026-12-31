@@ -220,14 +220,20 @@ const GL_ARGS = process.platform === 'darwin' ? ['--use-angle=metal'] : [];
 const browser = await chromium.launch({ args: [...LAUNCH_ARGS, ...GL_ARGS] });
 /** origin -> external requests that left ours (zero permitted, `sand-4ft.1`). */
 const leaks = new Map();
+/** origin -> (diagnostic reason -> count), including `req.failure()` (`sand-za6`). */
+const leakDetails = new Map();
 /** Self-hosted `/fonts/*` request health (`ok`, `css`, `woff2`, `bad`). */
 const fontHealth = new Map();
+/** Diagnostic reason -> count for failed `/fonts/*` requests (`sand-za6`). */
+const fontFailures = new Map();
 const report = GLOBE_ONLY
   ? await auditGlobeInteractions(browser, {
       base,
       stub: true,
       leaks,
+      leakDetails,
       fontHealth,
+      fontFailures,
       settleMs: SETTLE,
       shots: SHOTS,
     })
@@ -236,7 +242,9 @@ const report = GLOBE_ONLY
       stub: true,
       reuse: true,
       leaks,
+      leakDetails,
       fontHealth,
+      fontFailures,
       concurrency: CONCURRENCY,
       settleMs: () => SETTLE,
       shots: SHOTS,
@@ -245,12 +253,22 @@ const report = GLOBE_ONLY
 if (!GLOBE_ONLY) {
   Object.assign(
     report,
-    await walkNarrated(browser, { base, stub: true, leaks, fontHealth, shots: SHOTS }),
+    await walkNarrated(browser, {
+      base,
+      stub: true,
+      leaks,
+      leakDetails,
+      fontHealth,
+      fontFailures,
+      shots: SHOTS,
+    }),
     await auditInteractiveStates(browser, {
       base,
       stub: true,
       leaks,
+      leakDetails,
       fontHealth,
+      fontFailures,
       settleMs: SETTLE,
       shots: SHOTS,
     }),
@@ -258,7 +276,9 @@ if (!GLOBE_ONLY) {
       base,
       stub: true,
       leaks,
+      leakDetails,
       fontHealth,
+      fontFailures,
       settleMs: SETTLE,
       shots: SHOTS,
     }),
@@ -452,8 +472,14 @@ if (leaks.size === 0) {
     '      \u2713 zero external network requests (self-hosted fonts, sprites, and local SDF glyphs)',
   );
 } else {
-  for (const [origin, n] of [...leaks.entries()].sort((a, b) => b[1] - a[1]))
+  for (const [origin, n] of [...leaks.entries()].sort((a, b) => b[1] - a[1])) {
     console.log(`      \u2717 ${origin}  \u00d7${n}`);
+    const reasons = leakDetails.get(origin);
+    if (reasons) {
+      for (const [reason, count] of [...reasons.entries()].sort((a, b) => b[1] - a[1]))
+        console.log(`          ${reason}  \u00d7${count}`);
+    }
+  }
   console.log('        Any external origin means the app or gate depends on');
   console.log('        external egress. Self-host the asset or remove the fetch.');
 }
@@ -470,6 +496,8 @@ if (fontsHealthy) {
   console.log(
     `      \u2717 self-hosted webfonts did not arrive: ${fontsCss} css, ${fontsWoff2} woff2, ${fontsBad} failed`,
   );
+  for (const [reason, count] of [...fontFailures.entries()].sort((a, b) => b[1] - a[1]))
+    console.log(`          ${reason}  \u00d7${count}`);
   console.log('        The audit measures boxes and the face sizes them, so missing');
   console.log('        local fonts fall back to OS fonts that differ between macOS and Linux.');
 }
@@ -549,7 +577,14 @@ if (REPORT) {
           reported: advisory.reduce((n, e) => n + e.n, 0),
           unclassified,
           leaks: Object.fromEntries(leaks),
+          leakDetails: Object.fromEntries(
+            [...leakDetails.entries()].map(([origin, reasons]) => [
+              origin,
+              Object.fromEntries(reasons),
+            ]),
+          ),
           fonts: Object.fromEntries(fontHealth),
+          fontFailures: Object.fromEntries(fontFailures),
         },
         blocking: { breakage, structural },
         reported: advisory,
