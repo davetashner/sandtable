@@ -560,4 +560,67 @@ describe('sideKitComparisons', () => {
     fireEvent.click(screen.getByRole('button', { name: /View technology tree/ }));
     expect(onOpenTechTree).toHaveBeenCalledTimes(1);
   });
+
+  it('renders "Where this leads" for non-tech forward threads without duplicating tech-tree links', () => {
+    const onOpenLink = vi.fn();
+    const techLink = {
+      id: '1914:link-tech-wireless-to-naval',
+      from: card.id,
+      to: '1914:tech-naval',
+      relation: 'shaped' as const,
+      claim: 'Wireless shaped naval intelligence.',
+      confidence: 'high' as const,
+      evidence: [{ source: 'source:strachan-2001' }],
+    };
+    const broadcastLink = {
+      id: '1914:link-wireless-to-broadcasting',
+      from: card.id,
+      to: '1915:science-commercial-radio-1920',
+      toLabel: 'Commercial radio broadcasting (1920)',
+      relation: 'accelerated' as const,
+      claim: 'Wartime vacuum tubes enabled broadcasting.',
+      confidence: 'high' as const,
+      evidence: [{ source: 'source:strachan-2001' }],
+    };
+    const networkLink = {
+      id: '1914:link-broadcasting-to-mass-networks',
+      from: '1915:science-commercial-radio-1920',
+      fromLabel: 'Commercial radio broadcasting (1920)',
+      to: 'consequence:mass-broadcasting-networks',
+      toLabel: 'Mass broadcasting networks',
+      relation: 'enabled' as const,
+      claim: 'Daily programming created mass networks.',
+      confidence: 'high' as const,
+      evidence: [{ source: 'source:strachan-2001' }],
+    };
+    render(
+      <TechCardView
+        card={card}
+        sources={sources}
+        labeller={{
+          label: (id: string) => ({ '1914:tech-naval': 'Naval warfare' })[id],
+        }}
+        techChain={{
+          incoming: [],
+          outgoing: [
+            {
+              id: techLink.id,
+              from: card.id,
+              to: '1914:tech-naval',
+              relation: 'shaped',
+              link: techLink,
+            },
+          ],
+        }}
+        links={[techLink, broadcastLink, networkLink]}
+        onOpenLink={onOpenLink}
+      />,
+    );
+    const strip = screen.getByRole('region', { name: 'Where this leads' });
+    expect(strip).toHaveTextContent('Commercial radio broadcasting (1920)');
+    expect(strip).toHaveTextContent('Mass broadcasting networks');
+    expect(strip).not.toHaveTextContent('Naval warfare');
+    fireEvent.click(screen.getByRole('button', { name: /Mass broadcasting networks/ }));
+    expect(onOpenLink).toHaveBeenCalledWith('1914:link-broadcasting-to-mass-networks');
+  });
 });

@@ -263,7 +263,83 @@ export function buildContentBundle(root: string, id = SEED_PACK_ID): ContentBund
   return {
     ...era,
     collections: stripCollectionAuthorNotes(collections),
-    shared: { ...narrowed, places: stripAuthorNotes(narrowed.places) },
+    shared: {
+      ...narrowed,
+      places: stripAuthorNotes(narrowed.places),
+      media: stripMediaPipelineMetadata(narrowed.media),
+      audio: stripAudioPipelineMetadata(narrowed.audio),
+    },
+  };
+}
+
+/**
+ * Omit pipeline-only fields on media/audio index entries before emitting the
+ * wire bundle (ADR 0018). The browser renders `credit`, `caption`, `originalUrl`,
+ * `variants` (`src`, `width`) and audio `sources` (`src`, `type`); `dir`,
+ * `licence`, `loudness`, `bpm`, `key`, `bitrateKbps` and `bytes` are checked
+ * at build/validation time and never read in the app.
+ */
+function stripMediaVariantMeta(variants: unknown): unknown {
+  if (!Array.isArray(variants)) return variants;
+  return variants.map((v) => {
+    if (!v || typeof v !== 'object') return v;
+    const { height: _h, type: _t, ...rest } = v as Record<string, unknown>;
+    return rest;
+  });
+}
+
+function stripMediaPipelineMetadata(media: unknown): unknown {
+  if (!media || typeof media !== 'object') return media;
+  const m = media as Record<string, unknown>;
+  if (!Array.isArray(m['entries'])) return media;
+  return {
+    ...m,
+    entries: m['entries'].map((entry) => {
+      if (!entry || typeof entry !== 'object') return entry;
+      const { dir: _d, licence: _l, ...rest } = entry as Record<string, unknown>;
+      return {
+        ...rest,
+        ...('original' in rest && rest['original'] && typeof rest['original'] === 'object'
+          ? {
+              original: { src: (rest['original'] as Record<string, unknown>)['src'] },
+            }
+          : {}),
+        ...('variants' in rest ? { variants: stripMediaVariantMeta(rest['variants']) } : {}),
+        ...('unaltered' in rest ? { unaltered: stripMediaVariantMeta(rest['unaltered']) } : {}),
+      };
+    }),
+  };
+}
+
+function stripAudioPipelineMetadata(audio: unknown): unknown {
+  if (!audio || typeof audio !== 'object') return audio;
+  const a = audio as Record<string, unknown>;
+  if (!Array.isArray(a['entries'])) return audio;
+  return {
+    ...a,
+    entries: a['entries'].map((entry) => {
+      if (!entry || typeof entry !== 'object') return entry;
+      const {
+        dir: _d,
+        licence: _l,
+        loudness: _ld,
+        bpm: _b,
+        key: _k,
+        ...rest
+      } = entry as Record<string, unknown>;
+      return {
+        ...rest,
+        ...(Array.isArray(rest['sources'])
+          ? {
+              sources: rest['sources'].map((s) => {
+                if (!s || typeof s !== 'object') return s;
+                const { bitrateKbps: _br, bytes: _by, ...kept } = s as Record<string, unknown>;
+                return kept;
+              }),
+            }
+          : {}),
+      };
+    }),
   };
 }
 

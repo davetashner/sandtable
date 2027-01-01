@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { Battle, Pack, ScienceCard } from '../src/packs/schema/index.js';
+import { forwardThreads, isConsequenceId } from '../src/engine/causal.js';
+import type { Battle, CausalLink, Pack, ScienceCard } from '../src/packs/schema/index.js';
 
 const ERAS = join(import.meta.dirname, '..', 'content', 'eras');
 
@@ -74,5 +75,49 @@ describe('science cards', () => {
     for (let i = 1; i < chapterBeats.length; i++) {
       expect(chapterBeats[i]?.from).toBe(chapterBeats[i - 1]?.to);
     }
+  });
+
+  it('authors at least eight forward-connection CausalLinks covering the headline threads (sand-9u2.5)', () => {
+    const links1914 = json<CausalLink[]>('1914-schlieffen-marne', 'links.json');
+    const links1915 = json<CausalLink[]>('1915-attrition', 'links.json');
+    const allForward = [...links1914, ...links1915].filter(
+      (l) => isConsequenceId(l.to) || l.from.includes(':science-') || l.to.includes(':science-'),
+    );
+    expect(allForward.length).toBeGreaterThanOrEqual(8);
+
+    // 1. relativity → GPS
+    expect(
+      forwardThreads(links1914, '1914:science-general-relativity-1915').some((t) =>
+        t.some((l) => l.to === 'consequence:gps-satellite-navigation'),
+      ),
+    ).toBe(true);
+
+    // 2. Rutherford → fission → the bomb
+    expect(
+      forwardThreads(links1914, '1914:science-rutherford-transmutation').map((t) =>
+        t.map((l) => l.to),
+      ),
+    ).toContainEqual(['consequence:nuclear-fission-1938', 'consequence:atomic-bomb-1945']);
+
+    // 3. Haber → fertilizer and gas
+    const haberTargets = forwardThreads(links1915, '1915:science-haber-bosch-ammonia').flatMap(
+      (t) => t.map((l) => l.to),
+    );
+    expect(haberTargets).toContain('consequence:synthetic-nitrogen-fertilizer');
+    expect(haberTargets).toContain('1914:tech-poison-gas-chemistry');
+
+    // 4. radio → broadcasting
+    expect(
+      forwardThreads(links1914, '1914:tech-wireless-signals').some(
+        (t) =>
+          t.some((l) => l.to === '1915:science-commercial-radio-1920') &&
+          t.some((l) => l.to === 'consequence:mass-broadcasting-networks'),
+      ),
+    ).toBe(true);
+    expect(
+      forwardThreads(links1915, '1915:science-commercial-radio-1920').some((t) =>
+        t.some((l) => l.to === 'consequence:mass-broadcasting-networks'),
+      ),
+    ).toBe(true);
   });
 });

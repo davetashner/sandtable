@@ -445,6 +445,9 @@ commercial radio broadcast are written as the debates they were.
 | `source:keynes-1919`                           | Keynes, _The Economic Consequences of the Peace_ (Macmillan, Dec 1919; US edn 1920)                     | 7 June 1919 resignation, 'Carthaginian Peace', $40B (£8B) reparations estimate and $10B (£2B) cap  |
 | `source:mantoux-1946`                          | Mantoux, _The Carthaginian Peace — or The Economic Consequences of Mr. Keynes_ (1946)                   | posthumous economic rebuttal arguing Keynes underestimated German capacity and weakened Versailles |
 | `source:marks-2013`                            | Marks, 'Mistakes and Myths: The Allies, Germany, and the Versailles Treaty', _JMH_ 85(3) (2013)         | historiographical challenge to Keynesian reparations myths, the 1921 Schedule and German evasion   |
+| `source:ashby-2003`                            | Ashby, 'Relativity in the Global Positioning System', _Living Reviews in Relativity_ 6 (2003)           | open-access physics review: GPS factory frequency offset, orbital eccentricity and Sagnac effect   |
+| `source:smyth-1945`                            | Smyth, _Atomic Energy for Military Purposes_ (Princeton University Press, 1945)                         | official Manhattan Project summary: Rutherford 1919 → neutron 1932 → uranium fission → chain bomb  |
+| `source:geneva-protocol-1925`                  | _Protocol for the Prohibition of the Use in War of Asphyxiating, Poisonous or Other Gases…_ (1925)      | primary treaty text signed 17 June 1925 prohibiting wartime chemical and bacteriological weapons   |
 
 ## Core bibliography — the Western Front 1915–1918 (in the registry)
 

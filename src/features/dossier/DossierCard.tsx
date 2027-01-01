@@ -97,6 +97,7 @@ export function DossierCard({ card }: { card: OpenCard }): ReactElement {
             card.card,
           )}
           techChain={techChainFor(card.card.id, seed.tech, seed.links)}
+          links={seed.links}
           onOpenLink={(id) => controls?.setCard(id)}
           onOpenTechTree={
             hasTechChains(seed.tech, seed.links)
@@ -112,6 +113,8 @@ export function DossierCard({ card }: { card: OpenCard }): ReactElement {
           card={card.card}
           sources={seed.sources}
           labeller={labeller}
+          links={seed.links}
+          onOpenLink={(id) => controls?.setCard(id)}
           onBack={onBack}
         />
       );
@@ -220,6 +223,9 @@ export function DossierCard({ card }: { card: OpenCard }): ReactElement {
             if (packIndex.events.has(id)) return labeller.open?.(id, 'events');
             if (packIndex.battles.has(id)) return labeller.open?.(id, 'battles');
             if (packIndex.tech.has(id)) return labeller.open?.(id, 'tech');
+            if (packIndex.science.has(id)) return labeller.open?.(id, 'science');
+            if (packIndex.documents.has(id)) return labeller.open?.(id, 'documents');
+            if (packIndex.people.has(id)) return labeller.open?.(id, 'people');
             return undefined;
           }}
           onOpenTechTree={

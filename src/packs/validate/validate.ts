@@ -1344,7 +1344,63 @@ function checkTour(ctx: Ctx, s: PackState, path: string, tr: Tour) {
   checkCitations(ctx, path, tr.id, tr.sources, true);
 }
 
-function checkLink(ctx: Ctx, path: string, l: CausalLink) {
+const CONSEQUENCE_PREFIX = 'consequence:';
+
+function checkLinksCollection(ctx: Ctx, path: string, links: CausalLink[]) {
+  const outgoing = new Map<string, string[]>();
+  for (const l of links) {
+    const list = outgoing.get(l.from);
+    if (list) list.push(l.to);
+    else outgoing.set(l.from, [l.to]);
+  }
+  const reachableConsequences = new Set<string>();
+  const queue = links.map((l) => l.from).filter((id) => !id.startsWith(CONSEQUENCE_PREFIX));
+  const visited = new Set<string>(queue);
+  while (queue.length > 0) {
+    const cur = queue.pop()!;
+    for (const next of outgoing.get(cur) ?? []) {
+      if (next.startsWith(CONSEQUENCE_PREFIX)) reachableConsequences.add(next);
+      if (!visited.has(next)) {
+        visited.add(next);
+        queue.push(next);
+      }
+    }
+  }
+  const consequenceLabels = new Map<string, string>();
+  const checkConsequenceLabel = (
+    l: CausalLink,
+    id: string,
+    label: string | undefined,
+    field: 'fromLabel' | 'toLabel',
+  ) => {
+    if (!label) {
+      ctx.error(path, `consequence endpoint ${id} requires ${field}`, l.id);
+      return;
+    }
+    const prev = consequenceLabels.get(id);
+    if (prev === undefined) consequenceLabels.set(id, label);
+    else if (prev !== label)
+      ctx.error(
+        path,
+        `consequence endpoint ${id} has conflicting labels ("${prev}" vs "${label}")`,
+        l.id,
+      );
+  };
+  for (const l of links) checkLink(ctx, path, l, reachableConsequences, checkConsequenceLabel);
+}
+
+function checkLink(
+  ctx: Ctx,
+  path: string,
+  l: CausalLink,
+  consequenceTargets: ReadonlySet<string>,
+  checkConsequenceLabel: (
+    l: CausalLink,
+    id: string,
+    label: string | undefined,
+    field: 'fromLabel' | 'toLabel',
+  ) => void,
+) {
   const any: Kind[] = [
     'pack',
     'branch',
@@ -1361,8 +1417,23 @@ function checkLink(ctx: Ctx, path: string, l: CausalLink) {
     'person',
     'place',
   ];
-  ctx.ref(path, l.id, l.from, any, 'from');
-  ctx.ref(path, l.id, l.to, any, 'to');
+  if (l.from.startsWith(CONSEQUENCE_PREFIX)) {
+    checkConsequenceLabel(l, l.from, l.fromLabel, 'fromLabel');
+    if (!consequenceTargets.has(l.from)) {
+      ctx.error(
+        path,
+        `from ${l.from} is a consequence endpoint that is never reached as a link target in this pack`,
+        l.id,
+      );
+    }
+  } else {
+    ctx.ref(path, l.id, l.from, any, 'from');
+  }
+  if (l.to.startsWith(CONSEQUENCE_PREFIX)) {
+    checkConsequenceLabel(l, l.to, l.toLabel, 'toLabel');
+  } else {
+    ctx.ref(path, l.id, l.to, any, 'to');
+  }
   if (l.from === l.to) ctx.error(path, 'from and to are the same entity', l.id);
   checkCitations(ctx, path, l.id, l.evidence, true, 'evidence');
 }
@@ -2118,7 +2189,7 @@ export function validateContent(raw: RawContent): Report {
     for (const c of s.science) checkCard(ctx, file('science.json'), c);
     for (const c of s.documents) checkCard(ctx, file('documents.json'), c);
     for (const h of s.historiography) checkHistoriography(ctx, file('historiography.json'), h);
-    for (const l of s.links) checkLink(ctx, file('links.json'), l);
+    checkLinksCollection(ctx, file('links.json'), s.links);
     for (const c of s.clocks) checkClock(ctx, file('clocks.json'), c);
     for (const c of s.tallies) checkTally(ctx, s, file('tallies.json'), c);
     for (const c of s.supply) checkSupply(ctx, s, file('supply.json'), c);

@@ -1292,8 +1292,26 @@ export const Historiography = z
 export const CausalLink = z
   .object({
     id: Id,
-    from: Id.describe('Cause — any entity id, in this pack or another'),
-    to: Id.describe('Consequence — any entity id, in this pack or another'),
+    from: Id.describe(
+      'Cause — any entity id, in this pack or another, or consequence:<slug> reached by an earlier link',
+    ),
+    to: Id.describe(
+      'Consequence — any entity id, in this pack or another, or consequence:<slug> for a later historical consequence',
+    ),
+    fromLabel: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        'Human label for `from` when it is a `consequence:<slug>` endpoint or lives in another pack',
+      ),
+    toLabel: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        'Human label for `to` when it is a `consequence:<slug>` endpoint or lives in another pack',
+      ),
     relation: z.enum([
       'caused',
       'enabled',

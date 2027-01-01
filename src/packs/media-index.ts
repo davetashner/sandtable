@@ -10,20 +10,20 @@ import { contentBundle } from './pack-loader.js';
 export interface MediaVariant {
   src: string;
   width: number;
-  height: number;
-  type: string;
+  height?: number;
+  type?: string;
 }
 
 export interface MediaIndexEntry {
   id: string;
-  dir: string;
-  original: MediaVariant;
+  dir?: string;
+  original: { src: string; width?: number; height?: number; type?: string };
   variants: MediaVariant[];
   width: number;
   height: number;
   caption: string;
   credit: string;
-  licence: string;
+  licence?: string;
   colorized: boolean;
   /**
    * The archive record for the unaltered original — always available, and the

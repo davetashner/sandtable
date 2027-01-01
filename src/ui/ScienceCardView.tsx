@@ -5,9 +5,11 @@
  * ?card=<id>.
  */
 /* eslint-disable react-refresh/only-export-components -- card view + its field table live together */
-import type { ScienceCard, ScienceField, Source } from '../packs/schema/index.js';
+import { forwardThreads } from '../engine/causal.js';
+import type { CausalLink, ScienceCard, ScienceField, Source } from '../packs/schema/index.js';
 import { Card } from './Card.js';
 import { linksToChips, type EntityLabeller } from './TechCardView.js';
+import { WhereThisLeads } from './WhereThisLeads.js';
 import { whenLabel } from './when-label.js';
 
 export const SCIENCE_FIELD_LABEL: Record<ScienceField, string> = {
@@ -27,10 +29,22 @@ export interface ScienceCardViewProps {
   card: ScienceCard;
   sources: Source[];
   labeller: EntityLabeller;
+  /** Pack CausalLinks, used to render the "Where this leads" forward strip (sand-9u2.5). */
+  links?: readonly CausalLink[] | undefined;
+  /** Open a backing CausalLink in the causal-chain explorer. */
+  onOpenLink?: ((linkId: string) => void) | undefined;
   onBack?: () => void;
 }
 
-export function ScienceCardView({ card, sources, labeller, onBack }: ScienceCardViewProps) {
+export function ScienceCardView({
+  card,
+  sources,
+  labeller,
+  links,
+  onOpenLink,
+  onBack,
+}: ScienceCardViewProps) {
+  const threads = links ? forwardThreads(links, card.id) : [];
   const chips = [
     ...linksToChips(card.links, labeller),
     ...(card.people ?? [])
@@ -49,6 +63,12 @@ export function ScienceCardView({ card, sources, labeller, onBack }: ScienceCard
       sources={sources}
       {...(onBack ? { onBack } : {})}
     >
+      <WhereThisLeads
+        threads={threads}
+        label={(id) => labeller.label(id)}
+        onOpenLink={onOpenLink}
+        tone="science"
+      />
       {card.connections && card.connections.length > 0 && (
         <section className="card__connections" aria-label="Connections">
           <h3>Connections</h3>

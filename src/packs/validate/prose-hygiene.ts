@@ -630,6 +630,8 @@ export function packProseProblems(
   // links.json
   const linksPath = file('links.json');
   for (const l of s.links) {
+    check(linksPath, l.id, 'fromLabel', l.fromLabel);
+    check(linksPath, l.id, 'toLabel', l.toLabel);
     check(linksPath, l.id, 'claim', l.claim);
     check(linksPath, l.id, 'historiography', l.historiography);
     checkCitations(linksPath, l.id, 'evidence', l.evidence);

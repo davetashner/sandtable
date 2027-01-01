@@ -1087,14 +1087,16 @@ export const SECTIONS: GallerySection[] = [
       {
         id: 'card-science',
         title: 'Science card',
-        note: 'The "Meanwhile" family: French eyebrow, connections forward rather than chips.',
-        covers: ['ScienceCardView'],
+        note: 'The "Meanwhile" family: French eyebrow, "Where this leads" causal strip, and connections forward.',
+        covers: ['ScienceCardView', 'WhereThisLeads'],
         column: true,
         render: () => (
           <ScienceCardView
             card={only(seed.science, 'science card')}
             sources={sources}
             labeller={labeller}
+            links={seed.links}
+            onOpenLink={() => {}}
             onBack={() => {}}
           />
         ),
