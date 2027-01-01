@@ -7,7 +7,7 @@ to: 1915-05-25T00:00:00Z
 branch: 1915:historical
 camera: { center: [2.9, 50.87], zoom: 9 }
 links:
-  battles: ['1915:meanwhile-sciences']
+  battles: ['1915:meanwhile-sciences', '1915:meanwhile-ideas']
 sources:
   - source: source:1914-1918-online-ypres
     note: Second Ypres — the dates, the ground given up and the shortened salient
@@ -25,4 +25,4 @@ The fighting continued for another month. When it ended on 25 May the Germans he
 
 The first simple defence, pads of cotton held over the mouth and nose, reached the troops in early May. A chemically treated flannel hood followed later in the year.[^heller-1984] Both sides went on using gas until the end of the war, and both went on improving the masks that protected men against it.
 
-Scientific work on other questions continued through these years, in some places because of the war and in others in spite of it. **Meanwhile, 1912–1920** follows eight examples.
+Scientific work on other questions continued through these years, in some places because of the war and in others in spite of it. **Meanwhile, 1912–1920** follows eight scientific examples, and **Meanwhile, 1914–1920: ideas and culture** traces eight intellectual and cultural responses to the war and the peace.

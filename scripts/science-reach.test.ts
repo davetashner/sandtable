@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { Pack, ScienceCard } from '../src/packs/schema/index.js';
+import type { Battle, Pack, ScienceCard } from '../src/packs/schema/index.js';
 
 const ERAS = join(import.meta.dirname, '..', 'content', 'eras');
 
@@ -32,5 +32,47 @@ describe('science cards', () => {
       .filter((card) => !linked.has(card.id) && !onStrip(card.at))
       .map((card) => card.id);
     expect(stranded).toEqual([]);
+  });
+
+  it('1915-attrition: ideas & culture chapter covers all eight 1914–1920 cards contiguously', () => {
+    const expectedIds = [
+      '1915:science-dada-zurich-1916',
+      '1915:science-lenin-exile-writings',
+      '1915:science-war-poetry-1914-1918',
+      '1915:science-wilson-fourteen-points',
+      '1915:science-russell-imprisonment-1918',
+      '1915:science-spengler-decline-1918',
+      '1915:science-freud-war-neurosis',
+      '1915:science-keynes-economic-consequences-1919',
+    ];
+    const cards = json<ScienceCard[]>('1915-attrition', 'science.json').filter(
+      (c) => c.field === 'ideas-culture',
+    );
+    expect(cards.map((c) => c.id)).toEqual(expectedIds);
+    for (const card of cards) {
+      expect(card.sources.length).toBeGreaterThanOrEqual(3);
+      expect(card.connections?.length ?? 0).toBeGreaterThanOrEqual(2);
+    }
+
+    const chapter = json<Battle[]>('1915-attrition', 'battles.json').find(
+      (b) => b.id === '1915:meanwhile-ideas',
+    );
+    expect(chapter?.window).toBe('outside');
+    expect(chapter?.links?.science).toEqual(expectedIds);
+
+    const chapterBeats = readdirSync(join(ERAS, '1915-attrition', 'beats'))
+      .map((name) => readFileSync(join(ERAS, '1915-attrition', 'beats', name), 'utf8'))
+      .filter((text) => text.includes('\nfocus: 1915:meanwhile-ideas\n'))
+      .map((text) => ({
+        from: /^from: (.+)$/m.exec(text)?.[1] ?? '',
+        to: /^to: (.+)$/m.exec(text)?.[1] ?? '',
+      }))
+      .sort((a, b) => (a.from < b.from ? -1 : 1));
+    expect(chapterBeats).toHaveLength(3);
+    expect(chapterBeats[0]?.from).toBe(chapter?.timeRange.start);
+    expect(chapterBeats.at(-1)?.to).toBe(chapter?.timeRange.end);
+    for (let i = 1; i < chapterBeats.length; i++) {
+      expect(chapterBeats[i]?.from).toBe(chapterBeats[i - 1]?.to);
+    }
   });
 });
