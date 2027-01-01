@@ -1,0 +1,241 @@
+[
+  {
+    "id": "1915:link-haber-to-fertilizer",
+    "from": "1915:science-haber-bosch-ammonia",
+    "to": "consequence:synthetic-nitrogen-fertilizer",
+    "toLabel": "Synthetic nitrogen fertilizers and global food supply",
+    "relation": "enabled",
+    "claim": "Synthesizing ammonia directly from atmospheric nitrogen and hydrogen broke global agriculture's dependence on finite Chilean saltpetre deposits. Scaled worldwide after the war, Haber–Bosch synthetic fertilizers transformed twentieth-century crop yields and underpinned modern food production.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:smil-2001",
+        "note": "global agricultural transformation driven by synthetic nitrogen fertilizers"
+      },
+      {
+        "source": "source:erisman-2008",
+        "note": "centenary assessment of world dependence on Haber–Bosch nitrogen"
+      },
+      {
+        "source": "source:haber-1920-nobel",
+        "pages": "336–337",
+        "note": "catalytic ammonia synthesis from atmospheric nitrogen"
+      },
+      {
+        "source": "source:bosch-1932-nobel",
+        "pages": "197–208",
+        "note": "industrial high-pressure converters and promoted iron catalysts"
+      }
+    ]
+  },
+  {
+    "id": "1915:link-haber-to-explosives",
+    "from": "1915:science-haber-bosch-ammonia",
+    "to": "1915:tech-industry-logistics",
+    "relation": "enabled",
+    "claim": "When the British naval blockade cut off Chilean nitrate imports in 1914, BASF expanded synthetic ammonia output under a state guarantee from an annual equivalent of 6,000 tons of nitrogen in July 1914 to 200,000 tons a year. By the end of 1915, German industry collectively supplied ninety per cent of the nitrogen needed for explosives and seventy per cent of agricultural demand.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:1914-1918-online-blockade",
+        "note": "BASF wartime nitrogen expansion and German industry's end-1915 share of explosives nitrogen and agricultural demand"
+      },
+      {
+        "source": "source:goebel-1930",
+        "note": "German raw-materials mobilization and nitric-acid conversion for munitions"
+      },
+      {
+        "source": "source:smil-2001",
+        "note": "conversion of Oppau synthetic ammonia from agriculture to war munitions"
+      }
+    ]
+  },
+  {
+    "id": "1915:link-haber-to-poison-gas",
+    "from": "1915:science-haber-bosch-ammonia",
+    "to": "1914:tech-poison-gas-chemistry",
+    "toLabel": "Chemical warfare at Ypres (1915)",
+    "relation": "shaped",
+    "claim": "The wartime chemical mobilization that turned Fritz Haber's ammonia catalysis into munitions nitrates placed Haber and Germany's industrial-chemistry apparatus at the centre of chemical weapons development: while BASF expanded Oppau, Haber directed the chlorine release at Ypres on 22 April 1915, binding the Nobel-winning chemist's legacy to both fertilizer and poison gas.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:1914-1918-online-gas-warfare",
+        "note": "Haber's personal direction of the chlorine cloud attack at Ypres on 22 April 1915"
+      },
+      {
+        "source": "source:1914-1918-online-blockade",
+        "note": "parallel mobilization of German industrial chemistry for nitrates and war gases"
+      },
+      {
+        "source": "source:nobel-chemistry-1918",
+        "note": "award of the 1918 Chemistry Nobel Prize to Haber in 1919 amid postwar controversy"
+      }
+    ]
+  },
+  {
+    "id": "1915:link-sonar-to-commercial-radio",
+    "from": "1915:science-early-sonar",
+    "to": "1915:science-commercial-radio-1920",
+    "relation": "shaped",
+    "claim": "Active underwater echo-ranging and military wireless drew on the same wartime vacuum-tube power oscillators and heterodyne receiver circuits, carrying military electronics manufacturing directly into postwar public radiotelephony.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:wood-1930",
+        "pages": "146–148",
+        "note": "Langevin's vacuum-tube ultrasonic oscillators and heterodyne echo detection"
+      },
+      {
+        "source": "source:barnouw-1966",
+        "pages": "68–71",
+        "note": "wartime vacuum-tube mass production feeding 1920 commercial broadcasting"
+      },
+      {
+        "source": "source:hackmann-1984",
+        "note": "shared electronics base between wartime acoustics and radio engineering"
+      }
+    ]
+  },
+  {
+    "id": "1915:link-radio-to-mass-broadcasting",
+    "from": "1915:science-commercial-radio-1920",
+    "to": "consequence:mass-broadcasting-networks",
+    "toLabel": "Mass broadcasting networks",
+    "relation": "enabled",
+    "claim": "Pioneer scheduled broadcasts in The Hague, Montreal, Chelmsford, Detroit and Pittsburgh during 1919–1920 proved that daily programming created a mass market for home receivers, lifting licensed U.S. stations from one in 1920 to more than five hundred in 1922 and prompting Britain to establish the British Broadcasting Company the same year.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:barnouw-1966",
+        "pages": "68–71",
+        "note": "KDKA's November 1920 launch, Westinghouse's receiver-sales model and the 1922 boom"
+      },
+      {
+        "source": "source:prosser-2019",
+        "note": "Marconi's June 1920 Chelmsford concert and the road to the 1922 BBC"
+      },
+      {
+        "source": "source:radio-service-bulletin-1920-11",
+        "note": "federal listing of Westinghouse's East Pittsburgh station KDKA"
+      }
+    ]
+  },
+  {
+    "id": "1915:link-sonar-to-asdic-ultrasound",
+    "from": "1915:science-early-sonar",
+    "to": "consequence:asdic-and-medical-ultrasound",
+    "toLabel": "ASDIC, echo sounding and medical ultrasound",
+    "relation": "enabled",
+    "claim": "Paul Langevin and Robert Boyle's 1917–1918 piezoelectric quartz-steel transducers reached trials too late to decide the First World War at sea, yet interwar refinement turned them into the Royal Navy's anti-submarine ASDIC sensor of 1939–1945 as well as ultrasonic depth sounding and medical imaging.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:hackmann-1984",
+        "note": "interwar ASDIC development from Toulon trials to the Second World War"
+      },
+      {
+        "source": "source:wood-1930",
+        "pages": "146–148, 309",
+        "note": "piezoelectric quartz-steel transducers and ultrasonic echo depth sounding"
+      },
+      {
+        "source": "source:katzir-2012",
+        "note": "wartime turn to piezoelectric quartz in France and Britain"
+      }
+    ]
+  },
+  {
+    "id": "1915:link-wegener-to-plate-tectonics",
+    "from": "1915:science-wegener-continental-drift",
+    "to": "consequence:plate-tectonics-1960s",
+    "toLabel": "Plate tectonics (1960s)",
+    "relation": "shaped",
+    "claim": "Although geologists rejected Alfred Wegener's proposed driving forces through the 1920s and 1930s, his synthesis of matching coastlines, Glossopteris floras and Palaeozoic glaciation posed the global problem that seafloor mapping, palaeomagnetism and subduction resolved in the 1960s through plate tectonics.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:wegener-1915",
+        "note": "Wegener's geological, fossil and palaeoclimatic case for mobile continents"
+      },
+      {
+        "source": "source:oreskes-1999",
+        "note": "rejection of continental drift and its replacement by plate tectonics in the 1960s"
+      }
+    ]
+  },
+  {
+    "id": "1915:link-influenza-to-virology",
+    "from": "1915:science-influenza-1918-virology",
+    "to": "consequence:human-influenza-virology-1933",
+    "toLabel": "Human influenza virus isolation (1933) and vaccines",
+    "relation": "motivated",
+    "claim": "The failure of bacterial theories to explain the 1918–1919 pandemic and the contested filtration trials of 1918 drove researchers toward animal models, culminating in Richard Shope's 1931 swine-influenza isolation and the 1933 Mill Hill ferret isolation of human influenza A that launched experimental influenza virology and vaccines.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:taubenberger-hultin-morens-2007",
+        "pages": "581–591",
+        "note": "from 1918 filtration trials to the 1931–1933 viral isolations and modern influenza vaccines"
+      },
+      {
+        "source": "source:shope-1931",
+        "pages": "373–385",
+        "note": "isolation of a filterable virus in swine influenza"
+      },
+      {
+        "source": "source:smith-andrewes-laidlaw-1933",
+        "note": "isolation and propagation of human influenza virus in ferrets in July 1933"
+      }
+    ]
+  },
+  {
+    "id": "1915:link-fisher-to-anova-gwas",
+    "from": "1915:science-fisher-quantitative-genetics",
+    "to": "consequence:anova-and-modern-genomics",
+    "toLabel": "Analysis of variance and modern genomics",
+    "relation": "enabled",
+    "claim": "Ronald Fisher's October 1918 partitioning of phenotypic variance into additive genetic, dominance and environmental components evolved into analysis of variance (ANOVA) across experimental statistics and remains the polygenic framework behind modern genome-wide association studies.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:fisher-1918",
+        "pages": "399–433",
+        "note": "introduction and partitioning of variance in Mendelian populations"
+      },
+      {
+        "source": "source:moran-smith-1966",
+        "note": "continuity from Fisher's variance partitioning to analysis of variance"
+      },
+      {
+        "source": "source:visscher-goddard-2019",
+        "pages": "1125–1130",
+        "note": "Fisher's 1918 polygenic model as the basis for modern GWAS"
+      }
+    ]
+  },
+  {
+    "id": "1915:link-shapley-curtis-to-cosmology",
+    "from": "1915:science-shapley-curtis-great-debate",
+    "to": "consequence:extragalactic-cosmology",
+    "toLabel": "Extragalactic astronomy and modern cosmology",
+    "relation": "shaped",
+    "claim": "The 1920–1921 Shapley–Curtis exchange crystallized the rival models of galactic scale and spiral nebulae that Edwin Hubble settled in January 1925 by measuring Cepheid variables in Andromeda, establishing external galaxies and observational cosmology.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:shapley-curtis-1921",
+        "pages": "171–217",
+        "note": "the rival 1920–1921 arguments over galactic diameter and island universes"
+      },
+      {
+        "source": "source:trimble-1995",
+        "note": "Hubble's Cepheid resolution of Andromeda's distance and its cosmological aftermath"
+      },
+      {
+        "source": "source:hoskin-1976",
+        "note": "historical framing of the 1920 lectures and 1921 published exchange"
+      }
+    ]
+  }
+]

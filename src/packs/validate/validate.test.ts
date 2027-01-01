@@ -2749,3 +2749,100 @@ describe('map annotations (sand-4ft.4)', () => {
     expect(errorsFor(change)).toContainEqual(expect.stringMatching(message));
   });
 });
+
+describe('consequence causal links (sand-9u2.5)', () => {
+  const withLinks = (extraLinks: object[]) => {
+    const raw = fixture();
+    const existing = raw.packs[0]!.collections['links.json']!.data as object[];
+    raw.packs[0]!.collections['links.json']!.data = [...existing, ...extraLinks];
+    return validateContent(raw);
+  };
+
+  it('accepts anchored multi-step consequence chains with consistent labels', () => {
+    const report = withLinks([
+      {
+        id: '1914:link-to-fission',
+        from: '1914:marne',
+        to: 'consequence:nuclear-fission',
+        toLabel: 'Nuclear fission (1938)',
+        relation: 'enabled',
+        claim: 'Led to fission.',
+        confidence: 'high',
+        evidence: [{ source: 'source:herwig-2009' }],
+      },
+      {
+        id: '1914:link-fission-to-bomb',
+        from: 'consequence:nuclear-fission',
+        fromLabel: 'Nuclear fission (1938)',
+        to: 'consequence:atomic-bomb',
+        toLabel: 'The atomic bomb (1945)',
+        relation: 'enabled',
+        claim: 'Fission enabled the bomb.',
+        confidence: 'high',
+        evidence: [{ source: 'source:herwig-2009' }],
+      },
+    ]);
+    expect(messages(report)).toEqual([]);
+  });
+
+  it('refuses missing labels, unanchored consequence sources, and conflicting labels', () => {
+    const missingToLabel = withLinks([
+      {
+        id: '1914:link-no-label',
+        from: '1914:marne',
+        to: 'consequence:gps',
+        relation: 'enabled',
+        claim: 'Led to GPS.',
+        confidence: 'high',
+        evidence: [{ source: 'source:herwig-2009' }],
+      },
+    ]);
+    expect(messages(missingToLabel)).toContainEqual(
+      expect.stringMatching(/consequence endpoint consequence:gps requires toLabel/),
+    );
+
+    const unanchored = withLinks([
+      {
+        id: '1914:link-orphan',
+        from: 'consequence:nowhere',
+        fromLabel: 'Nowhere',
+        to: 'consequence:later',
+        toLabel: 'Later',
+        relation: 'enabled',
+        claim: 'Floating chain.',
+        confidence: 'high',
+        evidence: [{ source: 'source:herwig-2009' }],
+      },
+    ]);
+    expect(messages(unanchored)).toContainEqual(
+      expect.stringMatching(/consequence endpoint that is never reached as a link target/),
+    );
+
+    const conflicting = withLinks([
+      {
+        id: '1914:link-step-1',
+        from: '1914:marne',
+        to: 'consequence:fission',
+        toLabel: 'Nuclear fission (1938)',
+        relation: 'enabled',
+        claim: 'Step one.',
+        confidence: 'high',
+        evidence: [{ source: 'source:herwig-2009' }],
+      },
+      {
+        id: '1914:link-step-2',
+        from: 'consequence:fission',
+        fromLabel: 'Fission',
+        to: 'consequence:bomb',
+        toLabel: 'The atomic bomb (1945)',
+        relation: 'enabled',
+        claim: 'Step two.',
+        confidence: 'high',
+        evidence: [{ source: 'source:herwig-2009' }],
+      },
+    ]);
+    expect(messages(conflicting)).toContainEqual(
+      expect.stringMatching(/consequence endpoint consequence:fission has conflicting labels/),
+    );
+  });
+});

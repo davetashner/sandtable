@@ -6,15 +6,23 @@
 /* eslint-disable react-refresh/only-export-components -- card view + its labelling helpers live together */
 import { useState } from 'react';
 import { stripFootnotes } from '../engine/beats.js';
-import { RELATION_LABEL } from '../engine/causal.js';
+import { forwardThreads, RELATION_LABEL } from '../engine/causal.js';
 import { sideToken } from '../engine/layers/colors.js';
 import { shortTechTitle, type TechEdge } from '../engine/tech-tree.js';
 import type { MediaIndexEntry } from '../packs/media-index.js';
-import type { Links, Side, Source, TechCard, TechField } from '../packs/schema/index.js';
+import type {
+  CausalLink,
+  Links,
+  Side,
+  Source,
+  TechCard,
+  TechField,
+} from '../packs/schema/index.js';
 import { Card, type CardChip } from './Card.js';
 import { MediaFigure } from './MediaFigure.js';
 import { PlateSet, plateItems } from './PlateSet.js';
 import { Prose } from './Prose.js';
+import { WhereThisLeads } from './WhereThisLeads.js';
 import './tech-tree.css';
 
 export const TECH_FIELD_LABEL: Record<TechField, string> = {
@@ -262,6 +270,8 @@ export interface TechCardViewProps {
   comparisons?: readonly TechComparisonCard[] | undefined;
   /** Immediate innovation → counter-innovation links touching this technology (sand-w9t.14). */
   techChain?: { incoming: readonly TechEdge[]; outgoing: readonly TechEdge[] } | undefined;
+  /** Pack CausalLinks, used to render non-tech "Where this leads" consequence threads (sand-9u2.5). */
+  links?: readonly CausalLink[] | undefined;
   /** Open a backing CausalLink in the causal-chain explorer. */
   onOpenLink?: ((linkId: string) => void) | undefined;
   /** Open the pack's full technology tree (`?card=tech-tree`). */
@@ -276,6 +286,7 @@ export function TechCardView({
   resolveMedia,
   comparisons,
   techChain,
+  links,
   onOpenLink,
   onOpenTechTree,
   onBack,
@@ -291,6 +302,10 @@ export function TechCardView({
   const tallHero = own !== undefined && own.width > 0 && own.height / own.width > 1.5;
   const incoming = techChain?.incoming ?? [];
   const outgoing = techChain?.outgoing ?? [];
+  const techEdgeIds = new Set([...incoming, ...outgoing].map((e) => e.id));
+  const leads = links
+    ? forwardThreads(links, card.id, { include: (l) => !techEdgeIds.has(l.id) })
+    : [];
   const showChain = incoming.length > 0 || outgoing.length > 0 || Boolean(onOpenTechTree);
   return (
     <Card
@@ -343,6 +358,12 @@ export function TechCardView({
       {comparisons && comparisons.length >= 2 && (
         <KitComparison key={card.id} current={card} entries={comparisons} labeller={labeller} />
       )}
+      <WhereThisLeads
+        threads={leads}
+        label={(id) => labeller.label(id)}
+        onOpenLink={onOpenLink}
+        tone="tech"
+      />
       {showChain && (
         <div className="card__section tech-chain">
           <h3>Innovation chain</h3>

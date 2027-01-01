@@ -13,13 +13,13 @@ import { contentBundle } from './pack-loader.js';
 export interface AudioSource {
   src: string;
   type: string;
-  bitrateKbps: number;
-  bytes: number;
+  bitrateKbps?: number;
+  bytes?: number;
 }
 
 export interface AudioIndexEntry {
   id: string;
-  dir: string;
+  dir?: string;
   title: string;
   letter?: string;
   role: 'cue' | 'bed' | 'narration' | 'archival';
@@ -28,7 +28,7 @@ export interface AudioIndexEntry {
   mixDb: number;
   sources: AudioSource[];
   credit: string;
-  licence: string;
+  licence?: string;
   /** The historical recordings heard in it, and when. */
   archivalClips?: ArchivalClip[];
   key?: string;

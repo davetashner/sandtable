@@ -617,5 +617,265 @@
         "note": "convoys, Dover and Northern barrages against U-boats"
       }
     ]
+  },
+  {
+    "id": "1914:link-special-to-general-relativity",
+    "from": "1914:science-special-relativity-1905",
+    "to": "1914:science-general-relativity-1915",
+    "relation": "enabled",
+    "claim": "Special relativity fixed the invariance of the speed of light and the equivalence of mass and energy in 1905, giving Einstein the kinematic framework he spent the next decade generalizing to include gravity in the field equations of November 1915.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:einstein-1905-elektrodynamik",
+        "pages": "891–921",
+        "note": "the 1905 kinematic framework of special relativity"
+      },
+      {
+        "source": "source:einstein-1915-feldgleichungen",
+        "pages": "844–847",
+        "note": "the general-relativistic field equations read on 25 November 1915"
+      },
+      {
+        "source": "source:pais-1982",
+        "note": "Einstein's decade of work from special relativity to the 1915 field equations"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-relativity-to-gps",
+    "from": "1914:science-general-relativity-1915",
+    "to": "consequence:gps-satellite-navigation",
+    "toLabel": "GPS and satellite navigation",
+    "relation": "enabled",
+    "claim": "Global Positioning System satellites carry atomic clocks roughly 20,000 kilometres above Earth where gravity is weaker while moving at orbital speed. General-relativistic gravitational blueshift outweighs special-relativistic velocity slowing by a net fractional shift of 4.4647 × 10⁻¹⁰ — about 38.6 microseconds per day — so satellite clocks are tuned down from 10.23 MHz to 10.22999999543 MHz before launch and receivers apply eccentricity and Sagnac corrections to keep position fixes accurate.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:ashby-2003",
+        "note": "Equations (35)–(36) on the net fractional frequency shift, factory frequency offset, orbital eccentricity and Sagnac corrections in GPS"
+      },
+      {
+        "source": "source:einstein-1915-feldgleichungen",
+        "pages": "844–847",
+        "note": "gravitational time dilation follows from the 1915 field equations"
+      },
+      {
+        "source": "source:einstein-1905-elektrodynamik",
+        "pages": "891–921",
+        "note": "kinematic time dilation for moving clocks"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-schwarzschild-to-black-holes",
+    "from": "1914:science-schwarzschild-solution",
+    "to": "consequence:black-holes",
+    "toLabel": "Black holes and gravitational-wave astronomy",
+    "relation": "enabled",
+    "claim": "Karl Schwarzschild's exact January 1916 solution of Einstein's field equations contained a critical radius that physicists treated for decades as an artefact of his coordinates before recognizing it as an event horizon, laying the mathematical basis for black-hole astrophysics and modern gravitational-wave merger models.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:schwarzschild-1916",
+        "pages": "189–196",
+        "note": "the exact spherical vacuum solution and its characteristic radius"
+      },
+      {
+        "source": "source:schwarzschild-werke-1992",
+        "note": "biographical context and subsequent physical interpretation of the Schwarzschild radius"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-noether-to-standard-model",
+    "from": "1914:science-noether-theorem-1918",
+    "to": "consequence:standard-model-symmetries",
+    "toLabel": "The Standard Model and conservation laws",
+    "relation": "enabled",
+    "claim": "Emmy Noether's 1918 theorems proved that continuous symmetries generate conserved physical quantities and that local gauge symmetries produce identities among field equations, supplying the structural principle around which twentieth-century quantum field theory and the Standard Model of particle physics were built.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:noether-1918",
+        "pages": "235–257",
+        "note": "the two theorems connecting continuous and gauge symmetries to conservation laws and identities"
+      },
+      {
+        "source": "source:kosmann-schwarzbach-2011",
+        "note": "reception and central role of Noether's theorems in modern gauge physics"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-eddington-to-gravitational-lensing",
+    "from": "1914:science-eddington-eclipse-1919",
+    "to": "consequence:gravitational-lensing",
+    "toLabel": "Gravitational lensing in astronomy",
+    "relation": "enabled",
+    "claim": "Confirming the solar deflection of starlight during the May 1919 eclipse turned general relativity's bending of light into an observational technique, inaugurating gravitational lensing as a tool for measuring distant galaxies and unseen mass.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:dyson-eddington-davidson-1920",
+        "pages": "291–333",
+        "note": "the Sobral and Príncipe eclipse measurements of gravitational light deflection"
+      },
+      {
+        "source": "source:kennefick-2019",
+        "note": "the 1919 eclipse confirmation and its legacy in relativistic astrophysics"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-rutherford-to-fission",
+    "from": "1914:science-rutherford-transmutation",
+    "to": "consequence:nuclear-fission-1938",
+    "toLabel": "Nuclear fission (1938)",
+    "relation": "enabled",
+    "claim": "Rutherford's 1919 demonstration of artificial nuclear disintegration in nitrogen launched experimental nuclear physics. Follow-on bombardment work at Rutherford's Cavendish Laboratory yielded James Chadwick's 1932 discovery of the neutron, providing the uncharged particle with which Otto Hahn and Fritz Strassmann split uranium into barium in late 1938 — interpreted by Lise Meitner and Otto Frisch in early 1939 as nuclear fission.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:rutherford-1919",
+        "pages": "537–587",
+        "note": "the first artificial disintegration of a light nucleus"
+      },
+      {
+        "source": "source:blackett-1925",
+        "pages": "349–360",
+        "note": "cloud-chamber confirmation of nitrogen transmutation"
+      },
+      {
+        "source": "source:wilson-1983",
+        "note": "Rutherford's leadership of the Cavendish Laboratory where the neutron was discovered"
+      },
+      {
+        "source": "source:smyth-1945",
+        "note": "Chapter I tracing artificial disintegration (1919), Chadwick's neutron (1932), Hahn and Strassmann's barium result and Meitner and Frisch's fission hypothesis (1939)"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-fission-to-bomb",
+    "from": "consequence:nuclear-fission-1938",
+    "fromLabel": "Nuclear fission (1938)",
+    "to": "consequence:atomic-bomb-1945",
+    "toLabel": "The atomic bomb (1945)",
+    "relation": "enabled",
+    "claim": "Once experiments in 1939 confirmed that uranium fission released large energy and emitted secondary neutrons capable of sustaining a chain reaction, the path to nuclear weapons became an industrial problem of critical mass, isotope separation and plutonium production — realized by the Manhattan Project in 1945, even though Rutherford had dismissed practical atomic power as moonshine in 1933.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:smyth-1945",
+        "note": "Chapters I and II on fission energy release, secondary neutrons, chain-reaction probabilities, critical size and isotope separation"
+      },
+      {
+        "source": "source:eve-1939",
+        "note": "Rutherford's 1933 scepticism toward extracting useful power from nuclear disintegration"
+      },
+      {
+        "source": "source:pais-1991",
+        "note": "Bohr's role carrying news of fission to the United States in January 1939"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-bohr-to-quantum-mechanics",
+    "from": "1914:science-bohr-atom-1913",
+    "to": "consequence:quantum-mechanics-1925",
+    "toLabel": "Quantum mechanics (1925–1926)",
+    "relation": "enabled",
+    "claim": "Bohr's 1913 papers established discrete stationary states and quantized radiative transitions that reproduced the hydrogen spectrum; when Heisenberg and Schrödinger replaced Bohr's classical orbits with modern quantum mechanics in 1925–1926, those quantized energy levels survived at the heart of the theory.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:bohr-1913",
+        "note": "stationary states and quantized frequency transitions in Parts I–III"
+      },
+      {
+        "source": "source:pais-1991",
+        "note": "how matrix and wave mechanics superseded Bohr's orbits while keeping his energy levels"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-moseley-to-periodic-table",
+    "from": "1914:science-moseley-atomic-number",
+    "to": "consequence:modern-periodic-table",
+    "toLabel": "The modern periodic table",
+    "relation": "shaped",
+    "claim": "By demonstrating from X-ray spectra that nuclear charge rather than atomic weight determines an element's place, Moseley resolved weight inversions such as argon–potassium and cobalt–nickel and pinpointed the four missing elements at 43, 61, 72 and 75, fixing the atomic-number structure of the modern periodic table.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:moseley-1913",
+        "note": "X-ray spectral ordering by nuclear charge and identification of the four gaps"
+      },
+      {
+        "source": "source:heilbron-1974",
+        "note": "impact of Moseley's law on chemistry and atomic physics"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-wireless-to-broadcasting",
+    "from": "1914:tech-wireless-signals",
+    "to": "1915:science-commercial-radio-1920",
+    "toLabel": "Commercial radio broadcasting (1920)",
+    "relation": "accelerated",
+    "claim": "Military wireless orders during the First World War scaled up vacuum-tube transmitters, heterodyne circuits and compact receivers such as Westinghouse's SCR-70, giving electrical manufacturers surplus hardware and trained engineers that turned wireless from point-to-point telegraphy into scheduled public broadcasting in 1919–1920.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:barnouw-1966",
+        "pages": "68–71",
+        "note": "wartime vacuum-tube production, Westinghouse's SCR-70 receiver and the transition to KDKA"
+      },
+      {
+        "source": "source:strachan-2001",
+        "note": "wartime expansion of military wireless communications"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-broadcasting-to-mass-networks",
+    "from": "1915:science-commercial-radio-1920",
+    "fromLabel": "Commercial radio broadcasting (1920)",
+    "to": "consequence:mass-broadcasting-networks",
+    "toLabel": "Mass broadcasting networks",
+    "relation": "enabled",
+    "claim": "Westinghouse's decision to air regular daily programmes on KDKA to sell factory-built home receivers sparked rapid expansion from one licensed U.S. station in 1920 to more than five hundred by 1922, inaugurating national mass broadcasting.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:barnouw-1966",
+        "pages": "68–71",
+        "note": "KDKA's receiver-sales model and the 1922 U.S. broadcasting boom"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-gas-to-geneva-protocol",
+    "from": "1914:tech-poison-gas-chemistry",
+    "to": "consequence:geneva-protocol-1925",
+    "toLabel": "The Geneva Protocol (1925)",
+    "relation": "motivated",
+    "claim": "Industrial chemical warfare from the April 1915 chlorine cloud at Ypres through phosgene and mustard gas inflicted hundreds of thousands of casualties and provoked enduring public revulsion, motivating the League of Nations conference that signed the Geneva Protocol of 17 June 1925 prohibiting the use of asphyxiating, poisonous and bacteriological weapons in war.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:geneva-protocol-1925",
+        "note": "the 17 June 1925 prohibition on wartime use of asphyxiating and poisonous gases"
+      },
+      {
+        "source": "source:1914-1918-online-gas-warfare",
+        "note": "wartime chemical escalation from chlorine through mustard gas"
+      },
+      {
+        "source": "source:fitzgerald-2008",
+        "note": "scale of First World War chemical casualties"
+      }
+    ]
   }
 ]

@@ -91,6 +91,19 @@ describe('buildContentBundle', () => {
     expect(battles.every((b) => (b.routes ?? []).every((r) => r.notes === undefined))).toBe(true);
     expect(places.every((p) => p.notes === undefined)).toBe(true);
     expect(sources.some((s) => typeof s.notes === 'string' && s.notes.length > 0)).toBe(true);
+
+    const mediaEntries = (bundle.shared.media as { entries: Record<string, unknown>[] }).entries;
+    const audioEntries = (bundle.shared.audio as { entries: Record<string, unknown>[] }).entries;
+    expect(mediaEntries.every((e) => e['dir'] === undefined && e['licence'] === undefined)).toBe(
+      true,
+    );
+    expect(mediaEntries.every((e) => typeof e['credit'] === 'string')).toBe(true);
+    expect(
+      audioEntries.every(
+        (e) => e['dir'] === undefined && e['licence'] === undefined && e['loudness'] === undefined,
+      ),
+    ).toBe(true);
+    expect(audioEntries.every((e) => typeof e['credit'] === 'string')).toBe(true);
   });
 });
 

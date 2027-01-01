@@ -6,7 +6,7 @@
  * from a ⟶ chip on a beat or card; deep-linked as ?card=<link id>.
  */
 import { formatCitation } from '../engine/beats.js';
-import { chainAround, chainsFor, fullChain, RELATION_LABEL } from '../engine/causal.js';
+import { chainAround, chainsFor, fullChain, linkLabels, RELATION_LABEL } from '../engine/causal.js';
 import type { CausalLink, Source } from '../packs/schema/index.js';
 import './card.css';
 import './causal.css';
@@ -49,7 +49,8 @@ export function CausalView({
   const byId = new Map(sources.map((s) => [s.id, s]));
   const chain = chainAround(links, focal);
   const whole = fullChain(links, focal);
-  const name = (id: string) => label(id) ?? id;
+  const fallbacks = linkLabels(links);
+  const name = (id: string) => label(id) ?? fallbacks.get(id) ?? id;
 
   const Entity = ({ id }: { id: string }) => {
     const open = onOpenEntity?.(id);

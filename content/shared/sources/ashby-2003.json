@@ -1,0 +1,11 @@
+{
+  "id": "source:ashby-2003",
+  "kind": "article",
+  "tier": "study",
+  "author": "Ashby, Neil",
+  "title": "Relativity in the Global Positioning System",
+  "year": 2003,
+  "publisher": "Living Reviews in Relativity 6, article 1",
+  "url": "https://link.springer.com/article/10.12942/lrr-2003-1",
+  "notes": "Open-access physics review detailing how GPS accounts for special and general relativity: the net fractional frequency shift (-4.4647 × 10⁻¹⁰, or roughly 38.6 microseconds per day), the pre-launch factory frequency offset from 10.23 MHz to 10.22999999543 MHz, orbital eccentricity and the Sagnac effect."
+}

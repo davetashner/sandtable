@@ -140,6 +140,10 @@ export function buildPackIndex(seed: SeedPack): PackIndex {
   for (const f of formations.values()) name(f.id, f.name);
   for (const p of seed.places) name(p.id, p.name);
   for (const b of seed.beats) name(b.id, b.title);
+  for (const l of seed.links) {
+    if (l.fromLabel) name(l.from, l.fromLabel);
+    if (l.toLabel) name(l.to, l.toLabel);
+  }
 
   return {
     ...families,

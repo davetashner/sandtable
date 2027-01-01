@@ -316,8 +316,12 @@ generated JSON Schema; this is the intent of each.
   `links.historiography`. Where a note in `docs/historiography-1914.md` has a
   card, the card is the source of truth and the note is the register.
   Required sources.
-- **CausalLink** — `from` → `to` (any entity, any pack), `relation`, the
-  `claim`, `confidence`, historiography, and at least one piece of `evidence`.
+- **CausalLink** — `from` → `to` (any entity, any pack, or a
+  `consequence:<slug>` endpoint for a later historical consequence with
+  optional `fromLabel` / `toLabel`), `relation`, the `claim`, `confidence`,
+  historiography, and at least one piece of `evidence`. Consequence endpoints
+  must carry a consistent label and any `consequence:` used as `from` must be
+  reachable from an entity in the same pack.
 - **CastEntry** (`cast.json`) — the pack's dramatis personae: `person` (a
   shared Person), `role` in this period, `side` (a pack side, for grouping and
   colour), a period-focused `bio` (Markdown, footnoted `[^slug]` to its

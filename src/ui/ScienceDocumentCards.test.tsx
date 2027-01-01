@@ -1,7 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { audioIndex } from '../packs/audio-index.js';
-import type { Document, ScienceCard, ScienceField, Source } from '../packs/schema/index.js';
+import type {
+  CausalLink,
+  Document,
+  ScienceCard,
+  ScienceField,
+  Source,
+} from '../packs/schema/index.js';
 import { DocumentCardView } from './DocumentCardView.js';
 import { MeanwhileFilter } from './MeanwhileFilter.js';
 import { ScienceCardView, whenLabel } from './ScienceCardView.js';
@@ -65,6 +71,50 @@ describe('<ScienceCardView>', () => {
     expect(connections).toHaveTextContent('First Battle of the Marne — the battle');
     expect(connections).toHaveTextContent('GPS');
     expect(connections).not.toHaveTextContent('1914:marne');
+  });
+
+  it('renders a clickable "Where this leads" strip for multi-step CausalLink threads', () => {
+    const onOpenLink = vi.fn();
+    const causalLinks: CausalLink[] = [
+      {
+        id: '1914:link-rutherford-to-fission',
+        from: card.id,
+        to: 'consequence:nuclear-fission-1938',
+        toLabel: 'Nuclear fission (1938)',
+        relation: 'enabled',
+        claim: 'Artificial transmutation opened nuclear physics.',
+        confidence: 'high',
+        evidence: [{ source: 'source:pais-1982' }],
+      },
+      {
+        id: '1914:link-fission-to-bomb',
+        from: 'consequence:nuclear-fission-1938',
+        fromLabel: 'Nuclear fission (1938)',
+        to: 'consequence:atomic-bomb-1945',
+        toLabel: 'The atomic bomb (1945)',
+        relation: 'enabled',
+        claim: 'Chain reactions made nuclear weapons possible.',
+        confidence: 'high',
+        evidence: [{ source: 'source:pais-1982' }],
+      },
+    ];
+    render(
+      <ScienceCardView
+        card={card}
+        sources={sources}
+        labeller={labeller}
+        links={causalLinks}
+        onOpenLink={onOpenLink}
+      />,
+    );
+    const strip = screen.getByRole('region', { name: 'Where this leads' });
+    expect(strip).toHaveTextContent('Nuclear fission (1938)');
+    expect(strip).toHaveTextContent('The atomic bomb (1945)');
+    expect(strip).not.toHaveTextContent('consequence:');
+    fireEvent.click(screen.getByRole('button', { name: /Nuclear fission \(1938\)/ }));
+    expect(onOpenLink).toHaveBeenCalledWith('1914:link-rutherford-to-fission');
+    fireEvent.click(screen.getByRole('button', { name: /The atomic bomb \(1945\)/ }));
+    expect(onOpenLink).toHaveBeenCalledWith('1914:link-fission-to-bomb');
   });
 });
 

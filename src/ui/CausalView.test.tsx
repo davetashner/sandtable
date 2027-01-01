@@ -118,4 +118,37 @@ describe('<CausalView>', () => {
     fireEvent.click(screen.getAllByRole('button', { name: "Kluck's wheel" })[0]!);
     expect(seek).toHaveBeenCalled();
   });
+
+  it('uses fromLabel and toLabel fallbacks for consequence endpoints', () => {
+    const forwardChain = [
+      link('1914:l-rf', '1914:science-rutherford', 'consequence:fission', {
+        toLabel: 'Nuclear fission (1938)',
+        claim: 'Artificial disintegration opened nuclear physics.',
+      }),
+      link('1914:l-fb', 'consequence:fission', 'consequence:bomb', {
+        fromLabel: 'Nuclear fission (1938)',
+        toLabel: 'The atomic bomb (1945)',
+        claim: 'Neutron chain reactions led to nuclear weapons.',
+      }),
+    ];
+    render(
+      <CausalView
+        links={forwardChain}
+        focal={forwardChain[0]!}
+        sources={sources}
+        label={(id) => ({ '1914:science-rutherford': 'Rutherford breaks a nitrogen nucleus' })[id]}
+        onOpenLink={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'Rutherford breaks a nitrogen nucleus → Nuclear fission (1938)',
+      }),
+    ).toBeInTheDocument();
+    const list = screen.getByRole('list', { name: 'Chain' });
+    expect(list).toHaveTextContent('Nuclear fission (1938)');
+    expect(list).toHaveTextContent('The atomic bomb (1945)');
+    expect(list).not.toHaveTextContent('consequence:');
+  });
 });
