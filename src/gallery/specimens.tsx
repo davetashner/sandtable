@@ -73,6 +73,7 @@ import { TechCardView } from '../ui/TechCardView.js';
 import { ThemeToggle } from '../ui/ThemeToggle.js';
 import { Timeline, type TimelineMarker, type TimelinePhase } from '../ui/Timeline.js';
 import { TourLauncher, TourPanel } from '../ui/TourPanel.js';
+import { VignetteCardView } from '../ui/VignetteCardView.js';
 import { VignetteView } from '../ui/VignetteView.js';
 
 // ------------------------------------------------------------------ fixtures
@@ -486,7 +487,7 @@ function OpeningSpecimen() {
       chainLabel={opening.chain?.label}
       chainHint={opening.chain?.hint}
       onClaim={() => {}}
-      tourMinutes={tourMinutes(tour)}
+      tourMinutes={tourMinutes(tour, seed.decisions)}
     />
   );
 }
@@ -1199,6 +1200,22 @@ export const SECTIONS: GallerySection[] = [
         ),
       },
       {
+        id: 'card-vignette',
+        title: 'Vignette card',
+        note: 'A first-person voice opened as its own dossier card from a tour step or deep link.',
+        covers: ['VignetteCardView'],
+        column: true,
+        render: () => (
+          <VignetteCardView
+            vignette={only(seed.vignettes, 'vignette')}
+            sources={sources}
+            labeller={labeller}
+            portrait={portraitFor}
+            onBack={() => {}}
+          />
+        ),
+      },
+      {
         id: 'card-causal',
         title: 'Causal chain',
         note: 'Cause ⟶ effect with the mechanism between them, and the links either side.',
@@ -1392,7 +1409,13 @@ export const SECTIONS: GallerySection[] = [
         title: 'Tour launcher',
         note: 'The brass pill in the header row: play the story, and how long it takes.',
         covers: ['TourPanel'],
-        render: () => <TourLauncher tour={tour} minutes={tourMinutes(tour)} onStart={() => {}} />,
+        render: () => (
+          <TourLauncher
+            tour={tour}
+            minutes={tourMinutes(tour, seed.decisions)}
+            onStart={() => {}}
+          />
+        ),
       },
       {
         id: 'tour-running',

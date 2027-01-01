@@ -24,7 +24,10 @@ export function TourProvider({ children }: { children: ReactNode }) {
   const [autoAdvance, setAutoAdvance] = useState(true);
 
   const { pos, stops, state } = machine;
-  const minutes = useMemo(() => (seed.tours[0] ? tourMinutes(seed.tours[0]) : 0), []);
+  const minutes = useMemo(
+    () => (seed.tours[0] ? tourMinutes(seed.tours[0], seed.decisions) : 0),
+    [],
+  );
   const value = useMemo<TourValue>(
     () => ({
       pos,

@@ -22,11 +22,11 @@
       {
         "id": "1917-russian-revolution:feb-event-across-the-ice",
         "title": "Across the ice to the Nevsky",
-        "at": "1917-03-09T12:00:00Z",
+        "at": "1917-03-08T15:00:00Z",
         "kind": "movement",
         "significance": "minor",
         "lngLat": [30.32, 59.945],
-        "summary": "**24 February (O.S.) / 9 March (N.S.).** When police and troops guarded the Neva bridges, tens of thousands of demonstrators walked across the frozen river in daylight and reached Nevsky Prospekt by afternoon.",
+        "summary": "**23 February (O.S.) / 8 March (N.S.), afternoon.** Police forced most of the Vyborg marchers back at the Liteiny Bridge, but several thousand walked across the frozen river and reached Nevsky Prospekt. The next day far larger crowds forced their way over the bridges.",
         "sources": [{ "source": "source:hasegawa-1981" }, { "source": "source:figes-1996" }]
       },
       {
@@ -80,7 +80,7 @@
     "camera": { "center": [30.335, 59.94], "zoom": 12.2 },
     "place": "place:petrograd",
     "summary": "Eight months after February, the same six kilometres of Petrograd saw a methodical seizure of strategic points rather than a mass street rising. Over roughly thirty hours, detachments directed by the Military Revolutionary Committee at the Smolny Institute occupied bridges, telegraph and telephone exchanges, the state bank, the power station, and railway termini, mostly by relieving guards without resistance.\n\nNearly every key building changed hands without gunfire, leaving only the Winter Palace to be taken on the night of 25–26 October (O.S.).",
-    "outcome": "Provisional Government ministers were arrested in the Winter Palace at about 2:10 a.m. on 26 October (O.S.), with two killed on the government side.",
+    "outcome": "Provisional Government ministers were arrested in the Winter Palace shortly after 2 a.m. on 26 October (O.S.).",
     "events": [
       {
         "id": "1917-russian-revolution:oct-event-smolny",
@@ -142,7 +142,7 @@
         "kind": "political",
         "significance": "major",
         "place": "place:winter-palace",
-        "summary": "**26 October (O.S.) / 8 November (N.S.), about 2:10 a.m.** As officer cadets, a women's battalion, and bicycle troops drifted away from the defence, attackers entered through unguarded side doors and arrested the ministers in a first-floor dining room. The dramatic mass assault familiar from popular memory was staged by Sergei Eisenstein for film in 1927.",
+        "summary": "**26 October (O.S.) / 8 November (N.S.), shortly after 2 a.m.** As officer cadets, a women's battalion, and bicycle troops drifted away from the defence, attackers entered through unguarded side doors and arrested the ministers in a first-floor dining room. The dramatic mass assault familiar from popular memory was staged by Sergei Eisenstein for film in 1927.",
         "links": {
           "places": ["place:winter-palace"],
           "historiography": ["1917-russian-revolution:historiography-october-coup-or-revolution"]

@@ -4,6 +4,7 @@ import { ClockProvider } from '../engine/ClockContext.js';
 import type { CasualtyRecord, Side, Source, Vignette } from '../packs/schema/index.js';
 import { CasualtyCardView } from './CasualtyCardView.js';
 import { HumanCostLine } from './HumanCostLine.js';
+import { VignetteCardView } from './VignetteCardView.js';
 import { VignetteView, momentLabel } from './VignetteView.js';
 
 const sources = [
@@ -178,5 +179,41 @@ describe('<VignetteView>', () => {
   it('labels a midnight moment by date alone', () => {
     expect(momentLabel('1914-08-23T00:00:00Z')).toBe('23 August 1914');
     expect(momentLabel('1914-09-09T11:30:00Z')).toBe('9 September 1914 · 11:30');
+  });
+});
+
+describe('<VignetteCardView>', () => {
+  const entry: Vignette = {
+    id: '1914:vignette-a',
+    title: 'A staff officer knocks',
+    at: '1914-08-07T12:00:00Z',
+    voice: 'Erich Ludendorff',
+    kind: 'memoir',
+    text: 'He hammers on the gate.[^herwig-2009]',
+    people: ['person:x'],
+    sources: [
+      { source: 'source:herwig-2009', note: 'witness account' },
+      { source: 'source:steg-2013', note: 'background context' },
+    ],
+  };
+
+  it('renders a vignette inside the dossier card frame with voice, text, people chip and sources', () => {
+    const open = vi.fn(() => () => {});
+    render(
+      <VignetteCardView
+        vignette={entry}
+        sources={sources}
+        labeller={{ label: labeller.label, open }}
+      />,
+    );
+    const card = screen.getByRole('article', { name: 'A staff officer knocks' });
+    expect(card).toHaveClass('card');
+    expect(card).toHaveTextContent('Voice · Memoir');
+    expect(card).toHaveTextContent('Erich Ludendorff · 7 August 1914 · 12:00');
+    expect(card).toHaveTextContent('He hammers on the gate.');
+    expect(screen.getByRole('button', { name: 'Someone' })).toBeEnabled();
+    const cited = screen.getByRole('region', { name: 'Sources' });
+    expect(cited).toHaveTextContent(/Herwig/);
+    expect(cited).toHaveTextContent(/background context/);
   });
 });

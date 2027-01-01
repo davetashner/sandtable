@@ -8,7 +8,7 @@
  */
 import { createElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 
 const ERA = '1941-pearl-harbor';
 
@@ -29,6 +29,7 @@ const { App } = await import('../src/App.tsx');
 const { loadCardViews } = await import('../src/features/dossier/dossier-card-loader.js');
 await loadCardViews();
 const { seed } = await import('../src/packs/seed.js');
+const { resolveCard } = await import('../src/features/view/useCard.js');
 const { Prose } = await import('../src/ui/Prose.js');
 
 const params = () => new URLSearchParams(window.location.search);
@@ -135,5 +136,150 @@ describe('links in the 1941 narrative', () => {
       { timeout: 4000 },
     );
     expect(params().get('card')).toBe(id);
+  });
+
+  it('launches the guided tour from OpeningSequence and from the campaign header', () => {
+    const tour = seed.tours[0];
+    expect(tour).toBeDefined();
+
+    window.sessionStorage.clear();
+    window.history.replaceState(null, '', `/?pack=${ERA}`);
+    const first = render(createElement(App));
+    fireEvent.click(screen.getByRole('button', { name: /Play guided tour/ }));
+    expect(params().get('tour')).toBe(tour.id);
+    expect(params().get('step')).toBe(tour.steps[0].id);
+    expect(
+      screen.getByRole('region', { name: new RegExp(`Guided tour — ${tour.title}`) }),
+    ).toBeInTheDocument();
+    first.unmount();
+
+    window.sessionStorage.setItem(`sandtable:opening-seen:${ERA}`, '1');
+    window.history.replaceState(null, '', `/?pack=${ERA}&t=1941-11-25T12:00:00Z`);
+    render(createElement(App));
+    fireEvent.click(
+      screen.getByRole('button', { name: new RegExp(`Play the story — ${tour.title}`) }),
+    );
+    expect(params().get('tour')).toBe(tour.id);
+    expect(params().get('step')).toBe(tour.steps[0].id);
+    expect(
+      screen.getByRole('region', { name: new RegExp(`Guided tour — ${tour.title}`) }),
+    ).toBeInTheDocument();
+  });
+
+  it('renders every authored card in the 1941 guided tour inside the dossier', () => {
+    const tour = seed.tours[0];
+    const stepsWithCards = tour.steps.filter((s) => s.card);
+    expect(stepsWithCards.map((s) => s.id)).toContain('battleship-row');
+
+    window.history.replaceState(null, '', `/?pack=${ERA}&t=1941-11-25T12:00:00Z`);
+    render(createElement(App));
+    fireEvent.click(
+      screen.getByRole('button', { name: new RegExp(`Play the story — ${tour.title}`) }),
+    );
+
+    for (const [i, step] of tour.steps.entries()) {
+      if (i > 0) fireEvent.click(screen.getByRole('button', { name: /^Next/ }));
+      expect(params().get('step')).toBe(step.id);
+      if (!step.card) continue;
+
+      const resolved = resolveCard(step.card);
+      expect(resolved, `${step.id} card ${step.card} resolves`).toBeDefined();
+      const dossier = screen.getByRole('complementary', { name: 'Dossier' });
+      const cardEl = dossier.querySelector('.tour__card .card');
+      expect(cardEl, `${step.id} renders .tour__card .card`).not.toBeNull();
+      const heading = cardEl.querySelector('.card__title');
+      expect(heading?.textContent?.trim(), `${step.id} card title`).toBeTruthy();
+      if (resolved.kind !== 'causal' && resolved.kind !== 'bibliography') {
+        expect(heading?.textContent, `${step.id} card title`).toContain(resolved.card.title);
+      }
+    }
+  });
+
+  it('keeps auto-advance active after a 180 ms delayed frame on north-pacific-silence, while manual scrubbing pauses the tour', () => {
+    const tour = seed.tours[0];
+    const step = tour.steps.find((s) => s.id === 'north-pacific-silence');
+    const stepIndex = tour.steps.indexOf(step);
+    const nextStep = tour.steps[stepIndex + 1];
+
+    vi.useFakeTimers();
+    let wall = 0;
+    let rafQueue = [];
+    const perfSpy = vi.spyOn(performance, 'now').mockImplementation(() => wall);
+    const rafSpy = vi.spyOn(globalThis, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafQueue.push(cb);
+      return rafQueue.length;
+    });
+    const cafSpy = vi.spyOn(globalThis, 'cancelAnimationFrame').mockImplementation(() => {
+      rafQueue = [];
+    });
+    const flushFrame = (ms) => {
+      wall += ms;
+      const cbs = rafQueue;
+      rafQueue = [];
+      for (const cb of cbs) cb(wall);
+    };
+
+    try {
+      window.history.replaceState(null, '', `/?pack=${ERA}&t=1941-11-25T12:00:00Z`);
+      const view = render(createElement(App));
+      fireEvent.click(
+        screen.getByRole('button', { name: new RegExp(`Play the story — ${tour.title}`) }),
+      );
+      for (let i = 0; i < stepIndex; i += 1) {
+        fireEvent.click(screen.getByRole('button', { name: /^Next/ }));
+      }
+      expect(params().get('step')).toBe('north-pacific-silence');
+
+      // Continue past the card reveal so playback begins.
+      fireEvent.click(screen.getByRole('button', { name: /Continue past a card to read/ }));
+
+      // Advance to 10 minutes before playUntil (238h span at 12 h/s ≈ 19.833 s),
+      // then deliver one delayed 180 ms frame (2.16 h at 12 h/s > 1 h tolerance).
+      const spanMs = Date.parse(step.playUntil) - Date.parse(step.at);
+      const nearEndMs = Math.floor(((spanMs - 10 * 60_000) / step.speed) * 1000);
+      act(() => flushFrame(nearEndMs));
+      act(() => flushFrame(180));
+
+      expect(params().get('t')).toBe(step.playUntil);
+      expect(screen.getByText(/End of the step — going on shortly/)).toBeInTheDocument();
+
+      // After the step's hold dwell, auto-advance moves to the next step.
+      act(() => {
+        vi.advanceTimersByTime(step.hold * 1000 + 50);
+      });
+      expect(params().get('step')).toBe(nextStep.id);
+      view.unmount();
+
+      // Contrast: scrubbing the timeline 2 hours past playUntil pauses the tour
+      // and leaves the clock where the viewer scrubbed.
+      wall = 0;
+      rafQueue = [];
+      window.history.replaceState(null, '', `/?pack=${ERA}&t=1941-11-25T12:00:00Z`);
+      render(createElement(App));
+      fireEvent.click(
+        screen.getByRole('button', { name: new RegExp(`Play the story — ${tour.title}`) }),
+      );
+      for (let i = 0; i < stepIndex; i += 1) {
+        fireEvent.click(screen.getByRole('button', { name: /^Next/ }));
+      }
+      fireEvent.click(screen.getByRole('button', { name: /Continue past a card to read/ }));
+      act(() => flushFrame(1000));
+
+      const scrubbed = Date.parse(step.playUntil) + 2 * 60 * 60 * 1000;
+      const slider = screen.getByRole('slider', { name: /^Time/ });
+      fireEvent.change(slider, { target: { value: String(scrubbed) } });
+
+      expect(Date.parse(params().get('t'))).toBe(scrubbed);
+      expect(screen.getByRole('button', { name: 'Resume the tour' })).toBeInTheDocument();
+      act(() => {
+        vi.advanceTimersByTime(step.hold * 1000 + 50);
+      });
+      expect(params().get('step')).toBe('north-pacific-silence');
+    } finally {
+      perfSpy.mockRestore();
+      rafSpy.mockRestore();
+      cafSpy.mockRestore();
+      vi.useRealTimers();
+    }
   });
 });

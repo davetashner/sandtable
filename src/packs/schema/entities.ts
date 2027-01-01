@@ -1435,7 +1435,7 @@ export const TourStep = z
       .number()
       .positive()
       .optional()
-      .describe('Seconds to hold a non-playing step before advancing'),
+      .describe('Seconds to hold at the end of the step before advancing; absent: long enough to read the narration'),
     camera: Camera.optional().describe(
       'Fly here; absent: the battle region when `focus` is set, else the pack region',
     ),

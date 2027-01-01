@@ -59,7 +59,12 @@ export interface Clock {
   seek(now: number): void;
   /** Move by a signed delta (clamped). */
   step(deltaMs: number): void;
-  play(): void;
+  /**
+   * Start playing. When `until` is given, playback ticks stop cleanly at that
+   * instant rather than overshooting it on a delayed animation frame; explicit
+   * `seek` and `step` calls stay unbounded so user scrubbing is untouched.
+   */
+  play(until?: number): void;
   pause(): void;
   toggle(): void;
   setSpeed(speed: number): void;
@@ -96,6 +101,7 @@ export function createClock(opts: ClockOptions): Clock {
   const listeners = new Set<ClockListener>();
   let frame: number | null = null;
   let lastWall = 0;
+  let stopAt: number | null = null;
 
   const emit = () => {
     for (const l of listeners) l(state);
@@ -112,26 +118,38 @@ export function createClock(opts: ClockOptions): Clock {
     const dt = Math.max(0, t - lastWall) / SECOND; // real seconds
     lastWall = t;
     const next = state.now + dt * state.speed;
-    if (next >= state.range.end) {
-      set({ now: state.range.end, playing: false }); // stop at the end of the range
+    const limit = stopAt !== null ? Math.min(state.range.end, stopAt) : state.range.end;
+    if (next >= limit) {
+      stopAt = null;
+      set({ now: limit, playing: false }); // stop cleanly at the stop or range end
       return;
     }
     set({ now: next });
     frame = raf(tick);
   };
 
-  const play = () => {
-    if (state.playing) return;
-    // Replay from the start if we are parked at the end.
-    const now = state.now >= state.range.end ? state.range.start : state.now;
-    lastWall = wall();
-    set({ playing: true, now });
-    frame = raf(tick);
-  };
   const pause = () => {
+    stopAt = null;
     if (frame !== null) caf(frame);
     frame = null;
     if (state.playing) set({ playing: false });
+  };
+  const play = (until?: number) => {
+    stopAt = until ?? null;
+    if (state.playing) {
+      if (stopAt !== null && state.now >= stopAt) pause();
+      return;
+    }
+    // Replay from the start if we are parked at the end.
+    const now = state.now >= state.range.end ? state.range.start : state.now;
+    if (stopAt !== null && now >= stopAt) {
+      stopAt = null;
+      if (now !== state.now) set({ now });
+      return;
+    }
+    lastWall = wall();
+    set({ playing: true, now });
+    frame = raf(tick);
   };
 
   return {
@@ -141,10 +159,14 @@ export function createClock(opts: ClockOptions): Clock {
       return () => listeners.delete(l);
     },
     seek(now) {
-      set({ now: clamp(now, state.range.start, state.range.end) });
+      const next = clamp(now, state.range.start, state.range.end);
+      if (stopAt !== null && next > stopAt) stopAt = null;
+      set({ now: next });
     },
     step(delta) {
-      set({ now: clamp(state.now + delta, state.range.start, state.range.end) });
+      const next = clamp(state.now + delta, state.range.start, state.range.end);
+      if (stopAt !== null && next > stopAt) stopAt = null;
+      set({ now: next });
     },
     play,
     pause,
@@ -156,6 +178,7 @@ export function createClock(opts: ClockOptions): Clock {
       if (speed > 0 && speed !== state.speed) set({ speed });
     },
     setRange(range, now) {
+      stopAt = null;
       set({ range: { ...range }, now: clamp(now ?? state.now, range.start, range.end) });
     },
     dispose() {

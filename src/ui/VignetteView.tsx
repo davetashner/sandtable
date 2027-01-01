@@ -12,7 +12,8 @@ import { PortraitChip } from './PortraitChip.js';
 import './vignette.css';
 import { Prose } from './Prose.js';
 
-const KIND_LABEL: Record<Vignette['kind'], string> = {
+// eslint-disable-next-line react-refresh/only-export-components -- kind labels belong with the view
+export const VIGNETTE_KIND_LABEL: Record<Vignette['kind'], string> = {
   memoir: 'Memoir',
   witness: 'Contemporary witness',
   reconstruction: 'Reconstruction',
@@ -75,7 +76,7 @@ export function VignetteView({
             )}
             <p className="vignette__eyebrow">
               <span className="vignette__voice">{v.voice}</span>
-              <span className="vignette__kind">{KIND_LABEL[v.kind]}</span>
+              <span className="vignette__kind">{VIGNETTE_KIND_LABEL[v.kind]}</span>
             </p>
             <h3 className="vignette__title">{v.title}</h3>
             <p className="vignette__when">{momentLabel(v.at)}</p>

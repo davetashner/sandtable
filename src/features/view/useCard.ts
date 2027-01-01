@@ -20,6 +20,7 @@ const CARD_FAMILIES = {
   document: packIndex.documents,
   historiography: packIndex.historiography,
   causal: packIndex.links,
+  vignette: packIndex.vignettes,
   person: packIndex.people,
   formation: packIndex.formations,
 } as const;

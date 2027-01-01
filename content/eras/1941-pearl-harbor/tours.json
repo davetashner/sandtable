@@ -1,0 +1,221 @@
+[
+  {
+    "id": "1941-pearl-harbor:tour-pearl-harbor",
+    "title": "Two clocks across the Pacific",
+    "summary": "A guided tour of the Pearl Harbor operation and the opening days of the Pacific war, from the diplomatic deadlock and the departure out of Hitokappu Bay through the raid on Oahu, Nagumo's withdrawal, and the wider offensive from Malaya to Wake.",
+    "sources": [
+      {
+        "source": "source:japanese-monograph-97"
+      },
+      {
+        "source": "source:pearl-harbor-attack-exhibit-8",
+        "pages": "410",
+        "note": "Fuchida's recollection that the force sailed at 0600 on 26 November; the monograph gives the date and speed but no hour"
+      },
+      {
+        "source": "source:agawa-1979"
+      },
+      {
+        "source": "source:peace-and-war-1943"
+      },
+      {
+        "source": "source:morton-1962"
+      },
+      {
+        "source": "source:craven-cate-aaf-1"
+      },
+      {
+        "source": "source:arakaki-kuborn-1991"
+      },
+      {
+        "source": "source:selfridge-action-report-1942"
+      },
+      {
+        "source": "source:toll-2011"
+      },
+      {
+        "source": "source:tashner-john-2026"
+      },
+      {
+        "source": "source:building-bases-1947"
+      },
+      {
+        "source": "source:prange-1981"
+      },
+      {
+        "source": "source:layton-1985"
+      },
+      {
+        "source": "source:zimm-2011"
+      },
+      {
+        "source": "source:parshall-2010"
+      },
+      {
+        "source": "source:morton-1953"
+      },
+      {
+        "source": "source:hough-ludwig-shaw-1958"
+      },
+      {
+        "source": "source:parshall-tully-2005"
+      }
+    ],
+    "steps": [
+      {
+        "id": "two-clocks",
+        "title": "Two clocks across the Pacific",
+        "narration": "Late in November 1941, Japanese and American diplomats still sat across from each other in Washington while the Combined Fleet prepared to cross three thousand nautical miles of ocean.[^peace-and-war-1943] Admiral Yamamoto Isoroku had warned his government that he could run wild for six months or a year and had no confidence in what came after; a strike on the Pacific Fleet was meant to buy that time.[^agawa-1979]\n\nTwo clocks ran side by side across this crisis, separated by the international date line and by Hawaii's standard time—ten and a half hours behind Greenwich and five and a half behind Washington.",
+        "at": "1941-11-25T12:00:00Z",
+        "hold": 8,
+        "camera": {
+          "center": [-175.0, 30.0],
+          "zoom": 2.6
+        },
+        "card": "1941-pearl-harbor:clock-the-washington-clock"
+      },
+      {
+        "id": "hitokappu-bay",
+        "title": "Hitokappu Bay: the fleet sails",
+        "narration": "At 0600 on 26 November, Tokyo time, Vice-Admiral Nagumo Chūichi led six aircraft carriers, two battleships, cruisers, destroyers, three submarines, and a train of oilers out of Hitokappu Bay in the southern Kurils at twelve to fourteen knots in radio silence.[^japanese-monograph-97][^pearl-harbor-attack-exhibit-8]\n\nIn Washington it was still 25 November. Only the next day did Secretary of State Cordell Hull hand Ambassador Nomura the American outline demanding Japanese withdrawal from China and Indochina.[^peace-and-war-1943] The striking force had already been at sea for the better part of a day.",
+        "at": "1941-11-25T21:00:00Z",
+        "playUntil": "1941-11-27T00:00:00Z",
+        "speed": 7200000,
+        "hold": 6,
+        "camera": {
+          "center": [152.0, 44.5],
+          "zoom": 4.5
+        },
+        "card": "1941-pearl-harbor:link-the-outline-and-the-sortie"
+      },
+      {
+        "id": "north-pacific-silence",
+        "title": "Eleven days of radio silence",
+        "narration": "Watch the carriers trace the northern route across winter seas that merchant shipping avoided, bearing south-east to a standby point at 42° north. Oilers sailed with the warships to refuel them on the way to a second point at 32° north.[^japanese-monograph-97]\n\nElsewhere the wider offensive was already in motion: on 4 December advance units of the 25th Army sailed from Hainan toward southern Thailand and Malaya.[^morton-1962] On 6 December President Roosevelt appealed directly to the Emperor as the carriers closed to within a day's steaming of their launch point.[^peace-and-war-1943]",
+        "at": "1941-11-27T00:00:00Z",
+        "playUntil": "1941-12-06T22:00:00Z",
+        "speed": 43200000,
+        "hold": 6,
+        "camera": {
+          "center": [177.8, 38.5],
+          "zoom": 2.1
+        },
+        "card": "1941-pearl-harbor:clock-the-operational-clock"
+      },
+      {
+        "id": "the-run-south",
+        "title": "Twenty-four knots due south",
+        "narration": "At 1130 Honolulu time on 6 December, Nagumo reached the approaching point at 32° north, turned due south, and raised speed to roughly twenty-four knots through the afternoon and night.[^japanese-monograph-97]\n\nEight American battleships were in port, while all three of the Pacific Fleet's aircraft carriers were absent from Pearl Harbor.[^morton-1962] Seven lay moored alongside Ford Island, and the flagship *Pennsylvania* was in dry dock. At 0600 on Sunday, 7 December, 230 nautical miles north of Oahu, Fuchida Mitsuo led the first wave off the flight decks toward the island.[^japanese-monograph-97][^craven-cate-aaf-1]",
+        "at": "1941-12-06T22:00:00Z",
+        "playUntil": "1941-12-07T16:30:00Z",
+        "speed": 5400000,
+        "camera": {
+          "center": [-157.5, 28.6],
+          "zoom": 4.8
+        }
+      },
+      {
+        "id": "opana-and-first-wave",
+        "title": "Opana radar: the first wave arrives",
+        "narration": "Zoom in on Oahu as the morning unfolds. At 0702 Honolulu time, the Army radar station at Opana Point plotted a large flight about 130 miles due north; expecting B-17 bombers from the mainland, the officer at the information centre took no action.[^craven-cate-aaf-1]\n\nAt 0755 single-engine aircraft reached Hickam Field and Pearl Harbor almost together.[^craven-cate-aaf-1] Level and torpedo bombers curved west of the Waianae Mountains to strike from the south, while dive-bombers drove straight down central Oahu over Wheeler Field.[^arakaki-kuborn-1991]",
+        "at": "1941-12-07T16:30:00Z",
+        "playUntil": "1941-12-07T18:45:00Z",
+        "speed": 600000,
+        "focus": "1941-pearl-harbor:oahu",
+        "camera": {
+          "center": [-157.96, 21.52],
+          "zoom": 9.2
+        }
+      },
+      {
+        "id": "battleship-row",
+        "title": "Battleship Row under fire",
+        "narration": "Inside the harbour, ships fought from cold boilers as torpedoes and armour-piercing bombs tore into Battleship Row. Aboard the destroyer *Selfridge*, machine guns were firing by about 0758, and her captain reported no lull caused by an interruption in the ammunition supply.[^selfridge-action-report-1942] On the sinking *West Virginia*, twenty-two-year-old mess attendant Doris Miller helped carry wounded shipmates and manned a .50-calibre anti-aircraft gun until its ammunition ran out.[^toll-2011]\n\nAshore, men were mustered out of barracks in confusion, some handed rifles while ammunition remained locked in another building.[^tashner-john-2026]",
+        "at": "1941-12-07T18:45:00Z",
+        "hold": 8,
+        "focus": "1941-pearl-harbor:oahu",
+        "camera": {
+          "center": [-157.96, 21.36],
+          "zoom": 11.8
+        },
+        "card": "1941-pearl-harbor:vignette-tashner-barracks"
+      },
+      {
+        "id": "one-oclock-washington",
+        "title": "One o'clock in Washington",
+        "narration": "At 0840 Honolulu time, the second wave swept over Kaneohe Bay and Diamond Head against defences now awake and firing.[^craven-cate-aaf-1][^arakaki-kuborn-1991] Ten minutes later in Washington—2:20 p.m.—Nomura handed Hull Tokyo's memorandum breaking off negotiations, eighty minutes past the one o'clock deadline and fifty-five minutes after the first bomb.[^peace-and-war-1943]\n\nBy 1000 the raiders turned north. Eight battleships, three light cruisers, and three destroyers were sunk or disabled, 92 naval aircraft destroyed and 96 Army aircraft lost, and 2,403 Americans killed.[^morton-1962] Japan lost five midget submarines.[^morton-1962] Accounts of its aircraft losses differ: the Air Force history gives the 29 Japan conceded,[^arakaki-kuborn-1991] while the Army history says about fifty, the figure used in the decision that follows.[^morton-1962]",
+        "at": "1941-12-07T19:00:00Z",
+        "playUntil": "1941-12-07T20:30:00Z",
+        "speed": 450000,
+        "hold": 6,
+        "focus": "1941-pearl-harbor:oahu",
+        "camera": {
+          "center": [-157.88, 21.37],
+          "zoom": 9.8
+        },
+        "card": "1941-pearl-harbor:document-japanese-memorandum"
+      },
+      {
+        "id": "nagumo-decision",
+        "title": "Decision: turn north or strike again?",
+        "narration": "Shortly after midday, Honolulu time, Nagumo recovered his surviving aircraft roughly two hundred miles north of Oahu. Pearl Harbor's surface fuel tank farms, repair shops, and submarine base had not been attacked, and hours of daylight remained.[^building-bases-1947]\n\nYet the operation order instructed him to withdraw northward at twenty-four knots once the second wave launched, and all three American carriers were absent from Pearl Harbor and unlocated.[^japanese-monograph-97][^morton-1962] Nagumo turned north, a decision historians have argued over since the war.",
+        "at": "1941-12-07T22:45:00Z",
+        "hold": 8,
+        "camera": {
+          "center": [-158.0, 24.5],
+          "zoom": 5.5
+        },
+        "card": "1941-pearl-harbor:decision-1941-12-07-the-third-strike"
+      },
+      {
+        "id": "third-wave-branch",
+        "title": "What if a third strike had flown?",
+        "narration": "This track did not happen. It shows the carriers remaining north of Oahu through the afternoon to rearm and strike the fuel farms, docks, and submarine base.\n\nHistorians still divide over that counterfactual. Gordon Prange and Edwin Layton judged the untouched oil a major missed opportunity.[^prange-1981][^layton-1985] Alan Zimm argues no third strike was planned and shore tanks were poor targets for carrier bombers,[^zimm-2011] while Jonathan Parshall has shown that Fuchida's postwar account of urging one shifted between 1948 and 1963.[^parshall-2010]",
+        "at": "1941-12-07T22:45:00Z",
+        "playUntil": "1941-12-08T12:00:00Z",
+        "speed": 3600000,
+        "branch": "1941-pearl-harbor:third-wave",
+        "camera": {
+          "center": [-158.0, 24.0],
+          "zoom": 5.5
+        }
+      },
+      {
+        "id": "wider-offensive",
+        "title": "Across the date line: Malaya to Wake",
+        "narration": "Returning to history, Pearl Harbor formed one part of a simultaneous offensive across the western Pacific and South-East Asia. West of the date line it was already 8 December as Japanese troops landed in southern Thailand and at Kota Bharu in Malaya while bombers struck Hong Kong, Guam, and Wake.[^morton-1962][^hough-ludwig-shaw-1958]\n\nIn the Philippines, nine hours after news of Hawaii arrived, Japanese bombers caught American aircraft on the ground at Clark Field. The Zeros that followed did the greatest damage to the parked planes in low-level strafing attacks, and by the end of the day only seventeen of thirty-five B-17s remained.[^morton-1953] By 10 December Guam had surrendered and land-based naval aircraft had sunk *Prince of Wales* and *Repulse* off Kuantan.[^hough-ludwig-shaw-1958][^morton-1962]",
+        "at": "1941-12-07T23:00:00Z",
+        "playUntil": "1941-12-10T16:30:00Z",
+        "speed": 14400000,
+        "focus": "1941-pearl-harbor:the-other-openings",
+        "camera": {
+          "center": [136, 12],
+          "zoom": 1.7
+        }
+      },
+      {
+        "id": "working-base",
+        "title": "A working base in a wider war",
+        "narration": "On 8 December Congress declared war on Japan.[^peace-and-war-1943] As Nagumo's carriers steamed west across the North Pacific toward home waters, the raid's uneven consequences came into view. The floating dry dock YFD-2 had been sunk and required salvage, yet Dock No. 2 soon took in the torpedoed cruiser *Helena*, and Pearl Harbor's fuel tanks and machine shops kept the Pacific Fleet operating more than two thousand miles west of California.[^building-bases-1947]",
+        "at": "1941-12-10T16:30:00Z",
+        "hold": 8,
+        "camera": {
+          "center": [-175.0, 26.0],
+          "zoom": 2.7
+        },
+        "card": "1941-pearl-harbor:link-third-strike-to-the-six-months"
+      },
+      {
+        "id": "six-months-to-midway",
+        "title": "Six months to Midway",
+        "narration": "Over the next five months Yamamoto's forecast held: Japanese forces overran Malaya, Singapore, the Philippines, Burma, the Netherlands East Indies, Rabaul, and the Solomons.[^agawa-1979][^morton-1962]\n\nOperating from Pearl Harbor, Admiral Chester Nimitz sent *Enterprise*, joined by *Hornet* and the hastily repaired *Yorktown*, to meet Nagumo's fleet off Midway in June 1942.[^morton-1962] Four of the six carriers that had sailed out of Hitokappu Bay were sunk in a single battle, ending the six months Japan's opening blow had bought.[^parshall-tully-2005]",
+        "at": "1941-12-11T00:00:00Z",
+        "focus": "1941-pearl-harbor:the-six-months",
+        "camera": {
+          "center": [-177.35, 28.2],
+          "zoom": 3.0
+        }
+      }
+    ]
+  }
+]

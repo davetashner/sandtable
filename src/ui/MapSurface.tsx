@@ -472,6 +472,17 @@ export function MapSurface({
   // After the framing, so that a cue wins over a fit in the same commit.
   useCameraTarget(handle, spoken.camera);
 
+  // MapView keeps the `onReady` it was mounted with, and the style can finish
+  // loading long after that, so what the camera is on by then is read from here.
+  // A tour step, a chapter or a cue has already moved the map, and a fit to the
+  // battle would land on top of it (sand-vys.13).
+  const fitWhenReady = useRef<{ region: BBox; pitch: number } | undefined>(undefined);
+  const steered = Boolean(cameraTarget ?? frame ?? spoken.camera);
+  useLayoutEffect(() => {
+    fitWhenReady.current =
+      focusRegion && !steered ? { region: focusRegion, pitch: targetPitch } : undefined;
+  }, [focusRegion, steered, targetPitch]);
+
   return (
     <MapView
       ref={handle}
@@ -495,13 +506,9 @@ export function MapSurface({
       onReady={(h) => {
         handle.current = h;
         follow(h);
-        if (focusRegion) {
-          h.fitRegion(focusRegion, {
-            padding: 48,
-            maxZoom: 11,
-            duration: 0,
-            pitch: targetPitch,
-          });
+        const fit = fitWhenReady.current;
+        if (fit) {
+          h.fitRegion(fit.region, { padding: 48, maxZoom: 11, duration: 0, pitch: fit.pitch });
         }
       }}
     >

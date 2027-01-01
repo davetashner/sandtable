@@ -14,7 +14,7 @@ sources:
   - source: source:figes-1996
 ---
 
-Every decisive turning point of the February Revolution occurred within roughly six kilometres of central Petrograd, all within an hour's walk of one another. Built across the Neva delta, the capital separated its industrial districts—Vyborg to the north, Narva and the [Putilov works](place:putilov-works) to the south-west—from the imperial ministries by channels of water. Official contingency plans for urban unrest therefore centred on closing the bridges, yet when textile strikes erupted on 23 February (O.S.) / 8 March (N.S.), crowds simply walked across the frozen Neva the next day and poured onto Nevsky Prospekt.[^hasegawa-1981]
+Every decisive turning point of the February Revolution occurred within roughly six kilometres of central Petrograd, all within an hour's walk of one another. Built across the Neva delta, the capital separated its industrial districts—Vyborg to the north, Narva and the [Putilov works](place:putilov-works) to the south-west—from the imperial ministries by channels of water. Official contingency plans for urban unrest therefore centred on closing the bridges, yet when textile strikes erupted on 23 February (O.S.) / 8 March (N.S.), several thousand marchers walked across the frozen Neva and joined the crowds on Nevsky Prospekt.[^figes-1996]
 
 Once demonstrators reached the centre, the confrontation moved directly beside the shops and ministries. On 26 February (O.S.), training detachments fired into crowds along the Nevsky and on [Znamenskaya Square](place:znamenskaya-square), killing dozens before withdrawing to their quarters.[^hasegawa-1981]
 
