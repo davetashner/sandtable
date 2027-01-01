@@ -23,7 +23,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { PACK_BUNDLE_DIR, type ContentBundle } from '../../src/packs/content-bundle.js';
 import { tourMinutes } from '../../src/engine/tour-length.js';
-import type { Tour } from '../../src/packs/schema/index.js';
+import type { DecisionPoint, Tour } from '../../src/packs/schema/index.js';
 import {
   ARCHIVAL_AUDIO_FILE,
   BEATS_DIR,
@@ -175,12 +175,13 @@ export function packSummary(root: string, id: string): PackSummary {
 function packScope(bundle: ContentBundle): PackScope {
   const count = (v: unknown) => (Array.isArray(v) ? v.length : 0);
   const tour = (bundle.collections['tours.json'] as Tour[] | undefined)?.[0];
+  const decisions = (bundle.collections['decisions.json'] ?? []) as DecisionPoint[];
   return {
     beatCount: bundle.beats.length,
     battleCount: count(bundle.collections['battles.json']),
     branchCount: count((bundle.pack as Record<string, unknown>)['branches']),
     hasTour: tour !== undefined,
-    ...(tour ? { tourMinutes: tourMinutes(tour) } : {}),
+    ...(tour ? { tourMinutes: tourMinutes(tour, decisions) } : {}),
   };
 }
 

@@ -63,7 +63,7 @@
               "exclusiveMinimum": 0
             },
             "hold": {
-              "description": "Seconds to hold a non-playing step before advancing",
+              "description": "Seconds to hold at the end of the step before advancing; absent: long enough to read the narration",
               "type": "number",
               "exclusiveMinimum": 0
             },

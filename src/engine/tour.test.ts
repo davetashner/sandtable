@@ -11,6 +11,7 @@ import {
   stopsForStep,
   tourCommandFor,
   tourMinutes,
+  tourMs,
   viewForStep,
 } from './tour.js';
 import { OWNS_KEYS } from './shortcuts.js';
@@ -149,11 +150,28 @@ describe('stopsForStep (sand-1l0.28)', () => {
 });
 
 describe('tourMinutes', () => {
-  it('counts playback at one hour per second plus a dwell at each step', () => {
+  it('counts playback at one hour per second plus a dwell at each break', () => {
     expect(TOUR_SPEED).toBe(60 * 60 * 1000);
-    const minutes = tourMinutes(tour);
-    // three still steps + a 5-day window: 120 s of playback, plus four dwells
-    expect(minutes).toBe(Math.round((120 + 4 * 6) / 60));
+    const ms = tourMs(tour, []);
+    // three still steps + a 5-day window: 120 s of playback, plus four dwells and one on the card
+    expect(ms).toBe((120 + 5 * 6) * 1000);
+    expect(tourMinutes(tour, [])).toBe(3);
+  });
+
+  it('counts the pause on a card and at a decision, not only the one at the step’s end', () => {
+    const s = step({
+      id: 'c',
+      at: '1914-08-04T00:00:00Z',
+      playUntil: '1914-08-05T00:00:00Z',
+      card: '1914:tally-right-wing',
+      hold: 10,
+    });
+    const decisions = [
+      { id: '1914:decision-x', at: '1914-08-04T12:00:00Z', question: 'Q?', reasoning: 'R.' },
+    ] as unknown as DecisionPoint[];
+    // 24 s of playback, a 6 s minimum dwell on the card and the decision, a 10 s hold
+    expect(tourMs({ ...tour, steps: [s] }, decisions)).toBe((24 + 6 + 6 + 10) * 1000);
+    expect(tourMs({ ...tour, steps: [s] }, [])).toBe((24 + 6 + 10) * 1000);
   });
 });
 

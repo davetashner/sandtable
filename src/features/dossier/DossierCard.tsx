@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 import { countCitations, type SourceUse } from '../../engine/bibliography.js';
 import { useClockControls, useViewState, useViewStateControls } from '../../engine/ClockContext.js';
 import { subordinatesOf } from '../../engine/formations.js';
-import { mediaById } from '../../packs/media-index.js';
+import { mediaById, portraitFor } from '../../packs/media-index.js';
 import { packIndex, seed } from '../../packs/seed.js';
 import { BibliographyView, SourceCardView } from '../../ui/Bibliography.js';
 import { CasualtyCardView } from '../../ui/CasualtyCardView.js';
@@ -17,6 +17,7 @@ import { ScienceCardView } from '../../ui/ScienceCardView.js';
 import { SupplyCardView } from '../../ui/SupplyCardView.js';
 import { TallyCardView } from '../../ui/TallyCardView.js';
 import { sideKitComparisons, TechCardView } from '../../ui/TechCardView.js';
+import { VignetteCardView } from '../../ui/VignetteCardView.js';
 import { useTour } from '../tour/tour-context.js';
 import type { OpenCard } from '../view/useCard.js';
 import { useLabeller } from '../view/useLabeller.js';
@@ -202,6 +203,16 @@ export function DossierCard({ card }: { card: OpenCard }): ReactElement {
             if (packIndex.tech.has(id)) return labeller.open?.(id, 'tech');
             return undefined;
           }}
+          onBack={onBack}
+        />
+      );
+    case 'vignette':
+      return (
+        <VignetteCardView
+          vignette={card.card}
+          sources={seed.sources}
+          labeller={labeller}
+          portrait={portraitFor}
           onBack={onBack}
         />
       );

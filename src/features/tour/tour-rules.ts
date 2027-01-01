@@ -13,7 +13,14 @@ import {
   useViewStateControls,
 } from '../../engine/ClockContext.js';
 import type { ClockState } from '../../engine/clock.js';
-import { TOUR_SPEED, atStop, diverged, dwellForStop, tourCommandFor } from '../../engine/tour.js';
+import {
+  DIVERGE_TOLERANCE_MS,
+  TOUR_SPEED,
+  atStop,
+  diverged,
+  dwellForStop,
+  tourCommandFor,
+} from '../../engine/tour.js';
 import type { TourActions } from './useTourActions.js';
 import type { TourMachine } from './useTourMachine.js';
 
@@ -52,6 +59,7 @@ export function useStepView(m: TourMachine): void {
     if (!pos || !expected || state.armed === pos.key || state.applied !== pos.key) return;
     if ((focus ?? undefined) !== expected.focus) return;
     if (expected.t < range.start || expected.t > range.end) return;
+    clock.pause();
     clock.seek(expected.t);
     clock.setSpeed(pos.step.speed ?? TOUR_SPEED);
     dispatch({
@@ -93,17 +101,19 @@ export function useStopPlayback(m: TourMachine): void {
     const playing = clock.get().playing;
     const wants =
       state.running && !state.waiting && target !== undefined && !atStop(expected, target, now);
-    if (wants && !playing) clock.play();
-    if (!wants && playing) clock.pause();
+    if (wants) clock.play(target);
+    else if (playing) clock.pause();
   }, [pos, expected, state.armed, state.running, state.waiting, now, clock, target]);
 
   // Reaching a break is a pause in the narrative, not the end of the tour.
   useEffect(() => {
-    if (!pos || !state.running || state.waiting || state.armed !== pos.key) return;
+    if (!pos || !expected || !state.running || state.waiting || state.armed !== pos.key) return;
     if (target === undefined) return;
     if (atStop(expected, target, now)) {
       clock.pause();
-      dispatch({ type: 'wait' });
+      if (now <= (expected.playTo ?? expected.t) + DIVERGE_TOLERANCE_MS) {
+        dispatch({ type: 'wait' });
+      }
     }
   }, [pos, expected, state.running, state.waiting, state.armed, now, clock, target, dispatch]);
 }

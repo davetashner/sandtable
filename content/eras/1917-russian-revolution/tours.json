@@ -1,0 +1,225 @@
+[
+  {
+    "id": "1917-russian-revolution:tour-february-to-october",
+    "title": "February to October, in two calendars",
+    "summary": "A guided tour of Russia's two revolutions of 1917, from the February bread queues and garrison mutiny in Petrograd through the Tsar's abdication, Dual Power, Lenin's return, the July Days, and Kornilov's stalled advance to the October seizure of the capital.",
+    "sources": [
+      {
+        "source": "source:stone-1975"
+      },
+      {
+        "source": "source:hasegawa-1981",
+        "note": "the morning walkouts of 23 February (O.S.), the range of 78,000 to 128,000 strikers, and the smaller number who demonstrated, from chapter 12 of the expanded 2017 edition"
+      },
+      {
+        "source": "source:figes-1996"
+      },
+      {
+        "source": "source:wade-2017"
+      },
+      {
+        "source": "source:merridale-2016"
+      },
+      {
+        "source": "source:rabinowitch-1976"
+      },
+      {
+        "source": "source:katkov-1980"
+      },
+      {
+        "source": "source:krupskaya-1970"
+      },
+      {
+        "source": "source:lenin-cw"
+      },
+      {
+        "source": "source:medlin-1971"
+      },
+      {
+        "source": "source:smith-2017"
+      },
+      {
+        "source": "source:pipes-1990"
+      }
+    ],
+    "steps": [
+      {
+        "id": "bread-queues",
+        "title": "Bread queues on the Vyborg side",
+        "narration": "After thirty-two months of war, Russia still had grain in the provinces, but strained railways and wartime inflation starved Petrograd's bakeries.[^stone-1975] On 22 February (O.S.) / 7 March (N.S.), the Putilov works locked out its workforce. The next morning, International Women's Day, women in the Vyborg textile mills walked out and called on neighbouring metalworkers to join them. Between 78,000 and 128,000 workers struck that day, though many went home rather than join the street demonstrations.[^hasegawa-1981]\n\nPolice turned most of the marchers back at the Liteiny Bridge that afternoon, but several thousand crossed the frozen Neva on foot and reached Nevsky Prospekt. On 24 February (O.S.) / 9 March (N.S.), far larger crowds forced their way over the bridges. Two days later troops opened fire on Znamenskaya Square.[^figes-1996]",
+        "at": "1917-03-07T00:00:00Z",
+        "playUntil": "1917-03-11T16:00:00Z",
+        "speed": 28800000,
+        "hold": 6,
+        "focus": "1917-russian-revolution:february-petrograd",
+        "camera": {
+          "center": [30.311, 59.92],
+          "zoom": 10.7
+        },
+        "card": "1917-russian-revolution:link-war-to-the-bread-queues"
+      },
+      {
+        "id": "garrison-mutiny",
+        "title": "The garrison changes sides",
+        "narration": "Shooting unarmed demonstrators broke obedience inside Petrograd's overcrowded Guards reserve barracks overnight. On the morning of 27 February (O.S.) / 12 March (N.S.), the Volynsky training detachment refused to parade, killed its officer, and rallied neighbouring regiments.[^hasegawa-1981]\n\nMutinous soldiers and crowds broke open the Liteiny arsenal and Kresty prison, putting roughly forty thousand rifles into the city.[^figes-1996] That evening Duma deputies and socialist delegates occupied separate wings of the Tauride Palace, forming a Provisional Committee and the Petrograd Soviet.[^wade-2017]",
+        "at": "1917-03-12T08:00:00Z",
+        "playUntil": "1917-03-12T22:00:00Z",
+        "speed": 3600000,
+        "hold": 12,
+        "focus": "1917-russian-revolution:february-petrograd",
+        "camera": {
+          "center": [30.342, 59.948],
+          "zoom": 11.6
+        }
+      },
+      {
+        "id": "dual-power-order-no-1",
+        "title": "Dual power: Order No. 1",
+        "narration": "Inside the Tauride Palace, authority split in two. The Petrograd Soviet held the loyalty of factories, barracks, and railwaymen, yet its moderate socialist leaders declined to take office, agreeing to support a Provisional Government of Duma politicians conditionally.[^figes-1996]\n\nOn 1 March (O.S.) / 14 March (N.S.), soldiers and Soviet delegates drafted Order No. 1, creating elected unit committees, placing weapons under committee custody, and instructing troops to obey Duma military orders only where they did not conflict with the Soviet's.[^wade-2017]",
+        "at": "1917-03-14T12:00:00Z",
+        "hold": 8,
+        "focus": "1917-russian-revolution:february-petrograd",
+        "camera": {
+          "center": [30.3757, 59.9481],
+          "zoom": 12.6
+        },
+        "card": "1917-russian-revolution:document-order-no-1"
+      },
+      {
+        "id": "abdication-at-pskov",
+        "title": "Abdication in a railway carriage",
+        "narration": "Leaving army headquarters at Mogilev for Petrograd, Nicholas II found the railway blocked at Malaya Vishera and was diverted to Northern Front headquarters at Pskov. Polled by telegram, his front commanders advised abdication.[^figes-1996]\n\nOn 2 March (O.S.) / 15 March (N.S.), Nicholas renounced the throne in his railway saloon for himself and his haemophiliac son Alexei, naming his brother Grand Duke Michael. Warned that Petrograd would accept no new tsar, Michael declined the next day, ending three centuries of Romanov rule.[^wade-2017]",
+        "at": "1917-03-14T15:00:00Z",
+        "playUntil": "1917-03-16T12:00:00Z",
+        "speed": 14400000,
+        "hold": 6,
+        "camera": {
+          "center": [29.9, 57.05],
+          "zoom": 4.5
+        },
+        "card": "1917-russian-revolution:document-act-of-abdication"
+      },
+      {
+        "id": "lenin-sealed-train",
+        "title": "Across Germany in an extraterritorial train",
+        "narration": "Cut off in Zurich by Allied blockades and the Eastern Front, Vladimir Lenin accepted German transit across imperial territory. Leaving Switzerland on 9 April (N.S.), thirty-two exiles crossed at Gottmadingen into an extraterritorial carriage where three doors stayed locked and a chalk line separated them from two German officers, then rode north to Sassnitz and took the Baltic ferry to Trelleborg.[^merridale-2016]",
+        "at": "1917-04-09T15:10:00Z",
+        "playUntil": "1917-04-12T15:00:00Z",
+        "speed": 21600000,
+        "hold": 9,
+        "camera": {
+          "center": [11.1, 51.6],
+          "zoom": 4.0
+        }
+      },
+      {
+        "id": "lenin-returns",
+        "title": "Around the Gulf of Bothnia to Finland Station",
+        "narration": "From neutral Trelleborg the party rode overnight to Stockholm, rounded the Gulf of Bothnia through Haparanda and Tornio, and travelled south through Finland.[^merridale-2016]\n\nLenin stepped off at Petrograd's Finland Station late on 3 April (O.S.) / 16 April (N.S.) to a guard of Kronstadt sailors and a welcome from Soviet chairman Nikolai Chkheidze, brushing past him to address the crowd directly.[^figes-1996]",
+        "at": "1917-04-12T15:00:00Z",
+        "playUntil": "1917-04-16T23:10:00Z",
+        "speed": 28800000,
+        "hold": 8,
+        "camera": {
+          "center": [21.8, 61.0],
+          "zoom": 3.3
+        }
+      },
+      {
+        "id": "april-theses",
+        "title": "The April Theses",
+        "narration": "The next day Lenin stunned his own party at the Tauride Palace with the April Theses: no support for the Provisional Government, an end to the war, and all power to the soviets.[^figes-1996]\n\nHis committee initially voted the programme down, yet street protests over Foreign Minister Miliukov's note pledging Russia to wartime treaties forced two resignations. When moderate Mensheviks and Socialist Revolutionaries joined the First Coalition on 5 May (O.S.) / 18 May (N.S.), they tied themselves to an unpopular war and left the Bolsheviks as the main opposition.[^wade-2017][^rabinowitch-1976]",
+        "at": "1917-04-17T12:00:00Z",
+        "hold": 8,
+        "camera": {
+          "center": [30.32, 59.94],
+          "zoom": 9.2
+        },
+        "card": "1917-russian-revolution:document-april-theses"
+      },
+      {
+        "id": "july-days",
+        "title": "The July Days",
+        "narration": "War Minister Alexander Kerensky staked the coalition on a summer offensive in Galicia launched on 18 June (O.S.) / 1 July (N.S.). After early gains, whole units held meetings and refused to attack before a German counteroffensive turned withdrawal into a rout.[^stone-1975]\n\nIn Petrograd on 3–5 July (O.S.) / 16–18 July (N.S.), armed soldiers, Kronstadt sailors, and workers marched demanding Soviet power.[^rabinowitch-1976] Loyal troops dispersed the crowds, the Ministry of Justice accused Lenin of taking German money, and Bolshevik leaders went underground or to prison.[^figes-1996]",
+        "at": "1917-07-15T12:00:00Z",
+        "playUntil": "1917-07-19T12:00:00Z",
+        "speed": 28800000,
+        "hold": 6,
+        "camera": {
+          "center": [28.0, 55.2],
+          "zoom": 3.8
+        },
+        "card": "1917-russian-revolution:link-order-no-1-to-the-offensive"
+      },
+      {
+        "id": "kornilov-affair",
+        "title": "Kornilov's trains stall",
+        "narration": "Now Minister-President, Kerensky appointed General Lavr Kornilov Supreme Commander, then clashed with him on 26 August (O.S.) / 8 September (N.S.) after a garbled mediation over moving troops toward Petrograd. Dismissed as a rebel, Kornilov refused to step down while the 3rd Cavalry Corps advanced north by rail.[^figes-1996][^katkov-1980]\n\nWatch the corps stall before reaching the capital. Railwaymen tore up track and Soviet agitators talked the troop trains to a standstill around Luga and Vyritsa without a battle, while Kerensky freed jailed Bolsheviks and armed Petrograd workers.[^rabinowitch-1976]",
+        "at": "1917-09-08T12:00:00Z",
+        "playUntil": "1917-09-14T12:00:00Z",
+        "speed": 36000000,
+        "hold": 6,
+        "camera": {
+          "center": [29.5, 58.2],
+          "zoom": 5.1
+        },
+        "card": "1917-russian-revolution:link-kornilov-to-october"
+      },
+      {
+        "id": "smolny-takes-garrison",
+        "title": "Smolny takes the garrison",
+        "narration": "After Kornilov's collapse, the Bolsheviks won majorities in the Petrograd and Moscow Soviets, and Leon Trotsky became chairman in Petrograd. Having returned secretly to Petrograd, Lenin carried the Central Committee ten to two on 10 October (O.S.) / 23 October (N.S.) to place armed insurrection on the agenda.[^krupskaya-1970][^rabinowitch-1976]\n\nFrom the Smolny Institute, the Soviet's Military Revolutionary Committee placed commissars in every regiment and took control of the garrison without fighting. Still in hiding on the evening of 24 October (O.S.) / 6 November (N.S.), Lenin wrote urging his colleagues not to delay.[^lenin-cw]",
+        "at": "1917-11-06T18:00:00Z",
+        "hold": 8,
+        "focus": "1917-russian-revolution:october-petrograd",
+        "camera": {
+          "center": [30.38, 59.946],
+          "zoom": 12.0
+        },
+        "card": "1917-russian-revolution:vignette-lenin-letter"
+      },
+      {
+        "id": "october-inventory",
+        "title": "An insurrection by inventory",
+        "narration": "Early on 25 October (O.S.) / 7 November (N.S.), committee detachments quietly relieved guards at Petrograd's bridges, central telegraph, telephone exchange, state bank, and rail termini almost without gunfire.[^rabinowitch-1976]\n\nAt ten in the morning Smolny issued *To the Citizens of Russia!*, proclaiming the Provisional Government deposed while its ministers still sat in the Winter Palace.[^lenin-cw] Around eleven Kerensky drove out of the city in search of front troops, and by midday insurgents had dispersed the Pre-Parliament at the Mariinsky Palace.[^medlin-1971][^rabinowitch-1976]",
+        "at": "1917-11-07T01:00:00Z",
+        "playUntil": "1917-11-07T20:00:00Z",
+        "speed": 5400000,
+        "hold": 6,
+        "focus": "1917-russian-revolution:october-petrograd",
+        "camera": {
+          "center": [30.325, 59.936],
+          "zoom": 12.4
+        },
+        "card": "1917-russian-revolution:document-to-the-citizens-of-russia"
+      },
+      {
+        "id": "winter-palace",
+        "title": "The night of the Winter Palace",
+        "narration": "Around 9:40 p.m., the cruiser *Aurora* fired a single blank signal round from the Neva near Nikolaevsky Bridge, and guns in the Peter and Paul Fortress later fired a handful of live rounds across the river.[^rabinowitch-1976]\n\nMost of the remaining cadets abandoned their posts, and by the early hours attackers could enter the palace at will. They arrested the ministers shortly after 2 a.m. on 26 October (O.S.) / 8 November (N.S.).[^figes-1996] At Smolny, the Second Congress of Soviets passed Lenin's decrees on peace and land and formed the Council of People's Commissars.[^smith-2017]",
+        "at": "1917-11-07T20:00:00Z",
+        "playUntil": "1917-11-08T03:00:00Z",
+        "speed": 1800000,
+        "hold": 16,
+        "focus": "1917-russian-revolution:october-petrograd",
+        "camera": {
+          "center": [30.304, 59.942],
+          "zoom": 12.3
+        }
+      },
+      {
+        "id": "thirteen-days-deleted",
+        "title": "Thirteen days deleted",
+        "narration": "Three months after October, the new Soviet government abolished the Julian calendar that had run thirteen days behind Western Europe. When 31 January 1918 ended, the following morning became 14 February, erasing thirteen dates from Russian civil life while both revolutions kept the months that named them.[^figes-1996][^smith-2017]\n\nHistorians have debated ever since whether October crowned a mass movement already decided in factories and barracks or amounted to a minority coup that seized the state by force.[^rabinowitch-1976][^pipes-1990]",
+        "at": "1918-02-14T00:00:00Z",
+        "hold": 8,
+        "focus": "1917-russian-revolution:epilogue-the-thirteen-days",
+        "camera": {
+          "center": [30.33, 59.94],
+          "zoom": 10.5
+        },
+        "card": "1917-russian-revolution:science-the-thirteen-days"
+      }
+    ]
+  }
+]

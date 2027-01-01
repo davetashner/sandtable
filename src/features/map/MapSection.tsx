@@ -81,6 +81,10 @@ export function MapSection() {
     }
     const c = pos?.step.camera;
     if (!c || !pos) return undefined;
+    // A step's zoom-in is applied a commit after the step itself, and the region
+    // fit it causes would land on top of the step's camera (sand-vys.13). Wait
+    // for it, so both arrive together and the camera has the last word.
+    if (pos.step.focus !== focus?.id) return undefined;
     return {
       key: pos.key,
       center: c.center,
@@ -89,7 +93,7 @@ export function MapSection() {
       ...(c.pitch !== undefined ? { pitch: c.pitch } : {}),
       ...(reduced ? { duration: 0 } : {}),
     };
-  }, [pos, reduced, opening.camera]);
+  }, [pos, reduced, opening.camera, focus?.id]);
   // Inside a zoom-in with its own routes the map animates those (sand-1l0.10).
   const movement = useMemo(() => movementSourceFor(focus, MOVEMENT_SOURCE), [focus]);
   const commanders = useContext(CommandersCtx);

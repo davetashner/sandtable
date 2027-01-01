@@ -23,7 +23,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:petrograd",
-    "summary": "**23 February (O.S.) / 8 March (N.S.).** Women textile workers on the Vyborg side struck over bread shortages and marched to nearby metalworks to bring the men out with them. No socialist party had planned a general strike, yet by evening roughly ninety thousand workers were on the streets.\n\nBecause Russia still used the Julian calendar, 23 February fell on 8 March in Western Europe, which is why International Women's Day and the start of Russia's February Revolution share the same afternoon.",
+    "summary": "**23 February (O.S.) / 8 March (N.S.).** Women textile workers on the Vyborg side struck over bread shortages and marched to nearby metalworks to bring the men out with them. No socialist party had planned a general strike, yet between 78,000 and 128,000 workers struck that day. Many went home rather than join the street demonstrations.\n\nBecause Russia still used the Julian calendar, 23 February fell on 8 March in Western Europe, which is why International Women's Day and the start of Russia's February Revolution share the same date.",
     "links": { "places": ["place:petrograd"] },
     "sources": [{ "source": "source:hasegawa-1981" }, { "source": "source:figes-1996" }]
   },
@@ -256,7 +256,7 @@
     "kind": "political",
     "significance": "major",
     "place": "place:petrograd",
-    "summary": "**25–26 October (O.S.) / 7–8 November (N.S.).** Detachments of the Military Revolutionary Committee occupied Petrograd's bridges, telegraph, telephone exchange, state bank, and rail termini with almost no fighting. Kerensky drove out of the city around 11 a.m. in search of front troops, and attackers entered the Winter Palace in the early hours of 26 October, arresting the ministers around 2:10 a.m. with two killed on the government side.",
+    "summary": "**25–26 October (O.S.) / 7–8 November (N.S.).** Detachments of the Military Revolutionary Committee occupied Petrograd's bridges, telegraph, telephone exchange, state bank, and rail termini with almost no fighting. Kerensky drove out of the city around 11 a.m. in search of front troops, and attackers entered the Winter Palace in the early hours of 26 October, arresting the ministers shortly after 2 a.m.",
     "links": {
       "places": ["place:winter-palace", "place:peter-and-paul-fortress"],
       "documents": ["1917-russian-revolution:document-to-the-citizens-of-russia"],

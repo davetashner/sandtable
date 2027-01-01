@@ -72,6 +72,32 @@ describe('createClock', () => {
     expect(seen.length).toBeGreaterThan(3);
   });
 
+  it('stops playback cleanly at `until` even on a delayed frame, without clamping manual seeks', () => {
+    const s = scheduler();
+    const stopAt = START + 2 * DAY;
+    const clock = createClock({
+      range: { start: START, end: END },
+      now: stopAt - 10 * MINUTE,
+      speed: 12 * HOUR,
+      ...s,
+    });
+    clock.play(stopAt);
+    // A 180 ms frame at 12 h/s would advance 2.16 hours past the stop.
+    s.frame(180);
+    expect(clock.get().now).toBe(stopAt);
+    expect(clock.get().playing).toBe(false);
+    expect(s.pendingFrames).toBe(0);
+
+    // Explicit seek / step past `until` stays where the viewer scrubbed.
+    clock.seek(START + DAY);
+    clock.play(stopAt);
+    clock.seek(stopAt + 2 * HOUR);
+    expect(clock.get().now).toBe(stopAt + 2 * HOUR);
+    s.frame(16);
+    expect(clock.get().now).toBeGreaterThanOrEqual(stopAt + 2 * HOUR);
+    clock.pause();
+  });
+
   it('pause cancels the frame; play from the end restarts', () => {
     const s = scheduler();
     const clock = createClock({ range: { start: START, end: START + DAY }, speed: DAY, ...s });

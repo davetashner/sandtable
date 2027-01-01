@@ -256,6 +256,25 @@ describe('<MapSurface>', () => {
     });
   });
 
+  it('fits a zoom-in when the map is ready, unless something has already placed the camera (sand-vys.13)', () => {
+    const ready = () => act(() => lastViewProps.onReady!({ flyTo, fitRegion, getMap: () => null }));
+    const focusRegion: [number, number, number, number] = [-158, 21, -157, 22];
+    const { rerender } = render(surface({ focusRegion }));
+    const mounted = lastViewProps.onReady!;
+    fitRegion.mockClear();
+    ready();
+    expect(fitRegion).toHaveBeenCalledWith(focusRegion, expect.objectContaining({ duration: 0 }));
+
+    rerender(
+      surface({ focusRegion, cameraTarget: { key: 's1', center: [-157.9, 21.3], zoom: 12 } }),
+    );
+    fitRegion.mockClear();
+    ready();
+    // The callback MapView was mounted with, from before the tour began.
+    act(() => mounted({ flyTo, fitRegion, getMap: () => null }));
+    expect(fitRegion).not.toHaveBeenCalled();
+  });
+
   it('moves to each frame once, and not back to it when the zoom-in is left', () => {
     const frame = { key: 'a#1', region: [132, 22, 138, 28] as [number, number, number, number] };
     const { rerender } = render(surface());
