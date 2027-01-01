@@ -4,10 +4,19 @@
  * handle up/down moves one detent. The sheet owns its vertical drags; the map
  * behind keeps pinch-zoom and pan.
  */
-import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import './bottom-sheet.css';
 
 export type Detent = 'peek' | 'half' | 'full';
+export type SheetPeek = 'title' | 'tall';
+/** Current phone sheet state, used by the map to clear the covered bottom strip (sand-vys.19). */
+export interface SheetState {
+  detent: Detent;
+  peek: SheetPeek;
+}
+/** Target heights (px) of the collapsed sheet in `bottom-sheet.css`. */
+// eslint-disable-next-line react-refresh/only-export-components -- sheet metrics belong with the sheet
+export const SHEET_PEEK_PX: Record<SheetPeek, number> = { title: 112, tall: 148 };
 const ORDER: Detent[] = ['peek', 'half', 'full'];
 
 export interface BottomSheetProps {
@@ -17,7 +26,7 @@ export interface BottomSheetProps {
    * How much the peek shows: a beat's title, or, `tall`, a tour's step title
    * and the button that lets it on (sand-vys.5).
    */
-  peek?: 'title' | 'tall';
+  peek?: SheetPeek;
   /**
    * Raise the sheet to at least this detent whenever the value changes to a
    * new non-empty key — a card opening, say. At peek the body is clipped to
@@ -52,15 +61,8 @@ export function BottomSheet({
   label = 'Dossier sheet',
   onDetent,
 }: BottomSheetProps) {
-  const [detent, setDetentState] = useState<Detent>(initial);
+  const [detent, setDetent] = useState<Detent>(initial);
   const startY = useRef<number | null>(null);
-  const setDetent = useCallback(
-    (d: Detent) => {
-      setDetentState(d);
-      onDetent?.(d);
-    },
-    [onDetent],
-  );
 
   // Only ever raises, and only when the key changes: a reader who pulls the
   // sheet back down while a card is open is left alone.
@@ -71,8 +73,17 @@ export function BottomSheet({
       return;
     }
     lastRaise.current = raiseFor;
-    setDetentState((d) => (ORDER.indexOf(d) < ORDER.indexOf(raiseTo) ? raiseTo : d));
+    setDetent((d) => (ORDER.indexOf(d) < ORDER.indexOf(raiseTo) ? raiseTo : d));
   }, [raiseFor, raiseTo]);
+
+  // Report every detent transition — gesture, keyboard, or `raiseFor` — so the
+  // map surface knows when the sheet covers or reveals its lower edge (sand-vys.19).
+  const reported = useRef(detent);
+  useEffect(() => {
+    if (reported.current === detent) return;
+    reported.current = detent;
+    onDetent?.(detent);
+  }, [detent, onDetent]);
 
   const body = useRef<HTMLDivElement>(null);
   useEffect(() => {

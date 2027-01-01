@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import { StrictMode, createRef } from 'react';
-import { easeInOut, MOTION } from '../../styles/motion.js';
+import { easeInOut, easeOut, MOTION } from '../../styles/motion.js';
+
+type FakePadding = { top: number; right: number; bottom: number; left: number };
 
 // jsdom has no WebGL: stub maplibre, keep the rest real.
 const maps: FakeMap[] = [];
@@ -10,14 +12,59 @@ class FakeMap {
   layers: { id: string; type: string }[] = [];
   sources = new Map<string, unknown>();
   controls: unknown[] = [];
-  flyTo = vi.fn();
-  easeTo = vi.fn();
-  jumpTo = vi.fn();
-  fitBounds = vi.fn();
+  padding: FakePadding = { top: 0, right: 0, bottom: 0, left: 0 };
+  center: [number, number] = [0, 0];
+  zoom = 0;
+  moving = false;
+  flyTo = vi.fn(
+    (opts?: {
+      center?: [number, number];
+      zoom?: number;
+      padding?: Partial<FakePadding>;
+      duration?: number;
+    }) => {
+      if (opts?.center) this.center = opts.center;
+      if (opts?.zoom !== undefined) this.zoom = opts.zoom;
+      if (opts?.padding) this.padding = { ...this.padding, ...opts.padding };
+      this.moving = (opts?.duration ?? 1) > 0;
+    },
+  );
+  easeTo = vi.fn(
+    (opts?: {
+      center?: [number, number];
+      zoom?: number;
+      padding?: Partial<FakePadding>;
+      duration?: number;
+    }) => {
+      if (opts?.center) this.center = opts.center;
+      if (opts?.zoom !== undefined) this.zoom = opts.zoom;
+      if (opts?.padding) this.padding = { ...this.padding, ...opts.padding };
+      this.moving = (opts?.duration ?? 1) > 0;
+    },
+  );
+  jumpTo = vi.fn(
+    (opts?: { center?: [number, number]; zoom?: number; padding?: Partial<FakePadding> }) => {
+      if (opts?.center) this.center = opts.center;
+      if (opts?.zoom !== undefined) this.zoom = opts.zoom;
+      if (opts?.padding) this.padding = { ...this.padding, ...opts.padding };
+      this.moving = false;
+    },
+  );
+  fitBounds = vi.fn((_bounds?: unknown, opts?: { duration?: number }) => {
+    this.moving = (opts?.duration ?? 1) > 0;
+  });
+  setPadding = vi.fn((p: Partial<FakePadding>) => {
+    this.padding = { ...this.padding, ...p };
+    this.moving = false;
+  });
+  getPadding = vi.fn(() => ({ ...this.padding }));
+  isMoving = vi.fn(() => this.moving);
   setTerrain = vi.fn();
   setStyle = vi.fn();
   remove = vi.fn();
   constructor(public opts: Record<string, unknown>) {
+    if (Array.isArray(opts['center'])) this.center = opts['center'] as [number, number];
+    if (typeof opts['zoom'] === 'number') this.zoom = opts['zoom'];
     maps.push(this);
   }
   canvas = document.createElement('canvas');
@@ -37,6 +84,7 @@ class FakeMap {
     this.standing.set(ev, [...(this.standing.get(ev) ?? []), fn]);
   }
   fire(ev: string, e?: unknown) {
+    if (ev === 'moveend') this.moving = false;
     for (const fn of this.handlers.get(ev) ?? []) fn();
     this.handlers.delete(ev);
     for (const fn of this.standing.get(ev) ?? []) fn(e);
@@ -1283,5 +1331,347 @@ describe('<MapView> self-hosted 3D terrain & shaded relief (sand-4ft.7)', () => 
       expect.objectContaining({ url: 'pmtiles:///assets/tiles/liege-meuse-dem-z12.pmtiles' }),
     );
     expect(screen.getByRole('region', { name: 'Map' })).toHaveAttribute('data-terrain', '3d');
+  });
+});
+
+describe('<MapView> bottom padding (sand-vys.19)', () => {
+  beforeEach(() => {
+    maps.length = 0;
+  });
+
+  it('applies initial bottomPadding on mount and forwards it to flyTo and fitRegion', () => {
+    const ref = createRef<Handle>();
+    render(
+      <MapView
+        ref={ref}
+        camera={{ center: [30.311, 59.92], zoom: 10.7 }}
+        bottomPadding={150}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    const map = maps[0]!;
+    expect(map.setPadding).toHaveBeenCalledWith({ top: 0, right: 0, bottom: 150, left: 0 });
+
+    ref.current!.flyTo({ center: [30.311, 59.92], zoom: 10.7 });
+    expect(map.flyTo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        center: [30.311, 59.92],
+        zoom: 10.7,
+        padding: { top: 0, right: 0, bottom: 150, left: 0 },
+      }),
+    );
+
+    map.setPadding.mockClear();
+    ref.current!.fitRegion([30.2, 59.85, 30.45, 60.0], { padding: 48, maxZoom: 11 });
+    // Already synced to 150, so fitRegion preserves it without an extra jump.
+    expect(map.setPadding).not.toHaveBeenCalled();
+    expect(map.fitBounds).toHaveBeenCalledWith(
+      [
+        [30.2, 59.85],
+        [30.45, 60.0],
+      ],
+      expect.objectContaining({ padding: 48, maxZoom: 11 }),
+    );
+  });
+
+  it('eases padding on detent changes and snaps when animatePadding is false or reduced motion is set', () => {
+    const { rerender } = render(
+      <MapView camera={{ center: [4, 50], zoom: 6 }} bottomPadding={0} styleFor={EMPTY_STYLE} />,
+    );
+    const map = maps[0]!;
+    expect(map.setPadding).not.toHaveBeenCalled();
+
+    rerender(
+      <MapView
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={150}
+        animatePadding
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    expect(map.easeTo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        padding: { top: 0, right: 0, bottom: 150, left: 0 },
+        duration: MOTION.duration.base,
+        easing: easeOut,
+        essential: true,
+      }),
+    );
+
+    // Snaps immediately on breakpoint resize (`animatePadding={false}`).
+    rerender(
+      <MapView
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={0}
+        animatePadding={false}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    expect(map.jumpTo).toHaveBeenCalledWith({ padding: { top: 0, right: 0, bottom: 0, left: 0 } });
+  });
+
+  it('re-issues an in-flight flyTo or fitRegion with the new padding instead of aborting it', () => {
+    const ref = createRef<Handle>();
+    const { rerender } = render(
+      <MapView
+        ref={ref}
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={0}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    const map = maps[0]!;
+
+    // Tour step starts flying while sheet is still raising from peek -> half.
+    ref.current!.flyTo({ center: [30.311, 59.92], zoom: 10.7 });
+    expect(map.isMoving()).toBe(true);
+    map.easeTo.mockClear();
+
+    rerender(
+      <MapView
+        ref={ref}
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={150}
+        animatePadding
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    expect(map.easeTo).not.toHaveBeenCalled();
+    expect(map.flyTo).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        center: [30.311, 59.92],
+        zoom: 10.7,
+        padding: { top: 0, right: 0, bottom: 150, left: 0 },
+      }),
+    );
+
+    // Once the flight finishes, a subsequent detent change eases padding normally.
+    act(() => map.fire('moveend'));
+    rerender(
+      <MapView
+        ref={ref}
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={0}
+        animatePadding
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    expect(map.easeTo).toHaveBeenCalledWith(
+      expect.objectContaining({ padding: { top: 0, right: 0, bottom: 0, left: 0 } }),
+    );
+
+    // Same for an in-flight fitRegion: syncs setPadding and re-fits bounds.
+    ref.current!.fitRegion([30.2, 59.85, 30.45, 60.0], { padding: 48, maxZoom: 11 });
+    map.easeTo.mockClear();
+    map.setPadding.mockClear();
+    rerender(
+      <MapView
+        ref={ref}
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={148}
+        animatePadding
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    expect(map.easeTo).not.toHaveBeenCalled();
+    expect(map.setPadding).toHaveBeenCalledWith({ top: 0, right: 0, bottom: 148, left: 0 });
+    expect(map.fitBounds).toHaveBeenLastCalledWith(
+      [
+        [30.2, 59.85],
+        [30.45, 60.0],
+      ],
+      expect.objectContaining({ padding: 48, maxZoom: 11 }),
+    );
+  });
+
+  it('does not replay a flight after the reader takes hold of the map', () => {
+    const ref = createRef<Handle>();
+    const { rerender } = render(
+      <MapView
+        ref={ref}
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={0}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    const map = maps[0]!;
+    ref.current!.flyTo({ center: [30.311, 59.92], zoom: 10.7 });
+    map.flyTo.mockClear();
+    // Reader drags the map mid-flight.
+    map.fire('movestart', { originalEvent: new Event('touchstart') });
+
+    rerender(
+      <MapView
+        ref={ref}
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={150}
+        animatePadding
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    expect(map.flyTo).not.toHaveBeenCalled();
+    expect(map.easeTo).toHaveBeenCalledWith(
+      expect.objectContaining({ padding: { top: 0, right: 0, bottom: 150, left: 0 } }),
+    );
+  });
+
+  it('reconciles intermediate padding after a drag interrupts flyTo without replaying the target or overriding center and zoom', async () => {
+    const ref = createRef<Handle>();
+    render(
+      <MapView
+        ref={ref}
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={150}
+        animatePadding
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    const map = maps[0]!;
+    // Simulate a flight interpolating padding from 0 -> 150.
+    map.padding = { top: 0, right: 0, bottom: 0, left: 0 };
+    ref.current!.flyTo({ center: [30.311, 59.92], zoom: 10.7 });
+    // MapLibre has interpolated padding partway when the reader grabs the map.
+    map.padding = { top: 0, right: 0, bottom: 75, left: 0 };
+    map.flyTo.mockClear();
+    map.easeTo.mockClear();
+    map.jumpTo.mockClear();
+
+    // Real MapLibre stops the flight on pointerdown (firing moveend) before
+    // drag movement begins — reconciliation must wait until the drag finishes.
+    map.fire('mousedown');
+    map.fire('moveend');
+    await Promise.resolve();
+    expect(map.easeTo).not.toHaveBeenCalled();
+    expect(map.jumpTo).not.toHaveBeenCalled();
+
+    // Reader drags to their own center and zoom, then releases.
+    map.moving = true;
+    map.center = [12.4, 51.3];
+    map.zoom = 8.2;
+    map.fire('movestart', { originalEvent: new Event('mousedown') });
+    map.fire('mouseup');
+    map.fire('moveend');
+    await Promise.resolve();
+
+    expect(map.flyTo).not.toHaveBeenCalled();
+    expect(map.easeTo).toHaveBeenCalledTimes(1);
+    expect(map.easeTo).toHaveBeenCalledWith({
+      padding: { top: 0, right: 0, bottom: 150, left: 0 },
+      duration: MOTION.duration.base,
+      easing: easeOut,
+      essential: true,
+    });
+    expect(map.getPadding()).toEqual({ top: 0, right: 0, bottom: 150, left: 0 });
+    expect(map.center).toEqual([12.4, 51.3]);
+    expect(map.zoom).toBe(8.2);
+  });
+
+  it('reconciles intermediate padding after a wheel gesture interrupts easeTo in either direction', async () => {
+    const { rerender } = render(
+      <MapView
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={0}
+        animatePadding
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    const map = maps[0]!;
+
+    // Sheet raises 0 -> 150 via easeTo; wheel interrupts halfway at bottom=64.
+    rerender(
+      <MapView
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={150}
+        animatePadding
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    map.padding = { top: 0, right: 0, bottom: 64, left: 0 };
+    map.easeTo.mockClear();
+
+    map.fire('wheel', { originalEvent: new Event('wheel') });
+    map.moving = true;
+    map.center = [5.1, 49.8];
+    map.zoom = 7.4;
+    map.fire('movestart', {});
+    map.fire('moveend');
+    await Promise.resolve();
+
+    expect(map.easeTo).toHaveBeenCalledTimes(1);
+    expect(map.easeTo).toHaveBeenCalledWith({
+      padding: { top: 0, right: 0, bottom: 150, left: 0 },
+      duration: MOTION.duration.base,
+      easing: easeOut,
+      essential: true,
+    });
+    expect(map.getPadding()).toEqual({ top: 0, right: 0, bottom: 150, left: 0 });
+    expect(map.center).toEqual([5.1, 49.8]);
+    expect(map.zoom).toBe(7.4);
+
+    // Sheet lowers 150 -> 0 via easeTo; wheel interrupts halfway at bottom=80.
+    act(() => map.fire('moveend'));
+    rerender(
+      <MapView
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={0}
+        animatePadding
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    map.padding = { top: 0, right: 0, bottom: 80, left: 0 };
+    map.easeTo.mockClear();
+
+    map.fire('wheel', { originalEvent: new Event('wheel') });
+    map.moving = true;
+    map.center = [5.5, 49.9];
+    map.zoom = 8.1;
+    map.fire('movestart', {});
+    map.fire('moveend');
+    await Promise.resolve();
+
+    expect(map.easeTo).toHaveBeenCalledTimes(1);
+    expect(map.easeTo).toHaveBeenCalledWith({
+      padding: { top: 0, right: 0, bottom: 0, left: 0 },
+      duration: MOTION.duration.base,
+      easing: easeOut,
+      essential: true,
+    });
+    expect(map.getPadding()).toEqual({ top: 0, right: 0, bottom: 0, left: 0 });
+    expect(map.center).toEqual([5.5, 49.9]);
+    expect(map.zoom).toBe(8.1);
+  });
+
+  it('snaps intermediate padding with jumpTo when animatePadding is false', async () => {
+    const ref = createRef<Handle>();
+    render(
+      <MapView
+        ref={ref}
+        camera={{ center: [4, 50], zoom: 6 }}
+        bottomPadding={150}
+        animatePadding={false}
+        styleFor={EMPTY_STYLE}
+      />,
+    );
+    const map = maps[0]!;
+    ref.current!.flyTo({ center: [30.311, 59.92], zoom: 10.7 });
+    map.padding = { top: 0, right: 0, bottom: 50, left: 0 };
+    map.center = [9.2, 50.1];
+    map.zoom = 7.9;
+    map.flyTo.mockClear();
+    map.easeTo.mockClear();
+    map.jumpTo.mockClear();
+
+    map.fire('movestart', { originalEvent: new Event('touchstart') });
+    map.fire('moveend');
+    await Promise.resolve();
+
+    expect(map.flyTo).not.toHaveBeenCalled();
+    expect(map.easeTo).not.toHaveBeenCalled();
+    expect(map.jumpTo).toHaveBeenCalledWith({
+      padding: { top: 0, right: 0, bottom: 150, left: 0 },
+    });
+    expect(map.getPadding()).toEqual({ top: 0, right: 0, bottom: 150, left: 0 });
+    expect(map.center).toEqual([9.2, 50.1]);
+    expect(map.zoom).toBe(7.9);
   });
 });

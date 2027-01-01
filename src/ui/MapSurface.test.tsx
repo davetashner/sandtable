@@ -20,6 +20,8 @@ let drawn: readonly PackLayer[] = [];
 let lastViewProps: {
   projection?: 'mercator' | 'globe' | undefined;
   styleFor?: ((theme: 'light' | 'dark', tilesUrl?: string) => unknown) | undefined;
+  bottomPadding?: number | undefined;
+  animatePadding?: boolean | undefined;
   onReady?:
     | ((h: { flyTo: typeof flyTo; fitRegion: typeof fitRegion; getMap: () => unknown }) => void)
     | undefined;
@@ -32,6 +34,8 @@ vi.mock('../engine/map/MapView.js', () => ({
     layers,
     projection,
     styleFor,
+    bottomPadding,
+    animatePadding,
     onReady,
     ref,
     children,
@@ -39,6 +43,8 @@ vi.mock('../engine/map/MapView.js', () => ({
     layers: readonly PackLayer[];
     projection?: 'mercator' | 'globe' | undefined;
     styleFor?: ((theme: 'light' | 'dark', tilesUrl?: string) => unknown) | undefined;
+    bottomPadding?: number | undefined;
+    animatePadding?: boolean | undefined;
     onReady?:
       | ((h: { flyTo: typeof flyTo; fitRegion: typeof fitRegion; getMap: () => unknown }) => void)
       | undefined;
@@ -46,7 +52,7 @@ vi.mock('../engine/map/MapView.js', () => ({
     children?: ReactNode;
   }) => {
     drawn = layers;
-    lastViewProps = { projection, styleFor, onReady };
+    lastViewProps = { projection, styleFor, bottomPadding, animatePadding, onReady };
     useImperativeHandle(ref, () => ({ flyTo, fitRegion, getMap: () => mockMap }));
     return <>{children}</>;
   },
@@ -286,6 +292,12 @@ describe('<MapSurface>', () => {
     expect(lastViewProps.projection).toBeUndefined();
     const mercator = lastViewProps.styleFor!('light') as { projection?: { type: string } };
     expect(mercator.projection).toBeUndefined();
+  });
+
+  it('forwards bottomPadding and animatePadding to MapView (sand-vys.19)', () => {
+    render(surface({ bottomPadding: 150, animatePadding: true }));
+    expect(lastViewProps.bottomPadding).toBe(150);
+    expect(lastViewProps.animatePadding).toBe(true);
   });
 
   it('hides back-hemisphere place labels during globe label layout so they cannot collide with visible places', async () => {

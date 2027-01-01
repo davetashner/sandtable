@@ -252,4 +252,150 @@ describe('a tour in the dossier', () => {
       vi.unstubAllGlobals();
     }
   });
+
+  it('pads the map camera above the half-raised phone sheet and clears it on lower or resize (sand-vys.19)', async () => {
+    const listeners = new Set<() => void>();
+    let isPhone = true;
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      media: q,
+      get matches() {
+        return q.includes('max-width') && isPhone;
+      },
+      addEventListener: (_: string, fn: () => void) => listeners.add(fn),
+      removeEventListener: (_: string, fn: () => void) => listeners.delete(fn),
+    }));
+    const prevInnerHeight = window.innerHeight;
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 844 });
+    const rectSpy = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: HTMLElement) {
+        if (this.id === 'map') {
+          return {
+            x: 10,
+            y: 132,
+            top: 132,
+            bottom: 572,
+            left: 10,
+            right: 380,
+            width: 370,
+            height: 440,
+            toJSON: () => ({}),
+          };
+        }
+        return {
+          x: 0,
+          y: 0,
+          top: 0,
+          bottom: 0,
+          left: 0,
+          right: 0,
+          width: 0,
+          height: 0,
+          toJSON: () => ({}),
+        };
+      });
+    try {
+      // Tour step with a card raises the sheet to half (50dvh = 422px) -> 572 - 422 = 150px overlap.
+      await open(`${TOUR}the-wheel`);
+      const sheet = screen.getByRole('region', { name: 'Dossier sheet' });
+      await waitFor(() => expect(sheet).toHaveAttribute('data-detent', 'half'));
+      await waitFor(() => expect(map.bottomPadding).toBe(150));
+      expect(map.animatePadding).toBe(true);
+
+      // Lowering the sheet to peek clears the overlap and animates padding back to 0.
+      const handle = screen.getByRole('button', { name: /Dossier: half/ });
+      fireEvent.keyDown(handle, { key: 'ArrowDown' });
+      expect(sheet).toHaveAttribute('data-detent', 'peek');
+      await waitFor(() => expect(map.bottomPadding).toBe(0));
+      expect(map.animatePadding).toBe(true);
+
+      // Raising to half again, then leaving phone width snaps padding to 0.
+      fireEvent.keyDown(screen.getByRole('button', { name: /Dossier: peek/ }), { key: 'ArrowUp' });
+      await waitFor(() => expect(map.bottomPadding).toBe(150));
+      isPhone = false;
+      act(() => {
+        for (const fn of listeners) fn();
+      });
+      await waitFor(() => expect(map.bottomPadding).toBe(0));
+      expect(map.animatePadding).toBe(false);
+    } finally {
+      rectSpy.mockRestore();
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: prevInnerHeight });
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('recalculates bottom padding on phone page scroll when the map moves without resizing (sand-vys.19)', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      media: q,
+      matches: q.includes('max-width'),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    const prevInnerHeight = window.innerHeight;
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 844 });
+    let mapTop = 132;
+    const mapHeight = 440;
+    const rectSpy = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: HTMLElement) {
+        if (this.id === 'map') {
+          return {
+            x: 10,
+            y: mapTop,
+            top: mapTop,
+            bottom: mapTop + mapHeight,
+            left: 10,
+            right: 380,
+            width: 370,
+            height: mapHeight,
+            toJSON: () => ({}),
+          };
+        }
+        return {
+          x: 0,
+          y: 0,
+          top: 0,
+          bottom: 0,
+          left: 0,
+          right: 0,
+          width: 0,
+          height: 0,
+          toJSON: () => ({}),
+        };
+      });
+    try {
+      await open(`${TOUR}the-wheel`);
+      const sheet = screen.getByRole('region', { name: 'Dossier sheet' });
+      await waitFor(() => expect(sheet).toHaveAttribute('data-detent', 'half'));
+      await waitFor(() => expect(map.bottomPadding).toBe(150));
+
+      // Scrolling down shifts the map upward without changing its dimensions (440px tall).
+      // bottom = 360 <= sheetTop (422) -> no overlap.
+      mapTop = -80;
+      fireEvent.scroll(window);
+      await waitFor(() => expect(map.bottomPadding).toBe(0));
+      expect(map.animatePadding).toBe(false);
+
+      // Scrolling inside the sheet body does not move the map and should be ignored.
+      mapTop = 52;
+      fireEvent.scroll(sheet.querySelector('.sheet__body')!);
+      expect(map.bottomPadding).toBe(0);
+
+      // Scrolling the page partway back toward the top restores partial padding (492 - 422 = 70).
+      fireEvent.scroll(window);
+      await waitFor(() => expect(map.bottomPadding).toBe(70));
+      expect(map.animatePadding).toBe(false);
+
+      // Scrolling all the way back to the top restores full half-sheet padding (572 - 422 = 150).
+      mapTop = 132;
+      fireEvent.scroll(window);
+      await waitFor(() => expect(map.bottomPadding).toBe(150));
+      expect(map.animatePadding).toBe(false);
+    } finally {
+      rectSpy.mockRestore();
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: prevInnerHeight });
+      vi.unstubAllGlobals();
+    }
+  });
 });
