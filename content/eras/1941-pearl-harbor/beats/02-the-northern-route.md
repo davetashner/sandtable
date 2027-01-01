@@ -11,21 +11,21 @@ mapCues:
     highlight: '1941-pearl-harbor:kido-butai'
   - atSec: 5
     camera: { center: [-175, 36], zoom: 2.9 }
-  - atSec: 19
-    camera: { center: [-176, 34], zoom: 3.6 }
-    highlight: 'place:midway'
-  - atSec: 23.1
+  - atSec: 23
     camera: { center: [-168, 41], zoom: 4 }
-  - atSec: 39.7
+  - atSec: 38.6
     camera: { center: [-158, 30], zoom: 3.8 }
-  - atSec: 46.6
+  - atSec: 44.8
     camera: { center: [-157.9, 25], zoom: 5 }
     highlight: 'place:pearl-harbor'
-  - atSec: 51.2
+  - atSec: 49
+    camera: { center: [-176, 34], zoom: 3.6 }
+    highlight: 'place:midway'
+  - atSec: 62.2
     camera: { center: [107, 14], zoom: 4 }
-  - atSec: 58.2
+  - atSec: 69.3
     camera: { center: [-175, 32], zoom: 2.8 }
-  - atSec: 64.5
+  - atSec: 75.6
     camera: { center: [-158, 28], zoom: 4.2 }
 links:
   formations:
@@ -42,9 +42,9 @@ sources:
     note: doc. 264
 ---
 
-For the next eleven days the [striking force](1941-pearl-harbor:kido-butai) crossed the North Pacific in radio silence. The route climbed to 42° north, far above the direct line between Japan and Hawaii, into winter waters that merchant ships avoided.
+For the next eleven days the [striking force](1941-pearl-harbor:kido-butai) crossed the North Pacific in radio silence. From [Hitokappu Bay](place:hitokappu-bay) the fleet steered east and slightly south towards 42° north, far above the direct line between Japan and Hawaii, through winter waters that merchant ships avoided.
 
-Distance made fuel the governing problem. The [supply force](1941-pearl-harbor:supply-force) sailed with the warships and refuelled them on the way, under instructions to stay eight hundred nautical miles north of [Midway](place:midway).[^japanese-monograph-97] The first destination was a standby point in mid-ocean, to be reached by the evening of 3 December. The surviving text of the plan gives its longitude as 165° west on one page and 170° west on another, so its place on the map is approximate. From there the fleet was to continue south-east to a second point, at 32° north and 157° west, and turn for Oahu.[^japanese-monograph-97]
+Distance made fuel the governing problem. The [supply force](1941-pearl-harbor:supply-force) sailed with the warships and refuelled them on the way.[^japanese-monograph-97] The first destination was a standby point in mid-ocean, to be reached by the evening of 3 December. The surviving text of the plan gives its longitude as 165° west on one page and 170° west on another, so its place on the map is approximate. From there the fleet was to continue south-east to the approaching point, at 32° north and 157° west, and turn for Oahu. There the oilers were to separate and skirt eight hundred nautical miles north of [Midway](place:midway) on their return. The striking force carried the same clearance order for its withdrawal after the air attacks.[^japanese-monograph-97]
 
 Other Japanese forces were moving by then. On 4 December advance units of the 25th Army left Hainan by sea, bound for southern Thailand and Malaya.[^morton-1962]
 
