@@ -16,7 +16,8 @@
         "person:haig-douglas",
         "person:churchill-winston"
       ],
-      "places": ["place:lille", "place:paris", "place:ypres"]
+      "places": ["place:lille", "place:paris", "place:ypres"],
+      "science": ["1915:science-haber-bosch-ammonia"]
     },
     "sources": [
       {

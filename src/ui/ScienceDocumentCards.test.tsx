@@ -52,6 +52,20 @@ describe('<ScienceCardView>', () => {
     expect(screen.getByRole('list', { name: 'Related' })).toHaveTextContent('Albert Einstein');
     expect(screen.getByRole('region', { name: 'Sources' })).toHaveTextContent(/Pais, Abraham/);
   });
+
+  it('names a connection that is an entity id, and leaves free text as written', () => {
+    render(
+      <ScienceCardView
+        card={{ ...card, connections: [{ to: '1914:marne', note: 'the battle' }, { to: 'GPS' }] }}
+        sources={sources}
+        labeller={labeller}
+      />,
+    );
+    const connections = screen.getByRole('region', { name: 'Connections' });
+    expect(connections).toHaveTextContent('First Battle of the Marne — the battle');
+    expect(connections).toHaveTextContent('GPS');
+    expect(connections).not.toHaveTextContent('1914:marne');
+  });
 });
 
 describe('<DocumentCardView>', () => {

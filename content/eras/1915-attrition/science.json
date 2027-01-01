@@ -1,0 +1,370 @@
+[
+  {
+    "id": "1915:science-wegener-continental-drift",
+    "title": "Wegener's continental drift, 1912–1915",
+    "field": "earth-science",
+    "at": "1912-01-06",
+    "summary": "On 6 January 1912 the German meteorologist and geophysicist Alfred Wegener stood before the Geological Association in Frankfurt am Main and proposed that Earth's continents had once formed a single landmass and had since drifted apart across the denser oceanic crust. Published in two 1912 journals and expanded into *Die Entstehung der Kontinente und Ozeane* in 1915 while Wegener recovered from war wounds, the hypothesis explained matching coastlines, fossil floras and ancient glaciation, yet drew sustained rejection because it lacked a convincing physical mechanism.[^wegener-1912-gr] [^wegener-1915] [^oreskes-1999]",
+    "body": "Wegener followed his January 1912 Frankfurt lecture with papers in *Petermanns Mitteilungen* and *Geologische Rundschau* before publishing his first book-length exposition in Vieweg's scientific series in 1915.[^wegener-1912-pm] [^wegener-1912-gr] [^wegener-1915] Challenging the prevailing doctrine that drowned land bridges had once spanned fixed ocean basins, he combined geophysical, geological and palaeoclimatic lines of evidence. Earth's surface elevations clustered at two distinct levels — continental blocks and abyssal sea floors — which Wegener interpreted under isostasy as lighter continental crust (*sial*) floating in denser, yielding sub-crustal material (*sima*).[^wegener-1915]\n\nAcross the South Atlantic and Indian Oceans, Carboniferous and Permian strata carried the same cold-climate *Glossopteris* flora and glacial boulder clays in South America, southern Africa, India and Australia, whereas northern Europe and North America preserved tropical coal-swamp vegetation of the same age.[^wegener-1915] Reassembling the southern landmasses around a late Palaeozoic south pole resolved both patterns without invoking sunken continents that violated isostatic gravity measurements.[^wegener-1915]\n\nGeologists and geophysicists broadly rejected continental drift through the 1920s and 1930s.[^oreskes-1999] Wegener's proposed driving forces — weak pole-fleeing and tidal stresses — could not push rigid continental blocks through solid oceanic crust, and his early hopes of measuring rapid transatlantic longitude drift proved unsubstantiated.[^wegener-1915] [^oreskes-1999] Mobile continents won general acceptance only in the 1960s, when seafloor mapping, palaeomagnetism and subduction established plate tectonics as a different physical mechanism in which whole lithospheric plates move together.[^oreskes-1999]",
+    "connections": [
+      {
+        "to": "Plate tectonics, 1960s",
+        "note": "seafloor spreading, magnetic anomalies and subduction supplied the driving mechanism Wegener lacked"
+      },
+      {
+        "to": "Palaeoclimate reconstruction",
+        "note": "Permo-Carboniferous ice sheets and tropical coal belts reflected moving landmasses rather than fixed oceans"
+      }
+    ],
+    "sources": [
+      {
+        "source": "source:wegener-1912-gr",
+        "note": "published text of the 6 January 1912 Frankfurt lecture before the Geologische Vereinigung"
+      },
+      {
+        "source": "source:wegener-1912-pm",
+        "note": "three-part 1912 exposition of continental displacement in Petermanns Mitteilungen"
+      },
+      {
+        "source": "source:wegener-1915",
+        "note": "the 1915 Sammlung Vieweg monograph and its revised 1920 edition: isostasy, sial and sima, Glossopteris flora, Permo-Carboniferous glaciation and transatlantic longitude measurements"
+      },
+      {
+        "source": "source:oreskes-1999",
+        "note": "reception and rejection of continental drift in the 1920s–1930s and its later vindication through plate tectonics"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-haber-bosch-ammonia",
+    "title": "Haber–Bosch ammonia synthesis, 1913",
+    "field": "chemistry",
+    "at": "1913-09",
+    "summary": "In September 1913 BASF opened the world's first high-pressure synthetic ammonia plant at Oppau on the Rhine, turning atmospheric nitrogen and coal-derived hydrogen into fixed nitrogen at industrial scale. Developed from Fritz Haber's 1908–1909 laboratory catalysis and Carl Bosch's high-pressure metallurgical engineering, the process broke global agriculture's dependence on finite Chilean saltpetre deposits — and enabled Germany to manufacture explosives after the British naval blockade cut off maritime nitrates in 1914.[^haber-1920-nobel] [^bosch-1932-nobel] [^smil-2001] [^1914-1918-online-blockade]",
+    "body": "At the start of the twentieth century, industrial agriculture and munitions both depended on natural sodium nitrate mined in Chile, whose foreseeable exhaustion alarmed European chemists.[^haber-1920-nobel] Atmospheric air held an immense reserve of elemental nitrogen, yet the triple bond of the nitrogen molecule resisted ordinary chemical reactions. After a dispute with Walther Nernst over ammonia's thermodynamic equilibrium, Fritz Haber and Robert le Rossignol worked in Karlsruhe at pressures near 200 atmospheres — the ceiling of their laboratory compressor — and demonstrated continuous bench synthesis using osmium and uranium catalysts, following Haber's 13 October 1908 patent filing.[^haber-1920-nobel] [^erisman-2008]\n\nTurning a fragile bench apparatus into a factory fell to Carl Bosch at BASF, who faced three industrial barriers at once: cheap pure hydrogen from water gas, an abundant catalyst, and pressure vessels able to survive 400–600 °C.[^bosch-1932-nobel] Osmium was far too scarce — the world's supply amounted to only a few kilograms — and uranium degraded immediately on contact with oxygen or moisture.[^bosch-1932-nobel] Running twenty-four small test converters continuously day and night across roughly 20,000 trials, BASF's catalyst team under Alwin Mittasch developed durable promoted iron mixtures patented in 1910.[^bosch-1932-nobel] [^smil-2001] When the first 30-millimetre Mannesmann steel converter tubes burst after eighty hours, Bosch used metallography to show that high-pressure hydrogen had decarburized the carbon steel into brittle, cracked metal; he solved the failure with a lined steel converter surrounded by a pressure-bearing outer jacket with degasification channels that let diffusing hydrogen escape safely.[^bosch-1932-nobel]\n\nOppau entered commercial production in September 1913.[^smil-2001] When war and blockade severed Chilean imports the next year, BASF expanded output under state profit guarantees from an annual equivalent of 6,000 tons of nitrogen in July 1914 to 200,000 tons a year; by the end of 1915, German industry as a whole was supplying ninety per cent of the nitrogen needed for explosives inside [Germany's wider war economy](1915:tech-industry-logistics), while Haber simultaneously directed the chlorine release at Ypres.[^1914-1918-online-blockade] [^1914-1918-online-gas-warfare] Haber received the 1918 Nobel Prize in Chemistry in 1919 for synthesizing ammonia from its elements, and Bosch shared the 1931 prize for high-pressure chemical methods; a century later, synthetic nitrogen fertilizers derived from their reactors underpinned world food production.[^nobel-chemistry-1918] [^bosch-1932-nobel] [^erisman-2008] [^smil-2001]",
+    "connections": [
+      {
+        "to": "1915:tech-industry-logistics",
+        "note": "synthetic ammonia kept German propellants and high explosives in production under blockade"
+      },
+      {
+        "to": "Synthetic fertilizers and global food supply",
+        "note": "fixed atmospheric nitrogen transformed twentieth-century crop yields and human population capacity"
+      },
+      {
+        "to": "High-pressure industrial chemistry",
+        "note": "Bosch's lined converters opened the way to catalytic methanol synthesis and coal hydrogenation"
+      }
+    ],
+    "links": {
+      "tech": ["1915:tech-industry-logistics"]
+    },
+    "sources": [
+      {
+        "source": "source:haber-1920-nobel",
+        "pages": "336–337",
+        "note": "the equilibrium dispute with Nernst, 200-atmosphere synthesis with Robert le Rossignol, and osmium and uranium catalysts"
+      },
+      {
+        "source": "source:bosch-1932-nobel",
+        "pages": "197–208",
+        "note": "water-gas hydrogen, roughly 20,000 catalyst tests, promoted iron mixtures, 80-hour Mannesmann tube failures, metallographic diagnosis of hydrogen decarburization, and lined steel converters"
+      },
+      {
+        "source": "source:smil-2001",
+        "note": "Alwin Mittasch's catalyst programme, the September 1913 opening of the Oppau plant, and the global agricultural impact of synthetic nitrogen"
+      },
+      {
+        "source": "source:erisman-2008",
+        "note": "Haber's 13 October 1908 patent filing and the centenary assessment of dependence on Haber–Bosch nitrogen"
+      },
+      {
+        "source": "source:1914-1918-online-blockade",
+        "note": "BASF wartime expansion from an annual equivalent of 6,000 tons of nitrogen in July 1914 to 200,000 tons a year under a state guarantee, and German industry collectively supplying 90 per cent of explosives nitrogen by the end of 1915"
+      },
+      {
+        "source": "source:1914-1918-online-gas-warfare",
+        "note": "Haber's direction of the chlorine gas release at Ypres on 22 April 1915"
+      },
+      {
+        "source": "source:nobel-chemistry-1918",
+        "note": "the 1918 Chemistry Nobel Prize, reserved and awarded to Haber in 1919"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-morgan-chromosome-genetics",
+    "title": "Morgan's Fly Room and chromosome genetics, 1915",
+    "field": "biology-medicine",
+    "at": "1915",
+    "summary": "In 1915 Thomas Hunt Morgan and his Columbia University students Alfred H. Sturtevant, Hermann J. Muller and Calvin B. Bridges published *The Mechanism of Mendelian Heredity*, synthesizing five years of *Drosophila* breeding into the chromosome theory of inheritance. What began with a single white-eyed male fruit fly in 1910 established that Mendelian factors are physical units arranged linearly along chromosomes and exchanged by crossing over.[^morgan-1910] [^sturtevant-1913] [^morgan-sturtevant-muller-bridges-1915] [^bridges-1916]",
+    "body": "When Mendel's laws were rediscovered in 1900, Morgan had remained sceptical of abstract hereditary factors and of early proposals by Walter Sutton and Theodor Boveri linking them to chromosomes.[^morgan-1910] [^sturtevant-1913] In 1910, in a pedigree culture of red-eyed *Drosophila*, a single white-eyed male appeared. Crossed with his red-eyed sisters, he produced 1,237 red-eyed F1 offspring and 3 white-eyed males; inbreeding those F1 flies yielded 2,459 red-eyed females, 1,011 red-eyed males, 782 white-eyed males and no white-eyed females.[^morgan-1910] Backcrossing the original white-eyed male to his F1 daughters produced all four classes in roughly equal proportions — 129 red females, 132 red males, 88 white females and 86 white males — demonstrating that the eye-colour factor travelled with the X chromosome.[^morgan-1910]\n\nWorking in Columbia's crowded zoology room, Morgan's team bred tens of thousands of flies and turned exceptions into a mapping method. After Morgan invoked chromosomal exchange ('crossing over') to explain how linked sex-linked traits recombined, the undergraduate Alfred H. Sturtevant published the first genetic map in 1913, using crossover frequencies among six sex-linked factors to place them in a single linear order along the X chromosome.[^sturtevant-1913] In 1915 *The Mechanism of Mendelian Heredity* showed that every known *Drosophila* mutation fell into one of four linkage groups corresponding directly to the fly's four chromosome pairs.[^morgan-sturtevant-muller-bridges-1915]\n\nDirect cytological proof followed in January 1916, when Calvin B. Bridges published his study of X-chromosome non-disjunction in the inaugural volume of *Genetics* (received October 1915).[^bridges-1916] Whenever exceptional inheritance patterns predicted an extra or missing sex chromosome, microscope examination of the flies' cells confirmed XXY females and XO males, anchoring Mendelian heredity to visible cellular structures — and setting up the problem of how discrete genes produce continuous traits that [Ronald Fisher solved mathematically in 1918](1915:science-fisher-quantitative-genetics).[^bridges-1916]",
+    "connections": [
+      {
+        "to": "1915:science-fisher-quantitative-genetics",
+        "note": "chromosome genetics and Fisher's biometric reconciliation later converged in the Modern Synthesis"
+      },
+      {
+        "to": "Genetic linkage mapping",
+        "note": "Sturtevant's crossover distances became the centimorgan scale still used in genomics"
+      },
+      {
+        "to": "Molecular genetics and DNA",
+        "note": "locating genes physically on chromosomes framed the mid-century search for the hereditary molecule"
+      }
+    ],
+    "links": {
+      "science": ["1915:science-fisher-quantitative-genetics"]
+    },
+    "sources": [
+      {
+        "source": "source:morgan-1910",
+        "pages": "120–122",
+        "note": "the white-eyed Drosophila male, F1/F2 and backcross counts, and the X-chromosome coupling hypothesis"
+      },
+      {
+        "source": "source:sturtevant-1913",
+        "pages": "43–45",
+        "note": "background on Sutton, Boveri and Morgan, crossing over, and using crossover proportions as an index of linear distance"
+      },
+      {
+        "source": "source:morgan-sturtevant-muller-bridges-1915",
+        "pages": "vii–xi, 64, 148–149",
+        "note": "the 1915 synthesis of chromosome inheritance, linear factor arrangement, crossing over and non-disjunction"
+      },
+      {
+        "source": "source:bridges-1916",
+        "pages": "1–52, 107–163",
+        "note": "receipt date (21 October 1915), publication in Genetics vol. 1, and cytological proof via XXY females and XO males"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-early-sonar",
+    "title": "Active sonar and piezoelectric ultrasonics, 1915–1918",
+    "field": "physics",
+    "at": "1918",
+    "summary": "German U-boat warfare pushed Allied physicists beyond passive listening gear toward active underwater echo-ranging. Building on pre-war iceberg-detection trials and an obscure crystal effect discovered by Pierre and Jacques Curie, Paul Langevin in France and Robert Boyle's team in Britain developed ultrasonic piezoelectric quartz-steel transducers in 1917–1918 — detecting submerged submarines off Toulon in 1918, too late to alter the war at sea.[^wood-1930] [^fessenden-1940] [^hackmann-1984] [^katzir-2012]",
+    "body": "Before 1914, underwater acoustics had been pursued mostly to prevent shipwrecks after the *Titanic* disaster. In April 1914 Reginald Fessenden tested an electromagnetic submarine oscillator aboard the revenue cutter U.S.R.C. *Miami* on the Grand Banks, investigating sound reflections off submerged icebergs at audible frequencies.[^fessenden-1940] [^wood-1930] Once U-boats began sinking Allied shipping, the Royal Navy initially relied on passive hydrophones — listening devices developed by naval officers and by Ernest Rutherford and colleagues on the Board of Invention and Research — which could hear a moving submarine's propellers but could neither range a silent boat nor work well in rough seas.[^jellicoe-1920] [^katzir-2012]\n\nIn 1915 Russian-born engineer Constantin Chilowsky proposed active ultrasonic echo-ranging to the French government, initiating a collaboration with physicist Paul Langevin in Paris and from 1916 at the naval base in Toulon.[^hackmann-1984] Early electrostatic prototypes proved weak and unreliable, leading Langevin in 1917 to turn to piezoelectricity — the property of quartz crystals to deform under alternating voltage and generate electrical signals when struck by returning pressure waves.[^katzir-2012] [^wood-1930] By cementing thin slices of quartz between two steel plates of calculated thickness and driving the sandwich from a vacuum-tube power oscillator near 50,000 cycles per second, Langevin produced a directional high-frequency beam and used the same mosaic with heterodyne radio circuits to render returning ultrasonic echoes audible (French Patent 505,903 of 1918).[^wood-1930]\n\nIn sea trials off Toulon in 1918, Langevin's quartz-steel apparatus detected echoes from submerged submarines, and in Britain Robert Boyle's team, working for the Admiralty, developed parallel quartz-transducer sets in close Allied exchange. The British called this echo-ranging equipment asdic.[^hackmann-1984] [^wood-1930] Active sonar reached operational readiness only after the Armistice — convoys, depth charges, passive hydrophones and mine barrages had already contained the First World War's U-boat campaign — yet Langevin and Boyle's transducers became both the primary anti-submarine sensor of the Second World War and the foundation of ultrasonic depth sounding and medical imaging.[^hackmann-1984] [^wood-1930]",
+    "connections": [
+      {
+        "to": "ASDIC and the Battle of the Atlantic, 1939–1945",
+        "note": "interwar development turned Langevin and Boyle's transducers into the Royal Navy's standard submarine hunter"
+      },
+      {
+        "to": "Echo depth sounding and medical ultrasound",
+        "note": "ultrasonic beams mapped ocean basins in the 1920s and later adapted piezoelectric transducers to diagnostic imaging"
+      },
+      {
+        "to": "1915:science-commercial-radio-1920",
+        "note": "both active sonar and early broadcasting depended on wartime vacuum-tube oscillators and heterodyne receivers"
+      }
+    ],
+    "links": {
+      "science": ["1915:science-commercial-radio-1920"]
+    },
+    "sources": [
+      {
+        "source": "source:wood-1930",
+        "pages": "146–148, 309",
+        "note": "Langevin's quartz-steel sandwich ultrasonic transmitter and receiver (French Patent 505,903 of 1918), heterodyne echo detection, R. W. Boyle's directional beams, and the Fessenden oscillator"
+      },
+      {
+        "source": "source:fessenden-1940",
+        "pages": "218–220",
+        "note": "April 1914 Grand Banks iceberg echo-ranging trials aboard U.S.R.C. Miami"
+      },
+      {
+        "source": "source:katzir-2012",
+        "note": "Rutherford's British anti-submarine acoustics work and Langevin's turn to piezoelectric quartz"
+      },
+      {
+        "source": "source:hackmann-1984",
+        "note": "Chilowsky–Langevin collaboration, the 1916–1918 Toulon sea trials, British ASDIC development, and post-war deployment"
+      },
+      {
+        "source": "source:jellicoe-1920",
+        "note": "wartime passive hydrophones and their operational limits in rough weather"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-influenza-1918-virology",
+    "title": "The 1918 influenza and the hunt for a filterable virus",
+    "field": "biology-medicine",
+    "at": "1918-09-01",
+    "summary": "When the 1918–1919 influenza pandemic struck armies and cities worldwide, bacteriology had spent a quarter-century largely attributing influenza to Richard Pfeiffer's bacterium *Bacillus influenzae*. Filtration experiments beginning on 1 September 1918 challenged that claim and pointed toward a filter-passing agent, yet equivocal trials and clinical scepticism kept the cause of influenza disputed for another decade — until animal models in the 1930s finally isolated the swine and human influenza viruses.[^taubenberger-hultin-morens-2007] [^taubenberger-morens-2006]",
+    "body": "During the previous global pandemic, in 1892–1893, Berlin bacteriologists Richard Pfeiffer and Shibasaburo Kitasato had isolated a small bacillus from patients and persuaded much of the medical world that *Bacillus influenzae* (now *Haemophilus influenzae*) caused influenza.[^taubenberger-hultin-morens-2007] When the 1918 pandemic erupted — infecting roughly 500 million people and killing an estimated 50 to 100 million, with an unusual mortality peak among young adults aged 20 to 40 — researchers again tested Pfeiffer's claim against post-mortem and culture evidence.[^taubenberger-morens-2006] [^taubenberger-hultin-morens-2007] Most victims died of secondary bacterial pneumonia involving pneumococci, streptococci, staphylococci and *H. influenzae* itself; although investigators failed to culture Pfeiffer's bacillus from every case, defenders attributed those gaps to how hard the organism was to grow, even as Rockefeller Institute researchers Peter Olitsky and Frederick Gates documented that the infective agent passed through filters excluding *B. influenzae*.[^taubenberger-hultin-morens-2007]\n\nHuman filtration trials offered striking but contested evidence for a sub-bacterial agent. On 1 September 1918 Charles Nicolle and Charles Lebailly reported transmitting influenza-like illness to two healthy volunteers using filtered sputum from a patient in his third day of illness.[^taubenberger-hultin-morens-2007] Between December 1918 and March 1919 Yamanouchi and colleagues inoculated twenty-four human volunteers with filtered and unfiltered pooled infectious sputum: six had previously recovered from influenza, while the remaining eighteen, who had no prior detectable illness, all developed influenza-like symptoms after a two- to three-day incubation period.[^taubenberger-hultin-morens-2007] Yet other investigators soon published negative or equivocal results; with concepts distinguishing viruses from bacteria still immature and clinicians sceptical of an invisible agent, influenza's aetiology remained disputed for another decade as research quieted in the 1920s.[^taubenberger-hultin-morens-2007]\n\nDefinitive proof arrived in the 1930s through animal models. In July 1931 Rockefeller researcher Richard E. Shope demonstrated that swine influenza — an epizootic first recognized in pigs during the autumn wave of 1918 — was caused by a filterable virus acting with a hemophilic bacillus.[^shope-1931] [^taubenberger-hultin-morens-2007] Two years later, in July 1933, Wilson Smith, Christopher Andrewes and Patrick Laidlaw at Mill Hill isolated and serially propagated human influenza virus in ferrets, opening the modern field of experimental virology and, by the 1940s, influenza vaccines.[^smith-andrewes-laidlaw-1933] [^taubenberger-hultin-morens-2007] Nearly nine decades after 1918, Jeffery Taubenberger, Johan Hultin and colleagues recovered degraded viral RNA from archived 1918 autopsy lung tissue and from a pandemic victim buried in permafrost at Brevig Mission, Alaska, completing the full 1918 H1N1 genome sequence in 2005.[^taubenberger-hultin-morens-2007]",
+    "connections": [
+      {
+        "to": "Human influenza virus isolated, 1933",
+        "note": "Smith, Andrewes and Laidlaw's ferret model launched experimental human virology and influenza vaccines"
+      },
+      {
+        "to": "Full 1918 H1N1 genome, 2005",
+        "note": "molecular recovery from preserved pathology specimens and Alaskan permafrost resolved the pandemic strain's genetics"
+      }
+    ],
+    "sources": [
+      {
+        "source": "source:taubenberger-hultin-morens-2007",
+        "pages": "581–591",
+        "note": "Pfeiffer and Kitasato (1892–1893), Olitsky and Gates, Nicolle and Lebailly (1 September 1918), Yamanouchi's 24-volunteer trial (Dec 1918–Mar 1919), the decade-long aetiology dispute, Shope (1931), Mill Hill (1933), and the 1995–2005 H1N1 genome reconstruction from archived tissue and Brevig Mission permafrost"
+      },
+      {
+        "source": "source:taubenberger-morens-2006",
+        "pages": "15–22",
+        "note": "global scale (~500 million infected, ~50–100 million deaths) and 20–40 young-adult mortality peak"
+      },
+      {
+        "source": "source:shope-1931",
+        "pages": "373–385",
+        "note": "filtration experiments establishing a viral agent in swine influenza"
+      },
+      {
+        "source": "source:smith-andrewes-laidlaw-1933",
+        "note": "isolation and serial propagation of human influenza virus in ferrets, July 1933"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-fisher-quantitative-genetics",
+    "title": "Fisher's 1918 synthesis of Mendel and biometry",
+    "field": "mathematics",
+    "at": "1918-10-01",
+    "summary": "On 1 October 1918 the *Transactions of the Royal Society of Edinburgh* issued Ronald A. Fisher's paper 'The Correlation between Relatives on the Supposition of Mendelian Inheritance'. Working out how many discrete Mendelian genes combine across a population, Fisher ended a two-decade split between Mendelians and biometricians, coined the statistical term 'variance', and laid the mathematical foundation for quantitative genetics and experimental statistics.[^fisher-1918] [^moran-smith-1966] [^visscher-goddard-2019]",
+    "body": "After Mendel's laws were rediscovered in 1900, biology divided into two hostile camps.[^visscher-goddard-2019] [^provine-1971] Mendelians such as William Bateson studied discrete, single-gene contrasts — smooth versus wrinkled peas, red versus white fly eyes — while biometricians led by Karl Pearson measured continuous traits such as human stature and argued that smooth bell-curve variation and correlations between relatives could not arise from discrete Mendelian units.[^visscher-goddard-2019] [^provine-1971]\n\nFisher, then a young Cambridge-trained mathematician teaching school physics and mathematics, showed that the contradiction was illusory.[^fisher-1918] [^provine-1971] Received on 15 June 1918, read on 8 July and issued separately on 1 October (pp. 399–433 of volume 52), his paper demonstrated that if many independent Mendelian loci each contribute small effects to a trait, the resulting population distribution follows the normal curve and reproduces the biometricians' measured correlations between parents, siblings and cousins — even under dominance and assortative mating.[^fisher-1918] [^moran-smith-1966] [^visscher-goddard-2019]\n\nTo separate heredity from environment cleanly, Fisher worked with the square of the standard deviation rather than the standard deviation itself, naming that quantity 'the Variance' so that total phenotypic variability could be partitioned into additive genetic, dominance and environmental fractions.[^fisher-1918] [^moran-smith-1966] That decomposition grew directly into analysis of variance (ANOVA), one of twentieth-century statistics' core methods, while his Mendelian population model merged with [chromosome genetics](1915:science-morgan-chromosome-genetics) and the work of J. B. S. Haldane and Sewall Wright to form the Modern Synthesis of evolutionary biology — and remains the theoretical scaffold behind modern genome-wide association studies of complex traits.[^moran-smith-1966] [^provine-1971] [^visscher-goddard-2019]",
+    "connections": [
+      {
+        "to": "1915:science-morgan-chromosome-genetics",
+        "note": "united discrete Mendelian chromosome inheritance with Darwinian continuous variation"
+      },
+      {
+        "to": "Analysis of variance (ANOVA)",
+        "note": "partitioning the square of the standard deviation into additive components became a standard tool of experimental statistics"
+      },
+      {
+        "to": "Genome-wide association studies (GWAS)",
+        "note": "modern polygenic models of human height and complex disease still rest on Fisher's 1918 variance framework"
+      }
+    ],
+    "links": {
+      "science": ["1915:science-morgan-chromosome-genetics"]
+    },
+    "sources": [
+      {
+        "source": "source:fisher-1918",
+        "pages": "399–433",
+        "note": "receipt, reading and issue dates (15 June, 8 July, 1 October 1918), Mendelian reconciliation of familial correlations, and introduction of 'Variance'"
+      },
+      {
+        "source": "source:moran-smith-1966",
+        "note": "reprinted text of Fisher's paper, commentary on partitioning variance, and its link to analysis of variance"
+      },
+      {
+        "source": "source:visscher-goddard-2019",
+        "pages": "1125–1130",
+        "note": "the Pearson–Bateson dispute, variance-component decomposition, and continuity from Fisher 1918 to modern GWAS"
+      },
+      {
+        "source": "source:provine-1971",
+        "note": "historical context of the biometrician–Mendelian clash and the rise of theoretical population genetics"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-shapley-curtis-great-debate",
+    "title": "The Shapley–Curtis Great Debate, 1920",
+    "field": "physics",
+    "at": "1920-04-26",
+    "summary": "On 26 April 1920 Harlow Shapley of Mount Wilson and Heber D. Curtis of Lick Observatory delivered paired lectures on 'The Scale of the Universe' before the National Academy of Sciences in Washington, D.C. Their exchange — expanded and printed in May 1921 — confronted two intertwined questions: how big the Milky Way was, and whether the spiral nebulae belonged inside our galaxy or stood far beyond it as independent 'island universes'.[^shapley-curtis-1921] [^hoskin-1976] [^trimble-1995]",
+    "body": "Using variable stars to measure the distances of globular clusters concentrated toward Sagittarius, Shapley argued in Part I (pp. 171–193) that the Milky Way spanned roughly 300,000 light-years and that the Sun sat off-centre, at least 50,000 light-years from the galactic centre.[^shapley-curtis-1921] A galaxy on that scale seemed so vast — and tentative proper-motion measurements by Adriaan van Maanen appeared to show spirals rotating — that Shapley doubted spiral nebulae could be comparable external systems.[^shapley-curtis-1921] [^trimble-1995]\n\nIn Part II (pp. 194–217), Curtis defended the older, smaller Milky Way — adopting 30,000 light-years as a generous upper bound, with the Sun near its centre — and marshalled four arguments that spiral nebulae were external galaxies.[^shapley-curtis-1921] Their integrated spectra matched star clusters rather than glowing gas; their absence along the Milky Way plane mirrored the dark peripheral dust lanes photographed in edge-on spirals; their high radial velocities differed from galactic objects; and the faintness of novae observed in Andromeda placed it near 500,000 light-years away, with smaller spirals reaching tens of millions of light-years.[^shapley-curtis-1921]\n\nHistorian Michael Hoskin later showed that the April 1920 evening itself consisted of two separate lectures rather than a dramatic confrontation; the sharper point-by-point debate emerged after the two astronomers exchanged drafts for the May 1921 *Bulletin of the National Research Council*.[^hoskin-1976] [^shapley-curtis-1921] Astronomically, each speaker was right on half the question. Shapley had rightly displaced the Sun from the galactic centre, though neglecting interstellar dust absorption inflated his Milky Way to roughly three times its true diameter.[^trimble-1995] Curtis was right that the spirals were external galaxies — a verdict settled after Edwin Hubble identified Cepheid variable stars in Andromeda with Mount Wilson's 100-inch telescope and announced extragalactic distances in January 1925, opening observational cosmology.[^trimble-1995]",
+    "connections": [
+      {
+        "to": "Hubble's extragalactic distances, 1925",
+        "note": "Cepheid variables in Andromeda settled the island-universe question in Curtis's favour"
+      },
+      {
+        "to": "Expanding universe and modern cosmology",
+        "note": "recognising external galaxies turned Vesto Slipher's spiral redshifts into cosmic expansion"
+      }
+    ],
+    "sources": [
+      {
+        "source": "source:shapley-curtis-1921",
+        "pages": "171–217",
+        "note": "date of the 26 April 1920 lectures (p. 171), Shapley's 300,000-light-year galaxy and 50,000-light-year solar offset, and Curtis's 30,000-light-year galaxy, 500,000-light-year Andromeda estimate, star-cluster spectra, dark lanes and novae (pp. 210–213)"
+      },
+      {
+        "source": "source:hoskin-1976",
+        "note": "archival reconstruction distinguishing the 26 April 1920 lectures from the sharper 1921 published debate"
+      },
+      {
+        "source": "source:trimble-1995",
+        "note": "interstellar dust extinction, van Maanen's rotation claims, and Hubble's Cepheid resolution of Andromeda's distance"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-commercial-radio-1920",
+    "title": "The first commercial radio broadcasts, 1920",
+    "field": "physics",
+    "at": "1920-11-02",
+    "summary": "On the evening of 2 November 1920, Westinghouse's newly licensed station KDKA in East Pittsburgh went on the air with returns from the Harding–Cox presidential election. Wartime military contracts had mass-produced vacuum tubes and compact receivers; between late 1919 and late 1920 pioneer transmissions in The Hague, Montreal, Chelmsford, Detroit and Pittsburgh turned wireless from a point-to-point telegraph link into public broadcasting.[^barnouw-1966] [^radio-service-bulletin-1920-11] [^van-schelven-1979] [^white-early-radio]",
+    "body": "Before 1914 wireless was chiefly a maritime and military telegraph tool operated by trained specialists.[^barnouw-1966] Military orders during the war scaled up vacuum-tube transmitters — the same valve technology that drove [active ultrasonic sonar](1915:science-early-sonar) — and self-contained receivers such as Westinghouse's SCR-70, and once postwar restrictions on civilian radio lifted in 1919, several stations began scheduled transmissions to public audiences.[^barnouw-1966] [^white-early-radio] In The Hague, Dutch engineer Hanso Idzerda opened pre-announced concerts over PCGG on 6 November 1919;[^van-schelven-1979] [^badenoch-2023] Canadian Marconi's XWA transmitted a concert from Montreal to Ottawa on 20 May 1920;[^montreal-gazette-1920-05-21] [^white-early-radio] and on 15 June 1920 Marconi's Chelmsford transmitter broadcast Australian soprano Dame Nellie Melba across Europe.[^white-early-radio] [^prosser-2019] In Detroit, the *Detroit News* launched amateur station 8MK (later WWJ) in August 1920, broadcasting Michigan primary election returns on 31 August.[^barnouw-1966] [^white-early-radio]\n\nThe commercial turning point came in Pittsburgh. Westinghouse engineer Frank Conrad had been playing phonograph records from his Wilkinsburg home station, 8XK; on 29 September 1920 Joseph Horne's department store advertised wireless sets from ten dollars up in the *Pittsburgh Sun* so shoppers could hear Conrad's concerts.[^barnouw-1966] Westinghouse vice president Harry P. Davis saw a consumer market for factory-built home receivers if buyers could count on regular daily programmes, and commissioned Conrad and Donald Little to erect a 100-watt transmitter atop the East Pittsburgh plant in time for election night.[^barnouw-1966] Assigned commercial call letters KDKA by the Department of Commerce on 27 October 1920 and entered in the November *Radio Service Bulletin*, the station broadcast election returns from 8 p.m. past midnight on 2 November, read by Leo H. Rosenberg from *Pittsburgh Post* telephone bulletins while Conrad stood by at 8XK as backup.[^barnouw-1966] [^radio-service-bulletin-1920-11]\n\nWhich station counts as 'first' has been disputed since the 1945 twenty-fifth anniversary rivalry between WWJ and KDKA, and historians Baudino and Kittross evaluated four U.S. claimants — KDKA, WWJ, WHA and KQW — showing that the verdict turns on criteria including regular scheduling, continuous operation and a commercial licence.[^white-early-radio] [^baudino-kittross-1977] What followed KDKA's launch was not in dispute: Westinghouse shifted immediately to daily advertised programmes to sell receivers, and from one licensed U.S. broadcasting station in 1920 more than five hundred went on the air in 1922.[^barnouw-1966]",
+    "connections": [
+      {
+        "to": "Mass broadcasting and national networks",
+        "note": "Westinghouse's receiver-sales model triggered a boom of more than 500 U.S. stations by 1922"
+      },
+      {
+        "to": "Public-service broadcasting (BBC, 1922)",
+        "note": "Britain answered the post-Chelmsford demand for radio with a national broadcasting company two years later"
+      },
+      {
+        "to": "1915:science-early-sonar",
+        "note": "wartime vacuum-tube engineering fed both public radiotelephony and active underwater acoustics"
+      }
+    ],
+    "links": {
+      "science": ["1915:science-early-sonar"]
+    },
+    "sources": [
+      {
+        "source": "source:radio-service-bulletin-1920-11",
+        "note": "federal listing of Westinghouse's East Pittsburgh vacuum-valve station under call sign KDKA"
+      },
+      {
+        "source": "source:barnouw-1966",
+        "pages": "68–71",
+        "note": "Conrad's 8XK, the 29 September 1920 Joseph Horne advertisement, Harry P. Davis's receiver strategy, KDKA's 27 October licence and 2 November election broadcast, Detroit's 8MK, and the 1922 boom"
+      },
+      {
+        "source": "source:baudino-kittross-1977",
+        "note": "historiographical comparison of four U.S. primacy claimants — KDKA, WWJ, WHA and KQW — measured against licensing, scheduling and continuous-operation criteria"
+      },
+      {
+        "source": "source:van-schelven-1979",
+        "note": "Idzerda's 14 August 1919 transmitting licence and the pre-announced 6 November 1919 PCGG concert from The Hague"
+      },
+      {
+        "source": "source:badenoch-2023",
+        "pages": "463",
+        "note": "Hanso Idzerda's PCGG concerts beginning in November 1919 in the historiography of early broadcasting"
+      },
+      {
+        "source": "source:montreal-gazette-1920-05-21",
+        "pages": "7",
+        "note": "contemporary press report of the 20 May 1920 Marconi wireless-telephony concert from Montreal to the Royal Society of Canada in Ottawa"
+      },
+      {
+        "source": "source:prosser-2019",
+        "note": "Dame Nellie Melba's June 1920 concert from Marconi's Chelmsford studio, the British Post Office halt to experimental broadcasts, and the path to the BBC"
+      },
+      {
+        "source": "source:white-early-radio",
+        "note": "contemporary press dates for Melba's 15 June 1920 Chelmsford concert, Canadian Marconi's XWA Montreal broadcast in May 1920, Detroit 8MK's 31 August 1920 returns, and the 1945 WWJ–KDKA dispute"
+      }
+    ]
+  }
+]

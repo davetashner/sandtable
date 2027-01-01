@@ -113,6 +113,11 @@ Four things the epilogue found, none of them invented for it:
   `dates inside` rather than leaving a gap that reads as a defect.
 - A pack that wants a prologue gets one for free: `window: "outside"` with a
   window before `pack.timeRange` reads the same way.
+- A window may also surround the campaign: `1915:meanwhile-sciences` runs
+  1912–1920 around a pack that is ten weeks long. It is `outside` because the
+  campaign does not contain it. `enterNow` takes the range being left as well,
+  since a deep link clamped to the campaign still lands inside such a chapter
+  and would otherwise be mistaken for where the reader was (`sand-9u2.3`).
 - One new scene, `chapter-epilogue`, joins the visual gate; the scene list is
   twenty (ADR 0011).
 - `76-the-line` keeps its ending and loses the recital: it names the chapter

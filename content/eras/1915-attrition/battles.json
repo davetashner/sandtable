@@ -1,0 +1,68 @@
+[
+  {
+    "id": "1915:meanwhile-sciences",
+    "title": "Meanwhile, 1912–1920: the other sciences",
+    "timeRange": {
+      "start": "1912-01-01T00:00:00Z",
+      "end": "1920-12-31T00:00:00Z"
+    },
+    "window": "outside",
+    "region": [1.8, 47.2, 8.0, 51.6],
+    "camera": {
+      "center": [4.9, 49.4],
+      "zoom": 6.2
+    },
+    "summary": "Between 1912 and 1920 the earth sciences, genetics, industrial chemistry, underwater acoustics, medicine, astronomy and radio all changed. Some of the work was done for the war, some was interrupted by it, and some had no connection with it. This chapter follows eight developments on a timeline of their own, which begins before the trenches were dug and ends two years after the Armistice.",
+    "outcome": "By the end of 1920 a factory process for making ammonia was in large-scale use, genes had been mapped along chromosomes, and regular radio broadcasting had begun. Other questions stayed open for longer. The cause of influenza was settled in the 1930s, the distance of the spiral nebulae in 1925, and the movement of the continents in the 1960s.",
+    "links": {
+      "science": [
+        "1915:science-wegener-continental-drift",
+        "1915:science-haber-bosch-ammonia",
+        "1915:science-morgan-chromosome-genetics",
+        "1915:science-early-sonar",
+        "1915:science-influenza-1918-virology",
+        "1915:science-fisher-quantitative-genetics",
+        "1915:science-shapley-curtis-great-debate",
+        "1915:science-commercial-radio-1920"
+      ]
+    },
+    "sources": [
+      {
+        "source": "source:wegener-1912-gr",
+        "note": "the Frankfurt lecture of 6 January 1912"
+      },
+      {
+        "source": "source:smil-2001",
+        "note": "the opening of the Oppau ammonia plant in September 1913"
+      },
+      {
+        "source": "source:morgan-sturtevant-muller-bridges-1915",
+        "note": "the chromosome theory of inheritance, 1915"
+      },
+      {
+        "source": "source:hackmann-1984",
+        "note": "the Toulon echo-ranging trials of 1918"
+      },
+      {
+        "source": "source:taubenberger-hultin-morens-2007",
+        "note": "the search for the cause of influenza, from 1918 to the 1930s"
+      },
+      {
+        "source": "source:fisher-1918",
+        "note": "the paper on correlation between relatives, issued 1 October 1918"
+      },
+      {
+        "source": "source:trimble-1995",
+        "note": "the 1920 debate on the scale of the universe and its settlement in 1925"
+      },
+      {
+        "source": "source:oreskes-1999",
+        "note": "the rejection of continental drift and its acceptance in the 1960s"
+      },
+      {
+        "source": "source:barnouw-1966",
+        "note": "KDKA and the start of regular broadcasting in the United States"
+      }
+    ]
+  }
+]

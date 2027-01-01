@@ -6,6 +6,9 @@ from: 1915-03-13T00:00:00Z
 to: 1915-04-22T17:00:00Z
 branch: 1915:historical
 camera: { center: [2.9, 50.87], zoom: 9 }
+links:
+  tech: ['1915:tech-industry-logistics']
+  science: ['1915:science-haber-bosch-ammonia']
 sources:
   - source: source:heller-1984
     note: the cylinders, the 168 tons of chlorine and the wait for the wind
