@@ -1,0 +1,72 @@
+[
+  {
+    "id": "1915:tech-industry-logistics",
+    "title": "Industry and logistics — the shell crisis, Haber–Bosch nitrates and the war economy",
+    "field": "industry-logistics",
+    "introduced": {
+      "at": "1915-05-14",
+      "label": "The British shell crisis breaks in The Times, 14 May 1915"
+    },
+    "summary": "Pre-war general staffs planned for a short war of manoeuvre fought from peacetime stockpiles, yet continuous trench warfare and quick-firing artillery turned 1915 into a war of industrial production.[^strachan-2001] [^edmonds-wynne-1927] Shell shortages halted offensives on both sides, compelling Britain, France and Germany to build munitions ministries, raw-materials boards and state-directed labour regimes.[^munitions-history-1-2-1922] [^fontaine-1926] [^goebel-1930] Cut off from Chilean saltpetre by the Allied blockade, Germany sustained its explosives output through Haber–Bosch synthetic nitrates, but diverting nitrogen, coal, transport and manpower to war industry left civilians exposed to the 1916 harvest failure and the Turnip Winter.[^1914-1918-online-blockade] [^goebel-1930] [^bell-1961] [^cox-2013]",
+    "body": "By autumn 1914 artillery expenditure had exhausted pre-war assumptions on both sides.[^strachan-2001] German Chief of the General Staff [Erich von Falkenhayn](person:falkenhayn-erich) later wrote that by mid-September \"the spectre of the shortage of ammunition was already apparent.\"[^edmonds-wynne-1927] France suffered an immediate industrial blow: August mobilization temporarily closed half of its factories, while German occupation of northern and eastern departments around [Lille](place:lille) cut off 74 per cent of coal and 63 per cent of steel output in regions occupied or under fire.[^fontaine-1926] Britain's 18-pounder field guns entered the war firing shrapnel alone, and contractors fell far behind on high-explosive shells and fuzes.[^edmonds-wynne-1927] At Neuve-Chapelle (10–12 March 1915), British 18-pounders fired one-third of First Army's stock in three days—requiring 17 days of home output to replace.[^edmonds-wynne-1927] On 13 March [Sir John French](person:french-john) wired Lord Kitchener that \"Cessation of the forward movement is necessitated to-day by the fatigue of the troops, and, above all, by the want of ammunition,\" suspending the offensive under [Sir Douglas Haig](person:haig-douglas).[^edmonds-wynne-1927]\n\nSpring fighting around [Ypres](place:ypres) and in Artois deepened the deficit, and on 14 May 1915 Colonel Charles à Court Repington warned in *The Times* that \"The want of an unlimited supply of high explosive was a fatal bar to our success.\"[^munitions-history-1-2-1922] Only 1,992,000 of 5,573,000 shell bodies ordered for delivery by 1 June had arrived.[^munitions-history-1-2-1922] Britain responded by establishing the Ministry of Munitions under David Lloyd George (announced 26 May, enacted 9 June) and passing the Munitions of War Act on 2 July to limit profits, mandate arbitration and suspend restrictive union practices so unskilled and female workers could dilute skilled trades.[^munitions-history-1-2-1922] State-built National Factories and female labour—admitted to Woolwich Arsenal in August 1915—lifted weekly British deliveries from 166,500 shells in June 1915 to over one million by July 1916.[^munitions-history-1-2-1922] [^munitions-history-8-9-1922] Under Lloyd George and later [Winston Churchill](person:churchill-winston), BEF heavy guns in France grew from 105 in June 1915 to 2,200 by October 1918.[^munitions-history-1-2-1922] [^edmonds-wynne-1927] Coordinating with Lloyd George at Boulogne in June 1915, French munitions chief Albert Thomas rebuilt production around [Paris](place:paris) and central France, recalling over 500,000 specialists from the army under the Dalbiez law as women grew to 23 per cent of the munitions workforce by January 1918.[^munitions-history-1-2-1922] [^fontaine-1926] Backed by rising maritime steel imports, French daily 75 mm shell output climbed from 10,000 in pre-war plans to 150,000 in early 1916 and nearly 300,000 in May 1917.[^fontaine-1926]\n\nGermany centralized raw materials even earlier because Britain's naval blockade threatened rapid exhaustion. On 9 August 1914 War Minister [Erich von Falkenhayn](person:falkenhayn-erich) commissioned industrialist Walther Rathenau to establish the War Raw Materials Department (*Kriegsrohstoffabteilung*, KRA) to requisition, allocate and substitute scarce commodities.[^goebel-1930] Nitrogen posed the sharpest bottleneck: pre-war Germany imported 60,000 tons of Chilean saltpetre monthly, leaving powder manufacture vulnerable within months of blockade.[^goebel-1930] Drawing on Fritz Haber's October 1908 ammonia-synthesis patent and Carl Bosch's industrial process at BASF, German chemical works paired synthetic ammonia with catalytic oxidation to nitric acid.[^erisman-2008] [^goebel-1930] Under state profit guarantees, BASF expanded synthetic nitrogen from 6,000 tons a year in July 1914 to 200,000 tons.[^1914-1918-online-blockade] By late 1915 domestic plants covered 90 per cent of explosives nitrogen, yet munitions priority cut German agriculture to roughly half its peacetime nitrogen across the war.[^1914-1918-online-blockade] [^goebel-1930] In autumn 1916 the Hindenburg Programme pushed mobilization further through the Supreme War Office (*Kriegsamt*, 1 November) and the Patriotic Auxiliary Service Law (5 December), obligating non-conscripted men aged 17 to 60 to war-essential labour.[^goebel-1930] Yet building and running the giant synthetic-nitrogen and explosives plants placed heavy demands on building materials, coal, labour and transport, while transfers of staff and rolling stock to occupied territory, combat damage, rerouted freight and deferred maintenance pushed Germany's railways into crisis and sharpened coal shortages by the winter of 1916–1917.[^goebel-1930] [^broadberry-vonyo-2025]\n\nChemistry kept German artillery supplied, but it could not replace imported food, fodder or lubricants. Britain tightened economic warfare from the North Sea military area (November 1914) and the Reprisals Order in Council (March 1915) to the Ministry of Blockade (February 1916), import rations on border neutrals and the American embargo after April 1917.[^bell-1961] Inside Germany, price controls, requisitioning and the 1915 pig slaughter failed to halt falling yields or hoarding.[^bell-1961] In 1916 slow rail deliveries rotted much of the hastily dug early potato crop on its way to the towns, and poorly disinfected additional potato ground combined with a wet summer cut the autumn harvest from a pre-war normal of 52 million tons to 23.5 million, a 28.5-million-ton collapse in bulk potato output.[^bell-1961] Separately, domestic grain and sugar shortfalls of nearly 8 million tons combined with lost pre-war grain imports to create a 14.5-million-ton deficit in grain and sugar supplies.[^bell-1961] During the \"Turnip Winter\" (*Steckrübenwinter*) of 1916–1917, urban households waited in long winter food queues and fell back on turnips normally used as livestock feed, while lubricant-forced railway cutbacks left major cities short of domestic coal.[^bell-1961] [^cox-2013] Urban rations fell toward 1,000 calories daily from late 1917 against a 2,280-calorie benchmark, and German Ministry of Health tables reproduced in the British official blockade history attributed 762,736 excess civilian deaths across 1915–1918 to the blockade.[^bell-1961] Historians have long disputed that total as politically inflated—with no consensus on a single figure and Leo Grebler and Wilhelm Winkler's lower 1940 estimate putting wartime German civilian starvation deaths at 424,000—while economic historians emphasize that a 40 per cent collapse in domestic farm output under heavy war mobilization accounted for far more of Germany's food decline than lost imports alone.[^cox-2013] [^franke-2021] [^broadberry-vonyo-2025] Even so, maritime access, convoys and economic flexibility kept Britain fed and supplied Allied munitions output while Germany's war economy ran short of food, fuel, transport and labour.[^broadberry-vonyo-2025] [^fontaine-1926] [^goebel-1930]",
+    "links": {
+      "people": [
+        "person:falkenhayn-erich",
+        "person:french-john",
+        "person:haig-douglas",
+        "person:churchill-winston"
+      ],
+      "places": ["place:lille", "place:paris", "place:ypres"]
+    },
+    "sources": [
+      {
+        "source": "source:strachan-2001",
+        "note": "pre-war short-war assumptions and the shift from manoeuvre to industrial attrition"
+      },
+      {
+        "source": "source:edmonds-wynne-1927",
+        "note": "Falkenhayn on autumn 1914 shell shortages, British 18-pounder shrapnel and H.E. deficits, Neuve-Chapelle expenditure, Sir John French's 13 March telegram and BEF heavy-gun growth to 1918"
+      },
+      {
+        "source": "source:munitions-history-1-2-1922",
+        "note": "Repington's 14 May 1915 Times dispatch, June 1915 shell-body shortfalls, creation of the Ministry of Munitions (May–June 1915), Munitions of War Act (2 July), Boulogne conference with Albert Thomas, weekly shell output growth to July 1916 and Churchill's July 1917 appointment"
+      },
+      {
+        "source": "source:munitions-history-8-9-1922",
+        "note": "National Factories, labour dilution and female employment at Woolwich Arsenal from August 1915"
+      },
+      {
+        "source": "source:fontaine-1926",
+        "note": "French August 1914 mobilization shock, occupied coal and steel losses, Dalbiez law recalls, female munitions workforce growth, daily 75 mm shell expansion and wartime steel imports"
+      },
+      {
+        "source": "source:goebel-1930",
+        "note": "Rathenau's August 1914 founding of the KRA, Chilean saltpetre dependence, Haber–Bosch ammonia and nitric-acid expansion, Hindenburg Programme, Kriegsamt (1 November 1916), Auxiliary Service Law (5 December 1916), coal, labour and transport demands of ersatz plants (pp. 30, 123) and railway strains from occupation transfers, combat damage, rerouted freight and wear (pp. 25–26)"
+      },
+      {
+        "source": "source:erisman-2008",
+        "note": "Haber's October 1908 ammonia-synthesis patent and Bosch's industrial development at BASF"
+      },
+      {
+        "source": "source:1914-1918-online-blockade",
+        "note": "BASF synthetic nitrogen expansion from 6,000 to 200,000 tons a year and end-1915 explosives nitrogen share"
+      },
+      {
+        "source": "source:bell-1961",
+        "note": "Allied blockade chronology (1914–1917), German food controls, 1916 early-potato spoilage, autumn potato harvest collapse and separate grain-and-sugar deficit (p. 571), winter 1916–1917 food queues and lubricant-driven railway and coal shortages (pp. 571–572) and German Ministry of Health ration and mortality tables (pp. 671–672)"
+      },
+      {
+        "source": "source:cox-2013",
+        "note": "historiographical dispute over post-war German blockade death totals (~763,000) criticized as inflated with no single agreed figure (p. 2) and the 1916–1917 Turnip Winter fallback on livestock turnips for human consumption (p. 11)"
+      },
+      {
+        "source": "source:franke-2021",
+        "note": "Grebler and Winkler's (1940) lower estimate of 424,000 wartime German civilian starvation deaths contrasted with contemporaneous estimates above 700,000 as possibly politically exaggerated (p. 7 and n. 11)"
+      },
+      {
+        "source": "source:broadberry-vonyo-2025",
+        "note": "Hindenburg Programme railway and winter 1916–1917 coal crisis (p. 17), relative weight of Germany's 40 per cent domestic farm collapse versus reduced imports (pp. 15–17, 27, Table 14) and Britain's maritime food endurance (pp. 5–10, 26, Table 7)"
+      }
+    ]
+  }
+]
