@@ -334,5 +334,288 @@
       { "source": "source:mombauer-2001" },
       { "source": "source:showalter-2004" }
     ]
+  },
+  {
+    "id": "1914:link-tech-field-guns-to-firepower",
+    "from": "1914:tech-field-guns-1914",
+    "to": "1914:tech-firepower-1914",
+    "relation": "enabled",
+    "claim": "Recoil-absorbing quick-firing field guns—led by the French 75 mm modèle 1897 and answered by the German 7.7 cm FK 96 n/A and British 18-pounder—delivered rapid shrapnel fire without re-laying the carriage, turning open-ground infantry advances into slaughter in August 1914.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:hogg-1998-allied-artillery",
+        "note": "hydro-pneumatic recoil and rate of fire"
+      },
+      { "source": "source:strachan-2001" },
+      { "source": "source:herwig-2009" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-rifles-to-firepower",
+    "from": "1914:tech-infantry-kit-1914",
+    "to": "1914:tech-firepower-1914",
+    "relation": "enabled",
+    "claim": "Bolt-action magazine rifles paired with smokeless powder multiplied individual infantry fire density across open ground; trained regulars firing up to fifteen aimed rounds a minute reinforced heavy machine guns in locking down the front.",
+    "confidence": "high",
+    "evidence": [
+      { "source": "source:hogg-weeks-1977" },
+      { "source": "source:jones-2012", "note": "British musketry standard at Mons" },
+      { "source": "source:strachan-2001" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-firepower-to-siege-artillery",
+    "from": "1914:tech-firepower-1914",
+    "to": "1914:tech-heavy-siege-artillery",
+    "relation": "motivated",
+    "claim": "Once quick-firing field guns, magazine rifles and machine guns drove armies into field fortifications and reverse slopes, flat-trajectory field guns could not reach dug-in defenders, driving reliance on heavy high-angle howitzers and mortars.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:strachan-2001",
+        "note": "field guns against dug-in positions and heavy howitzer advantage"
+      },
+      { "source": "source:herwig-2009" },
+      { "source": "source:doughty-2005" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-firepower-to-uniforms",
+    "from": "1914:tech-firepower-1914",
+    "to": "1914:tech-uniforms-1914",
+    "relation": "accelerated",
+    "claim": "Massed rifle, machine-gun and shrapnel fire at the Battle of the Frontiers exposed bright nineteenth-century dress, accelerating France's replacement of madder-red trousers with horizon blue and Belgium's move from dark blue greatcoats and shakos to khaki service dress in 1915.",
+    "confidence": "high",
+    "evidence": [
+      { "source": "source:sumner-1995", "note": "transition to bleu horizon through 1915" },
+      { "source": "source:mollo-1977", "note": "Belgian switch to khaki service dress in 1915" },
+      { "source": "source:strachan-2001" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-firepower-to-gas",
+    "from": "1914:tech-firepower-1914",
+    "to": "1914:tech-poison-gas-chemistry",
+    "relation": "motivated",
+    "claim": "Trench deadlock imposed by defensive firepower pushed belligerents toward chemical agents—moving from tear gas in 1914 to chlorine at Ypres in April 1915, phosgene and mustard gas—which in turn provoked an arms race of respirators from cotton pads to box canisters, yet never delivered a lasting breakthrough.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:1914-1918-online-gas-warfare",
+        "note": "sequence of chemical agents from 1914 through mustard gas"
+      },
+      {
+        "source": "source:heller-1984",
+        "note": "Ypres release, respirator progression and shift from cylinder to shell"
+      },
+      { "source": "source:strachan-2001" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-firepower-to-tank",
+    "from": "1914:tech-firepower-1914",
+    "to": "1914:tech-tank-armour",
+    "relation": "motivated",
+    "claim": "Machine guns, barbed wire and shell-torn ground motivated the armoured caterpillar vehicle to cross trenches and crush wire; Germany answered after Cambrai with dedicated anti-tank defensive doctrine and direct-fire artillery, leaving tanks effective only inside combined-arms offensives.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:fuller-1920",
+        "note": "Swinton's proposal, Flers-Courcelette, Cambrai and Amiens"
+      },
+      {
+        "source": "source:lupfer-1981",
+        "note": "German defensive doctrine against tanks after Cambrai"
+      },
+      {
+        "source": "source:haig-despatches-1919",
+        "note": "tanks' dependence on artillery and infantry support"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-tech-firepower-to-medicine",
+    "from": "1914:tech-firepower-1914",
+    "to": "1914:tech-medicine",
+    "relation": "motivated",
+    "claim": "Shell fragments, industrial high explosives and heavily manured Western Front soils produced unprecedented wounds, sepsis and tetanus, spurring formal triage, forward Casualty Clearing Stations, prophylactic anti-tetanic serum, wound excision and mobile X-ray cars.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:macpherson-surgery-1-1922",
+        "note": "anti-tetanic serum, Casualty Clearing Stations and wound excision"
+      },
+      {
+        "source": "source:curie-1921",
+        "note": "mobile radiological cars deployed from September 1914"
+      },
+      { "source": "source:nakao-2017", "note": "institutionalization of triage" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-gas-to-masks",
+    "from": "1914:tech-poison-gas-chemistry",
+    "to": "1914:tech-gas-masks",
+    "relation": "caused",
+    "claim": "The April 1915 chlorine release at Ypres triggered an immediate respirator race—from soaked cotton pads and treated flannel hoods to phenate-hexamine helmets and chest box respirators—until mustard gas bypassed filtration in July 1917.",
+    "confidence": "high",
+    "evidence": [
+      { "source": "source:heller-1984", "note": "respirator progression after Ypres" },
+      { "source": "source:1914-1918-online-gas-warfare" },
+      { "source": "source:fitzgerald-2008", "note": "low fatality share among equipped troops" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-gas-to-medicine",
+    "from": "1914:tech-poison-gas-chemistry",
+    "to": "1914:tech-medicine",
+    "relation": "shaped",
+    "claim": "Chlorine, phosgene and blistering mustard gas generated hundreds of thousands of chemical casualties—mostly non-fatal against equipped troops—that reshaped wartime evacuation, decontamination and hospital care.",
+    "confidence": "high",
+    "evidence": [
+      { "source": "source:heller-1984" },
+      {
+        "source": "source:fitzgerald-2008",
+        "note": "all-belligerent gas casualties and mortality ratio"
+      },
+      { "source": "source:1914-1918-online-gas-warfare" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-tank-to-anti-tank-rifles",
+    "from": "1914:tech-tank-armour",
+    "to": "1914:tech-anti-tank-rifles",
+    "relation": "motivated",
+    "claim": "Allied tanks—and the massed breakthrough at Cambrai in November 1917—drove Germany to combine direct-fire artillery, obstacles and the two-man 13 mm Mauser Tankgewehr M1918 anti-tank rifle once heavier armour blunted standard rifle bullets.",
+    "confidence": "high",
+    "evidence": [
+      { "source": "source:lupfer-1981", "note": "post-Cambrai anti-tank doctrine" },
+      {
+        "source": "source:1914-1918-online-military-developments",
+        "note": "artillery training, obstacles and 13 mm anti-tank rifle"
+      },
+      { "source": "source:hogg-weeks-1977", "note": "Mauser 13 mm Tankgewehr M1918" },
+      { "source": "source:fuller-1920", "note": "Amiens gunfire losses" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-recon-to-fighters",
+    "from": "1914:tech-aerial-reconnaissance",
+    "to": "1914:tech-fighter-aircraft",
+    "relation": "caused",
+    "claim": "Unarmed reconnaissance aeroplanes drove both sides to field armed fighters—from Henderson's September 1914 request through Fokker's synchronizing gear, escort formations and German Jagdstaffeln—to win control of the air.",
+    "confidence": "high",
+    "evidence": [
+      { "source": "source:raleigh-1922", "note": "Henderson's 4 September 1914 wire" },
+      { "source": "source:jones-1928", "note": "Fokker gear, escort order and Jagdstaffeln" },
+      { "source": "source:neumann-1921", "note": "German pursuit squadrons" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-fighters-to-aa",
+    "from": "1914:tech-fighter-aircraft",
+    "to": "1914:tech-anti-aircraft-defence",
+    "relation": "motivated",
+    "claim": "Armed fighters, airships and long-range bombers compelled belligerents to answer air power from the ground with high-angle anti-aircraft batteries, searchlights and integrated home-defence networks.",
+    "confidence": "high",
+    "evidence": [
+      { "source": "source:jones-1931" },
+      { "source": "source:jones-1935", "note": "June 1918 home-defence anti-aircraft network" },
+      { "source": "source:neumann-1921" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-recon-to-aircraft",
+    "from": "1914:tech-aerial-reconnaissance",
+    "to": "1914:tech-aircraft-evolution",
+    "relation": "enabled",
+    "claim": "Early observation flights expanded into vertical photo-mapping, wireless artillery spotting, armoured ground-attack aircraft and long-range strategic bombers across 1915–1918.",
+    "confidence": "high",
+    "evidence": [
+      { "source": "source:jones-1928" },
+      { "source": "source:jones-1935" },
+      { "source": "source:herwig-2009" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-aircraft-to-aa",
+    "from": "1914:tech-aircraft-evolution",
+    "to": "1914:tech-anti-aircraft-defence",
+    "relation": "motivated",
+    "claim": "Daylight Gotha bomber raids on England in May–July 1917 accelerated Britain's unified anti-aircraft gun, searchlight and fighter defence network, forcing German bombers onto night raids from September.",
+    "confidence": "high",
+    "evidence": [
+      { "source": "source:jones-1935" },
+      { "source": "source:jones-1937" },
+      { "source": "source:neumann-1921" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-aircraft-to-tank",
+    "from": "1914:tech-aircraft-evolution",
+    "to": "1914:tech-tank-armour",
+    "relation": "enabled",
+    "claim": "Air superiority, photographic mapping and low-altitude ground support became essential partners to armoured assaults by 1918, locating enemy batteries and concealing tank concentrations before combined-arms offensives such as Amiens.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:haig-despatches-1919",
+        "note": "deception against German photographic aircraft and combined-arms support at Amiens"
+      },
+      {
+        "source": "source:1914-1918-online-hundred-days",
+        "note": "air superiority alongside tanks inside the 1918 combined-arms system"
+      },
+      { "source": "source:jones-1931" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-railways-to-motor",
+    "from": "1914:tech-railways-mobilization",
+    "to": "1914:tech-motor-transport-taxis",
+    "relation": "motivated",
+    "claim": "Armies mobilized by rail rapidly outran demolished lines and railheads beyond the hundred-kilometre horse-drawn supply limit; when German fire severed railways into Verdun in 1916, scheduled motor-lorry columns along the Voie Sacrée turned road transport into an organized timetable.",
+    "confidence": "high",
+    "evidence": [
+      { "source": "source:herwig-2009", "note": "the railhead supply gap in 1914" },
+      { "source": "source:strachan-2001" },
+      {
+        "source": "source:bruce-2008",
+        "note": "organized motor logistics along the Voie Sacrée at Verdun"
+      }
+    ]
+  },
+  {
+    "id": "1914:link-tech-wireless-to-naval",
+    "from": "1914:tech-wireless-signals",
+    "to": "1914:tech-naval-warfare",
+    "relation": "shaped",
+    "claim": "Radio interception and decryption—beginning with uncoded field traffic in 1914 and institutionalized in the Admiralty's Room 40—warned the Grand Fleet of High Sea Fleet movements before Jutland and made signals intelligence central to naval operations.",
+    "confidence": "high",
+    "evidence": [
+      { "source": "source:beesly-1982", "note": "Room 40 decryption before Jutland" },
+      { "source": "source:corbett-1923" },
+      { "source": "source:strachan-2001" }
+    ]
+  },
+  {
+    "id": "1914:link-tech-naval-to-gas",
+    "from": "1914:tech-naval-warfare",
+    "to": "1914:tech-poison-gas-chemistry",
+    "relation": "accelerated",
+    "claim": "The British distant naval blockade cut Germany off from Chilean saltpetre nitrates, accelerating wartime expansion of BASF's Haber–Bosch synthetic ammonia plants to sustain both explosives and agriculture, while U-boat commerce war provoked Allied ocean convoys, hydrophones, depth charges and mine barrages.",
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "source:1914-1918-online-blockade",
+        "note": "blockade of Chilean nitrates and synthetic nitrogen expansion"
+      },
+      { "source": "source:strachan-2001" },
+      {
+        "source": "source:newbolt-1931",
+        "note": "convoys, Dover and Northern barrages against U-boats"
+      }
+    ]
   }
 ]

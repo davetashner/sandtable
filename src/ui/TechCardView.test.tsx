@@ -496,4 +496,68 @@ describe('sideKitComparisons', () => {
     expect(sideKitComparisons(sides, (id) => byId.get(id), card)).toEqual([]);
     expect(sideKitComparisons([sides[0]!], (id) => byId.get(id), deKit)).toEqual([]);
   });
+
+  it('renders innovation chain links and the technology tree door when provided', () => {
+    const openPeer = vi.fn();
+    const onOpenLink = vi.fn();
+    const onOpenTechTree = vi.fn();
+    const peerLabeller = {
+      label: (id: string) =>
+        ({
+          '1914:tech-field-guns-1914': 'The field gun of each army — four answers',
+          '1914:tech-tank-armour': 'The tank — Flers-Courcelette',
+        })[id],
+      open: () => openPeer,
+    };
+    const fakeLink = {
+      id: '1914:link-firepower-tank',
+      from: card.id,
+      to: '1914:tech-tank-armour',
+      relation: 'motivated' as const,
+      claim: 'Firepower motivated tanks.',
+      confidence: 'high' as const,
+      evidence: [{ source: 'source:herwig-2009' }],
+    };
+
+    render(
+      <TechCardView
+        card={card}
+        sources={sources}
+        labeller={peerLabeller}
+        techChain={{
+          incoming: [
+            {
+              id: '1914:link-guns-firepower',
+              from: '1914:tech-field-guns-1914',
+              to: card.id,
+              relation: 'enabled',
+            },
+          ],
+          outgoing: [
+            {
+              id: fakeLink.id,
+              from: card.id,
+              to: '1914:tech-tank-armour',
+              relation: 'motivated',
+              claim: fakeLink.claim,
+              confidence: fakeLink.confidence,
+              link: fakeLink,
+            },
+          ],
+        }}
+        onOpenLink={onOpenLink}
+        onOpenTechTree={onOpenTechTree}
+      />,
+    );
+
+    expect(screen.getByRole('heading', { level: 3, name: 'Innovation chain' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'The tank — Flers-Courcelette' }));
+    expect(openPeer).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /Evidence:.*to The tank/ }));
+    expect(onOpenLink).toHaveBeenCalledWith('1914:link-firepower-tank');
+
+    fireEvent.click(screen.getByRole('button', { name: /View technology tree/ }));
+    expect(onOpenTechTree).toHaveBeenCalledTimes(1);
+  });
 });
