@@ -143,7 +143,8 @@
         "person:moltke-helmuth-von-younger",
         "person:hentsch-richard"
       ],
-      "events": ["1914:event-instruction-generale-2"]
+      "events": ["1914:event-instruction-generale-2"],
+      "tech": ["1914:tech-naval-warfare"]
     },
     "sources": [
       {
@@ -223,7 +224,7 @@
       "events": ["1914:event-first-ypres", "1914:event-continuous-front"],
       "places": ["place:ypres", "place:lille"],
       "science": ["1914:science-manifesto-of-the-93"],
-      "tech": ["1914:tech-firepower-1914", "1914:tech-medicine"]
+      "tech": ["1914:tech-firepower-1914", "1914:tech-medicine", "1914:tech-naval-warfare"]
     },
     "sources": [
       {
@@ -439,6 +440,58 @@
       {
         "source": "source:taubenberger-morens-2006",
         "note": "H1N1 global scale (~500 million ill), >2.5% case fatality, W-shaped age curve (20–40) and ~50–100 million deaths"
+      }
+    ]
+  },
+  {
+    "id": "1914:tech-naval-warfare",
+    "title": "Naval warfare — dreadnoughts, U-boats, convoys, hydrophones, depth charges and mines",
+    "field": "naval",
+    "introduced": {
+      "at": "1914-09-22",
+      "label": "U 9 sinks three cruisers, 22 September 1914"
+    },
+    "summary": "Pre-war navies built strategy around dreadnoughts, yet mines and submarines had already led Britain to adopt a distant blockade in 1912 and moved the decisive struggle under water.[^strachan-2001] [^1914-1918-online-blockade] Jutland (31 May–1 June 1916) left British sea command unbroken and turned Germany to unrestricted U-boat warfare, defeated chiefly by convoys—an organisational rather than technical innovation—backed by depth charges, hydrophones and mines.[^corbett-1923] [^scheer-1920] [^fayle-1924]",
+    "body": "Having shifted from close to distant blockade in 1912, [Churchill](person:churchill-winston)'s Admiralty anchored the Grand Fleet at Scapa Flow to sever German trade and Chilean nitrates, driving synthetic ammonia for [explosives and agriculture](1914:tech-poison-gas-chemistry).[^strachan-2001] [^1914-1918-online-blockade] Three British cruisers sunk by *U 9* (22 September 1914) and the dreadnought *Audacious* mined (27 October) starkly illustrated the dangers behind that pre-war decision.[^strachan-2001]\n\nWarned by Room 40 [signals intelligence](1914:tech-wireless-signals), the Grand Fleet (28 dreadnoughts, 9 battlecruisers) met Scheer's High Sea Fleet (16 dreadnoughts, 6 pre-dreadnoughts, 5 battlecruisers) at Jutland.[^beesly-1982] [^corbett-1923] Britain lost 14 ships (*Indefatigable*, *Queen Mary*, *Invincible*) and 6,097 dead against 11 German ships and 2,545 dead as Scheer escaped by night, yet the blockade held.[^corbett-1923] On 4 July 1916 Scheer told the Emperor that \"even the most successful result from a high sea battle will not compel England to make peace,\" urging U-boat commerce war.[^scheer-1920]\n\nGermany restricted its 1915 U-boat campaign in September after American protests over liner sinkings, and after the cross-Channel ferry *Sussex* was torpedoed on 24 March 1916 during renewed operations, Berlin issued the *Sussex* pledge on 4 May 1916 promising to observe prize rules.[^corbett-1923] [^scheer-1920] Judging commerce war its only path to victory, Germany resumed unrestricted submarine warfare on 1 February 1917.[^scheer-1920] World shipping losses peaked at 881,027 gross tons in April 1917 (12,850,814 tons across the war).[^fayle-1924] Admiralty opposition rested on weekly returns mixing coasters into 2,500–2,600 movements until Henderson proved ocean arrivals numbered about 100 British ships weekly.[^fayle-1924] Duff backed convoy on 26 April 1917, May Atlantic trials succeeded, and grouping ships emptied the sea while forcing U-boats into escort screens: losses fell to 118,559 tons by October 1918, with 99.08 per cent safe arrival across 16,693 ocean sailings (102 ships sunk in convoy).[^newbolt-1931] [^jellicoe-1920] [^fayle-1924]\n\nConvoys made anti-submarine gear tell. Destroyers fitted for four depth charges at the start of 1917 carried as many as 30–40 in 1918; the 300-lb charge had to explode within 14 feet of a submarine to ensure its destruction.[^jellicoe-1920] Passive hydrophones progressed from stopped-ship models to directional sets developed by Captain Ryan and by the [Board of Invention and Research](1914:science-rutherford-transmutation), and to Nash's towed \"fish\" gear, though rough weather limited patrols.[^jellicoe-1920] [^newbolt-1931] In trials that ran a British submarine against British mines, only about 33 per cent exploded; German-pattern mines, first laid in September 1917, were delivered in large numbers from November.[^jellicoe-1920] Between Folkestone and Cape Gris Nez, Keyes's illuminated Dover Barrage destroyed ten U-boats in the Straits during January–May 1918 and forced larger submarines onto the northern route, while Keyes mounted separate blocking raids against the Flanders U-boat bases at [Zeebrugge](place:zeebrugge) and [Ostend](place:ostend) in April and May.[^newbolt-1931] In a separate North Sea operation, British minelayers began the Northern Barrage between the Orkneys and Norway on 3 March 1918, and American minelayers joined on 8 June.[^newbolt-1931] Germany had lost 200 U-boats by the Armistice, and the official history called convoy \"an unqualified success.\"[^newbolt-1931]",
+    "links": {
+      "events": ["1914:event-antwerp-falls", "1914:event-continuous-front"],
+      "places": ["place:zeebrugge", "place:ostend"],
+      "people": ["person:churchill-winston"],
+      "science": ["1914:science-rutherford-transmutation"],
+      "tech": ["1914:tech-wireless-signals", "1914:tech-poison-gas-chemistry"]
+    },
+    "sources": [
+      {
+        "source": "source:strachan-2001",
+        "note": "1912 distant blockade, U 9, Audacious"
+      },
+      {
+        "source": "source:1914-1918-online-blockade",
+        "note": "blockade, nitrates"
+      },
+      {
+        "source": "source:beesly-1982",
+        "note": "Room 40 before Jutland"
+      },
+      {
+        "source": "source:corbett-1923",
+        "note": "1915 restrictions, 1916 Sussex crisis, Jutland"
+      },
+      {
+        "source": "source:scheer-1920",
+        "note": "1915 campaign, 1916 Sussex pledge, 4 July 1916 report, Feb 1917 resumption"
+      },
+      {
+        "source": "source:fayle-1924",
+        "note": "losses, shipping counts, convoys"
+      },
+      {
+        "source": "source:jellicoe-1920",
+        "note": "depth charges, hydrophones, mines"
+      },
+      {
+        "source": "source:newbolt-1931",
+        "note": "convoy, Dover and Northern barrages, Zeebrugge and Ostend raids, 200 U-boats"
       }
     ]
   },
