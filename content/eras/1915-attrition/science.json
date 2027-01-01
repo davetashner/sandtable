@@ -366,5 +366,331 @@
         "note": "contemporary press dates for Melba's 15 June 1920 Chelmsford concert, Canadian Marconi's XWA Montreal broadcast in May 1920, Detroit 8MK's 31 August 1920 returns, and the 1945 WWJ–KDKA dispute"
       }
     ]
+  },
+  {
+    "id": "1915:science-dada-zurich-1916",
+    "title": "Cabaret Voltaire and Dada in Zürich, 1916",
+    "field": "ideas-culture",
+    "at": "1916-02-05",
+    "summary": "On 5 February 1916 the German writer Hugo Ball and the cabaret singer Emmy Hennings opened Cabaret Voltaire at Spiegelgasse 1 in neutral [Zürich](place:zurich). Gathering exiled artists and poets from across belligerent Europe, the group turned nonsense verse, masks, collage and provocation against the nationalist rhetoric and bourgeois rationalism they held responsible for industrial war.[^ball-1927] [^dickerman-2005]",
+    "body": "Neutral Switzerland drew conscientious objectors, deserters and émigrés from both sides of the front, and within weeks of Cabaret Voltaire's opening Ball and Hennings were joined by the Romanian poet Tristan Tzara, the painter Marcel Janco, the Alsatian sculptor Hans Arp, the German writer Richard Huelsenbeck and the Swiss artist Sophie Taeuber.[^ball-1927] [^dickerman-2005] Nightly programmes combined satirical songs, simultaneous poems recited in several languages at once, abstract masks and Ball's phonetic sound poems, performed inside a stiff cardboard cylinder in June 1916. In the same month the group printed a single-issue review, *Cabaret Voltaire*, and on 14 July 1916 Ball read his Dada manifesto at the first public Dada evening before withdrawing from the movement.[^ball-1927] [^dickerman-2005]\n\nHow the name 'Dada' arose became part of the movement's own mythology. Ball and Huelsenbeck later recalled opening a French–German dictionary at random with a paper knife and landing on *dada*, the French children's word for a hobbyhorse, whereas Tzara offered competing accounts and relished the word's conflicting echoes — 'yes, yes' in Romanian, childish babble in French.[^richter-1965] [^dickerman-2005] After Cabaret Voltaire closed in the summer of 1916, Tzara carried Zürich Dada forward through Galerie Dada in 1917, the periodical *Dada*, and his *Dada Manifesto 1918*, while just a few doors up the same narrow street [Lenin was writing on imperialism and revolution](1915:science-lenin-exile-writings).[^richter-1965] [^merridale-2016]\n\nAs exiles returned home near the end of the war, Dada travelled with them and mutated to fit each city. Huelsenbeck brought the movement to Berlin in 1917–1918, where Hannah Höch, John Heartfield, Raoul Hausmann and George Grosz turned photomontage and typography into savage attacks on German militarism and the Weimar republic; parallel circles formed in Cologne, Hanover, New York and Paris.[^richter-1965] [^dickerman-2005] By rejecting craftsmanship and solemn artistic authority, Dada's wartime experiments in chance, collage, performance and ready-mades shaped Surrealism and much of twentieth-century avant-garde art.[^dickerman-2005]",
+    "connections": [
+      {
+        "to": "Berlin political photomontage, 1918–1920",
+        "note": "Huelsenbeck carried Zürich Dada to Berlin, where Heartfield, Höch and Grosz turned anti-art into Weimar political satire"
+      },
+      {
+        "to": "Surrealism and conceptual art",
+        "note": "Paris Dada fed directly into André Breton's 1924 Surrealist Manifesto, and Dada's use of chance and ready-mades reshaped modern art"
+      },
+      {
+        "to": "1915:science-lenin-exile-writings",
+        "note": "both Cabaret Voltaire and Lenin's lodgings stood on Zürich's Spiegelgasse during 1916"
+      }
+    ],
+    "links": {
+      "places": ["place:zurich"],
+      "science": ["1915:science-lenin-exile-writings"]
+    },
+    "sources": [
+      {
+        "source": "source:ball-1927",
+        "note": "the 5 February 1916 opening of Cabaret Voltaire, sound poetry, the June 1916 review, and the 14 July 1916 manifesto"
+      },
+      {
+        "source": "source:richter-1965",
+        "note": "competing accounts of the name 'Dada', Tzara's 1918 manifesto, and the movement's spread to Berlin and Paris"
+      },
+      {
+        "source": "source:dickerman-2005",
+        "note": "Zürich's exile milieu, Emmy Hennings and Sophie Taeuber's roles, Berlin photomontage, and Dada's modernist legacy"
+      },
+      {
+        "source": "source:merridale-2016",
+        "note": "Lenin's 1916 lodgings on Spiegelgasse near Cabaret Voltaire"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-lenin-exile-writings",
+    "title": "Lenin's wartime writings in Swiss exile, 1915–1917",
+    "field": "ideas-culture",
+    "at": "1916-06",
+    "people": ["person:lenin-vladimir"],
+    "summary": "After the major European socialist parties voted for war credits in August 1914, [Vladimir Lenin](person:lenin-vladimir) retreated to neutral Switzerland and spent three years drafting the theoretical programme of revolutionary Bolshevism. Working in Bern and [Zürich](place:zurich), he denounced mainstream socialists as 'social-chauvinists', completed *Imperialism, the Highest Stage of Capitalism* in June 1916, and compiled the notebooks that became *The State and Revolution*.[^lenin-cw] [^service-2000]",
+    "body": "When war broke out in August 1914, Lenin was briefly arrested in Austrian Galicia before securing permission to move to Bern.[^service-2000] Appalled that the German Social Democrats and most other parties of the Second International backed their own governments, he broke with moderate anti-war socialists at the Zimmerwald conference in September 1915.[^service-2000] In July and August 1915 Lenin and Grigory Zinoviev wrote the pamphlet *Socialism and War*, printed in Geneva that autumn, arguing that socialists should reject national defence and seek to turn the imperialist war into civil war against their own ruling classes.[^lenin-cw]\n\nMoving to Zürich in February 1916 — taking modest rooms on Spiegelgasse a few doors from [Cabaret Voltaire](1915:science-dada-zurich-1916) — Lenin spent months in the municipal library compiling twenty notebooks of economic statistics and commentary.[^merridale-2016] [^service-2000] Between January and June 1916 he completed *Imperialism, the Highest Stage of Capitalism*, published in Petrograd in mid-1917.[^lenin-cw] Drawing on the British liberal economist J. A. Hobson and the Marxist theorist Rudolf Hilferding, Lenin wrote cautiously for the tsarist censor — in what his April 1917 preface called 'Aesopian language' — to argue that competitive capitalism had evolved into monopoly finance capital that had finished partitioning the globe, making the war a predatory clash to redivide colonies and markets.[^lenin-cw]\n\nIn Zürich Lenin also began collecting passages from Marx and Engels on the Paris Commune of 1871, material he turned into *The State and Revolution* while hiding from the Provisional Government in August and September 1917 (published 1918).[^lenin-cw] [^service-2000] Rejecting parliamentary reformism as an illusion, he contended that workers could not simply take over the existing state machine but had to smash it and establish a temporary proletarian state before society eventually shed state coercion altogether.[^lenin-cw] Together these wartime pamphlets supplied the doctrinal language of the Bolshevik seizure of power, the Communist International, and the global ideological rivalry that soon confronted [Woodrow Wilson's liberal internationalism](1915:science-wilson-fourteen-points).[^smith-2017] [^service-2000]",
+    "connections": [
+      {
+        "to": "The Communist International (Comintern), 1919",
+        "note": "Lenin's wartime break with the Second International institutionalized the twentieth-century split between social democrats and communists"
+      },
+      {
+        "to": "1915:science-wilson-fourteen-points",
+        "note": "Bolshevik anti-imperialist appeals and publication of the secret treaties helped prompt Wilson's January 1918 war-aims speech"
+      },
+      {
+        "to": "1915:science-dada-zurich-1916",
+        "note": "Lenin lived on Zürich's Spiegelgasse in 1916 while Dadaists performed down the street at Cabaret Voltaire"
+      }
+    ],
+    "links": {
+      "places": ["place:zurich"],
+      "science": ["1915:science-dada-zurich-1916", "1915:science-wilson-fourteen-points"]
+    },
+    "sources": [
+      {
+        "source": "source:lenin-cw",
+        "note": "Socialism and War (vol. 21, written July–August 1915), Imperialism, the Highest Stage of Capitalism (vol. 22, written January–June 1916, preface 26 April 1917 on Hobson and 'Aesopian language'), and The State and Revolution (vol. 25, written August–September 1917, published 1918)"
+      },
+      {
+        "source": "source:service-2000",
+        "note": "arrest in Galicia, exile in Bern and Zürich, Zimmerwald Left, and composition of the wartime pamphlets"
+      },
+      {
+        "source": "source:merridale-2016",
+        "note": "Zürich daily life on Spiegelgasse and departure for Petrograd in April 1917"
+      },
+      {
+        "source": "source:smith-2017",
+        "note": "Bolshevik wartime ideology in the context of the 1917 Russian Revolution"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-war-poetry-1914-1918",
+    "title": "Trench poetry and the language of war, 1914–1920",
+    "field": "ideas-culture",
+    "at": "1917-08",
+    "summary": "In August 1917 the decorated British officer Siegfried Sassoon, sent to Craiglockhart War Hospital near Edinburgh after protesting the war, met a recovering infantry lieutenant named Wilfred Owen. Their collaboration crystallized an anti-heroic trench verse that stripped away the patriotic idioms of 1914, though historians still debate how far ironic modernism spoke for the wider grieving public.[^owen-1920] [^fussell-1975] [^winter-1995]",
+    "body": "Early wartime verse often spoke in elevated, patriotic terms — exemplified in Britain by Rupert Brooke's 1914 sonnets, which achieved wide fame after his death on the way to Gallipoli in April 1915.[^fussell-1975] Industrial attrition on the Somme and in Flanders eroded that register among combatant writers. In July 1917 Sassoon sent his commanding officer 'A Soldier's Declaration', accusing political leaders of prolonging a war of aggression. Rather than court-martialling him, military authorities diagnosed neurasthenia and sent him to Craiglockhart, where he arrived on 23 July under the psychiatrist W. H. R. Rivers — a week before his protest was read aloud in the House of Commons on 30 July — placing him amid clinical work that paralleled [Sigmund Freud's wartime study of war neuroses](1915:science-freud-war-neurosis).[^fussell-1975]\n\nAt Craiglockhart in August 1917 Sassoon encouraged Wilfred Owen, who had served in France from December 1916 to June 1917 before being invalided home with shell shock.[^owen-1920] [^fussell-1975] Over the next year Owen drafted *Anthem for Doomed Youth*, *Dulce et Decorum Est* and *Strange Meeting*, together with an unfinished Preface declaring that his book was not about heroes or glory: 'The subject of it is War, and the pity of War. The Poetry is in the pity.'[^owen-1920] Returning to the Western Front, Owen won the Military Cross on 1 October 1918 and was killed on 4 November while trying to lead his men across the Sambre Canal, one week before the Armistice; Sassoon introduced the posthumous *Poems* in 1920.[^owen-1920] Trench writing extended far beyond British junior officers, encompassing working-class private Isaac Rosenberg (killed in April 1918), Austrian expressionist Georg Trakl (dead in November 1914), German poet August Stramm (killed in 1915) and French infantryman Henri Barbusse's stark 1916 novel *Le Feu*.[^fussell-1975] [^winter-1995]\n\nHow representative the trench poets were has remained a major debate in cultural history. In *The Great War and Modern Memory* (1975), Paul Fussell argued that British frontline literature marked a decisive rupture with nineteenth-century rhetoric and forged irony as the defining mode of modern memory.[^fussell-1975] Twenty years later, in *Sites of Memory, Sites of Mourning* (1995), Jay Winter countered that across Britain, France and Germany most bereaved families and war memorials reached for traditional religious, classical and romantic idioms of consolation rather than ironic modernism — leaving the war's cultural legacy divided between rupture and continuity.[^winter-1995]",
+    "connections": [
+      {
+        "to": "Modern war memory and anti-war literature",
+        "note": "Owen, Sassoon and Rosenberg became the canonical English-language lens through which later generations pictured the Western Front"
+      },
+      {
+        "to": "1915:science-freud-war-neurosis",
+        "note": "Craiglockhart War Hospital linked combat literature directly to wartime psychiatry's treatment of shell shock"
+      }
+    ],
+    "links": {
+      "science": ["1915:science-freud-war-neurosis"]
+    },
+    "sources": [
+      {
+        "source": "source:owen-1920",
+        "note": "Owen's fragmentary Preface ('The subject of it is War, and the pity of War') and Sassoon's Introduction recording Owen's France service (Dec 1916 – June 1917), Military Cross (1 Oct 1918) and death on the Sambre Canal (4 Nov 1918)"
+      },
+      {
+        "source": "source:fussell-1975",
+        "note": "Brooke, Sassoon's July 1917 protest and Craiglockhart, Owen, Rosenberg, and the argument for ironic modern memory"
+      },
+      {
+        "source": "source:winter-1995",
+        "note": "comparative European cultural history, Barbusse and continental war writing, and the counter-argument emphasizing traditional languages of mourning"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-wilson-fourteen-points",
+    "title": "Wilson's Fourteen Points, 8 January 1918",
+    "field": "ideas-culture",
+    "at": "1918-01-08",
+    "summary": "On 8 January 1918 President Woodrow Wilson addressed a joint session of the United States Congress in [Washington](place:washington-dc) to set out fourteen war aims for a postwar settlement. Framed in part to answer Bolshevik peace appeals after [Russia's revolution](1915:science-lenin-exile-writings), the speech promised open diplomacy, free navigation, territorial adjustments along national lines and a general association of nations.[^wilson-1918-fourteen-points] [^manela-2007]",
+    "body": "Wilson spoke weeks after the Bolshevik government had published the Allies' secret wartime treaties and entered armistice talks with the Central Powers at Brest-Litovsk.[^macmillan-2002] [^manela-2007] His first five points stated general principles: 'open covenants of peace, openly arrived at', absolute freedom of navigation upon the seas outside territorial waters, removal of economic barriers, arms reductions consistent with domestic safety, and an impartial adjustment of colonial claims giving equal weight to the interests of the populations concerned.[^wilson-1918-fourteen-points] Points six through thirteen addressed specific theatres — evacuating Russia, restoring Belgium, righting the 1871 wrong of Alsace-Lorraine, adjusting Italian and Balkan borders along lines of nationality, offering autonomous development to the peoples of Austria-Hungary and the Ottoman Empire, and erecting an independent Poland with secure access to the sea.[^wilson-1918-fourteen-points] Point fourteen called for a 'general association of nations' affording mutual guarantees of political independence and territorial integrity to great and small states alike.[^wilson-1918-fourteen-points]\n\nIn October 1918 Germany appealed directly to Wilson for an armistice based on the Fourteen Points, hoping American mediation would soften Allied terms.[^macmillan-2002] At the [Paris](place:paris) Peace Conference in 1919, however, Wilson's principles collided with British reservations over freedom of the seas, French demands for security and reparations, and the practical impossibility of drawing clean ethnic frontiers across central and eastern Europe.[^macmillan-2002] The resulting Treaty of Versailles drew fierce criticism from [John Maynard Keynes](1915:science-keynes-economic-consequences-1919) and others as a breach of the pre-armistice understanding, and the United States Senate subsequently refused to ratify the treaty or join the League of Nations.[^macmillan-2002] [^keynes-1919]\n\nBeyond Europe, Wilson's words generated an impact he had never intended. As historian Erez Manela showed in *The Wilsonian Moment* (2007), nationalists in Egypt, India, China and Korea took up the language of self-determination in 1919 to appeal to the peace conference.[^manela-2007] In Korea, activists invoked Wilsonian self-determination on 1 March 1919 to declare independence from Japanese rule and launch the nationwide March First Movement in hopes of a hearing at Paris, only to find their appeals ignored while Japan suppressed the protests.[^manela-2007] In China, anger erupted two months later in the May Fourth Movement after the peacemakers decided on 30 April 1919 to transfer Germany's former concessions in Shandong to Japan rather than return them to China.[^manela-2007] [^macmillan-2002] Across these movements, the gap between Wilson's rhetoric and the conference's exclusion of colonized peoples disillusioned moderate petitioners and pushed a generation of anti-colonial leaders toward more radical nationalist and revolutionary politics.[^manela-2007]",
+    "connections": [
+      {
+        "to": "The League of Nations and the United Nations",
+        "note": "Point XIV created the template for twentieth-century collective-security institutions even though the U.S. Senate stayed out"
+      },
+      {
+        "to": "Anti-colonial nationalism in Asia and the Middle East, 1919",
+        "note": "appeals to self-determination — and subsequent disappointment at Paris — shaped Egypt's 1919 revolution, Korea's March First Movement and China's May Fourth protests over Shandong"
+      },
+      {
+        "to": "1915:science-keynes-economic-consequences-1919",
+        "note": "Keynes's 1919 polemic indicted the Versailles terms as a betrayal of the pre-armistice Fourteen Points"
+      }
+    ],
+    "links": {
+      "places": ["place:washington-dc", "place:paris"],
+      "science": [
+        "1915:science-lenin-exile-writings",
+        "1915:science-keynes-economic-consequences-1919"
+      ]
+    },
+    "sources": [
+      {
+        "source": "source:wilson-1918-fourteen-points",
+        "note": "full text of the 8 January 1918 address to Congress, including Points I–XIV"
+      },
+      {
+        "source": "source:macmillan-2002",
+        "note": "the October 1918 German appeal, Allied compromises at Paris in 1919, and U.S. Senate rejection of the treaty"
+      },
+      {
+        "source": "source:manela-2007",
+        "note": "global reception of self-determination in Egypt, India, China and Korea, and the 1919 anti-colonial protests"
+      },
+      {
+        "source": "source:keynes-1919",
+        "note": "contemporary critique contrasting the Versailles treaty with Wilson's pre-armistice undertakings"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-russell-imprisonment-1918",
+    "title": "Bertrand Russell in Brixton Prison, 1918",
+    "field": "ideas-culture",
+    "at": "1918-05-01",
+    "summary": "On 1 May 1918 the British logician and philosopher Bertrand Russell entered Brixton Prison to serve a six-month sentence under the Defence of the Realm Regulations for an anti-war article. Granted First Division privileges on appeal, he spent four and a half months reading and writing in seclusion, completing *Introduction to Mathematical Philosophy* before his release in September.[^monk-1996] [^russell-1919]",
+    "body": "Already celebrated as co-author of *Principia Mathematica*, Russell opposed British intervention from August 1914 and threw himself into the No-Conscription Fellowship after Britain introduced compulsory military service in 1916.[^monk-1996] State and academic penalties followed quickly: in June 1916 he was fined £100 under the Defence of the Realm Act for a leaflet defending a jailed conscientious objector; in July Trinity College, Cambridge dismissed him from his lectureship; and the Foreign Office denied him a passport to take up a lecturing offer at Harvard.[^monk-1996] [^russell-1968]\n\nHis imprisonment arose from a short editorial, 'The German Peace Offer', published on 3 January 1918 in the fellowship's weekly paper *The Tribunal*.[^monk-1996] Urging a negotiated peace, Russell remarked that an American garrison stationed in Britain and France would prove capable of intimidating striking workers, as the American army had done at home.[^monk-1996] Prosecuted for making statements likely to prejudice relations with an ally, he was convicted at Bow Street Magistrates' Court on 9 February 1918 and sentenced to six months in the Second Division.[^monk-1996] On appeal on 1 May 1918 the sentence stood, but influence on his behalf transferred him to the First Division at Brixton Prison, where political prisoners could wear their own clothes, receive books and visitors, and write without hard labour.[^monk-1996] [^russell-1968]\n\nFreed from daily committee work and public controversy, Russell turned his cell into a study until his release with remission on 14 September 1918.[^monk-1996] He finished the manuscript of *Introduction to Mathematical Philosophy* — published by George Allen & Unwin in May 1919 to lay out the foundations of number, class, continuity and mathematical logic without technical symbolism — and drafted notes toward *The Analysis of Mind* (1921).[^russell-1919] [^monk-1996] His trial became a lasting test case of wartime censorship in liberal democracies, while his prison years marked his transition from academic logician to lifelong public dissident.[^monk-1996] [^russell-1968]",
+    "connections": [
+      {
+        "to": "Analytic philosophy and public dissent",
+        "note": "Introduction to Mathematical Philosophy broadened the reach of mathematical logic while Russell's wartime activism set the pattern for his later nuclear-disarmament campaigns"
+      },
+      {
+        "to": "Wartime civil liberties and conscientious objection",
+        "note": "prosecutions under Britain's Defence of the Realm Act framed twentieth-century debates over speech and dissent in wartime"
+      }
+    ],
+    "sources": [
+      {
+        "source": "source:russell-1919",
+        "pages": "v–vii",
+        "note": "Preface and J. H. Muirhead's Editor's Note on the scope and May 1919 publication of Introduction to Mathematical Philosophy"
+      },
+      {
+        "source": "source:monk-1996",
+        "note": "the 1916 fine and Trinity dismissal, the 3 January 1918 Tribunal article, the 9 February Bow Street conviction, First Division transfer on 1 May, Brixton writing routine, and release on 14 September 1918"
+      },
+      {
+        "source": "source:russell-1968",
+        "note": "Russell's own retrospective memoir of his anti-war campaign and Brixton imprisonment"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-spengler-decline-1918",
+    "title": "Spengler's Decline of the West, 1918",
+    "field": "ideas-culture",
+    "at": "1918-07",
+    "summary": "In the summer of 1918 the Viennese publisher Wilhelm Braumüller issued the first volume of Oswald Spengler's *Der Untergang des Abendlandes* (*The Decline of the West*). Rejecting linear progress for a cyclical rise and decay of civilizations, the obscure former schoolteacher's book arrived just as Imperial Germany collapsed and became one of Weimar Europe's most widely read works of cultural pessimism.[^spengler-1918] [^hughes-1952]",
+    "body": "In his preface dated Munich, December 1917, Spengler noted that the first draft of *Gestalt und Wirklichkeit* ('Form and Reality') had been completed as the war began and that its title had been settled since 1912, with wartime upheaval delaying publication.[^spengler-1918] Spengler attacked the familiar European division of history into Ancient, Medieval and Modern periods as provincial arrogance.[^spengler-1918] [^hughes-1952] In its place he proposed a comparative 'morphology of world history' treating great cultures — Classical, Egyptian, Chinese, Indian, Magian and Western ('Faustian') — as independent organisms moving through inescapable seasons from vital, creative *Kultur* into metropolitan, money-driven, imperial *Zivilisation*.[^hughes-1952] [^farrenkopf-2001]\n\nBy Spengler's scheme, Western culture had already crossed from spring and summer into winter, leaving its future defined by megacities, technical mastery, mass politics, wars of annihilation and eventual rule by Caesars rather than parliaments.[^hughes-1952] [^farrenkopf-2001] After C. H. Beck in Munich took over the book from Braumüller, sales surged across a stunned postwar Germany — reaching 37,000 to 50,000 copies by 1920, well before the second volume (*Welthistorische Perspektiven*) appeared in 1922 and English translations followed in 1926–1928.[^spengler-1918] [^hughes-1952]\n\nProfessional historians and classicists swiftly attacked Spengler's factual errors, sweeping analogies and biological determinism, while Weimar's conservative nationalists seized on his contempt for parliamentary liberalism.[^hughes-1952] [^farrenkopf-2001] Historians have distinguished Spengler's elitist pessimism from National Socialism — he rejected Nazi racial biology and fell out of favour after 1933 — yet his language of civilizational crisis and destiny helped erode faith in democratic politics across interwar Europe and inspired later comparative theorists of civilization such as Arnold Toynbee.[^hughes-1952] [^farrenkopf-2001]",
+    "connections": [
+      {
+        "to": "Weimar cultural pessimism and the Conservative Revolution",
+        "note": "Spengler's opposition of Kultur and Zivilisation shaped interwar German anti-liberal rhetoric even as he clashed with Nazi racial doctrine"
+      },
+      {
+        "to": "Comparative civilizational history",
+        "note": "Arnold Toynbee's A Study of History and later twentieth-century debates on civilizational decline responded directly to Spengler's model"
+      }
+    ],
+    "sources": [
+      {
+        "source": "source:spengler-1918",
+        "pages": "VII–VIII",
+        "note": "December 1917 preface on completing the first draft at the outbreak of war, fixing the title in 1912, and C. H. Beck's 1920 printings reaching 37,000–50,000 copies"
+      },
+      {
+        "source": "source:hughes-1952",
+        "note": "the Kultur/Zivilisation framework, Weimar bestseller reception, academic critiques, Toynbee's response, and Spengler's uneasy relationship with Nazism"
+      },
+      {
+        "source": "source:farrenkopf-2001",
+        "note": "archival reassessment of Spengler's morphology of world history, Caesarism and political realism"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-freud-war-neurosis",
+    "title": "Freud on war neurosis and traumatic dreams, 1918–1920",
+    "field": "ideas-culture",
+    "at": "1918-09-28",
+    "summary": "On 28–29 September 1918 psychoanalysts gathered in Budapest for the Fifth International Psycho-Analytical Congress, with military representatives of the Central Powers attending a symposium on war neuroses. Trying to explain why shell-shocked soldiers broke down without physical wounds and relived battlefield terror in their sleep forced Sigmund Freud to revise his theory of the mind in *Beyond the Pleasure Principle* (1920).[^freud-1919-kriegsneurosen] [^freud-1920-jenseits] [^gay-1988]",
+    "body": "Industrial artillery bombardment filled military hospitals across Europe with tens of thousands of shaking, mute or paralysed soldiers who bore no visible physical wound — labelled 'shell shock' in Britain and *Kriegsneurose* in Germany and Austria-Hungary.[^lerner-2003] While many military psychiatrists treated such men as malingerers or weak-willed hysterics using painful faradic electrotherapy to return them rapidly to the front, analysts such as Sándor Ferenczi, Karl Abraham and Ernst Simmel argued that the symptoms had unconscious psychogenic origins amenable to talking and cathartic therapy.[^freud-1919-kriegsneurosen] [^lerner-2003] In his introduction to *Zur Psychoanalyse der Kriegsneurosen* (1919; English edition 1921), Freud noted that official delegations from the Central Powers had attended the September 1918 Budapest symposium and promised psychoanalytic clinics, only for the war's end and the collapse of the empires to halt the plan.[^freud-1919-kriegsneurosen]\n\nWar neuroses posed a sharp theoretical problem for psychoanalysis. Critics claimed that battlefield breakdowns disproved Freud's insistence on sexual conflict as the root of neurosis.[^freud-1919-kriegsneurosen] In his 1919 introduction Freud answered that war neuroses were traumatic neuroses made possible by an internal ego-conflict between the soldier's peacetime ego and the newly formed war-ego, with the old ego retreating into illness to escape lethal danger — a conflict he argued arose specifically in mass conscript armies rather than among professional mercenaries.[^freud-1919-kriegsneurosen]\n\nIn *Jenseits des Lustprinzips* (*Beyond the Pleasure Principle*, 1920; English edition 1922), Freud pushed the puzzle further. Distinguishing unprepared fright (*Schreck*) from apprehension (*Angst*) and fear (*Furcht*), he observed that war-neurotic patients repeatedly dreamt of their battlefield disaster and woke in renewed terror.[^freud-1920-jenseits] Because such nightmares defied his long-standing thesis that dreams fulfil wishes under the pleasure principle, Freud postulated a deeper 'repetition compulsion' and, beyond it, a dual instinct theory pitting life drives against a death drive — a landmark turn in twentieth-century psychology alongside the clinical work on shell shock that shaped [Britain's wartime poets at Craiglockhart](1915:science-war-poetry-1914-1918).[^freud-1920-jenseits] [^gay-1988]",
+    "connections": [
+      {
+        "to": "Modern trauma theory and PTSD",
+        "note": "wartime clinical debates over shell shock and traumatic nightmares became foundational precursors to late-twentieth-century trauma psychiatry"
+      },
+      {
+        "to": "Freud's structural model and drive theory",
+        "note": "the repetition compulsion in Beyond the Pleasure Principle reshaped psychoanalysis across the interwar decades"
+      },
+      {
+        "to": "1915:science-war-poetry-1914-1918",
+        "note": "the same shell-shock epidemic brought Sassoon and Owen together at Craiglockhart, where W. H. R. Rivers treated Sassoon and Arthur Brock treated Owen"
+      }
+    ],
+    "links": {
+      "science": ["1915:science-war-poetry-1914-1918"]
+    },
+    "sources": [
+      {
+        "source": "source:freud-1919-kriegsneurosen",
+        "pages": "1–4",
+        "note": "Freud's introduction (1921 English edition): the September 1918 Budapest symposium, Central Powers representatives, Simmel's cathartic method, the peace-ego versus war-ego conflict in national armies, and the reply on libido theory"
+      },
+      {
+        "source": "source:freud-1920-jenseits",
+        "pages": "8–10",
+        "note": "Chapter II (1922 English edition): war neuroses without mechanical injury, the distinction between Schreck, Angst and Furcht, and repetitive traumatic disaster dreams"
+      },
+      {
+        "source": "source:lerner-2003",
+        "note": "German military psychiatry, wartime electrotherapy, male hysteria and pension debates over Kriegsneurose"
+      },
+      {
+        "source": "source:gay-1988",
+        "note": "biographical context of the 28–29 September 1918 Budapest Congress and the composition of Beyond the Pleasure Principle"
+      }
+    ]
+  },
+  {
+    "id": "1915:science-keynes-economic-consequences-1919",
+    "title": "Keynes on the Versailles settlement, 1919",
+    "field": "ideas-culture",
+    "at": "1919-12",
+    "summary": "In December 1919 Macmillan in London published *The Economic Consequences of the Peace*, written by the Cambridge economist John Maynard Keynes months after he resigned as the British Treasury's principal representative at the [Paris](place:paris) Peace Conference. Attacking the Treaty of Versailles as a 'Carthaginian Peace' that threatened to ruin continental Europe's interdependent economy, the book reshaped Anglo-American opinion on the peace — and provoked a debate among historians that still runs.[^keynes-1919] [^mantoux-1946] [^marks-2013]",
+    "body": "Keynes had served at the British Treasury through the war and sat as its official representative in Paris — and deputy for the Chancellor of the Exchequer on the Supreme Economic Council — until resigning on 7 June 1919 when he concluded that the draft peace terms could no longer be substantially modified.[^keynes-1919] Prefaced at King's College, Cambridge in November 1919, his polemic opened with devastating character sketches of Georges Clemenceau, David Lloyd George and Woodrow Wilson, charging that the conference had abandoned [the pre-armistice Fourteen Points](1915:science-wilson-fourteen-points) in favour of punitive politics.[^keynes-1919] [^macmillan-2002]\n\nAt the heart of the book lay an economic warning. Pre-war Europe, Keynes argued, had been a delicate, tightly linked trading system resting on German coal, iron and industry; stripping Germany of merchant shipping, coalfields and foreign assets while imposing open-ended reparations would impoverish central Europe and drag down its neighbours.[^keynes-1919] He calculated that stretching reparations beyond direct civilian damage to include Allied war pensions and separation allowances roughly doubled the bill — putting the aggregate claim around $40 billion (about £8 billion in British currency) — far above Germany's capacity to pay.[^keynes-1919] In Chapter VII he urged capping reparations at $10 billion (£2 billion), cancelling inter-Allied war debts and launching an international reconstruction loan.[^keynes-1919]\n\nTranslated swiftly across Europe and the United States, Keynes's indictment became a bestseller that fuelled doubts in Britain and America about enforcing Versailles — and later drew a formidable counter-argument. In his posthumous *The Carthaginian Peace — or The Economic Consequences of Mr. Keynes* (1946), the French economist Étienne Mantoux argued that Keynes had gravely underestimated German industrial capacity and weakened Western resolve against revisionism.[^mantoux-1946] Modern diplomatic historians such as Sally Marks and Margaret MacMillan have reinforced that critique, showing that the actual 1921 London Schedule required far less than the headline figures, that Germany worked actively to evade payment, and that Allied disunity rather than unbearable treaty terms undid the postwar order — leaving Keynes's 1919 book simultaneously a landmark of economic prose and one of the twentieth century's most contested political interventions.[^marks-2013] [^macmillan-2002]",
+    "connections": [
+      {
+        "to": "Interwar reparations and the Bretton Woods order, 1944",
+        "note": "Keynes carried his 1919 lessons about debt, trade and reconstruction into British wartime diplomacy and the 1944 Bretton Woods conference"
+      },
+      {
+        "to": "Anglo-American scepticism toward Versailles",
+        "note": "Keynes's 'Carthaginian Peace' framing helped shape interwar British and American reluctance to enforce the 1919 treaty"
+      },
+      {
+        "to": "1915:science-wilson-fourteen-points",
+        "note": "Keynes measured the Versailles draft against Wilson's January 1918 peace programme"
+      }
+    ],
+    "links": {
+      "places": ["place:paris"],
+      "science": ["1915:science-wilson-fourteen-points"]
+    },
+    "sources": [
+      {
+        "source": "source:keynes-1919",
+        "note": "Preface (King's College, Cambridge, November 1919) on resigning 7 June 1919; Chapters III–V on the 'Carthaginian Peace', pensions inflating claims toward $40 billion (£8 billion), and proposed $10 billion (£2 billion) settlement and debt cancellation"
+      },
+      {
+        "source": "source:mantoux-1946",
+        "note": "the 1946 economic rebuttal arguing Keynes underestimated German productive capacity and undermined enforcement of Versailles"
+      },
+      {
+        "source": "source:marks-2013",
+        "note": "historiographical critique of Keynesian reparations myths, the 1921 London Schedule and German evasion"
+      },
+      {
+        "source": "source:macmillan-2002",
+        "note": "the Paris Peace Conference negotiations over reparations, pensions and Wilson's Fourteen Points"
+      }
+    ]
   }
 ]

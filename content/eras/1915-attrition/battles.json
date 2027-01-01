@@ -64,5 +64,67 @@
         "note": "KDKA and the start of regular broadcasting in the United States"
       }
     ]
+  },
+  {
+    "id": "1915:meanwhile-ideas",
+    "title": "Meanwhile, 1914–1920: ideas and culture",
+    "timeRange": {
+      "start": "1914-01-01T00:00:00Z",
+      "end": "1920-12-31T00:00:00Z"
+    },
+    "window": "outside",
+    "region": [1.8, 47.2, 8.0, 51.6],
+    "camera": {
+      "center": [4.9, 49.4],
+      "zoom": 6.2
+    },
+    "summary": "Between 1914 and 1920 writers, artists, philosophers, psychiatrists, revolutionaries and economists wrestled with what industrial war had broken and what order might follow it. From neutral Zürich and wartime hospitals to Brixton Prison, Congress and the Paris Peace Conference, this chapter follows eight intellectual and cultural turning points on a timeline of their own.",
+    "outcome": "By 1920 the war had reshaped political ideology, art, literature, psychiatry and economic thought. Bolshevik doctrine and Wilsonian self-determination competed across empires, Dada and trench poetry unsettled older cultural idioms, Freud revised his theory of trauma, and Spengler and Keynes gave postwar Europe competing vocabularies of crisis.",
+    "links": {
+      "science": [
+        "1915:science-dada-zurich-1916",
+        "1915:science-lenin-exile-writings",
+        "1915:science-war-poetry-1914-1918",
+        "1915:science-wilson-fourteen-points",
+        "1915:science-russell-imprisonment-1918",
+        "1915:science-spengler-decline-1918",
+        "1915:science-freud-war-neurosis",
+        "1915:science-keynes-economic-consequences-1919"
+      ]
+    },
+    "sources": [
+      {
+        "source": "source:dickerman-2005",
+        "note": "Cabaret Voltaire and Zürich Dada from February 1916"
+      },
+      {
+        "source": "source:lenin-cw",
+        "note": "Lenin's wartime pamphlets written in Swiss exile and in 1917"
+      },
+      {
+        "source": "source:owen-1920",
+        "note": "Wilfred Owen's war poems and Sassoon's 1920 Introduction"
+      },
+      {
+        "source": "source:wilson-1918-fourteen-points",
+        "note": "Woodrow Wilson's Fourteen Points speech of 8 January 1918"
+      },
+      {
+        "source": "source:monk-1996",
+        "note": "Bertrand Russell's anti-war prosecution and 1918 imprisonment at Brixton"
+      },
+      {
+        "source": "source:spengler-1918",
+        "note": "publication of Volume 1 of Der Untergang des Abendlandes in 1918"
+      },
+      {
+        "source": "source:freud-1919-kriegsneurosen",
+        "note": "the September 1918 Budapest symposium on war neuroses"
+      },
+      {
+        "source": "source:keynes-1919",
+        "note": "Keynes's December 1919 critique of the Versailles peace"
+      }
+    ]
   }
 ]
