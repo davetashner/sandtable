@@ -31,6 +31,16 @@ describe('focus', () => {
     // and it never overrides an instant the level already holds
     expect(enterNow(Date.UTC(1914, 8, 7), range, Date.UTC(1914, 8, 10))).toBe(Date.UTC(1914, 8, 7));
   });
+  it('takes it for a chapter that surrounds the campaign, where the clamped instant also fits', () => {
+    const campaign = { start: Date.UTC(1915, 2, 10), end: Date.UTC(1915, 4, 25) };
+    const chapter = { start: Date.UTC(1912, 0, 1), end: Date.UTC(1920, 11, 31) };
+    const asked = Date.UTC(1918, 8, 1);
+    expect(enterNow(campaign.end, chapter, asked, campaign)).toBe(asked);
+    // an instant the campaign holds was never clamped, so the clock is right
+    const now = Date.UTC(1915, 3, 22);
+    expect(enterNow(now, chapter, now, campaign)).toBe(now);
+    expect(enterNow(now, chapter, undefined, campaign)).toBe(now);
+  });
   const memory = {
     campaignNow: Date.UTC(1914, 8, 6),
     campaignRange: { start: Date.UTC(1914, 7, 2), end: Date.UTC(1914, 10, 25) },

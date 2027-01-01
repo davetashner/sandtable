@@ -33,12 +33,23 @@ export const battleRange = (b: Battle): ClockRange => ({
  * been clamped away by the time this runs. The URL still has it, and without
  * it a link copied from inside the epilogue would not reopen where it was
  * copied (ADR 0009).
+ *
+ * `outer` is the range the clock is leaving. A chapter may surround the
+ * campaign (1912–1920 around the spring of 1915), and then the clamped instant
+ * falls inside the chapter too, so "inside" alone cannot tell it was clamped.
+ * An instant `outer` could not hold can only have come from the URL, and wins.
  */
-export function enterNow(now: number, range: ClockRange, wanted?: number): number {
-  const inside = (t: number) => t >= range.start && t <= range.end;
-  if (inside(now)) return now;
-  if (wanted !== undefined && inside(wanted)) return wanted;
-  return range.start;
+export function enterNow(
+  now: number,
+  range: ClockRange,
+  wanted?: number,
+  outer?: ClockRange,
+): number {
+  const holds = (r: ClockRange, t: number) => t >= r.start && t <= r.end;
+  const asked = wanted !== undefined && holds(range, wanted) ? wanted : undefined;
+  if (asked !== undefined && outer && !holds(outer, asked)) return asked;
+  if (holds(range, now)) return now;
+  return asked ?? range.start;
 }
 
 /**

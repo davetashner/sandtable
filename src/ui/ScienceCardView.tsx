@@ -55,7 +55,8 @@ export function ScienceCardView({ card, sources, labeller, onBack }: ScienceCard
           <ul>
             {card.connections.map((c) => (
               <li key={c.to}>
-                <strong>{c.to}</strong>
+                {/* free text or an entity id; only an id has a label */}
+                <strong>{labeller.label(c.to) ?? c.to}</strong>
                 {c.note ? <> — {c.note}</> : null}
               </li>
             ))}

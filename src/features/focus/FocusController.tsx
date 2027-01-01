@@ -35,7 +35,7 @@ export function FocusController() {
         memory.current = { campaignNow: st.now, campaignRange: st.range, campaignSpeed: st.speed };
       const range = battleRange(focus);
       const wanted = parseViewState(window.location.search).t;
-      clock.setRange(range, enterNow(st.now, range, wanted));
+      clock.setRange(range, enterNow(st.now, range, wanted, st.range));
       clock.setSpeed(enterSpeed(st.speed, range, st.range));
     } else if (memory.current) {
       clock.setRange(memory.current.campaignRange, exitNow(memory.current, st.now));
