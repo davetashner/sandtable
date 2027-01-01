@@ -10,6 +10,7 @@ import { resolveCard, type OpenCard } from '../view/useCard.js';
 function nameOf(id: string): string {
   const open = resolveCard(id);
   if (open?.kind === 'bibliography') return 'Works cited';
+  if (open?.kind === 'tech-tree') return 'Technology tree';
   if (open?.kind === 'source') return open.card.title;
   if (open?.kind === 'causal') return 'the causal chain';
   return packIndex.labels.get(id) ?? 'the previous card';

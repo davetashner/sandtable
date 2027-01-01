@@ -1,0 +1,413 @@
+/* Tech-tree visualization (sand-w9t.14) — tokens only. */
+
+.tech-tree__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+
+.tech-tree__filter {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+
+.tech-tree__filter:hover {
+  border-color: var(--brass-dim);
+  color: var(--ink);
+}
+
+.tech-tree__filter[aria-pressed='true'] {
+  background: var(--panel-2);
+  border-color: var(--brass);
+  color: var(--ink);
+}
+
+.tech-tree__figure {
+  margin: 0 0 14px;
+}
+
+.tech-tree__canvas {
+  position: relative;
+  padding: 0;
+}
+
+.tech-tree__edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+
+.tech-tree__edge-path {
+  fill: none;
+  stroke: var(--brass-dim);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    stroke var(--dur-fast) var(--ease-out),
+    stroke-width var(--dur-fast) var(--ease-out);
+}
+
+.tech-tree__edge-path[data-highlighted] {
+  stroke: var(--brass);
+  stroke-width: 2.1;
+}
+
+.tech-tree__edge-path[data-dimmed] {
+  stroke: var(--line);
+  opacity: 0.48;
+}
+
+.tech-tree__tiers {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 12px 22px;
+  list-style: none;
+  display: grid;
+  gap: 36px;
+}
+
+.tech-tree__row {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 18px;
+  column-gap: 18px;
+}
+
+.tech-tree__cell {
+  min-width: 0;
+  display: flex;
+}
+
+.tech-tree__node {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  min-width: var(--target-min);
+  min-height: 58px;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brass-dim);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: break-word;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.tech-tree__node:hover,
+.tech-tree__node:focus-visible {
+  border-color: var(--brass);
+  border-left-color: var(--brass);
+  background: var(--panel);
+}
+
+.tech-tree__node[data-active] {
+  border-color: var(--brass);
+  border-left-color: var(--brass);
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--brass);
+}
+
+.tech-tree__node[data-related] {
+  border-color: var(--brass-dim);
+  border-left-color: var(--brass);
+  background: var(--panel);
+}
+
+/* De-emphasise non-matching nodes using WCAG AA surface/text tokens rather than
+   opacity dimming, so operable buttons keep >= 4.5:1 text contrast in both themes. */
+.tech-tree__node[data-dimmed] {
+  background: var(--bg);
+  border: 1px dashed var(--line);
+  border-left: 3px solid var(--line);
+}
+
+.tech-tree__node[data-dimmed] .tech-tree__field,
+.tech-tree__node[data-dimmed] .tech-tree__name,
+.tech-tree__node[data-dimmed] .tech-tree__hint {
+  color: var(--muted);
+}
+
+.tech-tree__node[data-dimmed]:hover,
+.tech-tree__node[data-dimmed]:focus-visible {
+  border-style: solid;
+  border-color: var(--brass);
+  border-left-color: var(--brass);
+  background: var(--panel);
+}
+
+.tech-tree__node[data-dimmed]:hover .tech-tree__field,
+.tech-tree__node[data-dimmed]:focus-visible .tech-tree__field {
+  color: var(--brass);
+}
+
+.tech-tree__node[data-dimmed]:hover .tech-tree__name,
+.tech-tree__node[data-dimmed]:focus-visible .tech-tree__name {
+  color: var(--ink);
+}
+
+.tech-tree__field {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--brass);
+  line-height: 1.25;
+}
+
+.tech-tree__name {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.tech-tree__hint {
+  margin-top: auto;
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-tree__edge-path,
+  .tech-tree__node {
+    transition: none;
+  }
+}
+
+/* Causal links list beneath the graph */
+.tech-tree__links {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.tech-tree__link-item {
+  padding: 8px 10px 8px 12px;
+  border-left: 2px solid var(--line);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--panel-2);
+}
+
+.tech-tree__link-item[data-active] {
+  border-left-color: var(--brass);
+}
+
+.tech-tree__link-heads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.tech-tree__endpoint {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 2px 4px;
+  margin: 0 -4px;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline dotted var(--brass-dim);
+  text-underline-offset: 3px;
+}
+
+.tech-tree__endpoint:hover,
+.tech-tree__endpoint:focus-visible {
+  text-decoration-style: solid;
+  color: var(--brass);
+}
+
+.tech-tree__rel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--brass);
+}
+
+.tech-tree__claim-btn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: var(--target-min);
+  margin: 4px 0 0;
+  padding: 4px 0 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tech-tree__claim-btn:hover,
+.tech-tree__claim-btn:focus-visible {
+  color: var(--ink);
+}
+
+.tech-tree__claim {
+  margin: 4px 0 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--muted);
+}
+
+/* Unlinked tech cards disclosure */
+.tech-tree__isolated {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+
+.tech-tree__isolated-summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 4px 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--brass);
+  cursor: pointer;
+}
+
+.tech-tree__isolated-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.tech-tree__isolated-btn {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tech-tree__isolated-btn:hover,
+.tech-tree__isolated-btn:focus-visible {
+  border-color: var(--brass);
+  background: var(--panel);
+}
+
+.tech-tree__isolated-name {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tech-tree__empty p {
+  margin: 0 0 10px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* Door from TechCardView / CausalView into the tech tree */
+.tech-chain {
+  margin-top: 12px;
+}
+
+.tech-chain__list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.tech-chain__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 6px 8px;
+  border-left: 2px solid var(--brass-dim);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--panel-2);
+}
+
+.tech-chain__dir {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--brass);
+}
+
+.tech-chain__door {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  margin-top: 8px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--brass);
+  cursor: pointer;
+}
+
+.tech-chain__door:hover,
+.tech-chain__door:focus-visible {
+  text-decoration: underline;
+}

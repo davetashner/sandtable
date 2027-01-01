@@ -10,6 +10,7 @@ import { chainAround, chainsFor, fullChain, RELATION_LABEL } from '../engine/cau
 import type { CausalLink, Source } from '../packs/schema/index.js';
 import './card.css';
 import './causal.css';
+import './tech-tree.css';
 import { CardBack } from './CardBack.js';
 import { Prose } from './Prose.js';
 
@@ -23,6 +24,8 @@ export interface CausalViewProps {
   onOpenLink: (linkId: string) => void;
   /** Open the entity itself (seek to an event, open a card, focus a battle) if possible. */
   onOpenEntity?: (id: string) => (() => void) | undefined;
+  /** Jump to the technology tree when viewing a tech-to-tech causal link. */
+  onOpenTechTree?: (() => void) | undefined;
   onBack?: () => void;
 }
 
@@ -40,6 +43,7 @@ export function CausalView({
   label,
   onOpenLink,
   onOpenEntity,
+  onOpenTechTree,
   onBack,
 }: CausalViewProps) {
   const byId = new Map(sources.map((s) => [s.id, s]));
@@ -65,6 +69,11 @@ export function CausalView({
       <h2 className="card__title">
         {name(focal.from)} → {name(focal.to)}
       </h2>
+      {onOpenTechTree && (
+        <button type="button" className="tech-chain__door" onClick={onOpenTechTree}>
+          View in technology tree →
+        </button>
+      )}
       {whole.length > chain.length && (
         <nav className="causal__overview" aria-label="The whole chain">
           <p className="causal__overview-title">The whole chain — {whole.length} steps</p>

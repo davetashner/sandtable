@@ -1,4 +1,5 @@
 import { BIBLIOGRAPHY_CARD } from '../../engine/bibliography.js';
+import { TECH_TREE_CARD } from '../../engine/tech-tree.js';
 import { useViewState } from '../../engine/ClockContext.js';
 import { packIndex } from '../../packs/seed.js';
 
@@ -31,6 +32,7 @@ type CardOf<K extends EntityKind> = Families[K] extends ReadonlyMap<string, infe
 /** A card the URL has opened, with the family that says how to draw it. */
 export type OpenCard =
   | { kind: 'bibliography'; card: { id: string } }
+  | { kind: 'tech-tree'; card: { id: string } }
   | { [K in EntityKind]: { kind: K; card: CardOf<K> } }[EntityKind];
 
 const KINDS = Object.keys(CARD_FAMILIES) as EntityKind[];
@@ -39,6 +41,7 @@ const KINDS = Object.keys(CARD_FAMILIES) as EntityKind[];
 export function resolveCard(id: string | undefined): OpenCard | undefined {
   if (!id) return undefined;
   if (id === BIBLIOGRAPHY_CARD) return { kind: 'bibliography', card: { id } };
+  if (id === TECH_TREE_CARD) return { kind: 'tech-tree', card: { id } };
   for (const kind of KINDS) {
     const card = CARD_FAMILIES[kind].get(id);
     // `kind` and `card` come from the same row, which is the correlation the

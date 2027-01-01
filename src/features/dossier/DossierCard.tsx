@@ -2,6 +2,7 @@ import type { ReactElement } from 'react';
 import { countCitations, type SourceUse } from '../../engine/bibliography.js';
 import { useClockControls, useViewState, useViewStateControls } from '../../engine/ClockContext.js';
 import { subordinatesOf } from '../../engine/formations.js';
+import { hasTechChains, TECH_TREE_CARD, techChainFor } from '../../engine/tech-tree.js';
 import { mediaById } from '../../packs/media-index.js';
 import { packIndex, seed } from '../../packs/seed.js';
 import { BibliographyView, SourceCardView } from '../../ui/Bibliography.js';
@@ -17,6 +18,7 @@ import { ScienceCardView } from '../../ui/ScienceCardView.js';
 import { SupplyCardView } from '../../ui/SupplyCardView.js';
 import { TallyCardView } from '../../ui/TallyCardView.js';
 import { sideKitComparisons, TechCardView } from '../../ui/TechCardView.js';
+import { TechTreeView } from '../../ui/TechTreeView.js';
 import { useTour } from '../tour/tour-context.js';
 import type { OpenCard } from '../view/useCard.js';
 import { useLabeller } from '../view/useLabeller.js';
@@ -66,6 +68,17 @@ export function DossierCard({ card }: { card: OpenCard }): ReactElement {
           onBack={onBack}
         />
       );
+    case 'tech-tree':
+      return (
+        <TechTreeView
+          tech={seed.tech}
+          links={seed.links}
+          sources={seed.sources}
+          onOpenTech={(id) => controls?.setCard(id)}
+          onOpenLink={(id) => controls?.setCard(id)}
+          onBack={onBack}
+        />
+      );
     case 'source':
       return (
         <SourceCardView source={card.card} use={sourceUse().get(card.card.id)} onBack={onBack} />
@@ -83,6 +96,13 @@ export function DossierCard({ card }: { card: OpenCard }): ReactElement {
             (id) => packIndex.tech.get(id),
             card.card,
           )}
+          techChain={techChainFor(card.card.id, seed.tech, seed.links)}
+          onOpenLink={(id) => controls?.setCard(id)}
+          onOpenTechTree={
+            hasTechChains(seed.tech, seed.links)
+              ? () => controls?.setCard(TECH_TREE_CARD)
+              : undefined
+          }
           onBack={onBack}
         />
       );
@@ -202,6 +222,11 @@ export function DossierCard({ card }: { card: OpenCard }): ReactElement {
             if (packIndex.tech.has(id)) return labeller.open?.(id, 'tech');
             return undefined;
           }}
+          onOpenTechTree={
+            packIndex.tech.has(card.card.from) && packIndex.tech.has(card.card.to)
+              ? () => controls?.setCard(TECH_TREE_CARD)
+              : undefined
+          }
           onBack={onBack}
         />
       );

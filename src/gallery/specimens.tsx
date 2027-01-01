@@ -70,6 +70,7 @@ import { SupplyGauges } from '../ui/SupplyGauges.js';
 import { TallyCardView } from '../ui/TallyCardView.js';
 import { TallyGauges } from '../ui/TallyGauges.js';
 import { TechCardView } from '../ui/TechCardView.js';
+import { TechTreeView } from '../ui/TechTreeView.js';
 import { ThemeToggle } from '../ui/ThemeToggle.js';
 import { Timeline, type TimelineMarker, type TimelinePhase } from '../ui/Timeline.js';
 import { TourLauncher, TourPanel } from '../ui/TourPanel.js';
@@ -1212,6 +1213,23 @@ export const SECTIONS: GallerySection[] = [
             label={label}
             onOpenLink={() => {}}
             onOpenEntity={() => () => {}}
+            onBack={() => {}}
+          />
+        ),
+      },
+      {
+        id: 'card-tech-tree',
+        title: 'Technology tree',
+        note: 'Layered innovation → counter-innovation graph over CausalLink entities; every node opens its tech card and every link opens its evidence.',
+        covers: ['TechTreeView'],
+        column: true,
+        render: () => (
+          <TechTreeView
+            tech={seed.tech}
+            links={seed.links}
+            sources={sources}
+            onOpenTech={() => {}}
+            onOpenLink={() => {}}
             onBack={() => {}}
           />
         ),

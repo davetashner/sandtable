@@ -6,13 +6,16 @@
 /* eslint-disable react-refresh/only-export-components -- card view + its labelling helpers live together */
 import { useState } from 'react';
 import { stripFootnotes } from '../engine/beats.js';
+import { RELATION_LABEL } from '../engine/causal.js';
 import { sideToken } from '../engine/layers/colors.js';
+import { shortTechTitle, type TechEdge } from '../engine/tech-tree.js';
 import type { MediaIndexEntry } from '../packs/media-index.js';
 import type { Links, Side, Source, TechCard, TechField } from '../packs/schema/index.js';
 import { Card, type CardChip } from './Card.js';
 import { MediaFigure } from './MediaFigure.js';
 import { PlateSet, plateItems } from './PlateSet.js';
 import { Prose } from './Prose.js';
+import './tech-tree.css';
 
 export const TECH_FIELD_LABEL: Record<TechField, string> = {
   railways: 'Railways',
@@ -257,6 +260,12 @@ export interface TechCardViewProps {
   resolveMedia?: ((id: string) => MediaIndexEntry | undefined) | undefined;
   /** Peer tech cards with structured `specs` for a side-by-side comparison (sand-y0u.5). */
   comparisons?: readonly TechComparisonCard[] | undefined;
+  /** Immediate innovation → counter-innovation links touching this technology (sand-w9t.14). */
+  techChain?: { incoming: readonly TechEdge[]; outgoing: readonly TechEdge[] } | undefined;
+  /** Open a backing CausalLink in the causal-chain explorer. */
+  onOpenLink?: ((linkId: string) => void) | undefined;
+  /** Open the pack's full technology tree (`?card=tech-tree`). */
+  onOpenTechTree?: (() => void) | undefined;
   onBack?: () => void;
 }
 
@@ -266,6 +275,9 @@ export function TechCardView({
   labeller,
   resolveMedia,
   comparisons,
+  techChain,
+  onOpenLink,
+  onOpenTechTree,
   onBack,
 }: TechCardViewProps) {
   const plates = card.plates;
@@ -277,6 +289,9 @@ export function TechCardView({
   // head and lower garments under a 3:2 band crop; show the whole figure at a
   // capped width instead, and leave its colours untoned so the garments read.
   const tallHero = own !== undefined && own.width > 0 && own.height / own.width > 1.5;
+  const incoming = techChain?.incoming ?? [];
+  const outgoing = techChain?.outgoing ?? [];
+  const showChain = incoming.length > 0 || outgoing.length > 0 || Boolean(onOpenTechTree);
   return (
     <Card
       key={card.id}
@@ -327,6 +342,82 @@ export function TechCardView({
       )}
       {comparisons && comparisons.length >= 2 && (
         <KitComparison key={card.id} current={card} entries={comparisons} labeller={labeller} />
+      )}
+      {showChain && (
+        <div className="card__section tech-chain">
+          <h3>Innovation chain</h3>
+          {(incoming.length > 0 || outgoing.length > 0) && (
+            <ul className="tech-chain__list">
+              {incoming.map((edge) => {
+                const full = labeller.label(edge.from) ?? edge.from;
+                const openPeer = labeller.open?.(edge.from, 'tech');
+                return (
+                  <li className="tech-chain__item" key={edge.id}>
+                    <span className="tech-chain__dir">← {RELATION_LABEL[edge.relation]} by</span>
+                    {openPeer ? (
+                      <button
+                        type="button"
+                        className="tech-tree__endpoint"
+                        aria-label={full}
+                        onClick={openPeer}
+                      >
+                        {shortTechTitle(full)}
+                      </button>
+                    ) : (
+                      <span>{shortTechTitle(full)}</span>
+                    )}
+                    {edge.link && onOpenLink && (
+                      <button
+                        type="button"
+                        className="tech-tree__filter"
+                        onClick={() => onOpenLink(edge.link!.id)}
+                        aria-label={`Evidence: ${shortTechTitle(full)} to ${shortTechTitle(card.title)}`}
+                      >
+                        Why
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+              {outgoing.map((edge) => {
+                const full = labeller.label(edge.to) ?? edge.to;
+                const openPeer = labeller.open?.(edge.to, 'tech');
+                return (
+                  <li className="tech-chain__item" key={edge.id}>
+                    <span className="tech-chain__dir">⟶ {RELATION_LABEL[edge.relation]}</span>
+                    {openPeer ? (
+                      <button
+                        type="button"
+                        className="tech-tree__endpoint"
+                        aria-label={full}
+                        onClick={openPeer}
+                      >
+                        {shortTechTitle(full)}
+                      </button>
+                    ) : (
+                      <span>{shortTechTitle(full)}</span>
+                    )}
+                    {edge.link && onOpenLink && (
+                      <button
+                        type="button"
+                        className="tech-tree__filter"
+                        onClick={() => onOpenLink(edge.link!.id)}
+                        aria-label={`Evidence: ${shortTechTitle(card.title)} to ${shortTechTitle(full)}`}
+                      >
+                        Why
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {onOpenTechTree && (
+            <button type="button" className="tech-chain__door" onClick={onOpenTechTree}>
+              View technology tree →
+            </button>
+          )}
+        </div>
       )}
     </Card>
   );

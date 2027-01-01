@@ -78,6 +78,20 @@ describe('buildContentBundle', () => {
     expect(bundle.shared.media).toHaveProperty('entries');
     expect(bundle.shared.audio).toHaveProperty('entries');
   });
+
+  it('omits authoring-only notes on routes, tracks and places while keeping Source.notes', () => {
+    const routes = bundle.collections['routes.json'] as { notes?: unknown }[];
+    const tracks = bundle.collections['tracks.json'] as { notes?: unknown }[];
+    const battles = bundle.collections['battles.json'] as { routes?: { notes?: unknown }[] }[];
+    const places = bundle.shared.places as { notes?: unknown }[];
+    const sources = bundle.shared.sources as { notes?: unknown }[];
+
+    expect(routes.every((r) => r.notes === undefined)).toBe(true);
+    expect(tracks.every((t) => t.notes === undefined)).toBe(true);
+    expect(battles.every((b) => (b.routes ?? []).every((r) => r.notes === undefined))).toBe(true);
+    expect(places.every((p) => p.notes === undefined)).toBe(true);
+    expect(sources.some((s) => typeof s.notes === 'string' && s.notes.length > 0)).toBe(true);
+  });
 });
 
 // ------------------------------------------------ shared registries, per era

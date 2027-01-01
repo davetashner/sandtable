@@ -142,6 +142,58 @@ describe('App shell', () => {
     expect(window.location.search).not.toContain('card=');
   }, 15000);
 
+  it('opens the WWI technology tree from a tech card and navigates into card details (sand-w9t.14)', async () => {
+    window.history.replaceState(null, '', '/?t=1914-08-24T12:00:00Z&card=1914:tech-firepower-1914');
+    render(<App />);
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 2, name: /Machine guns, magazine rifles/ },
+        { timeout: 8000 },
+      ),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /View technology tree/ }));
+    expect(window.location.search).toContain('card=tech-tree');
+    expect(screen.getByRole('heading', { level: 2, name: 'Technology tree' })).toBeInTheDocument();
+    // Navigate from a graph node into its full tech card details and onward to its counter-innovation
+    const stages = screen.getByRole('list', { name: 'Innovation stages' });
+    const gasNode = within(stages).getByRole('button', {
+      name: /^Poison gas and industrial chemistry/,
+    });
+    fireEvent.click(gasNode);
+    expect(window.location.search).toContain('card=1914:tech-poison-gas-chemistry');
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Poison gas and industrial chemistry/ }),
+    ).toBeInTheDocument();
+    // Follow the counter-innovation chain from gas to gas masks
+    const chainHeading = screen.getByRole('heading', { level: 3, name: 'Innovation chain' });
+    fireEvent.click(
+      within(chainHeading.parentElement!).getByRole('button', {
+        name: /^Gas masks and respirators — from cotton pads/,
+      }),
+    );
+    expect(window.location.search).toContain('card=1914:tech-gas-masks');
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Gas masks and respirators/ }),
+    ).toBeInTheDocument();
+    // Step back to gas, then back to the technology tree
+    fireEvent.click(screen.getByRole('button', { name: /Back to Poison gas/ }));
+    expect(window.location.search).toContain('card=1914:tech-poison-gas-chemistry');
+    fireEvent.click(screen.getByRole('button', { name: /Back to Technology tree/ }));
+    expect(window.location.search).toContain('card=tech-tree');
+    expect(screen.getByRole('heading', { level: 2, name: 'Technology tree' })).toBeInTheDocument();
+    // Navigate into the anti-tank rifles counter-innovation directly from the graph
+    fireEvent.click(
+      within(screen.getByRole('list', { name: 'Innovation stages' })).getByRole('button', {
+        name: /^Anti-tank rifles and defence/,
+      }),
+    );
+    expect(window.location.search).toContain('card=1914:tech-anti-tank-rifles');
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Anti-tank rifles and defence/ }),
+    ).toBeInTheDocument();
+  }, 15000);
+
   it('opens a person profile from the cast strip and toggles back to the narrative', async () => {
     render(<App />);
     const strip = screen.getByRole('navigation', { name: 'Cast' });

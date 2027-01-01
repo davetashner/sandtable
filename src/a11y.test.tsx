@@ -131,6 +131,14 @@ describe('accessibility (axe-core)', () => {
     expect(report(await violationsOf(work.container)), 'one work').toBe('');
   }, 30000);
 
+  it('finds nothing in the technology tree card', async () => {
+    window.history.replaceState(null, '', '/?t=1914-08-24T12:00:00Z&card=tech-tree');
+    const { container } = render(<App />);
+    await screen.findByRole('region', { name: /^Map/ }, { timeout: 8000 });
+    await screen.findByRole('heading', { level: 2, name: 'Technology tree' });
+    expect(report(await violationsOf(container)), 'the technology tree').toBe('');
+  }, 30000);
+
   /**
    * A contested point (ADR 0017) is the card with the most structure per
    * pixel: an ordered list of positions, each with its own heading and its own

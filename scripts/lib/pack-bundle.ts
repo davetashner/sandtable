@@ -259,7 +259,41 @@ export function buildContentBundle(root: string, id = SEED_PACK_ID): ContentBund
   // The era half first, then the registries narrowed against it: what is
   // scanned for references is exactly what the bundle ships.
   const era = { id, pack: readJson(join(dir, PACK_FILE)), collections, beats, diagrams };
-  return { ...era, shared: sharedFor(registries, era) };
+  const narrowed = sharedFor(registries, era);
+  return {
+    ...era,
+    collections: stripCollectionAuthorNotes(collections),
+    shared: { ...narrowed, places: stripAuthorNotes(narrowed.places) },
+  };
+}
+
+/**
+ * Omit internal authoring `notes` on routes, tracks and places before emitting
+ * the wire bundle (ADR 0018). The browser never displays them — `Source.notes`
+ * is the one `notes` field the bibliography renders and stays intact.
+ */
+function stripAuthorNotes(items: unknown): unknown {
+  if (!Array.isArray(items)) return items;
+  return items.map((item) => {
+    if (!item || typeof item !== 'object' || !('notes' in item)) return item;
+    const copy = { ...(item as Record<string, unknown>) };
+    delete copy['notes'];
+    return copy;
+  });
+}
+
+function stripCollectionAuthorNotes(collections: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...collections };
+  if ('routes.json' in out) out['routes.json'] = stripAuthorNotes(out['routes.json']);
+  if ('tracks.json' in out) out['tracks.json'] = stripAuthorNotes(out['tracks.json']);
+  if (Array.isArray(out['battles.json'])) {
+    out['battles.json'] = out['battles.json'].map((battle) => {
+      if (!battle || typeof battle !== 'object' || !('routes' in battle)) return battle;
+      const b = battle as Record<string, unknown>;
+      return { ...b, routes: stripAuthorNotes(b['routes']) };
+    });
+  }
+  return out;
 }
 
 /**
