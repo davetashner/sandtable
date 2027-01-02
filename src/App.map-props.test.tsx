@@ -34,6 +34,54 @@ it('hands the map the pack’s annotations, and which zoom-in is open', async ()
   expect(received.mock.lastCall![0].focusId).toBe('1914:liege');
 });
 
+it('scopes geolocated media passed to the map to the active era and battle zoom-in (sand-4ft.8)', async () => {
+  const MONS_ID = 'media:scene/1914-mons-royal-fusiliers/royal-fusiliers-mons-colorized';
+  const PARIS_AUTOS_ID =
+    'media:scene/1914-paris-requisition-autos/requisition-des-autos-1914-08-05';
+
+  // Campaign view: only 1914-linked geolocated photographs, all published
+  window.history.replaceState(null, '', '/?t=1914-09-01T00:00:00Z');
+  received.mockClear();
+  const first = render(<App />);
+  await waitFor(() => expect(received).toHaveBeenCalled(), { timeout: 8000 });
+  const campaignGeo = (received.mock.lastCall![0].media ?? []).filter((e) => e.cameraLocation);
+  expect(campaignGeo.map((e) => e.id)).toEqual([MONS_ID, PARIS_AUTOS_ID]);
+  expect(campaignGeo.every((e) => e.cameraBasis === 'estimated' && e.present)).toBe(true);
+  first.unmount();
+
+  // Battle zoom-in (Liège): neither Mons nor Paris mobilization leaks into Liège
+  window.history.replaceState(null, '', '/?t=1914-08-08T00:00:00Z&focus=1914:liege');
+  received.mockClear();
+  const second = render(<App />);
+  await waitFor(() => expect(received).toHaveBeenCalled(), { timeout: 8000 });
+  const liegeGeo = (received.mock.lastCall![0].media ?? [])
+    .filter((e) => e.cameraLocation)
+    .map((e) => e.id);
+  expect(liegeGeo).toEqual([]);
+  second.unmount();
+
+  // Battle zoom-in (Marne): neither Mons nor early-August Paris mobilization leaks into Marne
+  window.history.replaceState(null, '', '/?t=1914-09-06T00:00:00Z&focus=1914:marne');
+  received.mockClear();
+  const third = render(<App />);
+  await waitFor(() => expect(received).toHaveBeenCalled(), { timeout: 8000 });
+  const marneGeo = (received.mock.lastCall![0].media ?? [])
+    .filter((e) => e.cameraLocation)
+    .map((e) => e.id);
+  expect(marneGeo).toEqual([]);
+  third.unmount();
+
+  // Battle zoom-in (Frontiers in the north): Mons Grand-Place sightline pin appears
+  window.history.replaceState(null, '', '/?t=1914-08-23T00:00:00Z&focus=1914:frontiers-north');
+  received.mockClear();
+  render(<App />);
+  await waitFor(() => expect(received).toHaveBeenCalled(), { timeout: 8000 });
+  const frontiersGeo = (received.mock.lastCall![0].media ?? [])
+    .filter((e) => e.cameraLocation)
+    .map((e) => e.id);
+  expect(frontiersGeo).toEqual([MONS_ID]);
+});
+
 it('draws the railhead tether as long as it says', () => {
   const tether = seed.pack.annotations!.find((a) => a.kind === 'tether')!;
   expect(tether.label).toContain('120 km');

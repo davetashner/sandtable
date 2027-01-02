@@ -2572,6 +2572,117 @@ describe('validateContent', () => {
       expect(messages(validateContent(raw))).toEqual([]);
     });
 
+    it('requires cameraBasis, frameChecked review, and notes for estimates, and refuses orphan camera fields (sand-4ft.8)', () => {
+      const raw = point([charge, defence]);
+      const checkedReview = {
+        confidence: 'high',
+        review: {
+          reviewedOn: '2026-12-30',
+          frameChecked: true,
+          checks: {
+            caption: 'high',
+            date: 'high',
+            identification: 'high',
+            provenance: 'high',
+            colorization: 'not_applicable',
+          },
+        },
+      };
+      const baseMedia = {
+        id: 'media:scene/mons/photo',
+        file: 'photo.jpg',
+        width: 1200,
+        height: 800,
+        colorized: false,
+        original: { licence: 'public domain', archive_url: 'https://example.org/item' },
+        content_policy: 'ok',
+        caption: 'Grand-Place, Mons.',
+        credit: 'Archive; public domain.',
+      };
+      // Verified camera viewpoint with frameChecked review and bearing is accepted
+      raw.shared.media.push({
+        path: 'shared/media/scenes/mons/media.json',
+        data: {
+          ...baseMedia,
+          ...checkedReview,
+          cameraLocation: [3.9522, 50.4541],
+          cameraBearing: 325,
+          cameraBasis: 'verified',
+        },
+      });
+      expect(messages(validateContent(raw))).toEqual([]);
+
+      // cameraLocation without review.frameChecked is refused
+      raw.shared.media[raw.shared.media.length - 1] = {
+        path: 'shared/media/scenes/mons/media.json',
+        data: {
+          ...baseMedia,
+          cameraLocation: [3.9522, 50.4541],
+          cameraBearing: 325,
+          cameraBasis: 'verified',
+        },
+      };
+      expect(messages(validateContent(raw))).toContainEqual(
+        expect.stringMatching(/cameraLocation requires review\.frameChecked: true/),
+      );
+
+      // Estimated camera viewpoint requires derivation notes
+      raw.shared.media[raw.shared.media.length - 1] = {
+        path: 'shared/media/scenes/mons/media.json',
+        data: {
+          ...baseMedia,
+          ...checkedReview,
+          cameraLocation: [3.9522, 50.4541],
+          cameraBearing: 5,
+          cameraBasis: 'estimated',
+        },
+      };
+      expect(messages(validateContent(raw))).toContainEqual(
+        expect.stringMatching(/estimated cameraBasis requires notes/),
+      );
+
+      // Estimated camera viewpoint with frameChecked review and notes is accepted
+      raw.shared.media[raw.shared.media.length - 1] = {
+        path: 'shared/media/scenes/mons/media.json',
+        data: {
+          ...baseMedia,
+          ...checkedReview,
+          cameraLocation: [3.9522, 50.4541],
+          cameraBearing: 5,
+          cameraBasis: 'estimated',
+          notes: 'Estimated from visible Hôtel de Ville arcade in Grand-Place.',
+        },
+      };
+      expect(messages(validateContent(raw))).toEqual([]);
+
+      // cameraLocation without cameraBasis is refused
+      raw.shared.media[raw.shared.media.length - 1] = {
+        path: 'shared/media/scenes/mons/media.json',
+        data: { ...baseMedia, ...checkedReview, cameraLocation: [3.9522, 50.4541] },
+      };
+      expect(messages(validateContent(raw))).toContainEqual(
+        expect.stringMatching(/cameraLocation requires cameraBasis/),
+      );
+
+      // cameraBearing without cameraLocation is refused
+      raw.shared.media[raw.shared.media.length - 1] = {
+        path: 'shared/media/scenes/mons/media.json',
+        data: { ...baseMedia, ...checkedReview, cameraBearing: 325 },
+      };
+      expect(messages(validateContent(raw))).toContainEqual(
+        expect.stringMatching(/cameraBearing requires cameraLocation/),
+      );
+
+      // cameraBasis without cameraLocation is refused
+      raw.shared.media[raw.shared.media.length - 1] = {
+        path: 'shared/media/scenes/mons/media.json',
+        data: { ...baseMedia, ...checkedReview, cameraBasis: 'verified' },
+      };
+      expect(messages(validateContent(raw))).toContainEqual(
+        expect.stringMatching(/cameraBasis requires cameraLocation/),
+      );
+    });
+
     it('lets any entity point at one through links.historiography, and refuses a dangling one', () => {
       const raw = point([charge, defence]);
       const events = raw.packs[0]!.collections['events.json']!.data as Record<string, unknown>[];

@@ -37,7 +37,15 @@ export interface MediaIndexEntry {
    * (ADR 0012); colour is the only difference between these and `variants`.
    */
   unaltered?: MediaVariant[];
+  /** Relative path to `original.file` (`<dir>/<original.file>`) when `unaltered` was built. */
+  unalteredSrc?: string;
   focalPoint?: { x: number; y: number };
+  /** Where the photographer stood, [lng, lat] in WGS 84. */
+  cameraLocation?: [number, number];
+  /** Direction the camera faced, degrees clockwise from true north (0–360). */
+  cameraBearing?: number;
+  /** Whether the camera viewpoint is archive-documented (verified) or landmark-inferred (estimated). */
+  cameraBasis?: 'verified' | 'estimated';
   person?: string;
   /** Everyone the manifest identifies, for a photograph of more than one. */
   people?: string[];

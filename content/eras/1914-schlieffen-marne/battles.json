@@ -4364,7 +4364,8 @@
         "place:landrecies",
         "place:maubeuge",
         "place:saint-quentin"
-      ]
+      ],
+      "media": ["media:scene/1914-mons-royal-fusiliers/royal-fusiliers-mons-colorized"]
     },
     "sources": [
       {

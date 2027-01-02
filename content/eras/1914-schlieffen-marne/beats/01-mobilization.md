@@ -14,6 +14,7 @@ links:
   tech: ['1914:tech-railways-mobilization']
   events: ['1914:event-invasion-of-belgium']
   people: ['person:albert-i-of-belgium', 'person:moltke-helmuth-von-younger']
+  media: ['media:scene/1914-paris-requisition-autos/requisition-des-autos-1914-08-05']
 sources:
   - source: source:herwig-2009
     note: the deployment and the first days

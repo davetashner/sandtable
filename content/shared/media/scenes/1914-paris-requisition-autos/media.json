@@ -29,6 +29,9 @@
     "x": 0.5,
     "y": 0.5
   },
+  "cameraLocation": [2.3119, 48.8606],
+  "cameraBearing": 170,
+  "cameraBasis": "estimated",
   "confidence": "high",
   "review": {
     "reviewedOn": "2026-12-30",
@@ -42,5 +45,5 @@
     },
     "notes": "Frame verified and archive reference traced: Commons wikitext supplies Gallica ARK btv1b6931137c and negative top margin reads 'ROL 41698 - K153860'; rows of requisitioned motor cars before the Invalides, 5 August 1914."
   },
-  "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The best-attested period photograph found for the motor-transport card: it is the requisition itself, five weeks before the Marne, not a re-captioned museum exhibit. The Commons record gives no Rol reference number — trace the Gallica ark before this goes to print (sand-y0u.7)."
+  "notes": "Verified 2026-08-24 against the Commons file record via the MediaWiki API. The best-attested period photograph found for the motor-transport card: it is the requisition itself, five weeks before the Marne, not a re-captioned museum exhibit. The Commons record gives no Rol reference number — trace the Gallica ark before this goes to print (sand-y0u.7). Archive caption (BnF Agence Rol 41698 / Gallica btv1b6931137c) establishes the Esplanade des Invalides, Paris; exact camera coordinates and bearing are not recorded in the archive and are estimated from visible landmarks in the frame, placing the elevated viewpoint along the north-west edge of the Esplanade (48.8606° N, 2.3119° E, beside the western tree line at frame right) looking south-southeast (about 170°) across the parked vehicles toward the north facade of the Hôtel des Invalides (48.8576° N, 2.3126° E) and the Dôme des Invalides (48.8549° N, 2.3125° E) offset slightly right of the central pavilion."
 }
