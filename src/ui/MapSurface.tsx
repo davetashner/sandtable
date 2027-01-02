@@ -177,6 +177,10 @@ export interface MapSurfaceProps extends ChoreographyInput {
       })
     | undefined;
   onSelectTally?: ((tallyId: string) => void) | undefined;
+  /** Bottom pixels covered by the phone sheet; pads camera framing above it (sand-vys.19). */
+  bottomPadding?: number | undefined;
+  /** Animate bottom-padding shifts (true on detent changes, false on resize/unmount). */
+  animatePadding?: boolean | undefined;
 }
 
 /** Something to look at: a camera an author chose, or a box to fit. */
@@ -241,6 +245,8 @@ export function MapSurface({
   following,
   onFollow,
   locate,
+  bottomPadding,
+  animatePadding,
 }: MapSurfaceProps) {
   const spoken = useMapChoreography({ narration, mapCues, following, onFollow, onUserMove });
   // The reader's own pointing, or the card they have open, comes before the voice's.
@@ -491,6 +497,8 @@ export function MapSurface({
       label={`Map — ${label.date}`}
       styleFor={styleFor}
       layers={layers}
+      bottomPadding={bottomPadding}
+      animatePadding={animatePadding}
       onUserMove={spoken.onUserMove}
       onReady={(h) => {
         handle.current = h;
@@ -763,8 +771,11 @@ function useScreenProjection(
     [handle, projection],
   );
   const viewSize = useCallback<ViewSize>(() => {
-    const el = handle.current?.getMap()?.getContainer?.();
-    return el?.clientWidth ? { width: el.clientWidth, height: el.clientHeight } : undefined;
+    const map = handle.current?.getMap();
+    const el = map?.getContainer?.();
+    if (!el?.clientWidth) return undefined;
+    const bottom = map?.getPadding?.()?.bottom ?? 0;
+    return { width: el.clientWidth, height: Math.max(0, el.clientHeight - bottom) };
   }, [handle]);
   const follow = useCallback((h: MapHandle) => {
     const map = h.getMap();

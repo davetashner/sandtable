@@ -1,3 +1,4 @@
+import { useEffect, useState, type ReactNode } from 'react';
 import { useClockSelector } from '../../engine/ClockContext.js';
 import { sameItems } from '../../engine/equality.js';
 import { vignettesFor } from '../../engine/human.js';
@@ -5,9 +6,10 @@ import { useActiveBeat } from '../../engine/useActiveBeat.js';
 import { usePhone } from '../../engine/useMediaQuery.js';
 import { mediaById, portraitFor } from '../../packs/media-index.js';
 import { packIndex, seed } from '../../packs/seed.js';
-import { BottomSheet } from '../../ui/BottomSheet.js';
+import { BottomSheet, type Detent, type SheetPeek } from '../../ui/BottomSheet.js';
 import { PreviousCardContext } from '../../ui/card-trail-context.js';
 import { Dossier } from '../../ui/Dossier.js';
+import { useFramingActions } from '../framing/framing-context.js';
 import { EntityScope } from '../highlight/EntityScope.js';
 import { BeatNarration } from '../narration/BeatNarration.js';
 import { useTour } from '../tour/tour-context.js';
@@ -76,17 +78,49 @@ export function DossierSurface() {
     <EntityScope contentKey={`${tour?.key}/${cardKey}/${beat?.id}`}>{dossier}</EntityScope>
   );
   return phone ? (
-    <BottomSheet
-      initial="peek"
-      peek={tour ? 'tall' : 'title'}
-      raiseFor={cardKey}
-      contentKey={contentKey}
-    >
+    <PhoneSheet peek={tour ? 'tall' : 'title'} raiseFor={cardKey} contentKey={contentKey}>
       {scoped}
-    </BottomSheet>
+    </PhoneSheet>
   ) : (
     <div className="surface surface--dossier" data-card={card || tour ? '' : undefined}>
       {scoped}
     </div>
+  );
+}
+
+/**
+ * Mounts the phone bottom sheet and reports its detent to `FramingProvider` so
+ * the map pads its camera above the covered bottom strip (sand-vys.19).
+ */
+function PhoneSheet({
+  peek,
+  raiseFor,
+  contentKey,
+  children,
+}: {
+  peek: SheetPeek;
+  raiseFor: string | undefined;
+  contentKey: string | undefined;
+  children: ReactNode;
+}) {
+  const [detent, setDetent] = useState<Detent>('peek');
+  const { setSheet } = useFramingActions();
+
+  useEffect(() => {
+    setSheet({ detent, peek });
+  }, [detent, peek, setSheet]);
+
+  useEffect(() => () => setSheet(undefined), [setSheet]);
+
+  return (
+    <BottomSheet
+      initial="peek"
+      peek={peek}
+      raiseFor={raiseFor}
+      contentKey={contentKey}
+      onDetent={setDetent}
+    >
+      {children}
+    </BottomSheet>
   );
 }

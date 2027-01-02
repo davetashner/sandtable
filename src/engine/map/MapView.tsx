@@ -13,6 +13,7 @@ import {
   ScaleControl,
   setWorkerUrl,
   type LngLatBoundsLike,
+  type PaddingOptions,
   type StyleSpecification,
 } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -25,6 +26,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { Protocol } from 'pmtiles';
 import {
+  useCallback,
   useEffect,
   useImperativeHandle,
   useLayoutEffect,
@@ -34,7 +36,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
-import { easeInOut, MOTION, motionDuration } from '../../styles/motion.js';
+import { easeInOut, easeOut, MOTION, motionDuration } from '../../styles/motion.js';
 import type { BBox, Camera, MapProjection } from '../../packs/schema/index.js';
 import { unwrapEast } from '../geo.js';
 import {
@@ -156,6 +158,14 @@ export interface MapViewProps {
   /** Build the style (tests inject a stub). */
   styleFor?: (theme: MapTheme, tilesUrl?: string) => StyleSpecification;
   /**
+   * Pixels at the bottom of the canvas covered by an overlapping control —
+   * on phones, the bottom sheet (`sand-vys.19`). Shifts MapLibre's camera
+   * centre and bounds framing into the uncovered upper region.
+   */
+  bottomPadding?: number | undefined;
+  /** Animate bottom-padding shifts (default true; false snaps on viewport resize). */
+  animatePadding?: boolean | undefined;
+  /**
    * Rendered inside the map's region, over the canvas. The map surface's
    * keyboard roster is the only thing here (sand-pmz.11); it belongs inside
    * the region so a screen reader meets it as part of the map, and inside the
@@ -166,6 +176,28 @@ export interface MapViewProps {
 
 /** An identity of its own, so a map with no layers does not see new ones every render. */
 const NO_LAYERS: readonly PackLayer[] = [];
+
+const edgePadding = (bottom: number): PaddingOptions => ({ top: 0, right: 0, bottom, left: 0 });
+
+const paddingMatches = (actual: PaddingOptions | undefined, desiredBottom: number) =>
+  actual !== undefined &&
+  Math.abs((actual.bottom ?? 0) - desiredBottom) < 0.5 &&
+  Math.abs(actual.top ?? 0) < 0.5 &&
+  Math.abs(actual.right ?? 0) < 0.5 &&
+  Math.abs(actual.left ?? 0) < 0.5;
+
+const hasActiveTouches = (e: Event | undefined) =>
+  e !== undefined &&
+  'touches' in e &&
+  ((e as { touches?: { length: number } }).touches?.length ?? 0) > 0;
+
+type PendingCamera =
+  | { kind: 'flyTo'; target: CameraTarget }
+  | {
+      kind: 'fitRegion';
+      region: BBox;
+      opts: { padding?: number; duration?: number; maxZoom?: number; pitch?: number };
+    };
 
 export function MapView({
   camera,
@@ -186,6 +218,8 @@ export function MapView({
   ref,
   label = 'Map',
   styleFor,
+  bottomPadding,
+  animatePadding = true,
   children,
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -225,38 +259,87 @@ export function MapView({
 
   // The map is mounted once and outlives any one render, so its listener reads
   // the callback of the moment from here.
+  const bottomInset = Math.max(0, Math.round(bottomPadding ?? 0));
   const userMoveRef = useRef(onUserMove);
   const layersRef = useRef(layers);
   const terrainAvailableRef = useRef(onTerrainAvailable);
+  const paddingRef = useRef(bottomInset);
+  const animatePaddingRef = useRef(animatePadding);
+  const appliedPaddingRef = useRef(0);
+  const inFlightRef = useRef<PendingCamera | null>(null);
+  const navGenRef = useRef(0);
+  const suppressReconcileRef = useRef(false);
+  const pointerDownRef = useRef(false);
   useLayoutEffect(() => {
     userMoveRef.current = onUserMove;
     layersRef.current = layers;
     terrainAvailableRef.current = onTerrainAvailable;
-  }, [onUserMove, layers, onTerrainAvailable]);
+    paddingRef.current = bottomInset;
+    animatePaddingRef.current = animatePadding;
+  }, [onUserMove, layers, onTerrainAvailable, bottomInset, animatePadding]);
+
+  const runCameraCall = useCallback((fn: () => void) => {
+    suppressReconcileRef.current = true;
+    try {
+      fn();
+    } finally {
+      suppressReconcileRef.current = false;
+    }
+  }, []);
+
+  const applyPaddingOnly = useCallback(
+    (map: MapLibreMap, bottom: number) => {
+      appliedPaddingRef.current = bottom;
+      const pad = edgePadding(bottom);
+      const duration = animatePaddingRef.current ? motionDuration(MOTION.duration.base) : 0;
+      runCameraCall(() => {
+        if (duration === 0) map.jumpTo({ padding: pad });
+        else map.easeTo({ padding: pad, duration, easing: easeOut, essential: true });
+      });
+    },
+    [runCameraCall],
+  );
 
   const handle = useMemo<MapHandle>(() => {
     return {
       flyTo(t) {
         const map = mapRef.current;
         if (!map) return;
+        const gen = ++navGenRef.current;
+        inFlightRef.current = null;
+        const bottom = paddingRef.current;
+        const currentBottom = map.getPadding?.()?.bottom ?? appliedPaddingRef.current;
+        const includePadding = bottom > 0 || currentBottom > 0;
         const opts = {
           ...(t.center ? { center: t.center } : {}),
           ...(t.zoom !== undefined ? { zoom: t.zoom } : {}),
           ...(t.bearing !== undefined ? { bearing: t.bearing } : {}),
           ...(t.pitch !== undefined ? { pitch: t.pitch } : {}),
+          ...(includePadding ? { padding: edgePadding(bottom) } : {}),
           essential: true,
         };
+        appliedPaddingRef.current = bottom;
         // A pitch-only change stays where it is, so it eases on the same curve
         // rather than taking the zoom arc a flight would.
         const pitchOnly = t.center === undefined && t.zoom === undefined;
         const duration = motionDuration(t.duration ?? MOTION.duration.camera);
-        if (duration === 0) map.jumpTo(opts);
-        else if (pitchOnly) map.easeTo({ ...opts, duration, easing: easeInOut });
-        else map.flyTo({ ...opts, duration, curve: MOTION.cameraCurve, easing: easeInOut });
+        runCameraCall(() => {
+          if (duration === 0) map.jumpTo(opts);
+          else if (pitchOnly) map.easeTo({ ...opts, duration, easing: easeInOut });
+          else map.flyTo({ ...opts, duration, curve: MOTION.cameraCurve, easing: easeInOut });
+        });
+        if (duration > 0) {
+          inFlightRef.current = { kind: 'flyTo', target: t };
+          map.once('moveend', () => {
+            if (navGenRef.current === gen) inFlightRef.current = null;
+          });
+        }
       },
       fitRegion(region, o = {}) {
         const map = mapRef.current;
         if (!map) return;
+        const gen = ++navGenRef.current;
+        inFlightRef.current = null;
         // A region may cross the antimeridian, and then its west edge is the
         // larger number (`sand-lry.22`). Unwrapping the east edge past +180
         // makes the box an ordinary interval, which is the form that fits the
@@ -269,19 +352,33 @@ export function MapView({
           [region[0], region[1]],
           [unwrapEast(region), region[3]],
         ];
+        const bottom = paddingRef.current;
+        const currentBottom = map.getPadding?.()?.bottom ?? appliedPaddingRef.current;
         const duration = motionDuration(o.duration ?? MOTION.duration.camera);
-        map.fitBounds(bounds, {
-          padding: o.padding ?? 40,
-          duration,
-          ...(duration > 0 ? { curve: MOTION.cameraCurve, easing: easeInOut } : {}),
-          maxZoom: o.maxZoom ?? 12,
-          ...(o.pitch !== undefined ? { pitch: o.pitch } : {}),
-          essential: true,
+        runCameraCall(() => {
+          if ((bottom > 0 || currentBottom > 0) && currentBottom !== bottom) {
+            map.setPadding?.(edgePadding(bottom));
+          }
+          appliedPaddingRef.current = bottom;
+          map.fitBounds(bounds, {
+            padding: o.padding ?? 40,
+            duration,
+            ...(duration > 0 ? { curve: MOTION.cameraCurve, easing: easeInOut } : {}),
+            maxZoom: o.maxZoom ?? 12,
+            ...(o.pitch !== undefined ? { pitch: o.pitch } : {}),
+            essential: true,
+          });
         });
+        if (duration > 0) {
+          inFlightRef.current = { kind: 'fitRegion', region, opts: o };
+          map.once('moveend', () => {
+            if (navGenRef.current === gen) inFlightRef.current = null;
+          });
+        }
       },
       getMap: () => mapRef.current,
     };
-  }, []);
+  }, [runCameraCall]);
   useImperativeHandle(ref, () => handle, [handle]);
 
   // Mount the map once.
@@ -318,17 +415,74 @@ export function MapView({
     // thing under the keyboard is and which keys drive it (sand-pmz.4).
     map.getCanvas().setAttribute('aria-label', CANVAS_LABEL);
     map.addControl(new ScaleControl({ maxWidth: 120, unit: 'metric' }), 'bottom-left');
+    const initialBottom = paddingRef.current;
+    if (initialBottom > 0) {
+      map.setPadding?.(edgePadding(initialBottom));
+      appliedPaddingRef.current = initialBottom;
+    }
     mapRef.current = map;
     if (typeof window !== 'undefined' && window.__sandtableProbe === true) {
       window.__sandtableMapInstance = map;
     }
+    // MapLibre interpolates padding during flyTo and easeTo. If a drag, wheel,
+    // or tap interrupts either animation mid-flight, the camera can retain
+    // intermediate padding after the movement settles (`sand-vys.19`). Deferring
+    // reconciliation by a microtask lets MapLibre finish starting any follow-on
+    // gesture or inertia before checking `isMoving()`, so we restore the inset
+    // without killing active handlers, replaying a cancelled flight, or
+    // overriding the reader's center and zoom.
+    let reconcileQueued = false;
+    const reconcilePadding = () => {
+      reconcileQueued = false;
+      if (mapRef.current !== map) return;
+      if (suppressReconcileRef.current || pointerDownRef.current) return;
+      if (typeof map.isMoving === 'function' && map.isMoving()) return;
+      if (typeof map.getPadding !== 'function') return;
+      const desired = paddingRef.current;
+      if (paddingMatches(map.getPadding(), desired)) return;
+      applyPaddingOnly(map, desired);
+    };
+    const scheduleReconcile = () => {
+      if (reconcileQueued || suppressReconcileRef.current) return;
+      reconcileQueued = true;
+      queueMicrotask(reconcilePadding);
+    };
+    const onPointerDown = () => {
+      pointerDownRef.current = true;
+    };
+    const onPointerRelease = (e?: Event | { originalEvent?: Event }) => {
+      const domEvent = e && 'originalEvent' in e ? e.originalEvent : (e as Event | undefined);
+      if (hasActiveTouches(domEvent)) return;
+      pointerDownRef.current = false;
+      scheduleReconcile();
+    };
+    map.on('mousedown', onPointerDown);
+    map.on('touchstart', onPointerDown);
+    map.on('mouseup', onPointerRelease);
+    map.on('touchend', onPointerRelease);
+    map.on('touchcancel', onPointerRelease);
+    map.on('moveend', scheduleReconcile);
+    if (typeof window !== 'undefined') {
+      window.addEventListener('mouseup', onPointerRelease, true);
+      window.addEventListener('touchend', onPointerRelease, true);
+      window.addEventListener('touchcancel', onPointerRelease, true);
+      window.addEventListener('blur', onPointerRelease);
+    }
     // MapLibre puts the event that caused a move on `movestart`, and a move the
     // app asked for has none.
     map.on('movestart', (e) => {
-      if ((e as { originalEvent?: unknown }).originalEvent) userMoveRef.current?.();
+      if ((e as { originalEvent?: unknown }).originalEvent) {
+        ++navGenRef.current;
+        inFlightRef.current = null;
+        userMoveRef.current?.();
+      }
     });
     // Except a wheel's, whose `movestart` comes a frame later and without it.
-    map.on('wheel', () => userMoveRef.current?.());
+    map.on('wheel', () => {
+      ++navGenRef.current;
+      inFlightRef.current = null;
+      userMoveRef.current?.();
+    });
     // What a click on a token, a portrait or a strength marker opens. MapLibre
     // hands over what is under the pointer, topmost first.
     map.on('click', SELECTABLE_LAYERS, (e) => {
@@ -389,6 +543,15 @@ export function MapView({
     return () => {
       mapRef.current = null;
       styleUp.current = false;
+      inFlightRef.current = null;
+      appliedPaddingRef.current = 0;
+      pointerDownRef.current = false;
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('mouseup', onPointerRelease, true);
+        window.removeEventListener('touchend', onPointerRelease, true);
+        window.removeEventListener('touchcancel', onPointerRelease, true);
+        window.removeEventListener('blur', onPointerRelease);
+      }
       fadeRef.current?.stop();
       fadeRef.current = null;
       if (typeof window !== 'undefined' && window.__sandtableMapInstance === map) {
@@ -399,6 +562,28 @@ export function MapView({
     // Mount once; camera/theme/borders changes are handled by the effects below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Shift MapLibre's camera padding when the phone bottom sheet raises or
+  // lowers (`sand-vys.19`). If a camera flight is already in progress (e.g. a
+  // tour step opening a card and flying in adjacent renders), re-issue it with
+  // the new padding rather than aborting it mid-air via `easeTo`.
+  const prevBottomInsetRef = useRef(bottomInset);
+  useEffect(() => {
+    const prev = prevBottomInsetRef.current;
+    prevBottomInsetRef.current = bottomInset;
+    if (prev === bottomInset) return;
+    const map = mapRef.current;
+    if (!map) return;
+
+    const active = inFlightRef.current;
+    if (active && typeof map.isMoving === 'function' && map.isMoving()) {
+      if (active.kind === 'flyTo') handle.flyTo(active.target);
+      else handle.fitRegion(active.region, active.opts);
+      return;
+    }
+
+    applyPaddingOnly(map, bottomInset);
+  }, [bottomInset, handle, applyPaddingOnly]);
 
   // Theme switch → new style, and `style.load` puts everything back on it.
   const firstStyle = useRef(true);

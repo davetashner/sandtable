@@ -1,4 +1,13 @@
-import { Suspense, lazy, useContext, useMemo } from 'react';
+import {
+  Suspense,
+  lazy,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from 'react';
 import { useViewStateControls } from '../../engine/ClockContext.js';
 import { movementSourceFor } from '../../engine/focus.js';
 import type { PortraitSource } from '../../engine/layers/portrait-icons.js';
@@ -7,10 +16,12 @@ import { useReducedMotion } from '../../engine/useMediaQuery.js';
 import { largestSrc, portraitFor } from '../../packs/media-index.js';
 import type { Tally } from '../../packs/schema/index.js';
 import { packIndex, seed } from '../../packs/seed.js';
+import type { SheetState } from '../../ui/BottomSheet.js';
 import { useOpening } from '../opening/opening-context.js';
 import { useTour } from '../tour/tour-context.js';
 import { FollowStory } from '../framing/FollowStory.js';
 import { useFraming, useFramingActions } from '../framing/framing-context.js';
+import { sheetBottomPadding } from '../framing/sheet-padding.js';
 import { entityOnMap, useHighlightedEntity } from '../highlight/useHighlightedEntity.js';
 import { RANGE, useBranch, useFocus } from '../view/view.js';
 import { CommandersCtx } from './commanders-context.js';
@@ -93,12 +104,16 @@ export function MapSection() {
   // Inside a zoom-in with its own routes the map animates those (sand-1l0.10).
   const movement = useMemo(() => movementSourceFor(focus, MOVEMENT_SOURCE), [focus]);
   const commanders = useContext(CommandersCtx);
-  const { frame, following } = useFraming();
+  const { frame, following, sheet } = useFraming();
   const { release, follow } = useFramingActions();
   const highlighted = useHighlightedEntity();
   const beat = useActiveBeat(seed.beats, branch.id, focus?.id, packIndex.spans.beats);
+  const sectionRef = useRef<HTMLElement>(null);
+  const recheckKey = `${pos?.key ?? ''}|${focus?.id ?? ''}|${frame?.key ?? ''}`;
+  const { bottomPadding, animatePadding } = useSheetBottomPadding(sectionRef, sheet, recheckKey);
   return (
     <section
+      ref={sectionRef}
       id="map"
       className="surface surface--map"
       data-hypothetical={hypothetical || undefined}
@@ -152,8 +167,77 @@ export function MapSection() {
           onFollow={follow}
           locate={entityOnMap}
           onSelectTally={setCard}
+          bottomPadding={bottomPadding}
+          animatePadding={animatePadding}
         />
       </Suspense>
     </section>
   );
+}
+
+/**
+ * Measure how much of the map's lower edge the phone bottom sheet covers at its
+ * target detent (sand-vys.19). Re-checks when the detent changes, on resize or
+ * scroll, and on navigation steps that may change the header height above the
+ * map.
+ */
+function useSheetBottomPadding(
+  ref: RefObject<HTMLElement | null>,
+  sheet: SheetState | undefined,
+  recheckKey: string,
+): { bottomPadding: number; animatePadding: boolean } {
+  const [padding, setPadding] = useState({ bottomPadding: 0, animatePadding: false });
+  const prevSheet = useRef<SheetState | undefined>(undefined);
+
+  useLayoutEffect(() => {
+    const prev = prevSheet.current;
+    prevSheet.current = sheet;
+    const sheetChanged = prev?.detent !== sheet?.detent || prev?.peek !== sheet?.peek;
+    // Animate only when a mounted sheet shifts detent/peek; snap when crossing
+    // the phone breakpoint, resizing, or scrolling the viewport.
+    const animateDetent = Boolean(prev && sheet && sheetChanged);
+
+    const measure = (animate: boolean) => {
+      const el = ref.current;
+      const next =
+        sheet && el
+          ? sheetBottomPadding({
+              sheet,
+              mapRect: el.getBoundingClientRect(),
+              viewportHeight: window.innerHeight,
+            })
+          : 0;
+      setPadding((cur) =>
+        cur.bottomPadding === next ? cur : { bottomPadding: next, animatePadding: animate },
+      );
+    };
+
+    measure(animateDetent);
+    if (!sheet) return;
+
+    const el = ref.current;
+    const onLayoutChange = () => measure(false);
+    const onScroll = (e: Event) => {
+      const target = e.target;
+      if (
+        target === e.currentTarget ||
+        target === document ||
+        (target instanceof Node && el !== null && target.contains(el))
+      ) {
+        measure(false);
+      }
+    };
+    window.addEventListener('resize', onLayoutChange);
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    const ro =
+      typeof ResizeObserver === 'function' && el ? new ResizeObserver(onLayoutChange) : null;
+    ro?.observe(el!);
+    return () => {
+      window.removeEventListener('resize', onLayoutChange);
+      window.removeEventListener('scroll', onScroll, { capture: true });
+      ro?.disconnect();
+    };
+  }, [ref, sheet, recheckKey]);
+
+  return padding;
 }

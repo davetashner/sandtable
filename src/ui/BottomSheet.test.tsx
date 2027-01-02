@@ -54,24 +54,33 @@ describe('<BottomSheet> raiseFor', () => {
   const sheet = () => document.querySelector('.sheet')!;
 
   it('lifts off peek when a card opens, where the body is clipped', () => {
-    const { rerender } = render(<BottomSheet>body</BottomSheet>);
+    const onDetent = vi.fn();
+    const { rerender } = render(<BottomSheet onDetent={onDetent}>body</BottomSheet>);
     expect(sheet().getAttribute('data-detent')).toBe('peek');
-    rerender(<BottomSheet raiseFor="person:french-john">body</BottomSheet>);
+    expect(onDetent).not.toHaveBeenCalled();
+    rerender(
+      <BottomSheet raiseFor="person:french-john" onDetent={onDetent}>
+        body
+      </BottomSheet>,
+    );
     expect(sheet().getAttribute('data-detent')).toBe('half');
+    expect(onDetent).toHaveBeenCalledWith('half');
   });
 
   it('does not pull a sheet back down that is already higher', () => {
+    const onDetent = vi.fn();
     const { rerender } = render(
-      <BottomSheet initial="full" raiseFor="person:a">
+      <BottomSheet initial="full" raiseFor="person:a" onDetent={onDetent}>
         body
       </BottomSheet>,
     );
     rerender(
-      <BottomSheet initial="full" raiseFor="person:b">
+      <BottomSheet initial="full" raiseFor="person:b" onDetent={onDetent}>
         body
       </BottomSheet>,
     );
     expect(sheet().getAttribute('data-detent')).toBe('full');
+    expect(onDetent).not.toHaveBeenCalled();
   });
 
   it('leaves a reader alone who pulls the sheet down with the same card open', () => {
