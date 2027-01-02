@@ -326,6 +326,23 @@ export const Media = z.looseObject({
     .object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) })
     .strict()
     .optional(),
+  cameraLocation: LngLat.optional().describe(
+    'Where the photographer stood, [lng, lat] in WGS 84; requires cameraBasis',
+  ),
+  cameraBearing: z
+    .number()
+    .min(0)
+    .max(360)
+    .optional()
+    .describe(
+      'Direction the camera faced in degrees clockwise from true north (0–360); requires cameraLocation',
+    ),
+  cameraBasis: z
+    .enum(['verified', 'estimated'])
+    .optional()
+    .describe(
+      'Whether cameraLocation (and cameraBearing) is documented in archival/survey records (verified) or inferred from visible landmarks in the frame (estimated)',
+    ),
   confidence: Confidence.optional().describe(
     'Overall image-review confidence (high: archive record and frame verified; medium: minor caveat or partial provenance stated in caption; low: weak provenance or unconfirmed identification; contested: staging, date, or attribution disputed)',
   ),

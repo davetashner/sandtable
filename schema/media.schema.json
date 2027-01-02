@@ -139,6 +139,39 @@
       ],
       "additionalProperties": false
     },
+    "cameraLocation": {
+      "description": "Where the photographer stood, [lng, lat] in WGS 84; requires cameraBasis",
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "cameraBearing": {
+      "description": "Direction the camera faced in degrees clockwise from true north (0–360); requires cameraLocation",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 360
+    },
+    "cameraBasis": {
+      "description": "Whether cameraLocation (and cameraBearing) is documented in archival/survey records (verified) or inferred from visible landmarks in the frame (estimated)",
+      "type": "string",
+      "enum": [
+        "verified",
+        "estimated"
+      ]
+    },
     "confidence": {
       "description": "Overall image-review confidence (high: archive record and frame verified; medium: minor caveat or partial provenance stated in caption; low: weak provenance or unconfirmed identification; contested: staging, date, or attribution disputed)",
       "type": "string",

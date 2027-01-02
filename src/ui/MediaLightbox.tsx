@@ -12,7 +12,7 @@
  * tones pictures at rest; the full-size view is the reveal, so nothing here
  * is toned and no input device is asked to hover for it.
  */
-import { useCallback, useEffect, useRef, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { largestSrc, type MediaIndexEntry } from '../packs/media-index.js';
 import { MediaCredit, type MediaShowing } from './MediaCredit.js';
 import './lightbox.css';
@@ -32,6 +32,8 @@ export interface MediaLightboxProps {
    */
   showing?: MediaShowing;
   onShow?: ((which: MediaShowing) => void) | undefined;
+  /** Optional context line shown under the credit (e.g. map viewpoint provenance). */
+  note?: string | undefined;
   open: boolean;
   onClose: () => void;
 }
@@ -42,10 +44,29 @@ export function MediaLightbox({
   base = '/assets/media/',
   showing = 'colorized',
   onShow,
+  note,
   open,
   onClose,
 }: MediaLightboxProps) {
   const ref = useRef<HTMLDialogElement | null>(null);
+  const [prevOpen, setPrevOpen] = useState(open);
+  const [failedSrcs, setFailedSrcs] = useState<string[]>([]);
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (open && failedSrcs.length) setFailedSrcs([]);
+  }
+  const pair = entry.unaltered?.length ? entry.unaltered : undefined;
+  const src = largestSrc(
+    showing === 'original' && pair ? { ...entry, variants: pair } : entry,
+    base,
+  );
+  const altSrc = pair
+    ? largestSrc(showing === 'original' ? entry : { ...entry, variants: pair }, base)
+    : undefined;
+  const absent = !entry.present || failedSrcs.includes(src);
+  const canSwitch = Boolean(
+    pair && entry.present && onShow && (!absent || (altSrc && !failedSrcs.includes(altSrc))),
+  );
 
   useEffect(() => {
     const el = ref.current;
@@ -81,7 +102,6 @@ export function MediaLightbox({
   );
 
   const label = name ? `${name} — full size` : 'Image at full size';
-  const pair = entry.unaltered?.length ? entry.unaltered : undefined;
 
   return (
     <dialog ref={ref} className="lightbox" aria-label={label} onClick={onBackdrop}>
@@ -95,20 +115,28 @@ export function MediaLightbox({
         </button>
       </div>
       <div className="lightbox__inner">
-        <img
-          className="lightbox__img"
-          src={largestSrc(
-            showing === 'original' && pair ? { ...entry, variants: pair } : entry,
-            base,
-          )}
-          alt={entry.caption}
-          width={entry.width}
-          height={entry.height}
-          decoding="async"
-        />
+        {absent ? (
+          <span className="media__absent" role="img" aria-label={entry.caption}>
+            <span className="media__absent-mark" aria-hidden="true">
+              ▢
+            </span>
+            <span className="media__absent-note">Picture not in this build</span>
+          </span>
+        ) : (
+          <img
+            className="lightbox__img"
+            src={src}
+            alt={entry.caption}
+            width={entry.width}
+            height={entry.height}
+            decoding="async"
+            onError={() => setFailedSrcs((prev) => (prev.includes(src) ? prev : [...prev, src]))}
+          />
+        )}
         <figcaption className="lightbox__caption">
           {name && <span className="lightbox__subject">{name}</span>}
-          <MediaCredit entry={entry} showing={showing} {...(pair && onShow ? { onShow } : {})} />
+          <MediaCredit entry={entry} showing={showing} {...(canSwitch ? { onShow } : {})} />
+          {note && <span className="lightbox__note">{note}</span>}
         </figcaption>
       </div>
     </dialog>

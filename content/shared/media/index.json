@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-31",
+  "generatedAt": "2027-01-02",
   "base": "/assets/media/",
   "entries": [
     {
@@ -2985,7 +2985,13 @@
       "focalPoint": {
         "x": 0.45,
         "y": 0.55
-      }
+      },
+      "cameraLocation": [
+        3.9524,
+        50.4544
+      ],
+      "cameraBearing": 3,
+      "cameraBasis": "estimated"
     },
     {
       "id": "media:scene/1914-paris-affiches-mobilisation/foule-lisant-les-affiches-1914-08-02",
@@ -3237,7 +3243,13 @@
       "focalPoint": {
         "x": 0.5,
         "y": 0.5
-      }
+      },
+      "cameraLocation": [
+        2.3119,
+        48.8606
+      ],
+      "cameraBearing": 170,
+      "cameraBasis": "estimated"
     },
     {
       "id": "media:scene/1914-paris-requisition-camions/requisition-des-camions-1914-08-05",

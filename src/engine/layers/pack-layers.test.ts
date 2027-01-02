@@ -2,9 +2,12 @@ import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec';
 import { describe, expect, it, vi } from 'vitest';
 import {
   circles,
+  extrusions,
   icons,
   labels,
   lines,
+  MEDIA_PIN_MIN_ZOOM,
+  MINIATURE_MIN_ZOOM,
   packLayerId,
   PACK_LAYERS,
   recede,
@@ -70,6 +73,22 @@ describe('the pack layers', () => {
       expect(twilight.layout?.['line-join']).toBe('round');
     }
   });
+
+  it('gates sightline pins at battle zoom and 3D miniatures at close battle zoom (sand-4ft.8)', () => {
+    const sightlines = PACK_LAYERS.find((l) => l.id === 'media-sightlines');
+    const pinApprox = PACK_LAYERS.find((l) => l.id === 'media-pin-approx');
+    const pins = PACK_LAYERS.find((l) => l.id === 'media-pins');
+    const pinIcons = PACK_LAYERS.find((l) => l.id === 'media-pin-icons');
+    const miniatures = PACK_LAYERS.find((l) => l.id === 'miniature-extrusions');
+    expect(sightlines?.minzoom).toBe(MEDIA_PIN_MIN_ZOOM);
+    expect(pinApprox?.minzoom).toBe(MEDIA_PIN_MIN_ZOOM);
+    expect(pins?.minzoom).toBe(MEDIA_PIN_MIN_ZOOM);
+    expect(pinIcons?.minzoom).toBe(MEDIA_PIN_MIN_ZOOM);
+    expect(miniatures?.type).toBe('fill-extrusion');
+    expect(miniatures?.minzoom).toBe(MINIATURE_MIN_ZOOM);
+    expect(SELECTABLE_LAYERS).toContain('media-pins');
+    expect(SELECTABLE_LAYERS).not.toContain('media-pins-receded');
+  });
 });
 
 describe('features', () => {
@@ -115,6 +134,28 @@ describe('features', () => {
     expect(f!.properties).toMatchObject({ anchor: 'bottom-right', offset: [-0.5, -1] });
     expect(textAnchor({ anchor: 'middle', baseline: 'top' })).toBe('top');
     expect(textAnchor({ anchor: 'start', baseline: 'center' })).toBe('left');
+  });
+
+  it('builds 3D fill-extrusion features with height and optional base', () => {
+    const ring: [number, number][] = [
+      [5.5, 50.6],
+      [5.51, 50.6],
+      [5.51, 50.61],
+      [5.5, 50.6],
+    ];
+    const [f] = extrusions('miniature-extrusions', [{ id: 'fort-1', ring }], () => ({
+      color: RED,
+      height: 44,
+      base: 22,
+    })).features;
+    expect(f!.properties).toEqual({
+      layer: 'miniature-extrusions',
+      id: 'fort-1',
+      color: 'rgba(200, 30, 20, 1)',
+      height: 44,
+      base: 22,
+    });
+    expect(f!.geometry).toEqual({ type: 'Polygon', coordinates: [ring] });
   });
 });
 

@@ -9,8 +9,10 @@
  * cannot claim something the map is not showing. Nothing here imports
  * MapLibre; it is types and arithmetic, and it is tested as such.
  */
+import { APPROX_MARK } from '../engine/confidence.js';
 import { haversineKm } from '../engine/geo.js';
 import type { CommanderDatum } from '../engine/layers/commanders.js';
+import type { MediaPinDatum } from '../engine/layers/media-pins.js';
 import type { TokenDatum } from '../engine/layers/movement-layers.js';
 import type { MarkerDatum } from '../engine/layers/tallies.js';
 import type { Place, Side } from '../packs/schema/index.js';
@@ -57,12 +59,15 @@ export interface RosterSources {
   commanders: readonly CommanderDatum[];
   /** The positioned tally entries the clock has passed. */
   markers: readonly MarkerDatum[];
+  /** Geolocated archival photo sightline pins rendered on the map. */
+  photos?: readonly MediaPinDatum[] | undefined;
   /** The places the pack labels — the vocabulary `where` is written in. */
   places: readonly Place[];
   sides: readonly Side[];
   onSelectFormation?: ((formationId: string) => void) | undefined;
   onSelectCommander?: ((personId: string) => void) | undefined;
   onSelectTally?: ((tallyId: string) => void) | undefined;
+  onSelectMedia?: ((mediaId: string) => void) | undefined;
 }
 
 /** "sub-formation" → "Sub formation": the token's kind as a reader reads it. */
@@ -73,11 +78,13 @@ export function buildMapRoster({
   tokens,
   commanders,
   markers,
+  photos,
   places,
   sides,
   onSelectFormation,
   onSelectCommander,
   onSelectTally,
+  onSelectMedia,
 }: RosterSources): MapObject[] {
   const where = (at: [number, number]) => nearestPlaceName(places, at);
   const out: MapObject[] = [];
@@ -108,5 +115,22 @@ export function buildMapRoster({
       where: where(m.position),
       open: () => onSelectTally?.(m.tallyId),
     });
+  for (const p of photos ?? []) {
+    const detail = p.estimated
+      ? p.bearing !== undefined
+        ? `Estimated viewpoint · ${APPROX_MARK} ${Math.round(p.bearing)}°`
+        : 'Estimated viewpoint'
+      : p.bearing !== undefined
+        ? `Verified viewpoint · ${Math.round(p.bearing)}°`
+        : 'Verified viewpoint';
+    out.push({
+      id: `photo/${p.id}`,
+      kind: 'Archival photo',
+      name: p.caption.length > 72 ? `${p.caption.slice(0, 71).trimEnd()}…` : p.caption,
+      detail,
+      where: where(p.position),
+      open: () => onSelectMedia?.(p.id),
+    });
+  }
   return out;
 }

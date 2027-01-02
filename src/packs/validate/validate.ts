@@ -1705,6 +1705,24 @@ function checkMedia(ctx: Ctx, m: MediaT, path: string) {
       'low or contested confidence requires review.notes or notes explaining the caveat',
       m.id,
     );
+  if (m.cameraBearing !== undefined && !m.cameraLocation)
+    ctx.error(path, 'cameraBearing requires cameraLocation', m.id);
+  if (m.cameraLocation && !m.cameraBasis)
+    ctx.error(path, 'cameraLocation requires cameraBasis ("verified" or "estimated")', m.id);
+  if (m.cameraBasis && !m.cameraLocation)
+    ctx.error(path, 'cameraBasis requires cameraLocation', m.id);
+  if (m.cameraLocation && !m.review?.frameChecked)
+    ctx.error(
+      path,
+      'cameraLocation requires review.frameChecked: true (visually inspect the frame before placing a map pin)',
+      m.id,
+    );
+  if (m.cameraBasis === 'estimated' && !m.notes && !m.review?.notes)
+    ctx.error(
+      path,
+      'estimated cameraBasis requires notes explaining how the viewpoint was inferred',
+      m.id,
+    );
   // Provisional manifests predate the person registry: a dangling `person` is
   // still a warning until sand-y0u.2 formalizes the Media entity.
   if (m.person) ctx.ref(path, m.id, m.person, ['person'], 'person', 'warning');

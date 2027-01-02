@@ -20,6 +20,7 @@ import {
   useState,
   type RefObject,
 } from 'react';
+import { APPROX_MARK } from '../engine/confidence.js';
 import { useClock, useViewState, useViewStateControls } from '../engine/ClockContext.js';
 import {
   annotationsAt,
@@ -29,6 +30,8 @@ import {
 } from '../engine/layers/annotations.js';
 import { HISTORY_LAYER } from '../engine/layers/history.js';
 import { buildMeasureLayers } from '../engine/layers/measure.js';
+import { buildMediaPinLayers, mediaPins, type MediaPinDatum } from '../engine/layers/media-pins.js';
+import { buildMiniatureLayers } from '../engine/layers/miniatures.js';
 import { buildHighlightLayers, highlightMarks } from '../engine/layers/highlight.js';
 import {
   SOLAR_LAYER,
@@ -80,10 +83,13 @@ import { lngSpan } from '../engine/geo.js';
 import { DividersCard } from './DividersCard.js';
 import { HistoryKey } from './HistoryKey.js';
 import { MapObjects } from './MapObjects.js';
+import type { MediaShowing } from './MediaCredit.js';
+import { MediaLightbox } from './MediaLightbox.js';
 import { buildMapRoster } from './map-roster.js';
 import { DIVIDERS_KEY, useDividers } from './useDividers.js';
 import type { TokenDatum } from '../engine/layers/movement-layers.js';
 import { recede, type PackLayer } from '../engine/layers/pack-layers.js';
+import type { MediaIndexEntry } from '../packs/media-index.js';
 import type {
   BBox,
   Branch,
@@ -97,6 +103,8 @@ import type {
 } from '../packs/schema/index.js';
 
 export interface MapSurfaceProps extends ChoreographyInput {
+  /** Era directory slug (`1941-pearl-harbor`, `1914-schlieffen-marne`), for flagship miniatures. */
+  packId?: string | undefined;
   camera: Camera;
   borderYear: number;
   /** Shared front-line series to draw under the clock (`pack.frontLine`). */
@@ -129,6 +137,8 @@ export interface MapSurfaceProps extends ChoreographyInput {
   focusId?: string | undefined;
   /** Gaps, lines of attack, ranges and supply lines (`pack.annotations`, sand-4ft.4). */
   annotations?: MapAnnotation[] | undefined;
+  /** Archival photographs for geolocated sightline pins (`sand-4ft.8`). */
+  media?: readonly MediaIndexEntry[] | undefined;
   /** Cities and fortresses to label. */
   places?: Place[];
   /** Strength ledgers whose positioned entries appear as markers (sand-1l0.19). */
@@ -205,8 +215,10 @@ const NO_TALLIES: Tally[] = [];
 const NO_TRACKS: PersonTrack[] = [];
 const NO_SIDES: Side[] = [];
 const NO_ANNOTATIONS: MapAnnotation[] = [];
+const NO_MEDIA: readonly MediaIndexEntry[] = [];
 
 export function MapSurface({
+  packId,
   camera,
   borderYear,
   frontSeries,
@@ -223,6 +235,7 @@ export function MapSurface({
   focusTerrainTiles,
   focusId,
   annotations = NO_ANNOTATIONS,
+  media = NO_MEDIA,
   places = NO_PLACES,
   tallies = NO_TALLIES,
   tracks = NO_TRACKS,
@@ -376,6 +389,30 @@ export function MapSurface({
     () => drawCommanders(placed.commanders),
     [drawCommanders, placed.commanders],
   );
+  const miniatureLayers = useMemo(
+    () => buildMiniatureLayers({ packId, focusId, theme }),
+    [packId, focusId, theme],
+  );
+  const [openMediaId, setOpenMediaId] = useState<string | null>(null);
+  const [lastMedia, setLastMedia] = useState<MediaIndexEntry | undefined>(undefined);
+  const [mediaShowing, setMediaShowing] = useState<MediaShowing>('colorized');
+  const handleSelectMedia = useCallback(
+    (mediaId: string) => {
+      const found = media.find((m) => m.id === mediaId);
+      if (!found) return;
+      setLastMedia(found);
+      setMediaShowing('colorized');
+      setOpenMediaId(mediaId);
+    },
+    [media],
+  );
+  const handleCloseMedia = useCallback(() => setOpenMediaId(null), []);
+  const photos = useMemo(() => mediaPins(media), [media]);
+  const mediaPinLayers = useMemo(
+    () => buildMediaPinLayers({ entries: media, onSelect: handleSelectMedia }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- theme: see above
+    [media, handleSelectMedia, theme],
+  );
   const marks = useMemo(
     () =>
       highlightMarks({
@@ -398,20 +435,24 @@ export function MapSurface({
     () => [
       ...solarLayers,
       ...annotationLayers,
+      ...miniatureLayers,
       ...placeLayers,
       ...tallyLayers,
       ...movementLayers,
       ...commanderLayers,
+      ...mediaPinLayers,
       ...highlightLayers,
       ...measureLayers,
     ],
     [
       solarLayers,
       annotationLayers,
+      miniatureLayers,
       placeLayers,
       tallyLayers,
       movementLayers,
       commanderLayers,
+      mediaPinLayers,
       highlightLayers,
       measureLayers,
     ],
@@ -461,11 +502,13 @@ export function MapSurface({
     tokens,
     commanders,
     tallies,
+    photos,
     places,
     sides,
     onSelectFormation,
     onSelectCommander,
     onSelectTally,
+    onSelectMedia: handleSelectMedia,
   });
   useMapFraming(handle, {
     region,
@@ -479,181 +522,207 @@ export function MapSurface({
   useCameraTarget(handle, spoken.camera);
 
   return (
-    <MapView
-      ref={handle}
-      camera={camera}
-      borderYear={borderYear}
-      // The historical borders are world-scale data; a zoom-in's own region is
-      // what decides whether they are evidence for what is on screen
-      // (`sand-neh.32`).
-      focusSpanDeg={focusRegion ? lngSpan(focusRegion) : undefined}
-      tilesUrl={tilesUrl}
-      terrainTilesUrl={terrainTilesUrl}
-      terrain3d={terrain3d}
-      onTerrainAvailable={handleTerrainAvailable}
-      projection={projection}
-      frontSeries={frontSeries}
-      frontAt={now}
-      label={`Map — ${label.date}`}
-      styleFor={styleFor}
-      layers={layers}
-      bottomPadding={bottomPadding}
-      animatePadding={animatePadding}
-      onUserMove={spoken.onUserMove}
-      onReady={(h) => {
-        handle.current = h;
-        follow(h);
-        if (focusRegion) {
-          h.fitRegion(focusRegion, {
-            padding: 48,
-            maxZoom: 11,
-            duration: 0,
-            pitch: targetPitch,
-          });
-        }
-      }}
-    >
-      <MapObjects objects={objects} when={label.date} />
-      {/* A canvas says nothing to a screen reader, and these open no card. */}
-      {active.length > 0 && (
-        <div className="visually-hidden">
-          <ul aria-label="Marked on the map">
-            {active.map((a) => (
-              <li key={a.id}>{a.label}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {spoken.onResume && (
-        <button
-          type="button"
-          className="mapview__resume"
-          onClick={() => {
-            // The button is about to go, and the keyboard with it.
-            handle.current?.getMap()?.getCanvas?.().focus({ preventScroll: true });
-            spoken.onResume?.();
-          }}
-          title="The map stays where you put it. Press to let the narration move it again"
-        >
-          Resume map sync
-        </button>
-      )}
-      <div className="mapview__layer-ctrl" role="group" aria-label="Map layers">
-        <button
-          type="button"
-          className="mapview__layer-btn"
-          aria-label="Day and night shading"
-          aria-pressed={showSolar}
-          onClick={toggleSolar}
-          title={showSolar ? 'Hide day/night shading' : 'Show day/night shading'}
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.4" />
-            <path d="M8 2.5a5.5 5.5 0 0 1 0 11Z" fill="currentColor" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          className="mapview__layer-btn"
-          aria-label="Spotlight"
-          aria-pressed={spotlightOn}
-          onClick={toggleSpotlight}
-          title={
-            spotlightOn
-              ? 'Clear the spotlight and show everything alike'
-              : 'Spotlight what the story is about'
+    <>
+      <MapView
+        ref={handle}
+        camera={camera}
+        borderYear={borderYear}
+        // The historical borders are world-scale data; a zoom-in's own region is
+        // what decides whether they are evidence for what is on screen
+        // (`sand-neh.32`).
+        focusSpanDeg={focusRegion ? lngSpan(focusRegion) : undefined}
+        tilesUrl={tilesUrl}
+        terrainTilesUrl={terrainTilesUrl}
+        terrain3d={terrain3d}
+        onTerrainAvailable={handleTerrainAvailable}
+        projection={projection}
+        frontSeries={frontSeries}
+        frontAt={now}
+        label={`Map — ${label.date}`}
+        styleFor={styleFor}
+        layers={layers}
+        bottomPadding={bottomPadding}
+        animatePadding={animatePadding}
+        onUserMove={spoken.onUserMove}
+        onReady={(h) => {
+          handle.current = h;
+          follow(h);
+          if (focusRegion) {
+            h.fitRegion(focusRegion, {
+              padding: 48,
+              maxZoom: 11,
+              duration: 0,
+              pitch: targetPitch,
+            });
           }
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="8" cy="8" r="2.5" fill="currentColor" />
-            <circle
-              cx="8"
-              cy="8"
-              r="6"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeDasharray="2.4 2.31"
-            />
-          </svg>
-        </button>
-        {hypothetical && (
+        }}
+      >
+        <MapObjects objects={objects} when={label.date} />
+        {/* A canvas says nothing to a screen reader, and these open no card. */}
+        {active.length > 0 && (
+          <div className="visually-hidden">
+            <ul aria-label="Marked on the map">
+              {active.map((a) => (
+                <li key={a.id}>{a.label}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {spoken.onResume && (
+          <button
+            type="button"
+            className="mapview__resume"
+            onClick={() => {
+              // The button is about to go, and the keyboard with it.
+              handle.current?.getMap()?.getCanvas?.().focus({ preventScroll: true });
+              spoken.onResume?.();
+            }}
+            title="The map stays where you put it. Press to let the narration move it again"
+          >
+            Resume map sync
+          </button>
+        )}
+        <div className="mapview__layer-ctrl" role="group" aria-label="Map layers">
           <button
             type="button"
             className="mapview__layer-btn"
-            aria-label="Compare with history"
-            aria-pressed={compareOn}
-            onClick={toggleCompare}
-            title={compareOn ? 'Hide where history had the armies' : 'Compare with history'}
+            aria-label="Day and night shading"
+            aria-pressed={showSolar}
+            onClick={toggleSolar}
+            title={showSolar ? 'Hide day/night shading' : 'Show day/night shading'}
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <circle cx="10.5" cy="8" r="4" fill="currentColor" />
+              <circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M8 2.5a5.5 5.5 0 0 1 0 11Z" fill="currentColor" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="mapview__layer-btn"
+            aria-label="Spotlight"
+            aria-pressed={spotlightOn}
+            onClick={toggleSpotlight}
+            title={
+              spotlightOn
+                ? 'Clear the spotlight and show everything alike'
+                : 'Spotlight what the story is about'
+            }
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="2.5" fill="currentColor" />
               <circle
-                cx="5.5"
+                cx="8"
                 cy="8"
-                r="4"
+                r="6"
                 stroke="currentColor"
                 strokeWidth="1.4"
-                strokeDasharray="2.1 2.09"
+                strokeDasharray="2.4 2.31"
               />
             </svg>
           </button>
-        )}
-        {terrainReady && (
+          {hypothetical && (
+            <button
+              type="button"
+              className="mapview__layer-btn"
+              aria-label="Compare with history"
+              aria-pressed={compareOn}
+              onClick={toggleCompare}
+              title={compareOn ? 'Hide where history had the armies' : 'Compare with history'}
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="10.5" cy="8" r="4" fill="currentColor" />
+                <circle
+                  cx="5.5"
+                  cy="8"
+                  r="4"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeDasharray="2.1 2.09"
+                />
+              </svg>
+            </button>
+          )}
+          {terrainReady && (
+            <button
+              type="button"
+              className="mapview__layer-btn"
+              aria-label="3D terrain"
+              aria-pressed={terrain3d}
+              onClick={toggleTerrain3d}
+              title={terrain3d ? 'Switch to 2D shaded relief' : 'Switch to 3D terrain'}
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M1.5 12.5 6 5l3 4.5 2-2.5 3.5 5.5H1.5Z"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          )}
           <button
             type="button"
+            ref={dividers.switchRef}
             className="mapview__layer-btn"
-            aria-label="3D terrain"
-            aria-pressed={terrain3d}
-            onClick={toggleTerrain3d}
-            title={terrain3d ? 'Switch to 2D shaded relief' : 'Switch to 3D terrain'}
+            aria-label="Dividers"
+            aria-keyshortcuts={DIVIDERS_KEY}
+            aria-pressed={dividers.on}
+            onClick={dividers.toggle}
+            title={dividers.on ? 'Put the dividers away (Esc)' : 'Measure a distance (M)'}
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="3" r="1.6" stroke="currentColor" strokeWidth="1.4" />
               <path
-                d="M1.5 12.5 6 5l3 4.5 2-2.5 3.5 5.5H1.5Z"
+                d="M7.4 4.6 3.5 14M8.6 4.6l3.9 9.4M5.4 9.6h5.2"
                 stroke="currentColor"
                 strokeWidth="1.4"
-                strokeLinejoin="round"
+                strokeLinecap="round"
               />
             </svg>
           </button>
-        )}
-        <button
-          type="button"
-          ref={dividers.switchRef}
-          className="mapview__layer-btn"
-          aria-label="Dividers"
-          aria-keyshortcuts={DIVIDERS_KEY}
-          aria-pressed={dividers.on}
-          onClick={dividers.toggle}
-          title={dividers.on ? 'Put the dividers away (Esc)' : 'Measure a distance (M)'}
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="8" cy="3" r="1.6" stroke="currentColor" strokeWidth="1.4" />
-            <path
-              d="M7.4 4.6 3.5 14M8.6 4.6l3.9 9.4M5.4 9.6h5.2"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-          </svg>
-        </button>
-      </div>
-      {((hypothetical && compareOn) || dividers.on) && (
-        <div className="mapview__cards">
-          {hypothetical && compareOn && <HistoryKey ghosts={ghosts} />}
-          {dividers.on && (
-            <DividersCard
-              ref={dividers.cardRef}
-              points={dividers.points}
-              year={borderYear}
-              onClose={dividers.toggle}
-            />
-          )}
         </div>
+        {((hypothetical && compareOn) || dividers.on) && (
+          <div className="mapview__cards">
+            {hypothetical && compareOn && <HistoryKey ghosts={ghosts} />}
+            {dividers.on && (
+              <DividersCard
+                ref={dividers.cardRef}
+                points={dividers.points}
+                year={borderYear}
+                onClose={dividers.toggle}
+              />
+            )}
+          </div>
+        )}
+        {dividers.on && <div className="mapview__centre" aria-hidden="true" />}
+      </MapView>
+      {lastMedia && (
+        <MediaLightbox
+          entry={lastMedia}
+          showing={mediaShowing}
+          {...(lastMedia.unaltered?.length ? { onShow: setMediaShowing } : {})}
+          note={viewpointNoteFor(lastMedia)}
+          open={openMediaId !== null && media.some((m) => m.id === openMediaId)}
+          onClose={handleCloseMedia}
+        />
       )}
-      {dividers.on && <div className="mapview__centre" aria-hidden="true" />}
-    </MapView>
+    </>
   );
+}
+
+/** Explicit provenance line for a geolocated map pin opened in the lightbox. */
+function viewpointNoteFor(entry: MediaIndexEntry): string | undefined {
+  if (!entry.cameraLocation) return undefined;
+  const bearing = entry.cameraBearing !== undefined ? Math.round(entry.cameraBearing) : undefined;
+  if (entry.cameraBasis === 'verified') {
+    return bearing !== undefined
+      ? `Camera viewpoint documented in archive records (${bearing}°).`
+      : 'Camera viewpoint documented in archive records.';
+  }
+  return bearing !== undefined
+    ? `Map viewpoint estimated from visible landmarks (${APPROX_MARK} ${bearing}°); exact camera position and bearing are not recorded in the archive.`
+    : 'Map viewpoint estimated from visible landmarks; exact camera position is not recorded in the archive.';
 }
 
 /**
@@ -1021,20 +1090,24 @@ function useMapRoster({
   tokens,
   commanders,
   tallies,
+  photos,
   places,
   sides,
   onSelectFormation,
   onSelectCommander,
   onSelectTally,
+  onSelectMedia,
 }: {
   tokens: TokenDatum[];
   commanders: CommanderDatum[];
   tallies: Tally[];
+  photos?: readonly MediaPinDatum[] | undefined;
   places: Place[];
   sides: Side[];
   onSelectFormation: ((formationId: string) => void) | undefined;
   onSelectCommander: ((personId: string) => void) | undefined;
   onSelectTally: ((tallyId: string) => void) | undefined;
+  onSelectMedia?: ((mediaId: string) => void) | undefined;
 }) {
   const { now } = useClock();
   const markers = useMemo(() => tallyMarkers(tallies, now), [tallies, now]);
@@ -1044,21 +1117,25 @@ function useMapRoster({
         tokens,
         commanders,
         markers,
+        photos,
         places,
         sides,
         onSelectFormation,
         onSelectCommander,
         onSelectTally,
+        onSelectMedia,
       }),
     [
       tokens,
       commanders,
       markers,
+      photos,
       places,
       sides,
       onSelectFormation,
       onSelectCommander,
       onSelectTally,
+      onSelectMedia,
     ],
   );
 }

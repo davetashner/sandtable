@@ -1,7 +1,14 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MediaFigure } from './MediaFigure.js';
-import { largestSrc, subjectOf, type MediaIndexEntry } from '../packs/media-index.js';
+import { MediaLightbox } from './MediaLightbox.js';
+import {
+  largestSrc,
+  subjectOf,
+  type MediaIndex,
+  type MediaIndexEntry,
+} from '../packs/media-index.js';
 
 const entry: MediaIndexEntry = {
   id: 'media:person/x/portrait',
@@ -143,5 +150,130 @@ describe('<MediaLightbox>', () => {
     fireEvent.click(screen.getByRole('button', { name: /full size/i }));
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(close).toHaveBeenCalledTimes(2);
+  });
+
+  it('renders an archival placeholder instead of a broken image when present is false', () => {
+    render(
+      <MediaLightbox
+        entry={{ ...entry, present: false }}
+        note="Camera viewpoint documented in archive records (228°)."
+        open
+        onClose={() => {}}
+      />,
+    );
+    const dialog = screen.getByRole('dialog', { hidden: true });
+    expect(dialog.querySelector('img')).toBeNull();
+    expect(screen.getByRole('img', { name: entry.caption })).toBeInTheDocument();
+    expect(dialog.textContent).toContain('Picture not in this build');
+    expect(dialog.textContent).toContain('Camera viewpoint documented in archive records (228°).');
+    expect(dialog.querySelector('a.media__original')?.getAttribute('href')).toBe(
+      'https://example.org/original',
+    );
+  });
+
+  it('tracks image failures by URL so toggling to a working alternative recovers and reopening retries', () => {
+    const pairedEntry: MediaIndexEntry = {
+      ...entry,
+      unaltered: [
+        {
+          src: 'person/x/.derived/portrait-original.w1024.webp',
+          width: 1024,
+          height: 1407,
+          type: 'image/webp',
+        },
+      ],
+    };
+    const onShow = vi.fn();
+    const { rerender } = render(
+      <MediaLightbox
+        entry={pairedEntry}
+        showing="colorized"
+        onShow={onShow}
+        open
+        onClose={() => {}}
+      />,
+    );
+
+    const dialog = screen.getByRole('dialog', { hidden: true });
+    const colorizedImg = dialog.querySelector('img')!;
+    expect(colorizedImg.getAttribute('src')).toBe(
+      '/assets/media/person/x/.derived/portrait.w1024.webp',
+    );
+
+    // Colorized image fails: placeholder shows, but the "Show original" toggle stays available
+    fireEvent.error(colorizedImg);
+    expect(dialog.querySelector('img')).toBeNull();
+    expect(dialog.textContent).toContain('Picture not in this build');
+    const toggle = screen.getByRole('button', { name: 'Show original' });
+    fireEvent.click(toggle);
+    expect(onShow).toHaveBeenCalledWith('original');
+
+    // Switching to original renders the working alternative URL
+    rerender(
+      <MediaLightbox
+        entry={pairedEntry}
+        showing="original"
+        onShow={onShow}
+        open
+        onClose={() => {}}
+      />,
+    );
+    const originalImg = dialog.querySelector('img')!;
+    expect(originalImg.getAttribute('src')).toBe(
+      '/assets/media/person/x/.derived/portrait-original.w1024.webp',
+    );
+
+    // If the original also fails, both URLs have failed so provenance falls back to the archive link
+    fireEvent.error(originalImg);
+    expect(dialog.querySelector('img')).toBeNull();
+    expect(screen.queryByRole('button', { name: /Show the colorization/i })).toBeNull();
+    expect(dialog.querySelector('a.media__original')?.getAttribute('href')).toBe(
+      'https://example.org/original',
+    );
+
+    // Closing does not immediately refetch while hidden
+    rerender(
+      <MediaLightbox
+        entry={pairedEntry}
+        showing="colorized"
+        onShow={onShow}
+        open={false}
+        onClose={() => {}}
+      />,
+    );
+    expect(dialog.querySelector('img')).toBeNull();
+
+    // Reopening clears failed URLs and retries loading
+    rerender(
+      <MediaLightbox
+        entry={pairedEntry}
+        showing="colorized"
+        onShow={onShow}
+        open
+        onClose={() => {}}
+      />,
+    );
+    const retriedImg = dialog.querySelector('img')!;
+    expect(retriedImg.getAttribute('src')).toBe(
+      '/assets/media/person/x/.derived/portrait.w1024.webp',
+    );
+  });
+
+  it('renders a live self-hosted photograph (never the missing-asset placeholder) for every committed geolocated entry', () => {
+    const index = JSON.parse(readFileSync('content/shared/media/index.json', 'utf8')) as MediaIndex;
+    const geolocated = index.entries.filter((e) => e.cameraLocation);
+    expect(geolocated.length).toBeGreaterThan(0);
+
+    for (const item of geolocated) {
+      expect(item.present).toBe(true);
+      expect(item.variants.length).toBeGreaterThan(0);
+      const { unmount } = render(<MediaLightbox entry={item} open onClose={() => {}} />);
+      const dialog = screen.getByRole('dialog', { hidden: true });
+      const img = dialog.querySelector('img');
+      expect(img).not.toBeNull();
+      expect(img?.getAttribute('src')).toMatch(/^\/assets\/media\/.+\.webp$/);
+      expect(dialog.textContent).not.toContain('Picture not in this build');
+      unmount();
+    }
   });
 });

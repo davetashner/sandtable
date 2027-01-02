@@ -24,6 +24,7 @@
 import type {
   CircleLayerSpecification,
   ExpressionSpecification,
+  FillExtrusionLayerSpecification,
   FillLayerSpecification,
   GeoJSONSourceSpecification,
   LineLayerSpecification,
@@ -81,6 +82,21 @@ const FILL: Pick<FillLayerSpecification, 'paint'> = {
     'fill-antialias': false,
   },
 };
+
+const EXTRUSION: Pick<FillExtrusionLayerSpecification, 'paint'> = {
+  paint: {
+    'fill-extrusion-color': ['get', 'color'],
+    'fill-extrusion-height': ['get', 'height'],
+    'fill-extrusion-base': ['get', 'base'],
+    'fill-extrusion-opacity': 0.92,
+    'fill-extrusion-vertical-gradient': true,
+  },
+};
+
+/** Battle zoom threshold at which geolocated archival photo sightline pins appear. */
+export const MEDIA_PIN_MIN_ZOOM = 10;
+/** Close battle zoom threshold at which 3D matte-brass miniatures emerge. */
+export const MINIATURE_MIN_ZOOM = 12;
 
 const TWILIGHT: Pick<LineLayerSpecification, 'layout' | 'paint'> = {
   // Butt caps prevent translucent twilight strokes from extending past ±180°
@@ -230,6 +246,13 @@ const LAYERS = [
   { id: 'annotation-lines', source: 'pack-annotations', type: 'line', ...DASHED },
   { id: 'annotation-heads', source: 'pack-annotations', type: 'symbol', ...ARROW },
   { id: 'annotation-labels', source: 'pack-annotations', type: 'symbol', ...label(SANS_BOLD) },
+  {
+    id: 'miniature-extrusions',
+    source: 'pack-miniatures',
+    type: 'fill-extrusion',
+    minzoom: MINIATURE_MIN_ZOOM,
+    ...EXTRUSION,
+  },
   { id: 'places-fort-ring', source: 'pack-places', type: 'circle', ...CIRCLE },
   { id: 'places-dots', source: 'pack-places', type: 'circle', ...CIRCLE },
   { id: 'places-labels', source: 'pack-places', type: 'symbol', ...label(SANS) },
@@ -246,6 +269,34 @@ const LAYERS = [
   { id: 'commander-fallback', source: 'pack-commanders', type: 'circle', ...CIRCLE },
   { id: 'commander-portraits', source: 'pack-commanders', type: 'symbol', ...ICON },
   { id: 'commander-labels', source: 'pack-commanders', type: 'symbol', ...label(SANS_BOLD) },
+  {
+    id: 'media-sightlines',
+    source: 'pack-media',
+    type: 'fill',
+    minzoom: MEDIA_PIN_MIN_ZOOM,
+    ...FILL,
+  },
+  {
+    id: 'media-pin-approx',
+    source: 'pack-media',
+    type: 'symbol',
+    minzoom: MEDIA_PIN_MIN_ZOOM,
+    ...ICON,
+  },
+  {
+    id: 'media-pins',
+    source: 'pack-media',
+    type: 'circle',
+    minzoom: MEDIA_PIN_MIN_ZOOM,
+    ...CIRCLE,
+  },
+  {
+    id: 'media-pin-icons',
+    source: 'pack-media',
+    type: 'symbol',
+    minzoom: MEDIA_PIN_MIN_ZOOM,
+    ...ICON,
+  },
   { id: 'highlight-pulse', source: 'pack-highlight', type: 'circle', ...CIRCLE },
   { id: 'highlight-casing', source: 'pack-highlight', type: 'circle', ...CIRCLE },
   { id: 'highlight-ground', source: 'pack-highlight', type: 'circle', ...CIRCLE },
@@ -258,6 +309,7 @@ const LAYERS = [
   { id: 'measure-pins', source: 'pack-measure', type: 'circle', ...CIRCLE },
 ] as const satisfies readonly (
   | FillLayerSpecification
+  | FillExtrusionLayerSpecification
   | CircleLayerSpecification
   | LineLayerSpecification
   | SymbolLayerSpecification
@@ -267,6 +319,7 @@ export type PackLayerId = (typeof LAYERS)[number]['id'];
 
 type PackLayerSpec =
   | FillLayerSpecification
+  | FillExtrusionLayerSpecification
   | CircleLayerSpecification
   | LineLayerSpecification
   | SymbolLayerSpecification;
@@ -288,7 +341,7 @@ export const SPOTLIGHT_MS = MOTION.duration.base;
  * nor what the reader asked for: a ghost, already faint, or the dividers.
  */
 export const recedes = (id: PackLayerId) =>
-  !/^(solar|highlight|annotation|history|measure)-/.test(id);
+  !/^(solar|highlight|annotation|history|measure|media|miniature)-/.test(id);
 /** What lies under even the receded: a ghost is never drawn over an army. */
 const beneath = (id: PackLayerId) => /^(solar|history)-/.test(id);
 const twinOf = (id: PackLayerId) => `${id}${RECEDED}`;
@@ -341,9 +394,17 @@ export const RECEDING_SOURCES: readonly string[] = [
 ];
 
 /** The layers a click means something on. A ring or a label over one lets it through. */
-const SELECTABLE: PackLayerId[] = ['tally-markers', 'movement-tokens', 'commander-rings'];
+const SELECTABLE: PackLayerId[] = [
+  'tally-markers',
+  'movement-tokens',
+  'commander-rings',
+  'media-pins',
+];
 /** With their twins: a token that has stepped back still opens its card. */
-export const SELECTABLE_LAYERS: string[] = [...SELECTABLE, ...SELECTABLE.map(twinOf)];
+export const SELECTABLE_LAYERS: string[] = [
+  ...SELECTABLE,
+  ...SELECTABLE.filter(recedes).map(twinOf),
+];
 
 /** The layer a hit belongs to, whichever of the two drew it. */
 export const packLayerId = (drawnBy: string): string =>
@@ -455,6 +516,41 @@ export function areas<D extends Row & { ring: LngLat[] }>(
       properties: { layer: id, id: d.id, fill: css(fill(d)) },
       geometry: { type: 'Polygon', coordinates: [d.ring] },
     })),
+  };
+}
+
+export interface ExtrusionStyle {
+  color: RGBA;
+  /** Top elevation above ground, in metres. */
+  height: number;
+  /** Base elevation above ground, in metres (default 0). */
+  base?: number;
+}
+
+/** 3D extruded footprints given as one closed ring each (sand-4ft.8). */
+export function extrusions<D extends Row & { ring: LngLat[] }>(
+  id: PackLayerId,
+  data: readonly D[],
+  style: (d: D) => ExtrusionStyle,
+): PackLayer {
+  return {
+    id,
+    data,
+    images: [],
+    features: data.map((d) => {
+      const s = style(d);
+      return {
+        type: 'Feature',
+        properties: {
+          layer: id,
+          id: d.id,
+          color: css(s.color),
+          height: s.height,
+          base: s.base ?? 0,
+        },
+        geometry: { type: 'Polygon', coordinates: [d.ring] },
+      };
+    }),
   };
 }
 

@@ -13,7 +13,7 @@ import { movementSourceFor } from '../../engine/focus.js';
 import type { PortraitSource } from '../../engine/layers/portrait-icons.js';
 import { useActiveBeat } from '../../engine/useActiveBeat.js';
 import { useReducedMotion } from '../../engine/useMediaQuery.js';
-import { largestSrc, portraitFor } from '../../packs/media-index.js';
+import { largestSrc, mediaIndex, portraitFor } from '../../packs/media-index.js';
 import type { Tally } from '../../packs/schema/index.js';
 import { packIndex, seed } from '../../packs/seed.js';
 import type { SheetState } from '../../ui/BottomSheet.js';
@@ -25,6 +25,7 @@ import { sheetBottomPadding } from '../framing/sheet-padding.js';
 import { entityOnMap, useHighlightedEntity } from '../highlight/useHighlightedEntity.js';
 import { RANGE, useBranch, useFocus } from '../view/view.js';
 import { CommandersCtx } from './commanders-context.js';
+import { mediaForContext, packMediaIds } from './context-media.js';
 import { MapKey } from './MapKey.js';
 
 // MapLibre is the heaviest dependency; load the whole map surface on
@@ -41,6 +42,7 @@ const MOVEMENT_SOURCE = {
 // it is the same value on every render: the surface memoises its layers on these
 // identities, and an inline callback rebuilds all of them.
 const NO_TALLIES: Tally[] = [];
+const PACK_MEDIA_IDS = packMediaIds(seed);
 
 /**
  * The surname alone, for a map token. `sortName` is "Moltke, Helmuth von (the
@@ -103,6 +105,11 @@ export function MapSection() {
   }, [pos, reduced, opening.camera]);
   // Inside a zoom-in with its own routes the map animates those (sand-1l0.10).
   const movement = useMemo(() => movementSourceFor(focus, MOVEMENT_SOURCE), [focus]);
+  // Restrict geolocated photographs to the active era or battle zoom-in (sand-4ft.8).
+  const contextMedia = useMemo(
+    () => mediaForContext(seed, packIndex, focus, mediaIndex.entries, PACK_MEDIA_IDS),
+    [focus],
+  );
   const commanders = useContext(CommandersCtx);
   const { frame, following, sheet } = useFraming();
   const { release, follow } = useFramingActions();
@@ -128,6 +135,7 @@ export function MapSection() {
       </div>
       <Suspense fallback={<p className="surface__hint surface__hint--loading">Loading the map…</p>}>
         <MapSurface
+          packId={seed.id}
           camera={seed.pack.camera}
           borderYear={seed.pack.borderYear}
           frontSeries={seed.pack.frontLine}
@@ -144,6 +152,7 @@ export function MapSection() {
           focusTerrainTiles={focus?.terrainTiles}
           focusId={focus?.id}
           annotations={seed.pack.annotations}
+          media={contextMedia}
           places={seed.places}
           tallies={focus ? NO_TALLIES : seed.tallies}
           tracks={seed.tracks}

@@ -29,6 +29,9 @@
     "x": 0.45,
     "y": 0.55
   },
+  "cameraLocation": [3.9524, 50.4544],
+  "cameraBearing": 3,
+  "cameraBasis": "estimated",
   "confidence": "medium",
   "review": {
     "reviewedOn": "2026-12-30",
@@ -42,5 +45,5 @@
     },
     "notes": "Frame verified: Grand-Place Mons Hôtel de Ville and Belgian black-yellow-red tricolours clearly legible; restrained khaki colorization. Rated medium solely because IWM Q 70071's catalogue places 4th Royal Fusiliers in 7th Brigade whereas Edmonds Vol. I App. 1 places it in 9th Brigade (caption omits brigade)."
   },
-  "notes": "Supplied by Dave 2026-08-23. IDENTIFICATION DISCREPANCY, left recorded rather than resolved: the IWM catalogue text places the 4th Royal Fusiliers in 7th Brigade, while the British order of battle for August 1914 has the battalion in 9th Brigade, 3rd Division, II Corps — which is how the pack's own formations read. The battalion, the place and the date are not in doubt; the brigade in the archive record is. For the image review (sand-y0u.7), and for the fact-check pass if the caption is ever made to name a brigade."
+  "notes": "Supplied by Dave 2026-08-23. IDENTIFICATION DISCREPANCY, left recorded rather than resolved: the IWM catalogue text places the 4th Royal Fusiliers in 7th Brigade, while the British order of battle for August 1914 has the battalion in 9th Brigade, 3rd Division, II Corps — which is how the pack's own formations read. The battalion, the place and the date are not in doubt; the brigade in the archive record is. For the image review (sand-y0u.7), and for the fact-check pass if the caption is ever made to name a brigade. Archive caption (IWM Q 70071) establishes the Grand-Place, Mons; exact camera coordinates and bearing are not recorded in the archive and are estimated by photogrammetric resection against surveyed OpenStreetMap facades along the north side of the square, placing the camera on the open central cobbles of the Grand-Place (50.4544° N, 3.9524° E) looking almost due north (about 3°) across the Gothic Hôtel de Ville portal and arcade (50.4548° N, 3.9522° E, Grand-Place 22) at frame left, past the three-bay Renaissance Maison de la Toison d'Or (50.4550° N, 3.9524° E, Grand-Place 22) and Grand-Place 21 (50.4550° N, 3.9525° E) near frame center, to the neoclassical pedimented Théâtre Royal de Mons (facade centered at 50.4551° N, 3.9527° E; building footprint centered at 50.4553° N, 3.9523° E) at frame right and Grand-Place 19 (50.4552° N, 3.9529° E) beyond Rue Neuve at the far right edge."
 }

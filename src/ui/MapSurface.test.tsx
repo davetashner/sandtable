@@ -5,6 +5,7 @@ import { ClockProvider } from '../engine/ClockContext.js';
 import { resetTokenColors } from '../engine/layers/colors.js';
 import type { PackLayer } from '../engine/layers/pack-layers.js';
 import { MOTION, REDUCED_MOTION_QUERY } from '../styles/motion.js';
+import type { MediaIndexEntry } from '../packs/media-index.js';
 import type {
   Branch,
   Camera,
@@ -393,5 +394,140 @@ describe('<MapSurface>', () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  it('draws geolocated archival photo sightline pins and opens MediaLightbox on click (sand-4ft.8)', () => {
+    const photo: MediaIndexEntry = {
+      id: 'media:scene/1914-mons-royal-fusiliers/royal-fusiliers-mons-colorized',
+      dir: 'scenes/1914-mons-royal-fusiliers',
+      original: {
+        src: 'scenes/1914-mons-royal-fusiliers/royal-fusiliers-mons-colorized.png',
+        width: 1609,
+        height: 977,
+        type: 'image/png',
+      },
+      variants: [
+        {
+          src: 'scenes/1914-mons-royal-fusiliers/.derived/royal-fusiliers-mons-colorized.w1024.webp',
+          width: 1024,
+          height: 622,
+          type: 'image/webp',
+        },
+      ],
+      width: 1609,
+      height: 977,
+      caption: 'A Company, 4th Battalion, Royal Fusiliers resting in the Grand-Place at Mons.',
+      credit: 'Imperial War Museums Q 70071; public domain.',
+      licence: 'public domain',
+      colorized: true,
+      present: true,
+      cameraLocation: [3.9524, 50.4544],
+      cameraBearing: 3,
+      cameraBasis: 'estimated',
+    };
+
+    const { rerender } = render(surface({ media: [photo] }));
+    expect(drawn.some((l) => l.id === 'media-sightlines')).toBe(true);
+    expect(drawn.some((l) => l.id === 'media-pin-approx')).toBe(true);
+    const pinLayer = drawn.find((l) => l.id === 'media-pins');
+    expect(pinLayer?.features).toHaveLength(1);
+    expect(document.querySelector('dialog.lightbox')).toBeNull();
+
+    // Clicking the pin opens MediaLightbox with the archival photo and its provenance note
+    act(() => {
+      pinLayer?.onSelect?.(photo.id);
+    });
+    const dialog = document.querySelector('dialog.lightbox');
+    expect(dialog).toBeInTheDocument();
+    expect(dialog).toHaveAttribute('open');
+    expect(screen.getByRole('img', { name: photo.caption })).toBeInTheDocument();
+    expect(dialog?.textContent).toContain('Map viewpoint estimated from visible landmarks (≈ 3°)');
+
+    // Switching away to a context without this photo drops pins and closes the lightbox
+    rerender(surface({ media: [] }));
+    expect(drawn.some((l) => l.id === 'media-pins')).toBe(false);
+    expect(drawn.some((l) => l.id === 'media-sightlines')).toBe(false);
+    expect(dialog).not.toHaveAttribute('open');
+
+    // Re-opening and closing manually dismisses cleanly too
+    rerender(surface({ media: [photo] }));
+    act(() => {
+      drawn.find((l) => l.id === 'media-pins')?.onSelect?.(photo.id);
+    });
+    expect(dialog).toHaveAttribute('open');
+    fireEvent.click(screen.getByRole('button', { name: /Close/ }));
+    expect(dialog).not.toHaveAttribute('open');
+  });
+
+  it('exposes campaign-view geolocated photo pins in the accessible map roster without focusRegion (sand-4ft.8)', () => {
+    const photo: MediaIndexEntry = {
+      id: 'media:scene/1914-paris-requisition-autos/requisition-des-autos-1914-08-05',
+      dir: 'scenes/1914-paris-requisition-autos',
+      original: {
+        src: 'scenes/1914-paris-requisition-autos/requisition-des-autos-1914-08-05.jpg',
+        width: 2762,
+        height: 2000,
+        type: 'image/jpeg',
+      },
+      variants: [
+        {
+          src: 'scenes/1914-paris-requisition-autos/.derived/requisition-des-autos-1914-08-05.w1024.webp',
+          width: 1024,
+          height: 741,
+          type: 'image/webp',
+        },
+      ],
+      width: 2762,
+      height: 2000,
+      caption: 'Motor cars requisitioned on the Esplanade des Invalides, Paris, 5 August 1914.',
+      credit: 'Agence Rol, Paris, 5 August 1914; BnF Rol 41698.',
+      licence: 'public domain',
+      colorized: false,
+      present: true,
+      cameraLocation: [2.3119, 48.8606],
+      cameraBearing: 170,
+      cameraBasis: 'estimated',
+    };
+
+    // Campaign view (no focusRegion): clickable map pin layers are rendered, so
+    // keyboard users must be able to reach the photo through the map roster.
+    const { rerender } = render(surface({ media: [photo] }));
+    expect(drawn.some((l) => l.id === 'media-pins')).toBe(true);
+
+    fireEvent.click(screen.getByRole('button', { name: /What is on the map/ }));
+    const photoButton = screen.getByRole('button', {
+      name: /Archival photo Motor cars requisitioned on the Esplanade des Invalides.*Estimated viewpoint · ≈ 170°/,
+    });
+    expect(photoButton).toBeInTheDocument();
+
+    // Activating the roster entry opens MediaLightbox with the self-hosted photograph
+    fireEvent.click(photoButton);
+    const dialog = document.querySelector('dialog.lightbox');
+    expect(dialog).toHaveAttribute('open');
+    expect(dialog?.querySelector('img')?.getAttribute('src')).toBe(
+      '/assets/media/scenes/1914-paris-requisition-autos/.derived/requisition-des-autos-1914-08-05.w1024.webp',
+    );
+    expect(screen.getByRole('img', { name: photo.caption })).toBeInTheDocument();
+    expect(dialog?.textContent).not.toContain('Picture not in this build');
+
+    // When no geolocated photos are rendered, none appear in the roster
+    rerender(surface({ media: [] }));
+    expect(screen.queryByRole('button', { name: /Archival photo/ })).toBeNull();
+  });
+
+  it('draws 3D matte-brass miniatures for Pearl Harbor and Liège flagship packs (sand-4ft.8)', () => {
+    const { rerender } = render(surface({ packId: '1941-pearl-harbor' }));
+    const pearl = drawn.find((l) => l.id === 'miniature-extrusions');
+    expect(pearl).toBeDefined();
+    expect(pearl!.features.some((f) => f.properties['id'] === 'uss-arizona#hull')).toBe(true);
+
+    rerender(surface({ packId: '1914-schlieffen-marne' }));
+    const liege = drawn.find((l) => l.id === 'miniature-extrusions');
+    expect(liege).toBeDefined();
+    expect(liege!.features).toHaveLength(36);
+    expect(liege!.features.some((f) => f.properties['id'] === 'fort-loncin#glacis')).toBe(true);
+
+    rerender(surface({ packId: '1917-russian-revolution' }));
+    expect(drawn.some((l) => l.id === 'miniature-extrusions')).toBe(false);
   });
 });

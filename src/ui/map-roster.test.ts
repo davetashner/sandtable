@@ -153,4 +153,53 @@ describe('buildMapRoster', () => {
     });
     expect(() => roster.forEach((o) => o.open())).not.toThrow();
   });
+
+  it('includes geolocated archival photos, distinguishing verified vs estimated viewpoints', () => {
+    const onSelectMedia = vi.fn();
+    const roster = buildMapRoster({
+      tokens: [],
+      commanders: [],
+      markers: [],
+      photos: [
+        {
+          id: 'media:scene/fort-loncin/photo',
+          position: LIEGE,
+          bearing: 325,
+          estimated: false,
+          caption: 'Fort Loncin after 15 August 1914.',
+          entry: {} as never,
+        },
+        {
+          id: 'media:scene/mons/photo',
+          position: NAMUR,
+          bearing: 5,
+          estimated: true,
+          caption: 'Royal Fusiliers in the Grand-Place at Mons.',
+          entry: {} as never,
+        },
+      ],
+      places: PLACES,
+      sides: SIDES,
+      onSelectMedia,
+    });
+    expect(roster).toHaveLength(2);
+    expect(roster[0]).toMatchObject({
+      id: 'photo/media:scene/fort-loncin/photo',
+      kind: 'Archival photo',
+      name: 'Fort Loncin after 15 August 1914.',
+      detail: 'Verified viewpoint · 325°',
+      where: 'near Liège',
+    });
+    expect(roster[1]).toMatchObject({
+      id: 'photo/media:scene/mons/photo',
+      kind: 'Archival photo',
+      name: 'Royal Fusiliers in the Grand-Place at Mons.',
+      detail: 'Estimated viewpoint · ≈ 5°',
+      where: 'near Namur',
+    });
+    roster[0]!.open();
+    roster[1]!.open();
+    expect(onSelectMedia).toHaveBeenNthCalledWith(1, 'media:scene/fort-loncin/photo');
+    expect(onSelectMedia).toHaveBeenNthCalledWith(2, 'media:scene/mons/photo');
+  });
 });
